@@ -1026,7 +1026,7 @@ async function removeLogo(tag){
 /* special cards (MVP, Champions, Masters) keep their own photo; base and 2027 cards share the player's */
 const pkey = c => c._sp ? c.id : c.pid;
 function photoHTML(c){
-  const k = pkey(c), local = store.get(k), url = local || sharedOf(k) || (c.icon ? store.get(c.pid) || sharedOf(c.pid) : null);
+  const k = pkey(c), local = store.get(k), url = local || sharedOf(k);   /* ICON cards only show their own event photo */
   return `<div class="photo${url ? " has-img" : ""}${local ? " is-local" : ""}${local || (isOwner && sharedOf(k)) ? " can-rm" : ""}" data-pid="${esc(k)}">
       <div class="ph-empty">${SILHOUETTE}<b>Drop photo</b><small>or click, or paste</small></div>
       <img alt="" draggable="false"${url ? ` src="${esc(url)}"` : ""}>
