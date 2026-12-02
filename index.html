@@ -137,15 +137,6 @@ details.how[open] summary::before{transform:rotate(45deg)}
 .t-masters{--frame:linear-gradient(150deg,#c4b4ff,#5b3fd6 34%,#e6deff 52%,#3a2596 76%,#a48cff);
   --plate:radial-gradient(90% 55% at 80% 0%,rgba(140,105,255,.42),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(120,80,255,.26),transparent 70%),repeating-linear-gradient(62deg,rgba(180,156,255,.07) 0 1px,transparent 1px 9px),linear-gradient(158deg,#24135a,#140a36 55%,#0d0626);
   --c-ink:#efe9ff;--c-sub:rgba(239,233,255,.72);--c-accent:#b49cff;--c-chip:rgba(180,156,255,.16);--c-rule:rgba(180,156,255,.34);--b-accent:#a493ff;--tro-cut:#140a36;--c-halo:rgba(0,0,0,.9);--chip-ink:#140a36;--vlr-bg:#140a36}
-.t-gold{--frame:linear-gradient(150deg,#fff3c4,#9a7120 40%,#f7e3a0 60%,#7a5714);
-  --plate:radial-gradient(90% 50% at 20% 0%,rgba(255,250,225,.75),transparent 70%),linear-gradient(158deg,#f4dd96,#d4aa48 44%,#efd585 60%,#a67a24);
-  --c-ink:#2e2008;--c-sub:rgba(46,32,8,.76);--c-accent:#6b4a0c;--c-chip:rgba(46,32,8,.12);--c-rule:rgba(46,32,8,.3);--b-accent:#dcb655;--c-halo:rgba(255,240,190,.9);--chip-ink:#fff;--vlr-bg:#f4f2ec}
-.t-silver{--frame:linear-gradient(150deg,#fff,#7d848e 40%,#e8ebef 60%,#5c636d);
-  --plate:radial-gradient(90% 50% at 20% 0%,rgba(255,255,255,.8),transparent 70%),linear-gradient(158deg,#e6e9ed,#aeb5bf 44%,#d9dde2 60%,#858c96);
-  --c-ink:#1c2026;--c-sub:rgba(28,32,38,.76);--c-accent:#3d4651;--c-chip:rgba(28,32,38,.12);--c-rule:rgba(28,32,38,.3);--b-accent:#c3c9d2;--c-halo:rgba(255,255,255,.9);--chip-ink:#fff;--vlr-bg:#f4f2ec}
-.t-bronze{--frame:linear-gradient(150deg,#f3cfae,#7c4a25 40%,#e1ac82 60%,#5a3216);
-  --plate:radial-gradient(90% 50% at 20% 0%,rgba(255,232,210,.7),transparent 70%),linear-gradient(158deg,#dfa77b,#b5753f 44%,#d79c6c 60%,#84502a);
-  --c-ink:#27130a;--c-sub:rgba(39,19,10,.78);--c-accent:#5a2f12;--c-chip:rgba(39,19,10,.13);--c-rule:rgba(39,19,10,.32);--b-accent:#d1936a;--c-halo:rgba(255,220,190,.9);--chip-ink:#fff;--vlr-bg:#f4f2ec}
 
 /* front */
 .photo{position:absolute;left:0;right:0;top:0;height:63%;z-index:1}
@@ -322,6 +313,56 @@ details.how[open] summary::before{transform:rotate(45deg)}
 /* ribbon: iridescent bar with dark ink */
 .t-diamond .ribbon:not(.quiet){background:linear-gradient(100deg,#5ff5c4,#4fe3ff 30%,#eafcff 52%,#ffb0e2 76%,#ffd98a);color:#04131f}
 .t-diamond .ribbon.quiet{box-shadow:inset 0 0 0 1px rgba(140,228,255,.55)}
+
+/* ---------- Regular metal tiers: a ladder of richness below the 90+ Prism ----------
+   Drop-in replacement for the existing .t-gold{...}, .t-silver{...}, .t-bronze{...} rules.
+   60+ bronze: matte, flat, thin frame.  70+ silver: brushed steel, chrome rim, fixed highlight.
+   80+ gold: polished gold, sunburst + pinstripe foil, bevelled double frame with keyline, static sheen that follows tilt. */
+
+/* 60+ BRONZE: matte stamped plate. No highlight, no pattern, no sheen. */
+.t-bronze{--frame:linear-gradient(165deg,#b58865,#8b5d3d);
+  --plate:linear-gradient(180deg,#cda27f,#bf9069);
+  --c-ink:#2a160b;--c-sub:rgba(42,22,11,.78);--c-accent:#6a3b1b;--c-chip:rgba(42,22,11,.11);--c-rule:rgba(42,22,11,.26);--b-accent:#d1936a;--c-halo:rgba(222,180,145,.75);--chip-ink:#fbeee2;--vlr-bg:#f1e6da}
+.t-bronze .plate{inset:.8cqw}
+.t-bronze .emblem-bg{opacity:.09}
+
+/* 70+ SILVER: brushed steel with a chrome rim and one fixed diagonal highlight. */
+.t-silver{--frame:linear-gradient(150deg,#ffffff,#8a929d 20%,#f6f8fa 40%,#69717c 62%,#e3e7eb 82%,#525a65);
+  --plate:
+    linear-gradient(116deg,transparent 22%,rgba(255,255,255,.62) 36%,rgba(255,255,255,.10) 45%,transparent 56%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 3px,rgba(24,32,44,.055) 3px 4px,transparent 4px 7px),
+    linear-gradient(172deg,#eceff3,#c6ccd4 48%,#aab1bb);
+  --c-ink:#171b21;--c-sub:rgba(23,27,33,.78);--c-accent:#36404c;--c-chip:rgba(23,27,33,.11);--c-rule:rgba(23,27,33,.32);--b-accent:#c3c9d2;--c-halo:rgba(255,255,255,.9);--chip-ink:#fff;--vlr-bg:#f4f5f7}
+.t-silver .plate{inset:1.05cqw}
+.t-silver .ovr{text-shadow:0 .3cqw 0 rgba(255,255,255,.7),0 0 5cqw var(--c-halo)}
+.t-silver .attrs b{text-shadow:0 1px 0 rgba(255,255,255,.55)}
+
+/* 80+ GOLD: polished gold foil. Bright rim, dark channel, bright keyline, then the plate. */
+.t-gold{--frame:linear-gradient(150deg,#fff7d2,#c3952c 13%,#fff1b4 29%,#8a6212 47%,#ffe9a2 63%,#a5771a 81%,#f8e194);
+  --plate:
+    radial-gradient(78% 40% at 50% 27%,rgba(255,248,206,.7),transparent 72%),
+    linear-gradient(180deg,transparent 46%,rgba(228,186,78,.92) 60%),
+    repeating-conic-gradient(from -4deg at 50% 30%,rgba(255,255,255,.2) 0 3.5deg,transparent 3.5deg 11deg,rgba(140,96,12,.10) 11deg 14.5deg,transparent 14.5deg 22deg),
+    repeating-linear-gradient(62deg,rgba(120,82,10,.085) 0 1px,transparent 1px 6px),
+    linear-gradient(166deg,#f6d776,#e0b040 36%,#f0cf6a 58%,#c4922a);
+  --c-ink:#2a1c05;--c-sub:rgba(42,28,5,.8);--c-accent:#5e3f07;--c-chip:rgba(42,28,5,.12);--c-rule:rgba(74,50,6,.42);--b-accent:#dcb655;--c-halo:rgba(255,244,200,.92);--chip-ink:#ffeeb4;--vlr-bg:#fff6d8}
+.t-gold .plate{inset:1.25cqw;background:linear-gradient(150deg,#7c560e,#b98a26 30%,#6f4c0b 55%,#a97c1f 80%,#63430a)}
+.t-gold .plate::before,.t-gold .plate::after{content:"";position:absolute;clip-path:var(--shape);pointer-events:none}
+.t-gold .plate::before{inset:.95cqw;background:linear-gradient(150deg,#fff6cf,#e9c765 30%,#fffbe6 50%,#d9b04a 72%,#fff0b6)}
+.t-gold .plate::after{inset:1.3cqw;background:var(--plate)}
+.t-gold .photo,.t-gold .emblem-bg{z-index:1}
+.t-gold .emblem-bg{opacity:.16;color:#8a6212}
+/* gentle static sheen; follows the pointer on tilt via --sx/--sy, never animates */
+.t-gold .sheen{display:block;mix-blend-mode:soft-light;opacity:.85;
+  background:linear-gradient(118deg,transparent 37%,rgba(255,255,255,.95) 46%,rgba(255,244,200,.55) 51%,transparent 61%);
+  background-size:260% 260%;background-position:var(--sx,30%) var(--sy,24%)}
+.t-gold .ovr{text-shadow:0 .38cqw 0 rgba(255,247,208,.8),0 0 5cqw var(--c-halo)}
+.t-gold .pos{color:#5e3f07}
+.t-gold .rate hr{border-top:1.5px solid #8a6212;width:13cqw}
+.t-gold .ribbon:not(.quiet){background:linear-gradient(100deg,#4a3206,#6d4a0a 50%,#4a3206);color:#ffeeb4}
+.t-gold .ribbon.quiet{box-shadow:inset 0 0 0 1px rgba(94,63,7,.6)}
+.t-gold .attrs{border-top:1.5px solid rgba(94,63,7,.6)}
+.t-gold .attrs b{text-shadow:0 1px 0 rgba(255,247,208,.6)}
 
 body[data-season="legacy"] #vrow #views,body[data-season="legacy"] #frow,body[data-season="legacy"] #jump{display:none}
 .leg-note{margin:.2rem 0 1.4rem;max-width:68ch;color:var(--sub,#9aa);font-size:.86rem;line-height:1.5}
