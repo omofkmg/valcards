@@ -137,12 +137,6 @@ details.how[open] summary::before{transform:rotate(45deg)}
 .t-masters{--frame:linear-gradient(150deg,#c4b4ff,#5b3fd6 34%,#e6deff 52%,#3a2596 76%,#a48cff);
   --plate:radial-gradient(90% 55% at 80% 0%,rgba(140,105,255,.42),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(120,80,255,.26),transparent 70%),repeating-linear-gradient(62deg,rgba(180,156,255,.07) 0 1px,transparent 1px 9px),linear-gradient(158deg,#24135a,#140a36 55%,#0d0626);
   --c-ink:#efe9ff;--c-sub:rgba(239,233,255,.72);--c-accent:#b49cff;--c-chip:rgba(180,156,255,.16);--c-rule:rgba(180,156,255,.34);--b-accent:#a493ff;--tro-cut:#140a36;--c-halo:rgba(0,0,0,.9);--chip-ink:#140a36;--vlr-bg:#140a36}
-.t-diamond{--frame:linear-gradient(150deg,#eafcff,#4cc4de 26%,#ffffff 46%,#8fa4ff 66%,#0c6a86 84%,#dff8ff);
-  --plate:conic-gradient(from 205deg at 80% 10%,rgba(255,255,255,.85) 0 38deg,transparent 38deg 92deg,rgba(90,205,232,.38) 92deg 138deg,transparent 138deg),
-    conic-gradient(from 25deg at 10% 86%,rgba(130,160,255,.34) 0 48deg,transparent 48deg 118deg,rgba(255,255,255,.5) 118deg 160deg,transparent 160deg),
-    conic-gradient(from 300deg at 55% 52%,rgba(255,255,255,.3) 0 30deg,transparent 30deg 180deg,rgba(60,170,210,.2) 180deg 222deg,transparent 222deg),
-    linear-gradient(158deg,#f5feff,#a5e2ef 40%,#e8f8ff 58%,#78b2d6);
-  --c-ink:#06283a;--c-sub:rgba(6,40,58,.76);--c-accent:#08799a;--c-chip:rgba(8,121,154,.14);--c-rule:rgba(6,40,58,.28);--b-accent:#7fe3f5;--tro-cut:#e8f8ff;--c-halo:rgba(255,255,255,.95);--chip-ink:#fff;--vlr-bg:#f4f2ec}
 .t-gold{--frame:linear-gradient(150deg,#fff3c4,#9a7120 40%,#f7e3a0 60%,#7a5714);
   --plate:radial-gradient(90% 50% at 20% 0%,rgba(255,250,225,.75),transparent 70%),linear-gradient(158deg,#f4dd96,#d4aa48 44%,#efd585 60%,#a67a24);
   --c-ink:#2e2008;--c-sub:rgba(46,32,8,.76);--c-accent:#6b4a0c;--c-chip:rgba(46,32,8,.12);--c-rule:rgba(46,32,8,.3);--b-accent:#dcb655;--c-halo:rgba(255,240,190,.9);--chip-ink:#fff;--vlr-bg:#f4f2ec}
@@ -195,9 +189,6 @@ details.how[open] summary::before{transform:rotate(45deg)}
   background-size:auto,260% 260%;
   background-position:0 0,var(--sx,50%) var(--sy,50%);
   animation:foil 7s ease-in-out infinite alternate}
-.t-diamond .sheen{display:block;mix-blend-mode:soft-light;opacity:.8;
-  background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.9) 44%,rgba(170,235,255,.5) 50%,rgba(200,190,255,.5) 56%,transparent 70%);
-  background-size:240% 240%;background-position:var(--sx,30%) var(--sy,30%)}
 @keyframes foil{from{background-position:0 0,0% 20%}to{background-position:0 0,100% 80%}}
 .card.is-tilting .t-mvp .sheen{animation:none}
 
@@ -285,6 +276,52 @@ details.how[open] summary::before{transform:rotate(45deg)}
    Specificity must beat .front:not(.t-mvp):not(.t-masters):not(.t-champions) .photo img (0,5,1). */
 .front.t-icon.t-icon.t-icon.t-icon .photo img{box-sizing:content-box;padding-top:0;object-fit:cover;object-position:50% 100%}
 .front.t-icon.t-icon.t-icon.t-icon .photo img[src^="photos/refresh-"]{object-position:center 15%}
+
+/* ---------- 90+ tier: "Prism" — black-opal plate, holographic frame, ice-white ink ----------
+   Drop-in replacement for the existing .t-diamond{...} and .t-diamond .sheen{...} rules. */
+.t-diamond{
+  --frame:linear-gradient(150deg,#e9fdff,#35e0ff 14%,#3d7bff 28%,#f9fdff 40%,#ff7fd0 52%,#ffd27a 63%,#5ff5c4 75%,#19b8ff 87%,#eafcff);
+  --plate:
+    radial-gradient(70% 38% at 90% -2%,rgba(60,225,255,.62),transparent 70%),
+    radial-gradient(46% 26% at -4% 26%,rgba(255,105,200,.26),transparent 72%),
+    radial-gradient(90% 34% at 20% 106%,rgba(40,245,190,.34),transparent 70%),
+    radial-gradient(50% 26% at 104% 86%,rgba(255,196,110,.20),transparent 72%),
+    conic-gradient(from 208deg at 80% 10%,rgba(150,238,255,.17) 0 26deg,transparent 26deg 58deg,rgba(80,150,255,.14) 58deg 96deg,transparent 96deg 150deg,rgba(255,150,215,.07) 150deg 176deg,transparent 176deg),
+    conic-gradient(from 22deg at 6% 92%,rgba(80,245,205,.12) 0 36deg,transparent 36deg 96deg,rgba(110,190,255,.10) 96deg 130deg,transparent 130deg),
+    conic-gradient(from 292deg at 52% 56%,rgba(120,220,255,.07) 0 34deg,transparent 34deg 180deg,rgba(60,120,255,.09) 180deg 226deg,transparent 226deg),
+    linear-gradient(164deg,#0a2a4a,#051426 40%,#020a16 68%,#061d30);
+  --c-ink:#f1fbff;--c-sub:rgba(222,243,252,.80);--c-accent:#62e6ff;--c-chip:rgba(98,230,255,.15);--c-rule:rgba(140,228,255,.36);
+  --b-accent:#62e6ff;--tro-cut:#061a2c;--c-halo:rgba(1,10,20,.92);--chip-ink:#04131f;--vlr-bg:#061a2c}
+
+/* inner prismatic keyline following the badge outline */
+.t-diamond .plate::before,.t-diamond .plate::after{content:"";position:absolute;clip-path:var(--shape);pointer-events:none}
+.t-diamond .plate::before{inset:1.5cqw;opacity:.85;
+  background:linear-gradient(150deg,#5ff5c4,#35e0ff 22%,#ffffff 38%,#ff8fd6 52%,#ffd98a 66%,#35e0ff 82%,#7aa2ff)}
+.t-diamond .plate::after{inset:1.85cqw;background:var(--plate)}
+.t-diamond .photo,.t-diamond .emblem-bg{z-index:1}
+
+/* watermark emblem in icy cyan */
+.t-diamond .emblem-bg{opacity:.16;color:#7fe9ff}
+
+/* holographic sweep (under the text layer, so contrast is unaffected) */
+.t-diamond .sheen{display:block;mix-blend-mode:screen;opacity:.26;
+  background:
+    linear-gradient(118deg,transparent 34%,rgba(60,225,255,.8) 42%,rgba(255,255,255,.9) 47%,rgba(255,140,215,.65) 51%,rgba(255,214,130,.6) 55%,rgba(90,245,200,.65) 59%,transparent 67%);
+  background-size:260% 260%;background-position:var(--sx,32%) var(--sy,28%);
+  animation:prismfoil 9s ease-in-out infinite alternate}
+@keyframes prismfoil{from{background-position:0% 15%}to{background-position:100% 85%}}
+.card.is-tilting .t-diamond .sheen{animation:none}
+@media (prefers-reduced-motion:reduce){.t-diamond .sheen{animation:none}}
+
+/* rating: cut-crystal numerals, white into ice cyan */
+.t-diamond .ovr{background:linear-gradient(176deg,#ffffff 18%,#c9f6ff 48%,#5fdcff 78%,#a6ffe6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  text-shadow:none;filter:drop-shadow(0 .5cqw 1.6cqw rgba(1,10,20,.85))}
+.t-diamond .pos{color:#9ff0ff}
+.t-diamond .rate hr{border-top:1.5px solid #62e6ff;width:13cqw}
+
+/* ribbon: iridescent bar with dark ink */
+.t-diamond .ribbon:not(.quiet){background:linear-gradient(100deg,#5ff5c4,#4fe3ff 30%,#eafcff 52%,#ffb0e2 76%,#ffd98a);color:#04131f}
+.t-diamond .ribbon.quiet{box-shadow:inset 0 0 0 1px rgba(140,228,255,.55)}
 
 body[data-season="legacy"] #vrow #views,body[data-season="legacy"] #frow,body[data-season="legacy"] #jump{display:none}
 .leg-note{margin:.2rem 0 1.4rem;max-width:68ch;color:var(--sub,#9aa);font-size:.86rem;line-height:1.5}
