@@ -267,6 +267,17 @@ details.how[open] summary::before{transform:rotate(45deg)}
    Specificity must beat .front:not(.t-mvp):not(.t-masters):not(.t-champions) .photo img (0,5,1). */
 .front.t-icon.t-icon.t-icon.t-icon .photo img{box-sizing:content-box;padding-top:0;object-fit:cover;object-position:50% 100%}
 .front.t-icon.t-icon.t-icon.t-icon .photo img[src^="photos/refresh-"]{object-position:center 15%}
+/* ICON photos are 4:5 event shots: anchor near the top so heads stay in frame; rating sits on an ivory plaque so it reads over any photo */
+.front.t-icon.t-icon.t-icon.t-icon .photo img{object-position:50% 20%}
+.t-icon .rate{padding:2.2cqw 0 3.6cqw;top:4.6cqw;
+  background:linear-gradient(180deg,rgba(251,244,224,.96),rgba(246,236,208,.93));
+  clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);
+  box-shadow:none}
+.t-icon .rate::before{content:"";position:absolute;inset:0;clip-path:inherit;pointer-events:none;
+  background:linear-gradient(180deg,#c79a36,#f0d98f 40%,#b48a2e);
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:.45cqw}
+.t-icon .rate hr{margin:1.4cqw 0}
+
 
 /* ---------- 90+ tier: "Prism" — black-opal plate, holographic frame, ice-white ink ----------
    Drop-in replacement for the existing .t-diamond{...} and .t-diamond .sheen{...} rules. */
