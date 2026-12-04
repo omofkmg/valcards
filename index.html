@@ -263,6 +263,16 @@ details.how[open] summary::before{transform:rotate(45deg)}
 .t-icon .vlr b{background:#fffaf0;color:#2a1d08;box-shadow:inset 0 0 0 1px rgba(122,88,20,.5)}
 .t-icon .vlr em{background:#fffaf0;color:rgba(42,29,8,.78)}
 
+.t-icon .rate{padding:2.2cqw 0 3.6cqw;top:4.6cqw;
+  background:linear-gradient(180deg,rgba(251,244,224,.96),rgba(246,236,208,.93));
+  clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);
+  box-shadow:none}
+.t-icon .rate::before{content:"";position:absolute;inset:0;clip-path:inherit;pointer-events:none;
+  background:linear-gradient(180deg,#c79a36,#f0d98f 40%,#b48a2e);
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:.45cqw}
+.t-icon .rate hr{margin:1.4cqw 0}
+
+
 /* ---------- 90+ tier: "Prism" — black-opal plate, holographic frame, ice-white ink ----------
    Drop-in replacement for the existing .t-diamond{...} and .t-diamond .sheen{...} rules. */
 .t-diamond{
