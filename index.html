@@ -140,11 +140,11 @@ details.how[open] summary::before{transform:rotate(45deg)}
 
 /* front */
 .photo{position:absolute;left:0;right:0;top:0;height:63%;z-index:1}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:none;
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:none;
   -webkit-mask-image:linear-gradient(#000 0 62%,transparent 97%);mask-image:linear-gradient(#000 0 62%,transparent 97%)}
 .photo.has-img img{display:block}
-/* Keep regular cutouts fully visible. Special photos fill the slot from the top. */
-.front:not(:is(.t-mvp,.t-masters,.t-champions,.t-icon)) .photo img{box-sizing:border-box;padding-top:3.5%;object-fit:contain;object-position:center bottom}
+/* regular cards: show the whole cutout (no clipped heads), sitting on the bottom with a little headroom; special-card photos keep cover */
+.front:not(.t-mvp):not(.t-masters):not(.t-champions) .photo img{box-sizing:border-box;padding-top:3.5%;object-fit:contain;object-position:center bottom}
 /* refreshed trophy photos on special cards: anchor higher so heads above the trophy are not cut off */
 .front:is(.t-mvp,.t-masters,.t-champions) .photo img[src^="photos/refresh-"]{object-position:center 15%}
 /* Nongshim Santiago special photos: per-photo framing (same specificity as the rule above, so these win by order) */
@@ -263,6 +263,12 @@ details.how[open] summary::before{transform:rotate(45deg)}
 .t-icon .vlr b{background:#fffaf0;color:#2a1d08;box-shadow:inset 0 0 0 1px rgba(122,88,20,.5)}
 .t-icon .vlr em{background:#fffaf0;color:rgba(42,29,8,.78)}
 
+/* photos: ICON behaves like the special tiers (cover, not the regular-card contain rule).
+   Specificity must beat .front:not(.t-mvp):not(.t-masters):not(.t-champions) .photo img (0,5,1). */
+.front.t-icon.t-icon.t-icon.t-icon .photo img{box-sizing:content-box;padding-top:0;object-fit:cover;object-position:50% 100%}
+.front.t-icon.t-icon.t-icon.t-icon .photo img[src^="photos/refresh-"]{object-position:center 15%}
+/* ICON photos are 4:5 event shots: anchor near the top so heads stay in frame; rating sits on an ivory plaque so it reads over any photo */
+.front.t-icon.t-icon.t-icon.t-icon .photo img{object-position:50% 20%}
 .t-icon .rate{padding:2.2cqw 0 3.6cqw;top:4.6cqw;
   background:linear-gradient(180deg,rgba(251,244,224,.96),rgba(246,236,208,.93));
   clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);
