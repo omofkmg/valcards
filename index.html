@@ -183,7 +183,7 @@ details.how[open] summary::before{transform:rotate(45deg)}
 @keyframes foil{from{background-position:0 0,0% 20%}to{background-position:0 0,100% 80%}}
 .card.is-tilting .t-mvp .sheen{animation:none}
 
-.rate{position:absolute;left:5.4cqw;top:6.5cqw;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;width:22cqw;
+.rate{position:absolute;left:6.6cqw;top:7.6cqw;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;width:22cqw;
   text-shadow:0 0 5cqw var(--c-halo,transparent)}
 .ovr{font-family:var(--display);font-weight:900;font-size:21.5cqw;line-height:.82;letter-spacing:-.02em}
 .pos{font-family:var(--display);font-weight:800;font-size:6.8cqw;line-height:1;margin-top:1.2cqw;letter-spacing:.03em}
@@ -267,16 +267,11 @@ details.how[open] summary::before{transform:rotate(45deg)}
    Specificity must beat .front:not(.t-mvp):not(.t-masters):not(.t-champions) .photo img (0,5,1). */
 .front.t-icon.t-icon.t-icon.t-icon .photo img{box-sizing:content-box;padding-top:0;object-fit:cover;object-position:50% 100%}
 .front.t-icon.t-icon.t-icon.t-icon .photo img[src^="photos/refresh-"]{object-position:center 15%}
-/* ICON photos are 4:5 event shots: anchor near the top so heads stay in frame; rating sits on an ivory plaque so it reads over any photo */
+/* ICON photos are 4:5 event shots: anchor near the top so heads stay in frame; the photo fades to ivory under the rating so it reads over any photo */
 .front.t-icon.t-icon.t-icon.t-icon .photo img{object-position:50% 20%}
-.t-icon .rate{padding:2.2cqw 0 3.6cqw;top:4.6cqw;
-  background:linear-gradient(180deg,rgba(251,244,224,.96),rgba(246,236,208,.93));
-  clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);
-  box-shadow:none}
-.t-icon .rate::before{content:"";position:absolute;inset:0;clip-path:inherit;pointer-events:none;
-  background:linear-gradient(180deg,#c79a36,#f0d98f 40%,#b48a2e);
-  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:.45cqw}
-.t-icon .rate hr{margin:1.4cqw 0}
+.t-icon .photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 62% 48% at 0% 0%,rgba(251,244,224,.97) 0%,rgba(251,244,224,.9) 38%,rgba(251,244,224,.55) 62%,rgba(251,244,224,0) 100%)}
+.t-icon .ovr{filter:drop-shadow(0 .3cqw 0 rgba(255,255,255,.8))}
 
 
 /* ---------- 90+ tier: "Prism" — black-opal plate, holographic frame, ice-white ink ----------
