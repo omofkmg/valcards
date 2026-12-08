@@ -679,6 +679,285 @@ footer.note{margin-top:54px;color:var(--dim);font-size:14px;max-width:80ch}
   .flipper{transition:none}
   details.how summary::before{transition:none}
 }
+/* =====================================================================
+   CHROME v2: site chrome only (atmosphere, brand bar, hero, controls,
+   section/team headers, jump nav, dialogs, footer, motion).
+   Card faces and backs are not restyled here.
+   ===================================================================== */
+:root{
+  --panel:rgba(236,232,225,.05);
+  --panel-2:rgba(236,232,225,.1);
+  --line-2:rgba(236,232,225,.24);
+  --gold:#e9c765;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --chamfer:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+  --chamfer-s:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+}
+body{background:#080b10}
+::selection{background:var(--crimson);color:#fff}
+:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+
+/* ---------- atmosphere ---------- */
+.bg{overflow:hidden;
+  background:
+    linear-gradient(118deg,transparent 0 27%,rgba(236,232,225,.04) 27% 27.1%,transparent 27.1% 63%,rgba(255,70,85,.09) 63% 63.1%,transparent 63.1%),
+    linear-gradient(118deg,rgba(236,232,225,.018) 0 27%,transparent 27% 63%,rgba(0,0,0,.28) 63%),
+    radial-gradient(120% 85% at 50% -12%,#172634 0%,#0d151d 42%,#080b10 100%)}
+.bg::before{
+  background-image:linear-gradient(rgba(236,232,225,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(236,232,225,.05) 1px,transparent 1px);
+  background-size:76px 76px;background-position:50% 0;
+  -webkit-mask-image:radial-gradient(95% 62% at 50% 0%,#000 8%,transparent 78%);mask-image:radial-gradient(95% 62% at 50% 0%,#000 8%,transparent 78%)}
+.bg::after{opacity:.2}
+.bg i{position:absolute;display:block;border-radius:50%;will-change:transform}
+.bg-a{width:78vmax;height:78vmax;right:-30vmax;top:-40vmax;background:radial-gradient(closest-side,rgba(255,70,85,.3),rgba(255,70,85,.09) 56%,transparent);animation:drift-a 24s ease-in-out infinite alternate}
+.bg-b{width:70vmax;height:70vmax;left:-32vmax;top:-26vmax;background:radial-gradient(closest-side,rgba(30,112,134,.34),rgba(30,112,134,.08) 60%,transparent);animation:drift-b 31s ease-in-out infinite alternate}
+.bg-c{width:60vmax;height:60vmax;left:24vw;bottom:-46vmax;background:radial-gradient(closest-side,rgba(142,19,38,.3),transparent);animation:drift-a 37s ease-in-out infinite alternate-reverse}
+@keyframes drift-a{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-7vmax,5vmax,0) scale(1.14)}}
+@keyframes drift-b{from{transform:translate3d(0,0,0) scale(1.08)}to{transform:translate3d(8vmax,4vmax,0) scale(.94)}}
+
+.wrap{padding-top:clamp(14px,1.8vw,22px)}
+
+/* ---------- brand bar ---------- */
+.brand{position:relative;display:flex;align-items:center;gap:12px 16px;padding-bottom:14px;margin-bottom:clamp(20px,3vw,38px);border-bottom:1px solid var(--line);font-family:var(--cond)}
+.brand::after{content:"";position:absolute;left:0;bottom:-1px;width:96px;height:2px;background:var(--crimson)}
+.brand-mark{flex:none;width:21px;height:30px;clip-path:var(--shape);background:linear-gradient(160deg,#ff6a76,var(--crimson) 45%,#a3182c)}
+.brand-name{font-family:var(--display);font-weight:900;font-size:28px;line-height:1;letter-spacing:.05em;text-transform:uppercase;margin-left:-4px}
+.brand-name b{font-weight:900;color:var(--crimson)}
+.brand-tag{color:var(--dim);font-size:13.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding-left:16px;border-left:1px solid var(--line-2);line-height:1.6}
+.brand-src{margin-left:auto;display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c4c9cf;padding:6px 12px 5px;background:var(--panel);clip-path:var(--chamfer-s)}
+.brand-src i{width:7px;height:7px;background:var(--crimson);transform:rotate(45deg);animation:blip 2.4s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---------- hero ---------- */
+header.top{gap:0;margin-bottom:16px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);grid-template-rows:1fr auto;grid-template-areas:"copy cards" "seasons cards";column-gap:24px;row-gap:26px;padding-bottom:clamp(22px,3vw,40px)}
+.hero-copy{grid-area:copy;align-self:end;position:relative;z-index:2;min-width:0}
+.hero > .controls{grid-area:seasons;align-self:start;position:relative;z-index:2}
+.kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:6px 14px 5px 12px;font-family:var(--cond);font-weight:700;font-size:14px;line-height:1.3;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);background:linear-gradient(90deg,rgba(255,70,85,.2),rgba(255,70,85,.04));box-shadow:inset 2px 0 0 var(--crimson)}
+.kicker i{flex:none;width:6px;height:6px;background:var(--crimson);transform:rotate(45deg)}
+h1{font-size:clamp(52px,8.5vw,128px);line-height:.83;letter-spacing:-.012em}
+h1 #h1season{text-shadow:0 0 80px rgba(255,70,85,.28)}
+h1 .l2{margin-left:.36em;-webkit-text-stroke:1.5px rgba(236,232,225,.9);position:relative;width:max-content;max-width:100%}
+h1 .l2::after{content:"";position:absolute;left:-.36em;top:50%;width:.22em;height:.09em;background:var(--crimson)}
+.sub{margin-top:22px;font-size:18px;line-height:1.5;color:#aab2bd;max-width:46ch}
+
+.hero-cards{grid-area:cards;position:relative;min-height:clamp(330px,34vw,470px);z-index:1}
+.hero-cards[hidden]{display:block;visibility:hidden}
+.hero-cards::before{content:"";position:absolute;inset:3% 6% 3% 12%;pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,70,85,.95),rgba(160,24,44,.82) 52%,rgba(58,8,18,.25));
+  clip-path:polygon(24% 0,100% 0,76% 100%,0 100%)}
+.hero-cards::after{content:"";position:absolute;inset:9% 0 -3% 20%;pointer-events:none;
+  background:linear-gradient(rgba(236,232,225,.5),rgba(236,232,225,.5)) 0 0/100% 1px no-repeat,linear-gradient(rgba(236,232,225,.5),rgba(236,232,225,.5)) 100% 0/1px 38% no-repeat,
+    repeating-linear-gradient(118deg,rgba(236,232,225,.1) 0 1px,transparent 1px 11px);
+  clip-path:polygon(24% 0,100% 0,76% 100%,0 100%);-webkit-mask-image:linear-gradient(200deg,#000,transparent 70%);mask-image:linear-gradient(200deg,#000,transparent 70%)}
+.hcard{position:absolute;left:53%;top:50%;z-index:2;width:clamp(168px,17.2vw,236px);cursor:pointer;outline:none;
+  transform:translate(-50%,-50%) translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg)) scale(var(--s,1));
+  transition:transform .5s var(--ease)}
+.hcard::before{content:"";position:absolute;inset:14% -16% -12%;background:radial-gradient(closest-side,rgba(0,0,0,.72),rgba(0,0,0,.3) 60%,transparent);pointer-events:none}
+.hcard > *{pointer-events:none}
+.hcard .card{max-width:none}
+.hcard .ph-empty b,.hcard .ph-empty small,.hcard .ph-mine,.hcard .ph-remove,.hcard .turn{display:none!important}
+.hcard-0{--x:-80%;--y:5%;--r:-9deg;--s:.88;z-index:2}
+.hcard-1{--x:0%;--y:-1%;--r:0deg;--s:1.07;z-index:4}
+.hcard-2{--x:80%;--y:5%;--r:9deg;--s:.88;z-index:3}
+.hcard:hover,.hcard:focus-visible{--s:1.1;--y:-5%;--r:0deg;z-index:5}
+.hcard:focus-visible::after{content:"";position:absolute;inset:-7px;border:2px solid var(--bone);pointer-events:none}
+
+/* My Team is a tool view: keep the hero compact so the builder starts high on the page */
+body[data-view="team"] .hero{grid-template-columns:1fr;grid-template-areas:"copy" "seasons";row-gap:20px}
+body[data-view="team"] .hero-cards,body[data-view="team"] .kicker{display:none}
+body[data-view="team"] h1{font-size:clamp(44px,5.6vw,84px)}
+body[data-season="legacy"]:not([data-view="team"]) #vrow .search{margin-left:0;max-width:440px}
+body[data-season="legacy"]:not([data-view="team"]) .dock{padding-top:12px;padding-bottom:12px}
+
+/* ---------- season switch ---------- */
+.seg{border:0;background:none;gap:6px}
+.seg button{position:relative;margin:0;border:0;padding:9px 14px 8px;background:var(--panel);clip-path:var(--chamfer-s);color:#b3bbc5;font-size:15.5px;letter-spacing:.07em;text-transform:uppercase;transition:background-color .18s,color .18s}
+.seg button:hover{background:var(--panel-2);color:#fff}
+.seg button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
+.seg button:focus-visible,.j-teams button:focus-visible,.pager button:focus-visible,.tbtn:focus-visible,.d-bar button:focus-visible,.p-head button:focus-visible,.s-act button:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--bone),inset 0 0 0 4px var(--ink)}
+.seg button i{font-size:.86em;opacity:.62;margin-left:7px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.seg.yr{gap:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.seg.yr button{font-size:27px;padding:11px 30px 9px;letter-spacing:.04em;margin-right:-9px;background:rgba(236,232,225,.085);color:#d6d3cc;clip-path:polygon(15px 0,100% 0,calc(100% - 15px) 100%,0 100%)}
+.seg.yr button:hover{background:rgba(236,232,225,.18);color:#fff}
+.seg.yr button[aria-pressed="true"]{background:linear-gradient(180deg,#ff5d6a,var(--crimson) 55%,#e23446);color:#fff;z-index:1}
+.seg.yr button:focus-visible{box-shadow:none;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* ---------- control dock ---------- */
+.dock{position:relative;display:grid;gap:12px;padding:14px 18px 15px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(236,232,225,.06),rgba(236,232,225,.018));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dock::before,.dock::after{content:"";position:absolute;width:22px;height:22px;pointer-events:none}
+.dock::before{left:-1px;top:-1px;border-left:2px solid var(--crimson);border-top:2px solid var(--crimson)}
+.dock::after{right:-1px;bottom:-1px;border-right:2px solid var(--line-2);border-bottom:2px solid var(--line-2)}
+body[data-view="team"] .dock{display:none}
+.seg.view{gap:0;box-shadow:inset 0 -1px 0 var(--line)}
+.seg.view button{background:none;clip-path:none;padding:10px 16px 11px;color:#aab2bd;letter-spacing:.1em}
+.seg.view button::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--crimson);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+.seg.view button:hover{background:none;color:#fff}
+.seg.view button[aria-pressed="true"]{background:none;color:#fff}
+.seg.view button[aria-pressed="true"]::after{transform:scaleX(1)}
+.search{background:rgba(6,9,13,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d97a3' stroke-width='2.4' stroke-linecap='square'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") 12px 50%/16px 16px no-repeat;
+  padding:10px 12px 9px 38px;border:1px solid var(--line);letter-spacing:.02em;transition:border-color .18s,box-shadow .18s,background-color .18s}
+.search:hover{border-color:var(--line-2)}
+.search:focus,.search:focus-visible{outline:none;border-color:var(--crimson);background-color:rgba(6,9,13,.92);box-shadow:0 0 0 3px rgba(255,70,85,.2),0 0 26px rgba(255,70,85,.16)}
+#vrow .search{margin-left:auto;max-width:340px}
+.tb-bar .search{background-image:none;padding-left:12px}
+#filters button[data-tier]::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;transform:rotate(45deg) translateY(-1px);background:var(--dot,transparent);vertical-align:middle}
+#filters button[data-tier="all"]::before,#filters button[data-tier="coach"]::before{display:none}
+#filters [data-tier="mvp"]{--dot:#ff4655}#filters [data-tier="champions"]{--dot:#e2bd5c}#filters [data-tier="masters"]{--dot:#a48cff}#filters [data-tier="diamond"]{--dot:#62e6ff}
+#filters [data-tier="gold"]{--dot:#dcb558}#filters [data-tier="silver"]{--dot:#c6ccd4}#filters [data-tier="bronze"]{--dot:#bf9069}
+.tog{font-size:15.5px;letter-spacing:.02em;transition:color .18s}
+
+/* ---------- how ratings work ---------- */
+details.how{position:relative;margin-top:12px;border:1px solid var(--line);background:rgba(236,232,225,.022);transition:background-color .2s,border-color .2s}
+details.how:hover,details.how[open]{border-color:var(--line-2)}
+details.how[open]{background:rgba(8,12,17,.66)}
+details.how summary{padding:13px 18px 12px;font-size:15.5px;letter-spacing:.12em;text-transform:uppercase;gap:12px}
+details.how summary::after{content:"";margin-left:auto;width:12px;height:12px;background:linear-gradient(var(--dim),var(--dim)) 50% 50%/100% 2px no-repeat,linear-gradient(var(--dim),var(--dim)) 50% 50%/2px 100% no-repeat;transition:transform .25s var(--ease)}
+details.how[open] summary::after{transform:rotate(45deg)}
+details.how[open] summary{box-shadow:inset 0 -1px 0 var(--line)}
+.how-body{padding:14px 18px 24px}
+.weights li{border:0;background:var(--panel);clip-path:var(--chamfer-s);padding:3px 10px}
+
+/* ---------- banner ---------- */
+.banner{border-left:0;padding:11px 16px 10px 18px;background:linear-gradient(90deg,rgba(255,70,85,.14),rgba(236,232,225,.03) 46%);box-shadow:inset 3px 0 0 var(--crimson)}
+
+/* ---------- jump nav ---------- */
+.jump{margin-top:14px;background:rgba(8,11,16,.84);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-top:1px solid var(--line);box-shadow:0 14px 26px -18px rgba(0,0,0,.9)}
+.j-sec button{position:relative;font-size:16px;letter-spacing:.09em;text-transform:uppercase;padding:8px 11px 7px;transition:color .18s}
+.j-sec button.on{box-shadow:none;color:#fff}
+.j-sec button::after{content:"";position:absolute;left:11px;right:11px;bottom:0;height:2px;background:var(--crimson);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+.j-sec button.on::after{transform:scaleX(1)}
+.j-teams{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);padding-right:40px}
+.j-teams button{border:0;background:var(--panel);clip-path:var(--chamfer-s);padding:6px 9px 5px;letter-spacing:.04em;transition:background-color .18s,color .18s}
+.j-teams button:hover{background:var(--crimson);color:#fff}
+
+/* ---------- section + team headers ---------- */
+.sec{padding-top:46px}
+.sec > h2{position:relative;padding-left:.42em;font-size:clamp(38px,5.2vw,70px);letter-spacing:.004em;gap:8px 20px}
+.sec > h2::before{content:"";position:absolute;left:0;top:.05em;bottom:.09em;width:.14em;background:var(--crimson);clip-path:polygon(0 14%,100% 0,100% 86%,0 100%)}
+.sec > h2 small{font-size:15.5px;line-height:1.35;letter-spacing:.02em;color:#9ea7b2;padding-left:16px;border-left:1px solid var(--line-2)}
+.leg-note{color:#9ea7b2}
+.team{position:relative;margin-top:36px;border-top:0;padding-top:0}
+.t-head{position:relative;align-items:center;gap:6px 14px;padding:13px 18px 11px 20px;margin-bottom:20px;border-top:1px solid var(--line-2);
+  background:linear-gradient(90deg,rgba(236,232,225,.085),rgba(236,232,225,.02) 58%,transparent)}
+.t-head::before{content:"";position:absolute;left:0;top:-1px;bottom:0;width:3px;background:var(--crimson)}
+.t-head::after{content:"";position:absolute;right:0;top:-1px;width:min(30%,220px);height:1px;background:linear-gradient(90deg,transparent,var(--crimson))}
+.t-head:has(.pl.first)::before{background:var(--gold)}
+.t-head .pl{min-width:0;font-size:28px;padding-right:14px;margin-right:2px;border-right:1px solid var(--line-2)}
+.t-head h3{font-size:29px;font-weight:900;letter-spacing:.025em;text-transform:uppercase}
+.t-head .tg,.tgrp-h .tg{border:0;background:var(--panel-2);padding:3px 8px 2px;letter-spacing:.06em;color:#e3e0d9;clip-path:var(--chamfer-s);line-height:1.2}
+.t-head .rg{letter-spacing:.14em;text-transform:uppercase;font-size:13.5px;font-weight:700}
+.res{gap:3px 16px;margin-top:3px}
+.tgrp{margin-top:30px}
+.tgrp-h{padding:8px 12px 7px 14px;margin-bottom:14px;background:linear-gradient(90deg,rgba(236,232,225,.07),transparent 70%);box-shadow:inset 2px 0 0 var(--crimson)}
+.tgrp-h b{font-weight:900;letter-spacing:.02em;text-transform:uppercase}
+.rk-n b{color:var(--crimson)}
+
+/* ---------- buttons, pager ---------- */
+.pager{gap:5px;margin-top:22px}
+.pager button{border:0;background:var(--panel);clip-path:var(--chamfer-s);padding:8px 12px 7px;transition:background-color .18s,color .18s}
+.pager button:hover:not(:disabled){background:var(--panel-2)}
+.pager button[aria-current]{background:var(--crimson);color:#fff}
+.tbtn{border:0;background:var(--panel-2);clip-path:var(--chamfer-s);letter-spacing:.05em;text-transform:uppercase;font-size:15px;transition:background-color .18s,color .18s}
+.form{border-color:var(--line-2);background:radial-gradient(60% 50% at 50% 46%,rgba(255,70,85,.12),transparent 75%),repeating-linear-gradient(0deg,transparent 0 39px,rgba(236,232,225,.045) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(236,232,225,.045) 39px 40px),rgba(8,12,17,.5)}
+.toast{clip-path:var(--chamfer-s);letter-spacing:.03em;box-shadow:inset 3px 0 0 var(--crimson);padding-left:18px}
+
+/* ---------- card container: hover shadow only ---------- */
+@media (hover:hover){
+  #main .card:hover{filter:drop-shadow(0 18px 20px rgba(0,0,0,.55));z-index:2}
+}
+
+/* ---------- dialogs ---------- */
+dialog.dlg::backdrop{background:radial-gradient(58% 48% at 50% 42%,rgba(255,70,85,.2),transparent 72%),linear-gradient(118deg,transparent 0 62%,rgba(255,70,85,.07) 62% 62.15%,transparent 62.15%),rgba(4,6,9,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.d-bar{gap:6px;margin-bottom:12px}
+.d-bar button,.p-head button{border:0;background:rgba(236,232,225,.12);clip-path:var(--chamfer-s);padding:8px 15px 7px;font-size:15px;letter-spacing:.09em;text-transform:uppercase;transition:background-color .18s,color .18s}
+.d-bar button:hover,.p-head button:hover{background:var(--bone);color:var(--ink)}
+.d-bar #dclose:hover,#pickclose:hover,#noteclose:hover{background:var(--crimson);color:#fff}
+.p-box{position:relative;border:1px solid var(--line-2);border-top:2px solid var(--crimson);padding:18px 18px 16px;background:radial-gradient(90% 40% at 100% 0%,rgba(255,70,85,.13),transparent 70%),linear-gradient(170deg,#121a23,#0a0e13 62%);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.p-head h2{font-size:32px;letter-spacing:.02em}
+.p-row{transition:background-color .15s,color .15s}
+
+/* ---------- footer ---------- */
+footer.note{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:72px;padding-top:22px;border-top:1px solid var(--line);max-width:none;font-size:14px;line-height:1.5}
+footer.note::before{content:"";position:absolute;left:0;top:-1px;width:96px;height:2px;background:var(--crimson)}
+footer.note .f-mark{text-transform:uppercase;font-family:var(--display);font-weight:900;font-size:24px;line-height:1;letter-spacing:.05em;color:var(--bone)}
+footer.note .f-mark b{font-weight:900;color:var(--crimson)}
+footer.note .f-txt{flex:1 1 320px;max-width:86ch}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .brand{animation:fade-down .6s var(--ease) both}
+  .kicker{animation:rise .7s var(--ease) .05s both}
+  h1 #h1season{animation:rise .8s var(--ease) .12s both}
+  h1 .l2{animation:rise .8s var(--ease) .2s both}
+  .sub{animation:rise .8s var(--ease) .28s both}
+  .hero > .controls{animation:rise .8s var(--ease) .36s both}
+  .dock{animation:rise .8s var(--ease) .44s both}
+  .hero-cards::before{animation:plate .9s var(--ease) .1s both}
+  .hero-cards::after{animation:plate .9s var(--ease) .22s both}
+  .hcard{animation:deal .9s var(--ease) both}
+  .hcard-1{animation-delay:.18s}.hcard-0{animation-delay:.3s}.hcard-2{animation-delay:.38s}
+  dialog.dlg[open]{animation:dlg-in .34s var(--ease) both}
+  dialog.dlg[open]::backdrop{animation:fade .3s ease-out both}
+  @supports (animation-timeline:view()){
+    .t-head,.tgrp-h{animation:slide-in linear both;animation-timeline:view();animation-range:entry 0% cover 10%}
+    .team > .grid,.tgrp > .grid{animation:lift-in linear both;animation-timeline:view();animation-range:entry 0% cover 9%}
+  }
+}
+@keyframes fade{from{opacity:0}}
+@keyframes fade-down{from{opacity:0;transform:translateY(-10px)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes plate{from{opacity:0;clip-path:polygon(24% 0,24% 0,0 100%,0 100%)}}
+@keyframes deal{from{opacity:0;transform:translate(-50%,-50%) translate(0,14%) rotate(0deg) scale(.78)}}
+@keyframes dlg-in{from{opacity:0;transform:translateY(16px) scale(.975)}}
+@keyframes slide-in{from{opacity:0;transform:translateX(-26px)}}
+@keyframes lift-in{from{opacity:.5;transform:translateY(30px)}}
+@media (prefers-reduced-motion:reduce){
+  .bg i,.brand-src i{animation:none}
+  .hcard,.seg button,.seg.view button::after,.j-sec button::after,.search,details.how summary::after{transition:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .brand-tag{display:none}
+  .hcard{width:clamp(150px,19vw,210px)}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"copy" "cards" "seasons";row-gap:8px}
+  .hero-cards{min-height:clamp(250px,70vw,400px);margin:0 calc(-1 * clamp(14px,3.4vw,44px))}
+  .hero-cards::before{inset:6% 14% 4% 14%}
+  .hero-cards::after{inset:12% 6% 0 22%}
+  .hcard{left:50%;width:clamp(124px,35vw,200px)}
+  .hcard-0{--x:-68%}.hcard-2{--x:68%}
+  .hero > .controls{margin-top:10px}
+  .sub{font-size:17px;margin-top:18px}
+  #vrow .search{margin-left:0;max-width:none;flex:1 1 100%}
+  .seg.view{width:100%}
+  .seg.view button{flex:1 1 auto;text-align:center;padding-left:8px;padding-right:8px}
+}
+@media (max-width:560px){
+  .brand{gap:10px}
+  .brand-name{font-size:24px}
+  .brand-src{font-size:12px;letter-spacing:.1em;padding:5px 9px 4px}
+  .kicker{font-size:12.5px;letter-spacing:.16em;margin-bottom:16px}
+  h1{font-size:clamp(50px,16.5vw,76px)}
+  h1 .l2{margin-left:.18em;-webkit-text-stroke-width:1.2px}
+  h1 .l2::after{display:none}
+  .seg.yr{filter:none}
+  .seg.yr button{font-size:21px;padding:11px 4px 9px;margin-right:-7px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+  .seg.yr button:last-child{margin-right:0}
+  .dock{padding:10px 12px 13px;gap:10px}
+  .seg button{padding:8px 10px 7px;font-size:14.5px;letter-spacing:.05em}
+  .seg.view button{font-size:14px;letter-spacing:.06em;padding:10px 4px 11px}
+  .sec{padding-top:36px}
+  .sec > h2 small{padding-left:0;border-left:0}
+  .t-head{padding:11px 12px 10px 15px;margin-bottom:16px}
+  .t-head h3{font-size:25px}.t-head .pl{font-size:25px;padding-right:10px}
+  .j-sec button{font-size:15px;padding:7px 9px 6px}
+  .j-sec button::after{left:9px;right:9px}
+  footer.note{margin-top:52px}
+}
 .fl-ar{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBpZD0iZmxhZy1pY29ucy1hciIgdmlld0JveD0iMCAwIDY0MCA0ODAiPjxwYXRoIGZpbGw9IiM3NGFjZGYiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDE2MGg2NDB2MTYwSDB6Ii8+PGcgaWQ9ImFyLWMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02NClzY2FsZSguOTYpIj48cGF0aCBpZD0iYXItYSIgZmlsbD0iI2Y2YjQwZSIgc3Ryb2tlPSIjODUzNDBhIiBzdHJva2Utd2lkdGg9IjEuMSIgZD0ibTM5Ni44IDI1MS4zIDI4LjUgNjJzLjUgMS4yIDEuMy45Yy44LS40LjMtMS42LjMtMS42bC0yMy43LTY0bS0uNyAyNC4yYy0uNCA5LjQgNS40IDE0LjYgNC43IDIzLS44IDguNSAzLjggMTMuMiA1IDE2LjUgMSAzLjMtMS4yIDUuMi0uMyA1LjcgMSAuNSAzLTIuMSAyLjQtNi44LS43LTQuNi00LjItNi0zLjQtMTYuMy44LTEwLjMtNC4yLTEyLjctMy0yMiIvPjx1c2UgeGxpbms6aHJlZj0iI2FyLWEiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0icm90YXRlKDIyLjUgNDAwIDI1MCkiLz48dXNlIHhsaW5rOmhyZWY9IiNhci1hIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSg0NSA0MDAgMjUwKSIvPjx1c2UgeGxpbms6aHJlZj0iI2FyLWEiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0icm90YXRlKDY3LjUgNDAwIDI1MCkiLz48cGF0aCBpZD0iYXItYiIgZmlsbD0iIzg1MzQwYSIgZD0iTTQwNC4zIDI3NC40Yy41IDkgNS42IDEzIDQuNiAyMS4zIDIuMi02LjUtMy4xLTExLjYtMi44LTIxLjJtLTcuNy0yMy44IDE5LjUgNDIuNi0xNi4zLTQzLjkiLz48dXNlIHhsaW5rOmhyZWY9IiNhci1iIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSgyMi41IDQwMCAyNTApIi8+PHVzZSB4bGluazpocmVmPSIjYXItYiIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgNDAwIDI1MCkiLz48dXNlIHhsaW5rOmhyZWY9IiNhci1iIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSg2Ny41IDQwMCAyNTApIi8+PC9nPjx1c2UgeGxpbms6aHJlZj0iI2FyLWMiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0icm90YXRlKDkwIDMyMCAyNDApIi8+PHVzZSB4bGluazpocmVmPSIjYXItYyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJyb3RhdGUoMTgwIDMyMCAyNDApIi8+PHVzZSB4bGluazpocmVmPSIjYXItYyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDMyMCAyNDApIi8+PGNpcmNsZSBjeD0iMzIwIiBjeT0iMjQwIiByPSIyNi43IiBmaWxsPSIjZjZiNDBlIiBzdHJva2U9IiM4NTM0MGEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHBhdGggaWQ9ImFyLWgiIGZpbGw9IiM4NDM1MTEiIHN0cm9rZS13aWR0aD0iMSIgZD0iTTMyOSAyMzQuM2MtMS43IDAtMy41LjgtNC41IDIuNCAyIDEuOSA2LjYgMiA5LjctLjJhNyA3IDAgMCAwLTUuMS0yLjJ6bTAgLjRjMS44IDAgMy41LjggMy43IDEuNi0yIDIuMy01LjMgMi03LjQuNCAxLTEuNCAyLjQtMiAzLjgtMnoiLz48dXNlIHhsaW5rOmhyZWY9IiNhci1kIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09Im1hdHJpeCgtMSAwIDAgMSA2NDAuMiAwKSIvPjx1c2UgeGxpbms6aHJlZj0iI2FyLWUiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0ibWF0cml4KC0xIDAgMCAxIDY0MC4yIDApIi8+PHVzZSB4bGluazpocmVmPSIjYXItZiIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTguMSkiLz48dXNlIHhsaW5rOmhyZWY9IiNhci1nIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09Im1hdHJpeCgtMSAwIDAgMSA2NDAuMiAwKSIvPjxwYXRoIGZpbGw9IiM4NTM0MGEiIGQ9Ik0zMTYgMjQzLjdhMS44IDEuOCAwIDEgMCAxLjggMi45IDQgNCAwIDAgMCAyLjIuNmguMmMuNiAwIDEuNi0uMSAyLjMtLjYuMy41LjkuNyAxLjUuN2ExLjggMS44IDAgMCAwIC4zLTMuNmMuNS4yLjguNi44IDEuMmExLjIgMS4yIDAgMCAxLTIuNCAwIDMgMyAwIDAgMS0yLjYgMS43IDMgMyAwIDAgMS0yLjUtMS43YzAgLjctLjYgMS4yLTEuMyAxLjItLjYgMC0xLjItLjYtMS4yLTEuMnMuMy0xIC44LTEuMnptMiA1LjRjLTIuMSAwLTMgMi00LjggMy4xIDEtLjQgMS44LTEuMiAzLjMtMiAxLjQtLjggMi42LjIgMy41LjIuOCAwIDItMSAzLjUtLjIgMS40LjggMi4zIDEuNiAzLjMgMi0xLjktMS4yLTIuNy0zLTQuOC0zLS40IDAtMS4yLjItMiAuNnoiLz48cGF0aCBmaWxsPSIjODUzNDBhIiBkPSJNMzE3LjIgMjUxLjZjLS44IDAtMS44LjItMy40LjYgMy43LS44IDQuNS41IDYuMi41IDEuNiAwIDIuNS0xLjMgNi4xLS41LTQtMS4yLTQuOS0uNC02LjEtLjQtLjggMC0xLjQtLjMtMi44LS4yIi8+PHBhdGggZmlsbD0iIzg1MzQwYSIgZD0iTTMxNCAyNTIuMmgtLjhjNC4zLjUgMi4zIDMgNi44IDNzMi41LTIuNSA2LjgtM2MtNC41LS40LTMuMSAyLjMtNi44IDIuMy0zLjUgMC0yLjQtMi4zLTYtMi4zIi8+PHBhdGggZmlsbD0iIzg1MzQwYSIgZD0iTTMyMy43IDI1OC45YTMuNyAzLjcgMCAwIDAtNy40IDAgMy44IDMuOCAwIDAgMSA3LjQgMCIvPjxwYXRoIGlkPSJhci1lIiBmaWxsPSIjODUzNDBhIiBzdHJva2Utd2lkdGg9IjEiIGQ9Ik0zMDMuNCAyMzQuM2M0LjctNC4xIDEwLjctNC44IDE0LTEuN2E4IDggMCAwIDEgMS41IDMuNGMuNCAyLjQtLjMgNC45LTIuMSA3LjVsLjguNGMxLjYtMy4xIDIuMi02LjMgMS42LTkuNGwtLjYtMi4zYy00LjUtMy43LTEwLjctNC0xNS4yIDJ6Ii8+PHBhdGggaWQ9ImFyLWQiIGZpbGw9IiM4NTM0MGEiIHN0cm9rZS13aWR0aD0iMSIgZD0iTTMxMC44IDIzM2MyLjcgMCAzLjMuNiA0LjUgMS43IDEuMiAxIDEuOS44IDIgMSAuMy4yIDAgLjgtLjMuNi0uNS0uMi0xLjMtLjYtMi41LTEuNnMtMi41LTEtMy43LTFjLTMuNyAwLTUuNyAzLTYuMSAyLjgtLjUtLjIgMi0zLjUgNi4xLTMuNSIvPjx1c2UgeGxpbms6aHJlZj0iI2FyLWgiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xOC40KSIvPjxjaXJjbGUgaWQ9ImFyLWYiIGN4PSIzMTAuOSIgY3k9IjIzNi4zIiByPSIxLjgiIGZpbGw9IiM4NTM0MGEiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGlkPSJhci1nIiBmaWxsPSIjODUzNDBhIiBzdHJva2Utd2lkdGg9IjEiIGQ9Ik0zMDUuOSAyMzcuNWMzLjUgMi43IDcgMi41IDkgMS4zIDItMS4zIDItMS43IDEuNi0xLjctLjQgMC0uOC40LTIuNCAxLjMtMS43LjgtNC4xLjgtOC4yLS45Ii8+PC9zdmc+)}
 .fl-au{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWF1IiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+PHBhdGggZmlsbD0iIzAwMDA4QiIgZD0iTTAgMGg2NDB2NDgwSDB6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0ibTM3LjUgMCAxMjIgOTAuNUwyODEgMGgzOXYzMWwtMTIwIDg5LjUgMTIwIDg5VjI0MGgtNDBsLTEyMC04OS41TDQwLjUgMjQwSDB2LTMwbDExOS41LTg5TDAgMzJWMHoiLz48cGF0aCBmaWxsPSJyZWQiIGQ9Ik0yMTIgMTQwLjUgMzIwIDIyMHYyMGwtMTM1LjUtOTkuNXptLTkyIDEwIDMgMTcuNS05NiA3Mkgwek0zMjAgMHYxLjVsLTEyNC41IDk0IDEtMjJMMjk1IDB6TTAgMGwxMTkuNSA4OGgtMzBMMCAyMXoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTIwLjUgMHYyNDBoODBWMHpNMCA4MHY4MGgzMjBWODB6Ii8+PHBhdGggZmlsbD0icmVkIiBkPSJNMCA5Ni41djQ4aDMyMHYtNDh6TTEzNi41IDB2MjQwaDQ4VjB6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0ibTUyNyAzOTYuNy0yMC41IDIuNiAyLjIgMjAuNS0xNC44LTE0LjQtMTQuNyAxNC41IDItMjAuNS0yMC41LTIuNCAxNy4zLTExLjItMTAuOS0xNy41IDE5LjYgNi41IDYuOS0xOS41IDcuMSAxOS40IDE5LjUtNi43LTEwLjcgMTcuNnptLTMuNy0xMTcuMiAyLjctMTMtOS44LTkgMTMuMi0xLjUgNS41LTEyLjEgNS41IDEyLjEgMTMuMiAxLjUtOS44IDkgMi43IDEzLTExLjYtNi42em0tMTA0LjEtNjAtMjAuMyAyLjIgMS44IDIwLjMtMTQuNC0xNC41LTE0LjggMTQuMSAyLjQtMjAuMy0yMC4yLTIuNyAxNy4zLTEwLjgtMTAuNS0xNy41IDE5LjMgNi44TDM4NyAxNzhsNi43IDE5LjMgMTkuNC02LjMtMTAuOSAxNy4zIDE3LjEgMTEuMlpNNjIzIDE4Ni43bC0yMC45IDIuNyAyLjMgMjAuOS0xNS4xLTE0LjctMTUgMTQuOCAyLjEtMjEtMjAuOS0yLjQgMTcuNy0xMS41LTExLjEtMTcuOSAyMCA2LjcgNy0xOS44IDcuMiAxOS44IDE5LjktNi45LTExIDE4em0tOTYuMS04My41LTIwLjcgMi4zIDEuOSAyMC44LTE0LjctMTQuOC0xNS4xIDE0LjQgMi40LTIwLjctMjAuNy0yLjggMTcuNy0xMUw0NjcgNzMuNWwxOS43IDYuOSA3LjMtMTkuNSA2LjggMTkuNyAxOS44LTYuNS0xMS4xIDE3LjZ6TTIzNCAzODUuN2wtNDUuOCA1LjQgNC42IDQ1LjktMzIuOC0zMi40LTMzIDMyLjIgNC45LTQ1LjktNDUuOC01LjggMzguOS0yNC44LTI0LTM5LjQgNDMuNiAxNSAxNS44LTQzLjQgMTUuNSA0My41IDQzLjctMTQuNy0yNC4zIDM5LjIgMzguOCAyNS4xWiIvPjwvc3ZnPg==)}
 .fl-be{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWJlIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2Utd2lkdGg9IjFwdCI+PHBhdGggZmlsbD0iIzAwMDAwMSIgZD0iTTAgMGgyMTMuM3Y0ODBIMHoiLz48cGF0aCBmaWxsPSIjZmZkOTBjIiBkPSJNMjEzLjMgMGgyMTMuNHY0ODBIMjEzLjN6Ii8+PHBhdGggZmlsbD0iI2YzMTgzMCIgZD0iTTQyNi43IDBINjQwdjQ4MEg0MjYuN3oiLz48L2c+PC9zdmc+)}
@@ -735,13 +1014,22 @@ footer.note{margin-top:54px;color:var(--dim);font-size:14px;max-width:80ch}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"><i class="bg-a"></i><i class="bg-b"></i><i class="bg-c"></i></div>
 <div class="wrap">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">Val<b>cards</b></span>
+    <span class="brand-tag">Fan-made VCT player cards</span>
+    <span class="brand-src"><i aria-hidden="true"></i>vlr.gg match data</span>
+  </div>
   <header class="top">
-    <div>
+    <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker"><i aria-hidden="true"></i>Pro Valorant, rated by the numbers</p>
       <h1><span id="h1season">VCT 2026</span><span class="l2">Player Cards</span></h1>
       <p class="sub" id="sub"></p>
     </div>
+    <div class="hero-cards" id="herocards" role="group" aria-label="Top rated cards"></div>
     <div class="controls">
       <div class="seg yr" role="group" aria-label="Season" id="seasons">
         <button type="button" data-season="legacy" aria-pressed="false">Legacy</button>
@@ -750,6 +1038,8 @@ footer.note{margin-top:54px;color:var(--dim);font-size:14px;max-width:80ch}
         <button type="button" data-season="team" aria-pressed="false">My Team</button>
       </div>
     </div>
+    </div>
+    <div class="dock">
     <div class="controls" id="vrow">
       <div class="seg view" role="group" aria-label="View" id="views">
         <button type="button" data-view="region" aria-pressed="true">By region</button>
@@ -762,6 +1052,7 @@ footer.note{margin-top:54px;color:var(--dim);font-size:14px;max-width:80ch}
     <div class="controls" id="frow">
       <div class="seg" role="group" aria-label="Filter by tier" id="filters"></div>
       <label class="tog" id="droplab"><input type="checkbox" id="drop"><span>Show dropped/sub players (<span id="dropn">0</span>)</span></label>
+    </div>
     </div>
   </header>
 
@@ -856,7 +1147,7 @@ Attr  = 71 + 13·event z + 6</pre>
   <nav class="jump" id="jump" aria-label="Sections and teams"><div class="j-sec" id="jsec"></div><div class="j-teams" id="jteams"></div></nav>
   <main id="main" aria-label="Player cards"></main>
 
-  <footer class="note">Photos on this site are added by the owner. Your own photos stay in your browser; use Suggest it to send one in. Fan project, not affiliated with Riot Games or any team.</footer>
+  <footer class="note"><span class="f-mark" aria-hidden="true">Val<b>cards</b></span><span class="f-txt">Photos on this site are added by the owner. Your own photos stay in your browser; use Suggest it to send one in. Fan project, not affiliated with Riot Games or any team.</span></footer>
 </div>
 
 <dialog class="dlg" id="dlg" aria-label="Player stats">
@@ -1963,6 +2254,40 @@ main.addEventListener("pointermove", e => {
   });
 });
 main.addEventListener("pointerleave", untilt);
+
+/* ---------- hero showcase: presentational only. Shows the three highest-OVR cards of the season on screen ---------- */
+(function(){
+  const box = $("#herocards"); if (!box) return;
+  let key = null;
+  function pick(){
+    const s = document.body.dataset.season, team = document.body.dataset.view === "team";
+    const pool = (!team && s === "legacy") ? IC : (team || s === "2027") ? C27.filter(c => !c.free_agent) : CARDS.filter(c => !c.dropped);
+    const best = new Map();
+    pool.forEach(c => {
+      if (c.coach || c.unrated || !c.attrs || c.ovr == null) return;
+      const k = c.pid || c.id, b = best.get(k);
+      if (!b || c.ovr > b.ovr) best.set(k, c);
+    });
+    return [...best.values()].sort((a, b) => b.ovr - a.ovr || (b.vlr || 0) - (a.vlr || 0) || String(a.ign).localeCompare(String(b.ign))).slice(0, 3);
+  }
+  function draw(){
+    try {
+      const top = pick(), k = top.map(c => c.id).join("|");
+      if (k === key) return; key = k;
+      const order = top.length === 3 ? [top[1], top[0], top[2]] : top;
+      box.innerHTML = order.map((c, i) => `<div class="hcard hcard-${top.length === 3 ? i : 1}" data-id="${esc(c.id)}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${esc(c.ign)}, ${esc(c.ovr)} overall. Open stats."><article class="card" inert>${faceHTML(c, false)}</article></div>`).join("");
+      box.hidden = !top.length;
+    } catch(e){ box.hidden = true; }
+  }
+  const open = el => { try { openCard(cardById.get(el.dataset.id), el); } catch(e){} };
+  box.addEventListener("click", e => { const el = e.target.closest(".hcard"); if (el) open(el); });
+  box.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const el = e.target.closest(".hcard"); if (el && e.target === el){ e.preventDefault(); open(el); }
+  });
+  try { new MutationObserver(draw).observe(document.body, {attributes: true, attributeFilter: ["data-season", "data-view"]}); } catch(e){}
+  draw();
+})();
 
 readHash(); renderFilters(); render();
 })();
