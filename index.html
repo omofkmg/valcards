@@ -698,6 +698,13 @@ dialog.pick{width:min(520px,calc(100vw - 20px))}
 .p-row .p-n{font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .p-row .p-k{font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
 .p-more{margin:8px 2px;color:var(--dim);font-size:15px}
+.p-sets{display:flex;flex-wrap:wrap;gap:6px}
+.p-sets:empty{display:none}
+.p-sets button{appearance:none;background:none;border:1px solid var(--line);padding:4px 11px;font:700 15px var(--cond);color:#c4c9cf;cursor:pointer}
+.p-sets button i{font-style:normal;color:var(--dim);margin-left:6px;font-weight:600}
+.p-sets button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
+.p-sets button[aria-pressed="true"] i{color:var(--ink)}
+.p-row .p-k em{font-style:normal;color:#8d96a1}
 @media (max-width:1040px){.tb-body{grid-template-columns:1fr}.form{max-width:none}.tb-sum{max-width:640px}}
 @media (max-width:640px){
   .form{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 12px;padding:14px 10px}
@@ -1237,6 +1244,7 @@ Attr  = 71 + 13·event z + 6</pre>
   <div class="p-box">
     <div class="p-head"><h2 id="picktitle">Pick a player</h2><button type="button" id="pickclose">Close</button></div>
     <input class="search" id="pickq" type="search" placeholder="Search player or team" aria-label="Search player or team" autocomplete="off" spellcheck="false">
+    <div class="p-sets" id="picksets" role="group" aria-label="Card set"></div>
     <div class="p-list" id="picklist"></div>
   </div>
 </dialog>
@@ -1954,6 +1962,8 @@ main.addEventListener("click", e => {
   const art = sw.closest(".card"); if (!art) return;
   const cur = cardById.get(art.dataset.id), next = cur && cur.prime ? BASE_OF.get(cur.pid) : PRIME_OF.get(sw.dataset.pid);
   if (!next) return;
+  const sl = art.closest(".slot");
+  if (sl && state.view === "team"){ const sk = squad(); if (sk.slots[sl.dataset.slot] === cur.id && fits(next, sl.dataset.slot)){ sk.slots[sl.dataset.slot] = next.id; teamChanged(); const nb = main.querySelector(`.slot.s-${sl.dataset.slot} .prime-sw`); if (nb) nb.focus(); return; } }
   art.dataset.id = next.id; art.innerHTML = faceHTML(next, true);
   const nb = art.querySelector(".prime-sw"); if (nb) nb.focus();
 }, true);
@@ -2061,7 +2071,12 @@ try {
     });
   }
 } catch(e){}
-function fits(c, slot){ return !!c.season27 && (slot === "COACH" ? !!c.coach : !c.coach && !c.unrated && !!c.attrs && (slot === "FLEX" || c.pos === slot)); }
+function fits(c, slot){ return slot === "COACH" ? !!c.coach : !c.coach && !c.unrated && !!c.attrs && (slot === "FLEX" || c.pos === slot); }
+/* every card can go in My Team: 2027, 2026 (season, PRIME, MVP, CHAMP, WINNER) and Legacy ICONs. One card per player. */
+const setOf = c => c.icon ? "legacy" : c.season27 ? "2027" : "2026";
+const SET_NAME = {all: "All", "2027": "2027", "2026": "2026", legacy: "Legacy"};
+const PICK_POOL = () => [...new Map(CARDS.concat(C27, IC).map(c => [c.id, c])).values()];
+const COACH_POOL = () => [...new Map(K27.concat(K26).map(c => [c.id, c])).values()];
 function saveSquads(){
   try { localStorage.setItem(SQ_KEY, JSON.stringify(sq)); }
   catch(e){ if (!sqWarned){ sqWarned = true; toast("Squads are kept for this session only. Browser storage is full or blocked."); } }
@@ -2093,8 +2108,8 @@ function squadStats(s){
 }
 function renderTeam(){
   const s = squad(), st = squadStats(s);
-  const slotHTML = (k, i) => {
-    const c = st.cs[i];
+  const slotHTML = k => {
+    const c = st.cs[ALLSLOTS.indexOf(k)];
     return `<div class="slot s-${k}" data-slot="${k}">
       <div class="s-lab"><b>${k}</b>${c ? `<span title="Chemistry links for this ${k === "COACH" ? "coach" : "player"}">Chem ${st.per[k] || 0}</span>` : ""}</div>
       ${c ? cardHTML(c) + `<div class="s-act">${k === "COACH" ? "" : `<button type="button" data-act="igl" aria-pressed="${s.igl === k}" title="Make this player your shotcaller">IGL</button>`}<button type="button" data-act="pick">Change</button><button type="button" data-act="rm">Remove</button></div>`
@@ -2103,7 +2118,7 @@ function renderTeam(){
   };
   const linkLi = st.links.slice().sort((a, b) => b.score - a.score).map(l => `<li class="l-${l.type}"><b>+${l.score}</b>${esc(l.an)} and ${esc(l.bn)}<i>${l.why}</i></li>`).join("");
   main.innerHTML = `<section class="sec tb">
-    <h2>My Team<small>2027 cards. Five player slots, one per role, plus a head coach. Flex takes anyone.</small></h2>
+    <h2>My Team<small>Any card: 2027, 2026, PRIME, MVP, CHAMP, WINNER or ICON. Five player slots, one per role, plus a head coach. Flex takes anyone. One card per player.</small></h2>
     <div class="tb-bar">
       <div class="seg" role="group" aria-label="Saved squads">${sq.list.map((x, i) => `<button type="button" data-sq="${i}" aria-pressed="${i === sq.active}">${esc(x.name)}</button>`).join("")}</div>
       <input class="search tb-name" id="sqname" value="${esc(s.name)}" maxlength="24" aria-label="Squad name">
@@ -2143,10 +2158,9 @@ function teamChanged(msg){ saveSquads(); if (state.view === "team") renderTeam()
 function slotOf(s, pid){ return ALLSLOTS.find(k => { const c = cardById.get(s.slots[k]); return c && c.pid === pid; }); }
 function addToTeam(c){
   if (c.coach){
-    if (!fits(c, "COACH")) return toast("My Team uses 2027 cards only.");
     squad().slots.COACH = c.id; return teamChanged(`${c.ign} is now head coach of ${squad().name}.`);
   }
-  if (!c.season27 || c.unrated || !c.attrs) return toast(c.season27 ? "Unrated players cannot be picked yet." : "My Team uses 2027 cards only.");
+  if (c.unrated || !c.attrs) return toast("Unrated players cannot be picked yet.");
   const s = squad(), had = slotOf(s, c.pid);
   if (had){ if (fits(c, had)){ s.slots[had] = c.id; return teamChanged(`${c.ign} swapped to this card at ${had} in ${s.name}.`); } delete s.slots[had]; if (s.igl === had) s.igl = null; }
   const slot = c.pos !== "FLEX" && !s.slots[c.pos] ? c.pos : !s.slots.FLEX ? "FLEX" : null;
@@ -2162,7 +2176,6 @@ function loadCode(txt){
   for (let i = 0; i < ids.length; i++){
     if (!ids[i]) continue;
     const c = cardById.get(ids[i]);
-    if ((c && !c.season27) || (!c && /-(base|mvp|masters|champions|26)$/.test(ids[i]))) return toast("This code is from the old 2026 builder. My Team now uses 2027 cards, so build the squad again here.");
     if (!c) return toast(`Unknown card "${ids[i]}" in that code.`);
     if (!c.coach && (c.unrated || !c.attrs)) return toast(`${c.ign} has no rating yet and cannot be picked.`);
     if (!fits(c, ALLSLOTS[i])) return toast(`${c.ign} is ${c.pos} and cannot go in the ${ALLSLOTS[i]} slot.`);
@@ -2199,18 +2212,23 @@ main.addEventListener("change", e => {
 
 /* picker */
 const pick = $("#pick"), pickList = $("#picklist"), pickQ = $("#pickq");
-let pickSlot = null;
+let pickSlot = null, pickSet = "all";
 function openPicker(k){ pickSlot = k; $("#picktitle").textContent = k === "FLEX" ? "Pick a flex, any role" : "Pick a " + SLOT_NAME[k]; pickQ.placeholder = k === "COACH" ? "Search coach or team" : "Search player or team"; pickQ.value = ""; renderPick(); pick.showModal(); pickQ.focus(); }
 function renderPick(){
   const s = squad(), q = norm(pickQ.value.trim());
   const used = new Set(ALLSLOTS.filter(k => k !== pickSlot).map(k => (cardById.get(s.slots[k]) || {}).pid).filter(Boolean));
-  const all = (pickSlot === "COACH" ? K27 : C27).filter(c => fits(c, pickSlot) && !used.has(c.pid) && (!q || c._q.indexOf(q) >= 0)).sort(pickSlot === "COACH" ? (a, b) => a.team_full.localeCompare(b.team_full) : ovrSort);
+  const base = (pickSlot === "COACH" ? COACH_POOL() : PICK_POOL()).filter(c => fits(c, pickSlot) && !used.has(c.pid) && (!q || c._q.indexOf(q) >= 0));
+  const sets = ["all"].concat(["2027", "2026", "legacy"].filter(k => base.some(c => setOf(c) === k)));
+  if (!sets.includes(pickSet)) pickSet = "all";
+  $("#picksets").innerHTML = sets.length > 2 ? sets.map(k => `<button type="button" data-set="${k}" aria-pressed="${k === pickSet}">${SET_NAME[k]}<i>${k === "all" ? base.length : base.filter(c => setOf(c) === k).length}</i></button>`).join("") : "";
+  const all = base.filter(c => pickSet === "all" || setOf(c) === pickSet).sort(pickSlot === "COACH" ? (a, b) => setOf(b).localeCompare(setOf(a)) || a.team_full.localeCompare(b.team_full) : (a, b) => ovrSort(a, b) || setOf(b).localeCompare(setOf(a)));
   pickList.innerHTML = all.map(c => `<button type="button" class="p-row t-${esc(c.tier)}" data-id="${esc(c.id)}">
       <b class="p-ovr">${c.coach ? "HC" : esc(c.ovr)}</b>${flag(c.nat)}<span class="p-n">${esc(c.ign)}</span><span class="p-t">${esc(c.team)}</span><span class="p-p">${esc(c.pos)}</span>
-      <span class="p-k">${esc(c.coach ? c.team_full : c.label || TIER_NAME[c.tier] || "")}${c.igl ? ", IGL" : ""}${c.rookie ? ", rookie" : ""}${c.dropped ? ", dropped" : ""}</span></button>`).join("") +
+      <span class="p-k">${c.icon ? "" : `<em>${setOf(c)}</em> `}${esc(c.coach ? c.team_full : c.icon ? c.featured_event : c.prime ? "PRIME, " + (c.featured_event || "") : c.label || TIER_NAME[c.tier] || "")}${c.igl ? ", IGL" : ""}${c.rookie ? ", rookie" : ""}${c.dropped ? ", dropped" : ""}</span></button>`).join("") +
      (all.length ? "" : `<p class="p-more">No players fit. Players already in your team are left out.</p>`);
 }
 pickQ.addEventListener("input", renderPick);
+$("#picksets").addEventListener("click", e => { const b = e.target.closest("[data-set]"); if (b){ pickSet = b.dataset.set; renderPick(); } });
 pickList.addEventListener("click", e => {
   const b = e.target.closest(".p-row"); if (!b) return;
   const c = cardById.get(b.dataset.id), s = squad(); s.slots[pickSlot] = c.id; pick.close(); teamChanged();
@@ -2266,7 +2284,7 @@ function openCard(c, from){
   if (!c) return;
   if (c.coach) return openCoach(c, from);
   if (c.unrated || !c.attrs) return openNote(c, from);
-  $("#dadd").hidden = !c.season27;
+  $("#dadd").hidden = !!(c.unrated || (!c.coach && !c.attrs));
   opener = from || null; dlgCard = c; syncAdd();
   $("#mf").innerHTML = `<article class="card" data-id="${esc(c.id)}">${faceHTML(c, false)}</article>`;
   const mb = $("#mb"); mb.className = "mb t-" + c.tier; mb.innerHTML = backHTML(c);
