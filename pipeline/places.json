@@ -1,0 +1,712 @@
+{
+"KO-Americas": [
+[
+"1st",
+"2406",
+"FURIA"
+],
+[
+"2nd",
+"11058",
+"G2 Esports"
+],
+[
+"3rd",
+"1034",
+"NRG"
+],
+[
+"4th",
+"7386",
+"MIBR"
+],
+[
+"5th",
+"120",
+"100 Thieves"
+],
+[
+"6th",
+"188",
+"Cloud9"
+],
+[
+"7th\u20138th",
+"5248",
+"Evil Geniuses"
+],
+[
+"7th\u20138th",
+"2359",
+"LEVIAT\u00c1N"
+],
+[
+"9th\u201310th",
+"427",
+"ENVY"
+],
+[
+"9th\u201310th",
+"2",
+"Sentinels"
+],
+[
+"11th\u201312th",
+"6961",
+"LOUD"
+],
+[
+"11th\u201312th",
+"2355",
+"KR\u00dc Esports"
+]
+],
+"KO-Pacific": [
+[
+"1st",
+"11060",
+"Nongshim RedForce"
+],
+[
+"2nd",
+"14",
+"T1"
+],
+[
+"3rd",
+"624",
+"Paper Rex"
+],
+[
+"4th",
+"878",
+"Rex Regum Qeon"
+],
+[
+"5th",
+"278",
+"DetonatioN FocusMe"
+],
+[
+"6th",
+"8185",
+"KIWOOM DRX"
+],
+[
+"7th\u20138th",
+"4050",
+"FULL SENSE"
+],
+[
+"7th\u20138th",
+"918",
+"Global Esports"
+],
+[
+"9th\u201310th",
+"5448",
+"ZETA DIVISION"
+],
+[
+"9th\u201310th",
+"17",
+"Gen.G"
+],
+[
+"11th\u201312th",
+"6199",
+"Team Secret"
+],
+[
+"11th\u201312th",
+"11229",
+"VARREL"
+]
+],
+"KO-EMEA": [
+[
+"1st",
+"397",
+"BBL Esports"
+],
+[
+"2nd",
+"12694",
+"Gentle Mates"
+],
+[
+"3rd",
+"474",
+"Team Liquid"
+],
+[
+"4th",
+"2593",
+"FNATIC"
+],
+[
+"5th",
+"2059",
+"Team Vitality"
+],
+[
+"6th",
+"1001",
+"Team Heretics"
+],
+[
+"7th\u20138th",
+"4915",
+"Natus Vincere"
+],
+[
+"7th\u20138th",
+"14419",
+"GIANTX"
+],
+[
+"9th\u201310th",
+"8877",
+"Karmine Corp"
+],
+[
+"9th\u201310th",
+"18019",
+"ULF Esports"
+],
+[
+"11th\u201312th",
+"1184",
+"FUT Esports"
+],
+[
+"11th\u201312th",
+"3478",
+"PCIFIC Esports"
+]
+],
+"KO-China": [
+[
+"1st",
+"1119",
+"All Gamers"
+],
+[
+"2nd",
+"13581",
+"Xi Lai Gaming"
+],
+[
+"3rd",
+"1120",
+"EDward Gaming"
+],
+[
+"4th",
+"12010",
+"Bilibili Gaming"
+],
+[
+"5th",
+"11981",
+"Dragon Ranger Gaming"
+],
+[
+"6th",
+"731",
+"TYLOO"
+],
+[
+"7th\u20138th",
+"12685",
+"Trace Esports"
+],
+[
+"7th\u20138th",
+"13576",
+"JD Gaming"
+],
+[
+"9th\u201310th",
+"13790",
+"Wolves Esports"
+],
+[
+"9th\u201310th",
+"14137",
+"Titan Esports Club"
+],
+[
+"11th\u201312th",
+"12064",
+"Nova Esports"
+],
+[
+"11th\u201312th",
+"11328",
+"FunPlus Phoenix"
+]
+],
+"S1-Americas": [
+[
+"1st",
+"11058",
+"G2 Esports"
+],
+[
+"2nd",
+"2359",
+"LEVIAT\u00c1N"
+],
+[
+"3rd",
+"1034",
+"NRG"
+],
+[
+"4th",
+"120",
+"100 Thieves"
+],
+[
+"5th\u20136th",
+"2355",
+"KR\u00dc Esports"
+],
+[
+"5th\u20136th",
+"7386",
+"MIBR"
+],
+[
+"7th\u20138th",
+"2406",
+"FURIA"
+],
+[
+"7th\u20138th",
+"6961",
+"LOUD"
+]
+],
+"S1-EMEA": [
+[
+"1st",
+"1001",
+"Team Heretics"
+],
+[
+"2nd",
+"2059",
+"Team Vitality"
+],
+[
+"3rd",
+"1184",
+"FUT Esports"
+],
+[
+"4th",
+"6392",
+"Eternal Fire"
+],
+[
+"5th\u20136th",
+"2593",
+"FNATIC"
+],
+[
+"5th\u20136th",
+"12694",
+"Gentle Mates"
+],
+[
+"7th\u20138th",
+"397",
+"BBL Esports"
+],
+[
+"7th\u20138th",
+"474",
+"Team Liquid"
+]
+],
+"S1-Pacific": [
+[
+"1st",
+"624",
+"Paper Rex"
+],
+[
+"2nd",
+"4050",
+"FULL SENSE"
+],
+[
+"3rd",
+"918",
+"Global Esports"
+],
+[
+"4th",
+"14",
+"T1"
+],
+[
+"5th\u20136th",
+"878",
+"Rex Regum Qeon"
+],
+[
+"5th\u20136th",
+"8185",
+"KIWOOM DRX"
+],
+[
+"7th\u20138th",
+"278",
+"DetonatioN FocusMe"
+],
+[
+"7th\u20138th",
+"11060",
+"Nongshim RedForce"
+]
+],
+"S1-China": [
+[
+"1st",
+"1120",
+"EDward Gaming"
+],
+[
+"2nd",
+"13581",
+"Xi Lai Gaming"
+],
+[
+"3rd",
+"11981",
+"Dragon Ranger Gaming"
+],
+[
+"4th",
+"1119",
+"All Gamers"
+],
+[
+"5th\u20136th",
+"731",
+"TYLOO"
+],
+[
+"5th\u20136th",
+"13576",
+"JD Gaming"
+],
+[
+"7th\u20138th",
+"14137",
+"Titan Esports Club"
+],
+[
+"7th\u20138th",
+"12685",
+"Trace Esports"
+]
+],
+"S2-Americas": [
+[
+"1st",
+"120",
+"100 Thieves"
+],
+[
+"2nd",
+"6961",
+"LOUD"
+],
+[
+"3rd",
+"1034",
+"NRG"
+],
+[
+"4th",
+"11058",
+"G2 Esports"
+],
+[
+"5th\u20136th",
+"2359",
+"LEVIAT\u00c1N"
+],
+[
+"5th\u20136th",
+"7386",
+"MIBR"
+],
+[
+"7th\u20138th",
+"2406",
+"FURIA"
+],
+[
+"7th\u20138th",
+"5248",
+"Evil Geniuses"
+]
+],
+"S2-EMEA": [
+[
+"1st",
+"8877",
+"Karmine Corp"
+],
+[
+"2nd",
+"474",
+"Team Liquid"
+],
+[
+"3rd",
+"1184",
+"FUT Esports"
+],
+[
+"4th",
+"20085",
+"Fire Flux Esports"
+],
+[
+"5th\u20136th",
+"876",
+"Enterprise Esports"
+],
+[
+"5th\u20136th",
+"397",
+"BBL Esports"
+],
+[
+"7th\u20138th",
+"14478",
+"Eintracht Frankfurt"
+],
+[
+"7th\u20138th",
+"2059",
+"Team Vitality"
+]
+],
+"S2-Pacific": [
+[
+"1st",
+"918",
+"Global Esports"
+],
+[
+"2nd",
+"11060",
+"Nongshim RedForce"
+],
+[
+"3rd",
+"14",
+"T1"
+],
+[
+"4th",
+"11229",
+"VARREL"
+],
+[
+"5th\u20136th",
+"624",
+"Paper Rex"
+],
+[
+"5th\u20136th",
+"17",
+"Gen.G"
+],
+[
+"7th\u20138th",
+"19189",
+"ONSIDE GAMING"
+],
+[
+"7th\u20138th",
+"8185",
+"KIWOOM DRX"
+]
+],
+"S2-China": [
+[
+"1st",
+"731",
+"TYLOO"
+],
+[
+"2nd",
+"13576",
+"JD Gaming"
+],
+[
+"3rd",
+"12010",
+"Bilibili Gaming"
+],
+[
+"4th",
+"12064",
+"Nova Esports"
+],
+[
+"5th\u20136th",
+"13581",
+"Xi Lai Gaming"
+],
+[
+"5th\u20136th",
+"1119",
+"All Gamers"
+],
+[
+"7th\u20138th",
+"14137",
+"Titan Esports Club"
+],
+[
+"7th\u20138th",
+"12685",
+"Trace Esports"
+]
+],
+"M1-Intl": [
+[
+"1st",
+"11060",
+"Nongshim RedForce"
+],
+[
+"2nd",
+"624",
+"Paper Rex"
+],
+[
+"3rd",
+"1034",
+"NRG"
+],
+[
+"4th",
+"11058",
+"G2 Esports"
+],
+[
+"5th\u20136th",
+"1119",
+"All Gamers"
+],
+[
+"5th\u20136th",
+"397",
+"BBL Esports"
+],
+[
+"7th\u20138th",
+"12694",
+"Gentle Mates"
+],
+[
+"7th\u20138th",
+"2406",
+"FURIA"
+]
+],
+"M2-Intl": [
+[
+"1st",
+"2359",
+"LEVIAT\u00c1N"
+],
+[
+"2nd",
+"624",
+"Paper Rex"
+],
+[
+"3rd",
+"1120",
+"EDward Gaming"
+],
+[
+"4th",
+"2059",
+"Team Vitality"
+],
+[
+"5th\u20136th",
+"1184",
+"FUT Esports"
+],
+[
+"5th\u20136th",
+"13581",
+"Xi Lai Gaming"
+],
+[
+"7th\u20138th",
+"11058",
+"G2 Esports"
+],
+[
+"7th\u20138th",
+"1001",
+"Team Heretics"
+]
+],
+"CH-Intl": [
+[
+"1st",
+"6961",
+"LOUD"
+],
+[
+"2nd",
+"2059",
+"Team Vitality"
+],
+[
+"3rd",
+"120",
+"100 Thieves"
+],
+[
+"4th",
+"11058",
+"G2 Esports"
+],
+[
+"5th\u20136th",
+"1034",
+"NRG"
+],
+[
+"5th\u20136th",
+"14",
+"T1"
+],
+[
+"7th\u20138th",
+"11060",
+"Nongshim RedForce"
+],
+[
+"7th\u20138th",
+"624",
+"Paper Rex"
+]
+]
+}

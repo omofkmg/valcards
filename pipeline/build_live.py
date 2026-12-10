@@ -1,0 +1,154 @@
+"""One live card set for the site, replacing the 2026/2027 split.
+
+- Season card: one per player on a current roster (plus free agents). Ratings start from the 2026 model; the
+  season update (season27.py) moves them as 2027 maps come in.
+- PRIME: the player's best VCT year (primes.py), same card with upgraded numbers. First-year players get one once
+  they have a season of data.
+- Event cards: MVP, CHAMP (Champions winners) and WINNER (Masters winners, LOCK//IN counts as a Masters) for every
+  international since 2021, plus the ICON cards (each event's top 5 by rating, one per player).
+- Head coaches (unrated).
+
+Ids are stable and keyed by player id, so cards people pull and squads they build survive nightly rebuilds.
+`alias` maps every older id (2026 and 2027 builder ids) to its current card.
+"""
+import json, re, unicodedata, os
+
+c26 = json.load(open("cards2.json", encoding="utf-8"))
+c27 = json.load(open("cards2027.json", encoding="utf-8"))
+ic = json.load(open("icons.json", encoding="utf-8"))
+upd = json.load(open("season_update.json", encoding="utf-8")) if os.path.exists("season_update.json") else {}
+clips = json.load(open("clips.json", encoding="utf-8")) if os.path.exists("clips.json") else {}
+comm = (json.load(open("community.json", encoding="utf-8")) if os.path.exists("community.json") else {}).get("players", {})
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower())
+def sid(pid):
+    pid = str(pid); return "s-" + (pid if pid.isdigit() else slugify(pid))
+
+alias, cards = {}, []
+
+# ---------------- season cards ----------------
+season = {}
+for c in c27["cards"]:
+    pid = str(c["pid"]); nid = sid(pid)
+    alias[c["id"]] = nid
+    c = dict(c, id=nid, kind="season"); c.pop("season27", None)
+    u = upd.get("cards", {}).get(pid)
+    if u: c.update(u)            # 2027 stats folded in (season27.py)
+    k = comm.get(pid)
+    if k and k["wins"] + k["losses"] >= 10 and not c.get("unrated") and c.get("ovr") is not None:   # fan picks: capped correction (community.py), 10+ picks first
+        o = max(c["ovr"] - 3, min(c["ovr"] + 3, min(97, round(c["ovr"] + k["d"]))))
+        c["model"] = dict(c.get("model") or {}, comm=dict(wins=k["wins"], losses=k["losses"], ovr=k["d"]))
+        if o != c["ovr"]:
+            c["ovr"] = o; c["tier"] = "emerald" if o >= 90 else "diamond" if o >= 80 else "gold" if o >= 70 else "silver" if o >= 60 else "bronze"
+    season[pid] = c; cards.append(c)
+# players who turned up in 2027 matches without being on an announced roster
+for c in upd.get("new_cards", []):
+    pid = str(c["pid"]); c = dict(c, id=sid(pid), kind="season")
+    if pid not in season: season[pid] = c; cards.append(c)
+for c in c26["cards"]:
+    if c["tier"] in ("emerald", "diamond", "gold", "silver", "bronze") and not c.get("prime") and str(c["pid"]) in season:
+        alias[c["id"]] = season[str(c["pid"])]["id"]
+
+# ---------------- PRIME (primes.py: best year) ----------------
+primes = json.load(open("primes.json", encoding="utf-8"))
+for pid, s in season.items():
+    v = primes.get(pid)
+    if not v or s.get("unrated"): continue
+    u = upd.get("primes", {}).get(pid)
+    pc = dict(s, id="pr-" + s["id"][2:], kind="prime", rookie=False, titles=[], **{k: x for k, x in v.items()})
+    if u: pc.update(u)
+    if pc["ovr"] <= s["ovr"]: pc["ovr"] = s["ovr"] + 1          # a PRIME is always an upgrade on the live season card
+    alias[s["ign"].lower() + "-prime"] = pc["id"]; cards.append(pc)
+# ---------------- events ----------------
+def short_ev(name):
+    yy = "'" + name[-2:]
+    if name.startswith("Champions"): return "Champions " + yy
+    if name.startswith("LOCK"): return "LOCK//IN " + yy
+    return re.sub(r" 20\d\d$", "", name) + " " + yy
+events = {}
+for e in ic["events"]:
+    events[slugify(e["name"])] = dict(slug=slugify(e["name"]), name=e["name"], short=short_ev(e["name"]), year=e["year"],
+                                      kind=e["kind"], winner=e["winner"], cards=[], mvp=None)
+EV26 = {"M1": ("Masters Santiago 2026", "masters"), "M2": ("Masters London 2026", "masters"), "CH": ("Champions 2026", "champions")}
+WIN26 = {"M1": "NS", "M2": "LEV", "CH": "LOUD"}
+for code, (name, kind) in EV26.items():
+    events[slugify(name)] = dict(slug=slugify(name), name=name, short=short_ev(name), year=2026, kind=kind, winner=WIN26[code], cards=[], mvp=None)
+
+def add_event_card(c, slug, kind, photo_keys):
+    c = dict(c, kind=kind, event=slug, pk=photo_keys)
+    c.pop("season27", None)
+    ev = events[slug]; ev["cards"].append(c["id"])
+    if kind == "mvp": ev["mvp"] = c["id"]
+    cards.append(c)
+
+# 2026 MVP / CHAMP / WINNER
+for c in c26["cards"]:
+    if c["tier"] not in ("mvp", "champions", "masters"): continue
+    slug = slugify(EV26[c["featured_code"]][0]); nid = f"ev-{slug}-{c['pid']}"
+    alias[c["id"]] = nid
+    add_event_card(dict(c, id=nid, year=2026), slug, c["tier"], [c["id"], str(c["pid"])])
+# 2027 internationals, as they finish (season27.py)
+for e in upd.get("events", []):
+    events.setdefault(e["slug"], dict(slug=e["slug"], name=e["name"], short=short_ev(e["name"]), year=e["year"], kind=e["kind"],
+                                      winner=e["winner"], cards=[], mvp=None))
+for c in upd.get("special_cards", []):
+    add_event_card(c, c["event"], c["kind"], c.get("pk") or [c["id"], str(c["pid"])])
+# 2021-2025 MVPs (were ICON cards) and ICON top-5 cards keep their ids and their own event photos
+for c in ic["cards"]:
+    slug = slugify(c["featured_event"])
+    if c["icon_kind"] == "mvp":
+        add_event_card(dict(c, tier="mvp", icon=False), slug, "mvp", [c["id"]])
+    else:
+        add_event_card(c, slug, "icon", [c["id"]])
+# 2021-2025 winners: their own photo if one is added, else the player's portrait
+for c in ic["winners"]:
+    add_event_card(c, slugify(c["featured_event"]), c["tier"], [c["id"], str(c["pid"])])
+
+# ---------------- coaches ----------------
+coaches = []
+for c in (c27.get("coaches") or {}).values():
+    nid = "k-" + slugify(c.get("pid") or c["ign"]) + "-" + slugify(c["team"])
+    alias[c["id"]] = nid
+    coaches.append(dict(c, id=nid, kind="coach"))
+for c in (c26.get("coaches") or {}).values():
+    hit = next((k for k in coaches if k["ign"].lower() == c["ign"].lower()), None)
+    if hit: alias[c["id"]] = hit["id"]
+
+# ---------------- teams ----------------
+teams = []
+for t in c27["teams"]:
+    k = next((x for x in coaches if x["team"] == t["tag"]), None)
+    listed = [alias.get(i, i) for i in t["cards"]]
+    now = [c["id"] for c in season.values() if c["team"] == t["tag"]]          # roster as of the latest matches
+    ids = [i for i in listed if i in now] + [i for i in now if i not in listed]
+    teams.append(dict(t, cards=ids, coach=k["id"] if k else None, results26=(c26["teams"].get(t["tag"]) or {}).get("results")))
+fa = [c["id"] for c in season.values() if c["team"] == "FA"]
+
+ev_list = sorted(events.values(), key=lambda e: (-e["year"], {"champions": 0, "masters": 1, "lockin": 2}[e["kind"]], e["name"]), reverse=False)
+# within a year: Champions last-played, so order by the real calendar: Champions, then the later Masters first
+CAL = ["Champions 2026", "Masters London 2026", "Masters Santiago 2026", "Champions 2025", "Masters Toronto 2025", "Masters Bangkok 2025",
+       "Champions 2024", "Masters Shanghai 2024", "Masters Madrid 2024", "Champions 2023", "Masters Tokyo 2023", "LOCK//IN São Paulo 2023",
+       "Champions 2022", "Masters Copenhagen 2022", "Masters Reykjavík 2022", "Champions 2021", "Masters Berlin 2021", "Masters Reykjavík 2021"]
+ORDER27 = {"champions": 0, "masters": 1}
+ev_list.sort(key=lambda e: (CAL.index(e["name"]) if e["name"] in CAL else -100 + (2030 - e["year"]) * 3 + ORDER27.get(e["kind"], 2) - (1 if "2" in e["slug"][-6:-4] else 0)))
+for e in ev_list:
+    e["clip"] = clips.get("events", {}).get(e["slug"])
+for c in cards:
+    k = clips.get("cards", {}).get(c["id"])
+    if k: c["clip"] = k
+
+ids = [c["id"] for c in cards] + [c["id"] for c in coaches]
+assert len(ids) == len(set(ids)), "duplicate ids"
+out = dict(as_of=upd.get("as_of") or c27.get("as_of"), season=upd.get("season", "2027"), updated=upd.get("updated"),
+           cards=cards, coaches=coaches, teams=teams, free_agents=fa, events=ev_list, alias=alias,
+           teams26={k: dict(name=v["name"], region=v["region"]) for k, v in c26["teams"].items()},
+           icon_rule=ic.get("rule"))
+json.dump(out, open("live.json", "w", encoding="utf-8"), ensure_ascii=False)
+
+if __name__ == "__main__":
+    import collections
+    print("cards", len(cards), collections.Counter(c["kind"] for c in cards), "coaches", len(coaches), "teams", len(teams), "FA", len(fa))
+    print("events", [(e["short"], e["winner"], len(e["cards"]), e["mvp"]) for e in ev_list])
+    print("unrated season cards", sum(1 for c in cards if c["kind"] == "season" and c.get("unrated")))
+    print("aliases", len(alias))

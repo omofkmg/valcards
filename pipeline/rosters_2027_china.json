@@ -1,0 +1,826 @@
+{
+ "teams": {
+  "All Gamers": {
+   "players": [
+    {
+     "ign": "Shr1mp",
+     "pid": "25494",
+     "status": "confirmed",
+     "from_2026_team": "All Gamers",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Spring",
+     "pid": "14125",
+     "status": "confirmed",
+     "from_2026_team": "Wolves Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Jinggg",
+     "pid": "7378",
+     "status": "confirmed",
+     "from_2026_team": "Paper Rex",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "K1ra",
+     "pid": "46748",
+     "status": "confirmed",
+     "from_2026_team": "All Gamers",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "f4ngeer",
+     "pid": "21216",
+     "status": "confirmed",
+     "from_2026_team": "All Gamers",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "Bai (left 11/04, vlr transfers)",
+    "Au1 (2026 AG; reported to Weibo Gaming, rumored)",
+    "Youze (dropped in 2026 file)",
+    "iamgrq (rumored to EDG)",
+    "Coaches: ED101 left to Any Questions Gaming (11/02); Fayde reportedly joining as coach",
+    "not on vlr roster 12/08: iamgrq"
+   ],
+   "complete": true
+  },
+  "Bilibili Gaming": {
+   "players": [
+    {
+     "ign": "whzy",
+     "pid": "4885",
+     "status": "confirmed",
+     "from_2026_team": "Bilibili Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "rushia",
+     "pid": "48878",
+     "status": "confirmed",
+     "from_2026_team": "Bilibili Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "nephh",
+     "pid": "10698",
+     "status": "confirmed",
+     "from_2026_team": "Bilibili Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Knight",
+     "pid": "4774",
+     "status": "confirmed",
+     "from_2026_team": "Bilibili Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Smoggy",
+     "pid": "4742",
+     "status": "confirmed",
+     "from_2026_team": "EDward Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "alvinboy",
+     "pid": "17770",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "yilai",
+     "pid": "62947",
+     "from_2026_team": "Bilibili Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08 (sub)",
+     "status": "confirmed",
+     "sub": true
+    },
+    {
+     "ign": "bud",
+     "pid": "56260",
+     "from_2026_team": "Bilibili Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08 (sub)",
+     "status": "confirmed",
+     "sub": true
+    },
+    {
+     "ign": "FT",
+     "pid": "64029",
+     "from_2026_team": "Bilibili Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08 (sub)",
+     "status": "confirmed",
+     "sub": true
+    }
+   ],
+   "departed": [
+    "bud (dropped in 2026 file; not listed)",
+    "yilai (dropped in 2026 file; not listed)",
+    "FT (in 2026 file as active, no longer on vlr page)",
+    "Head coach Anaks left for Titan (11/11); itopata rumored as new HC"
+   ],
+   "complete": true
+  },
+  "EDward Gaming": {
+   "players": [
+    {
+     "ign": "stew",
+     "pid": "16924",
+     "status": "confirmed",
+     "from_2026_team": "EDward Gaming",
+     "new_to_vct": false,
+     "note": "sheepesports sources 11/19",
+     "sub": false
+    },
+    {
+     "ign": "iamgrq",
+     "pid": "58959",
+     "status": "reported",
+     "from_2026_team": "All Gamers",
+     "new_to_vct": false,
+     "note": "sheepesports sources 11/19"
+    },
+    {
+     "ign": "Rossy",
+     "pid": "1129",
+     "status": "reported",
+     "from_2026_team": "ENVY",
+     "new_to_vct": false,
+     "note": "sheepesports sources 11/19"
+    },
+    {
+     "ign": "Jieni7",
+     "pid": "51244",
+     "status": "confirmed",
+     "from_2026_team": "EDward Gaming",
+     "new_to_vct": false,
+     "note": "sheepesports sources 11/19",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "CHICHOO (left 11/13 -> Trace)",
+    "nobody (left 11/13 -> Trace)",
+    "Smoggy (left 11/10 -> BLG)",
+    "ZmjjKK (left 11/18 -> XLG reported)",
+    "on another team per vlr 12/08: Yosemite"
+   ],
+   "complete": false
+  },
+  "Dragon Ranger Gaming": {
+   "players": [
+    {
+     "ign": "Flex1n",
+     "pid": "4705",
+     "status": "confirmed",
+     "from_2026_team": "Dragon Ranger Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Life",
+     "pid": "3028",
+     "status": "confirmed",
+     "from_2026_team": "Dragon Ranger Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "AAAAY",
+     "pid": "19530",
+     "status": "confirmed",
+     "from_2026_team": "FunPlus Phoenix",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "SpiritZ1",
+     "pid": "31753",
+     "status": "confirmed",
+     "from_2026_team": "Dragon Ranger Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "lucas",
+     "pid": "19677",
+     "status": "confirmed",
+     "from_2026_team": "Titan Esports Club",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Verse",
+     "pid": "55817",
+     "from_2026_team": "Dragon Ranger Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08 (sub)",
+     "status": "confirmed",
+     "sub": true
+    }
+   ],
+   "departed": [
+    "vo0kashu (3741; allowed to explore options, may return to EMEA)",
+    "Nicc (left -> Trace, 11/23 vlr)",
+    "Verse (55817; not in thread 2027 list)",
+    "Akeman (dropped 2026)"
+   ],
+   "complete": true
+  },
+  "FunPlus Phoenix": {
+   "players": [
+    {
+     "ign": "coconut",
+     "pid": "12365",
+     "status": "confirmed",
+     "from_2026_team": "FunPlus Phoenix",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Xlele",
+     "pid": "54487",
+     "status": "confirmed",
+     "from_2026_team": "FunPlus Phoenix",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "77even",
+     "pid": "58290",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Setrod",
+     "pid": "50025",
+     "status": "confirmed",
+     "from_2026_team": "FunPlus Phoenix",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Ye",
+     "pid": "63004",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "AAAAY (rumored to DRG)",
+    "KovaQ (not on vlr page)",
+    "Ben1Ley (dropped 2026)",
+    "Head coach LEGIJA left 11/09; Ann joined as head coach 11/17"
+   ],
+   "complete": true
+  },
+  "JD Gaming": {
+   "players": [
+    {
+     "ign": "BerLIN",
+     "pid": "7857",
+     "status": "confirmed",
+     "from_2026_team": "JD Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "jkuro",
+     "pid": "3519",
+     "status": "confirmed",
+     "from_2026_team": "JD Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "zhe",
+     "pid": "49476",
+     "status": "confirmed",
+     "from_2026_team": "JD Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Yuicaw",
+     "pid": "11218",
+     "status": "confirmed",
+     "from_2026_team": "JD Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "glacier",
+     "pid": "49973",
+     "status": "confirmed",
+     "from_2026_team": "Wolves Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "crownfisher",
+     "pid": "64969",
+     "status": "confirmed",
+     "from_2026_team": "JD Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "None announced (aspas-to-JDG rumor denied in thread)"
+   ],
+   "complete": true
+  },
+  "Nova Esports": {
+   "players": [
+    {
+     "ign": "qiutiaN",
+     "pid": "43007",
+     "status": "confirmed",
+     "from_2026_team": "Nova Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "cb",
+     "pid": "39697",
+     "status": "confirmed",
+     "from_2026_team": "Nova Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Ezeir",
+     "pid": "46460",
+     "status": "confirmed",
+     "from_2026_team": "Nova Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "GuanG",
+     "pid": "41054",
+     "status": "confirmed",
+     "from_2026_team": "Nova Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "swagzor",
+     "pid": "45492",
+     "status": "confirmed",
+     "from_2026_team": "Nova Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "kodeth",
+     "pid": "39060",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08 (sub)",
+     "status": "confirmed",
+     "sub": true
+    },
+    {
+     "ign": "GREEN",
+     "pid": "34181",
+     "status": "confirmed",
+     "from_2026_team": "Nova Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08 (sub)",
+     "sub": true
+    }
+   ],
+   "departed": [
+    "No departures on vlr transfers; kodeth (39060) also listed on vlr page, not in 2026 file"
+   ],
+   "complete": true,
+   "league_status": "Visitor (Threshold winner, Week 2, beat Unsettled Resentment 3-0)"
+  },
+  "Titan Esports Club": {
+   "players": [
+    {
+     "ign": "Yoze",
+     "pid": "73562",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Spitfires",
+     "pid": "4881",
+     "status": "confirmed",
+     "from_2026_team": "Titan Esports Club",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Dynamite",
+     "pid": "42235",
+     "status": "confirmed",
+     "from_2026_team": "Titan Esports Club",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "ra1ny",
+     "pid": "63107",
+     "status": "confirmed",
+     "from_2026_team": "Titan Esports Club",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Coco",
+     "pid": "47629",
+     "status": "confirmed",
+     "from_2026_team": "Titan Esports Club",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "Haodong (left 11/04)",
+    "lucas (left 11/04 -> DRG rumored)",
+    "Coaches AfteR (-> Trace HC per Sheep), Muggle, 3water left 11/04; Anaks joined as HC 11/11"
+   ],
+   "complete": true,
+   "league_status": "Not partnered; plays China National Tournament Season 7 Pro Division for 1 of 2 Open Qualifier Kickoff slots"
+  },
+  "Trace Esports": {
+   "players": [
+    {
+     "ign": "LuoK1ng",
+     "pid": "3045",
+     "status": "confirmed",
+     "from_2026_team": "Trace Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Kai",
+     "pid": "37494",
+     "status": "confirmed",
+     "from_2026_team": "Trace Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Nicc",
+     "pid": "11524",
+     "status": "confirmed",
+     "from_2026_team": "Dragon Ranger Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "CHICHOO",
+     "pid": "15559",
+     "status": "confirmed",
+     "from_2026_team": "EDward Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "nobody",
+     "pid": "3017",
+     "status": "confirmed",
+     "from_2026_team": "EDward Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "FengF",
+     "pid": "4770",
+     "status": "confirmed",
+     "from_2026_team": "Trace Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "deLb",
+     "pid": "10821",
+     "status": "confirmed",
+     "from_2026_team": "Trace Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Abo",
+     "pid": "5011",
+     "status": "confirmed",
+     "from_2026_team": "Trace Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08 (sub)",
+     "sub": true
+    },
+    {
+     "ign": "Toosy",
+     "pid": "66427",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08 (sub)",
+     "sub": true
+    }
+   ],
+   "departed": [
+    "Viva (36415, now listed as staff)",
+    "Coach Yiyee left per vlr 11/11 (listed as 'from Trace')",
+    "AfteR reportedly joining as head coach",
+    "not on vlr roster 12/08: FKEY"
+   ],
+   "complete": true
+  },
+  "TYLOO": {
+   "players": [
+    {
+     "ign": "SiuFatBB",
+     "pid": "7849",
+     "status": "confirmed",
+     "from_2026_team": "TYLOO",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "splash",
+     "pid": "36685",
+     "status": "confirmed",
+     "from_2026_team": "TYLOO",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "slowly",
+     "pid": "41739",
+     "status": "confirmed",
+     "from_2026_team": "TYLOO",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "xihe",
+     "pid": "64854",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Satellite",
+     "pid": null,
+     "status": "rumored",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "Trial trained / on thread's Nov 19 list; pid not resolved (vlr search ambiguous)"
+    }
+   ],
+   "departed": [
+    "Erv (rumored to WBG)",
+    "Scales (39485; joined Any Questions Gaming per thread)",
+    "sword9 (3049, now staff)",
+    "pipsoN rumored head coach",
+    "Foxy9 (rumored; joined VARREL 11/27)",
+    "on another team per vlr 12/08: Erv"
+   ],
+   "complete": false
+  },
+  "Wolves Esports": {
+   "players": [
+    {
+     "ign": "yosemite",
+     "pid": "6022",
+     "status": "confirmed",
+     "from_2026_team": "Wolves Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "nothing",
+     "pid": "66083",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08 (sub)",
+     "sub": true
+    }
+   ],
+   "departed": [
+    "Spring (left 11/13 -> AG rumored)",
+    "glacier (-> JDG)",
+    "aluba (left 11/13)",
+    "Deryeon (left 10/29)",
+    "jowa (dropped in 2026 file)",
+    "HC alexRr left 11/02"
+   ],
+   "complete": false,
+   "league_status": "Lost partner status; eliminated in Threshold; not in China National Tournament Pro Division list"
+  },
+  "Xi Lai Gaming": {
+   "players": [
+    {
+     "ign": "d4v41",
+     "pid": "9803",
+     "status": "confirmed",
+     "from_2026_team": "Paper Rex",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Sharks",
+     "pid": "64849",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "ZmjjKK",
+     "pid": "3520",
+     "status": "confirmed",
+     "from_2026_team": "EDward Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "WsLeo",
+     "pid": "24308",
+     "status": "confirmed",
+     "from_2026_team": "Xi Lai Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "happywei",
+     "pid": "37927",
+     "status": "confirmed",
+     "from_2026_team": "Xi Lai Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "Rarga (left 11/05)",
+    "NoMan (trial w/ EDG; still on vlr)",
+    "Lysoar (rumored -> WBG)",
+    "HC hvoya left 11/02 -> Aurora",
+    "xavi8k deal broke, signed RRQ",
+    "not on vlr roster 12/08: Zeus"
+   ],
+   "complete": true
+  },
+  "Weibo Gaming": {
+   "players": [
+    {
+     "ign": "Yoyo",
+     "pid": "11843",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Satoshi",
+     "pid": "46532",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "heybay",
+     "pid": "4712",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Lysoar",
+     "pid": "37489",
+     "status": "confirmed",
+     "from_2026_team": "Xi Lai Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Erv",
+     "pid": "55085",
+     "status": "confirmed",
+     "from_2026_team": "TYLOO",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "AcMe (left 11/03)",
+    "not on vlr roster 12/08: Babybay, razziss, Au1"
+   ],
+   "complete": true,
+   "league_status": "New partner for 2027"
+  }
+ },
+ "league_changes": [
+  "China shrinks from 10 partners to 8 for 2027-2028 (announced Oct 19 2026 by TJ Sports/Riot).",
+  "Renewed partners: EDG, JDG, BLG, TYLOO, All Gamers, Trace Esports.",
+  "Joined as partners: Xi Lai Gaming (was visitor team) and Weibo Gaming (new, no 2026 VCT CN slot).",
+  "Lost partner status: FunPlus Phoenix, Wolves Esports, Nova Esports, Titan Esports Club; visitor team Dragon Ranger Gaming not selected.",
+  "Threshold/Ascension winners (visitor/guest teams for 2027): Dragon Ranger Gaming (Week 1), Nova Esports (Week 2).",
+  "Kickoff format: 8 partners + 2 visitors + 2 Open Qualifier teams (China National Tournament S7). FPX and Titan are in the Pro Division; Wolves are not listed. Kickoff Hangzhou Jan 14 - Feb 7 2027."
+ ],
+ "_sources": [
+  "https://www.vlr.gg/transfers",
+  "https://www.vlr.gg/team/<id> pages (all 13 teams, fetched 2026-11-23)",
+  "https://www.vlr.gg/post/7574139/vctcn-news-2026-offseason (fan-run rumor tracker, self-described not 100% accurate)",
+  "https://www.vlr.gg/793834/trace-esports-outlines-rebuild-with-chichoo-nobody-nicc",
+  "https://esportsadvocate.net/2026/10/vct-china-2027-partner-teams/",
+  "https://www.strafe.com/news/read/vct-2027-all-partner-teams/",
+  "https://www.thespike.gg/valorant/news/dragon-ranger-gaming-returns-as-temporary-vct-china-partner-for-2027/9107",
+  "https://www.thespike.gg/events/valorant-champions-tour-2026-threshold-china/4265",
+  "https://www.thespike.gg/valorant/news/vct-2027-roster-changes/9236",
+  "https://www.thespike.gg/valorant/news/riot-games-reveals-vct-2027-season-structure-qualification-paths-financial-support-and-open-ecosystem/8266",
+  "Sheep Esports articles surfaced in search results only (site blocked by bot check)"
+ ]
+}

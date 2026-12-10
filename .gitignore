@@ -1,0 +1,13 @@
+# pipeline outputs that every run rebuilds from the committed inputs
+pipeline/__pycache__/
+pipeline/cache27/
+pipeline/cards2.json
+pipeline/cards2027.json
+pipeline/model2.json
+pipeline/icons.json
+pipeline/icons/icon_model.json
+pipeline/primes.json
+pipeline/live.json
+pipeline/season_update.json
+worker/node_modules/
+*.part

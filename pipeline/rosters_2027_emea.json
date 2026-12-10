@@ -1,0 +1,639 @@
+{
+ "teams": {
+  "Team Vitality": {
+   "players": [
+    {
+     "ign": "Jamppi",
+     "pid": "9780",
+     "status": "confirmed",
+     "from_2026_team": "Team Vitality",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "jawgemo",
+     "pid": "3993",
+     "status": "confirmed",
+     "from_2026_team": "G2 Esports (Americas)",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "PROFEK",
+     "pid": "5554",
+     "status": "confirmed",
+     "from_2026_team": "Team Vitality",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Chronicle",
+     "pid": "458",
+     "status": "confirmed",
+     "from_2026_team": "Team Vitality",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Sayonara",
+     "pid": "33902",
+     "status": "confirmed",
+     "from_2026_team": "Team Vitality",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "Derke (5022) left 2026-10-24, to Aurora per thespike tracker",
+    "UNFAKE (4521) dropped earlier"
+   ],
+   "complete": true
+  },
+  "Karmine Corp": {
+   "players": [
+    {
+     "ign": "Avez",
+     "pid": "5654",
+     "status": "confirmed",
+     "from_2026_team": "Karmine Corp",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "dos9",
+     "pid": "16215",
+     "status": "confirmed",
+     "from_2026_team": "Karmine Corp",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "LewN",
+     "pid": "20144",
+     "status": "confirmed",
+     "from_2026_team": "Karmine Corp",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "SUYGETSU",
+     "pid": "2858",
+     "status": "confirmed",
+     "from_2026_team": "Karmine Corp",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "N4RRATE",
+     "pid": "36245",
+     "status": "confirmed",
+     "from_2026_team": "Karmine Corp",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "sheydos (1428) inactive on vlr",
+    "Chaza (48705) left 2026-11-01 (not in 2026 list)"
+   ],
+   "complete": true
+  },
+  "FUT Esports": {
+   "players": [
+    {
+     "ign": "yetujey",
+     "pid": "8369",
+     "status": "confirmed",
+     "from_2026_team": "FUT Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "aspas",
+     "pid": "8480",
+     "status": "confirmed",
+     "from_2026_team": "MIBR (Americas)",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "hezacoil",
+     "pid": "55694",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "batujnax",
+     "pid": "18615",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Wo0t",
+     "pid": "21328",
+     "status": "confirmed",
+     "from_2026_team": "Team Heretics",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "xeus (12793) left 2026-11-02",
+    "sociablEE, s0pp, KROSTALY moved to Eternal Fire",
+    "Vlad head coach left"
+   ],
+   "complete": true
+  },
+  "GIANTX": {
+   "players": [],
+   "departed": [
+    "Flickless (to UCAM), ara, westside, neT, Jesse, grubinho per 2026 list; CyvOph/globeX stand-ins left 10-25"
+   ],
+   "complete": true,
+   "note": "no 2027 roster (released / left VALORANT / merged), per thespike 12/08"
+  },
+  "Eternal Fire": {
+   "players": [
+    {
+     "ign": "sociablEE",
+     "pid": "5568",
+     "status": "confirmed",
+     "from_2026_team": "FUT Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "KROSTALY",
+     "pid": "15735",
+     "status": "confirmed",
+     "from_2026_team": "FUT Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Favian",
+     "pid": "41720",
+     "status": "confirmed",
+     "from_2026_team": "Eternal Fire",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "echo",
+     "pid": "49346",
+     "status": "confirmed",
+     "from_2026_team": "Eternal Fire",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "s0pp",
+     "pid": "39357",
+     "status": "confirmed",
+     "from_2026_team": "FUT Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "BadreX",
+     "pid": "55082",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "audaz (40843)",
+    "nekky (12670)",
+    "Izzy (10160)",
+    "not on vlr roster 12/08: Spear"
+   ],
+   "complete": true,
+   "note": "NOT a 2027 VCT partner per thespike"
+  },
+  "PCIFIC Esports": {
+   "players": [
+    {
+     "ign": "envex",
+     "pid": "58780",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "VdekJeNN",
+     "pid": "55081",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Gloomy",
+     "pid": "16483",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "sh1ngo",
+     "pid": "49342",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "sh0ut",
+     "pid": "49341",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "seven (8376)",
+    "qpert (7105)",
+    "al0rante, NINJA, cNed, waddle: not on vlr page, no transfer entry found"
+   ],
+   "complete": true,
+   "note": "NOT a 2027 partner (Ascension team in 2026)"
+  },
+  "Natus Vincere": {
+   "players": [],
+   "departed": [
+    "Ruxic (to Gentle Mates, reported)",
+    "hiro (to Heretics, reported)",
+    "chloric (left 2026-10-28; Heretics reported)",
+    "ComeBack (to BBL, rumored)",
+    "Shao, Filu, ExiT inactive on vlr",
+    "CyvOph, Kolosha"
+   ],
+   "complete": true,
+   "note": "no 2027 roster (released / left VALORANT / merged), per thespike 12/08"
+  },
+  "Team Heretics": {
+   "players": [
+    {
+     "ign": "Jamelinho213",
+     "pid": "57336",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "sheepesports: Heretics complete 2027 roster"
+    },
+    {
+     "ign": "RieNs",
+     "pid": "10971",
+     "status": "confirmed",
+     "from_2026_team": "Team Heretics",
+     "new_to_vct": false,
+     "note": "sheepesports: Heretics complete 2027 roster",
+     "sub": false
+    },
+    {
+     "ign": "benjyfishy",
+     "pid": "29873",
+     "status": "confirmed",
+     "from_2026_team": "Team Heretics",
+     "new_to_vct": false,
+     "note": "sheepesports: Heretics complete 2027 roster",
+     "sub": false
+    },
+    {
+     "ign": "hiro",
+     "pid": "29867",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": false,
+     "note": "sheepesports: Heretics complete 2027 roster"
+    },
+    {
+     "ign": "chloric",
+     "pid": "15639",
+     "status": "confirmed",
+     "from_2026_team": "Natus Vincere",
+     "new_to_vct": false,
+     "note": "sheepesports: Heretics complete 2027 roster"
+    }
+   ],
+   "departed": [
+    "Boo (1144) left, to Aurora per thespike",
+    "Wo0t to FUT",
+    "koshmaras (23365) not on vlr page",
+    "on another team per vlr 12/08: hiro"
+   ],
+   "complete": true
+  },
+  "BBL Esports": {
+   "players": [
+    {
+     "ign": "oroni",
+     "pid": "52965",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "ComeBack",
+     "pid": "40591",
+     "status": "confirmed",
+     "from_2026_team": "Natus Vincere",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Lar0k",
+     "pid": "31305",
+     "status": "confirmed",
+     "from_2026_team": "BBL Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Loita",
+     "pid": "24344",
+     "status": "confirmed",
+     "from_2026_team": "BBL Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Rosé",
+     "pid": "5565",
+     "status": "confirmed",
+     "from_2026_team": "BBL Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "lovers rock (40935), Crewen (12795) allowed to explore, Inactive on vlr",
+    "not on vlr roster 12/08: VenTT"
+   ],
+   "complete": true
+  },
+  "Team Liquid": {
+   "players": [
+    {
+     "ign": "kamo",
+     "pid": "14681",
+     "status": "confirmed",
+     "from_2026_team": "Team Liquid",
+     "new_to_vct": false,
+     "note": "sheepesports sources",
+     "sub": false
+    },
+    {
+     "ign": "GSR",
+     "pid": "50813",
+     "status": "confirmed",
+     "from_2026_team": "Team Liquid",
+     "new_to_vct": false,
+     "note": "sheepesports sources",
+     "sub": false
+    },
+    {
+     "ign": "nAts",
+     "pid": "457",
+     "status": "reported",
+     "from_2026_team": "Team Liquid",
+     "new_to_vct": false,
+     "note": "sheepesports sources"
+    },
+    {
+     "ign": "Kachoww",
+     "pid": "58496",
+     "status": "reported",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "sheepesports sources"
+    }
+   ],
+   "departed": [
+    "MiniBoo (18350)",
+    "wayne (24628)",
+    "purp0 (1885, to Bar-A)",
+    "Kicks (11134, to Mandatory)",
+    "trexx (2168, to Aurora)"
+   ],
+   "complete": false
+  },
+  "FNATIC": {
+   "players": [
+    {
+     "ign": "valyn",
+     "pid": "3885",
+     "status": "confirmed",
+     "from_2026_team": "G2 Esports (Americas)",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "marteen",
+     "pid": "10307",
+     "status": "confirmed",
+     "from_2026_team": "Gentle Mates",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "kaajak",
+     "pid": "9554",
+     "status": "confirmed",
+     "from_2026_team": "FNATIC",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Cloud",
+     "pid": "4181",
+     "status": "confirmed",
+     "from_2026_team": "FNATIC",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Minny",
+     "pid": "23169",
+     "status": "confirmed",
+     "from_2026_team": "Gentle Mates",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "Boaster (438)",
+    "Alfajer (9810, to Gentle Mates)",
+    "crashies (4, to T1)",
+    "Veqaj (12928, to Mandatory)",
+    "Engh head coach; ANGE1 reported new head coach"
+   ],
+   "complete": true
+  },
+  "Gentle Mates": {
+   "players": [
+    {
+     "ign": "Boaster",
+     "pid": "438",
+     "status": "confirmed",
+     "from_2026_team": "FNATIC",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Alfajer",
+     "pid": "9810",
+     "status": "confirmed",
+     "from_2026_team": "FNATIC",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Ruxic",
+     "pid": "18677",
+     "status": "confirmed",
+     "from_2026_team": "Natus Vincere",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "kozzy",
+     "pid": "55681",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "MAGNUM",
+     "pid": "2173",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "marteen",
+    "Minny",
+    "starxo (565)",
+    "Proxh (45494)",
+    "H1BER: entire 2026 roster released 2026-10-25"
+   ],
+   "complete": true,
+   "note": "vlr page shows no players; roster from sheepesports/X reports (kaplan likely head coach, Desmo coach); bipo (18400) Inactive sub"
+  },
+  "Aurora Gaming": {
+   "players": [
+    {
+     "ign": "Boo",
+     "pid": "1144",
+     "status": "confirmed",
+     "from_2026_team": "Team Heretics",
+     "note": "thespike tracker: signed 10/29",
+     "sub": false
+    },
+    {
+     "ign": "Derke",
+     "pid": "5022",
+     "status": "confirmed",
+     "from_2026_team": "Team Vitality",
+     "note": "thespike tracker: signed 10/29",
+     "sub": false
+    },
+    {
+     "ign": "trexx",
+     "pid": "2168",
+     "status": "confirmed",
+     "from_2026_team": "Team Liquid",
+     "note": "thespike tracker: signed 10/29",
+     "sub": false
+    },
+    {
+     "ign": "B1SK",
+     "pid": "251",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "note": "thespike tracker: signed 10/29"
+    },
+    {
+     "ign": "chiwa",
+     "pid": "321",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "note": "thespike tracker: signed 10/29"
+    }
+   ],
+   "departed": [],
+   "complete": true,
+   "team_note": "Non-partner; announced Oct 28 2026, playing the EMEA Kickoff open qualifiers (thespike.gg, strafe.com)"
+  }
+ },
+ "league_changes": [
+  "2027-28 EMEA partners (8): Heretics, BBL, Vitality, Liquid, Gentle Mates, Karmine Corp, FUT, FNATIC (vlr 777321, thespike 9049)",
+  "Not partnered: GIANTX, Natus Vincere, Eternal Fire, Movistar KOI, Barca eSports (thespike); PCIFIC and ULF not carried over (esportnow)",
+  "Region reportedly shrinks 10 -> 8 partners; thespike says no new faces, esportnow calls FUT the only new partner (conflict)",
+  "Kickoff Jan 14-Feb 7 2027 (thespike)"
+ ],
+ "_sources": [
+  "https://www.vlr.gg/transfers",
+  "https://www.vlr.gg/team/<id>/ pages for all 12 teams",
+  "https://www.vlr.gg/777321/vct-emea-partner-teams-revealed-for-2027",
+  "https://www.thespike.gg/valorant/news/all-the-vct-partner-teams-for-the-2027-2028-cycle/9049",
+  "https://esportnow.gg/valorant/news/vct-2027-partner-teams-full-list-who-got-cut",
+  "https://www.thespike.gg/valorant/news/vct-2027-roster-changes/9236",
+  "sheepesports.com fnatic/heretics/gentle-mates/liquid articles (via WebFetch)",
+  "https://x.com/RocketBullets/status/2116281932325503401"
+ ]
+}

@@ -1,0 +1,1109 @@
+{
+ "teams": {
+  "DetonatioN FocusMe": {
+   "players": [
+    {
+     "ign": "Minty",
+     "pid": "5476",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "popogachi",
+     "pid": "2671",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Suggest",
+     "pid": "4559",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Lakia",
+     "pid": "773",
+     "status": "confirmed",
+     "from_2026_team": "Gen.G",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "gyen",
+     "pid": "48577",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    {
+     "ign": "Meiy",
+     "pid": "6672",
+     "note": "released Nov 2; reported (Sheep Esports) to join Crazy Raccoon; free agent on vlr",
+     "team_2026": "DetonatioN FocusMe"
+    },
+    {
+     "ign": "Akame",
+     "pid": "13002",
+     "note": "released Nov 2; reported (Sheep Esports) to join Crazy Raccoon",
+     "team_2026": "DetonatioN FocusMe"
+    },
+    {
+     "ign": "yatsuka",
+     "pid": "29843",
+     "note": "left Nov 2; reported (Sheep Esports) to join ZETA DIVISION",
+     "team_2026": "DetonatioN FocusMe"
+    },
+    {
+     "ign": "Caedye",
+     "pid": "29841",
+     "note": "left Nov 2; signed by Murash Gaming (vlr 789977, Nov 11)",
+     "team_2026": "DetonatioN FocusMe"
+    },
+    {
+     "ign": "Vorz (head coach)",
+     "pid": "19725",
+     "note": "released Nov 2; reported expected head coach of Crazy Raccoon"
+    },
+    {
+     "ign": "Melofovia (coach)",
+     "pid": "21437",
+     "note": "released Nov 2"
+    },
+    {
+     "ign": "NorthernLights (coach)",
+     "pid": "27974",
+     "note": "released Nov 2"
+    },
+    "not on vlr roster 12/08: SSeeS"
+   ],
+   "complete": true
+  },
+  "FULL SENSE": {
+   "players": [
+    {
+     "ign": "Leviathan",
+     "pid": "27254",
+     "status": "confirmed",
+     "from_2026_team": "FULL SENSE",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Killua",
+     "pid": "13784",
+     "status": "confirmed",
+     "from_2026_team": "FULL SENSE",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "JitBoyS",
+     "pid": "13788",
+     "from_2026_team": "FULL SENSE",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "status": "confirmed",
+     "sub": false
+    },
+    {
+     "ign": "seph1roth",
+     "pid": "27244",
+     "status": "confirmed",
+     "from_2026_team": "FULL SENSE",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Kr1stal",
+     "pid": "5796",
+     "status": "confirmed",
+     "from_2026_team": "Global Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "ara",
+     "pid": "11332",
+     "from_2026_team": "GIANTX",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "status": "confirmed",
+     "sub": false
+    }
+   ],
+   "departed": [
+    {
+     "ign": "primmie",
+     "pid": "25255",
+     "note": "contract expired; signed by Paper Rex Nov 19",
+     "team_2026": "FULL SENSE"
+    },
+    {
+     "ign": "thyy",
+     "pid": "42901",
+     "note": "left Oct 27 (contract expired)",
+     "team_2026": "FULL SENSE"
+    },
+    {
+     "ign": "JitBoyS",
+     "pid": "13788",
+     "note": "allowed to explore options Nov 9; vlr Inactive",
+     "team_2026": "FULL SENSE"
+    },
+    {
+     "ign": "Killua",
+     "pid": "13784",
+     "note": "allowed to explore options Nov 9; vlr Inactive",
+     "team_2026": "FULL SENSE"
+    },
+    {
+     "ign": "Crws (now head coach, not listed as player)",
+     "pid": "3977",
+     "note": "vlr 791594: signed as head coach; thespike lists him among 'Out' players",
+     "team_2026": "FULL SENSE"
+    },
+    {
+     "ign": "FrosT (head coach)",
+     "pid": "8707",
+     "note": "left Nov 20"
+    },
+    {
+     "ign": "Sushiboys (asst coach)",
+     "pid": "3342",
+     "note": "left Nov 19"
+    }
+   ],
+   "complete": true
+  },
+  "Gen.G": {
+   "players": [
+    {
+     "ign": "Ray",
+     "pid": "60576",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Karon",
+     "pid": "34974",
+     "status": "confirmed",
+     "from_2026_team": "Gen.G",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "t3xture",
+     "pid": "9196",
+     "status": "confirmed",
+     "from_2026_team": "Gen.G",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Dambi",
+     "pid": "31827",
+     "status": "confirmed",
+     "from_2026_team": "Nongshim RedForce",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "MaKo",
+     "pid": "4462",
+     "status": "confirmed",
+     "from_2026_team": "KIWOOM DRX",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Xiesta",
+     "pid": "62291",
+     "status": "confirmed",
+     "from_2026_team": "ONSIDE GAMING (Gen.G loan)",
+     "new_to_vct": true,
+     "note": "vlr team page 12/08 (sub)",
+     "sub": true
+    }
+   ],
+   "departed": [
+    {
+     "ign": "Ash",
+     "pid": "25017",
+     "note": "released Nov 2",
+     "team_2026": "Gen.G"
+    },
+    {
+     "ign": "Efina",
+     "pid": "985",
+     "note": "released/contract expired; free agent",
+     "team_2026": "Gen.G"
+    },
+    {
+     "ign": "ZynX",
+     "pid": "51099",
+     "note": "still listed on vlr as Gen.G Inactive since Jun 2026; not in announced 2027 lineup",
+     "team_2026": "Gen.G"
+    },
+    {
+     "ign": "Lakia",
+     "pid": "773",
+     "note": "not on vlr roster",
+     "team_2026": "Gen.G"
+    },
+    {
+     "ign": "peri (coach)",
+     "pid": "4560",
+     "note": "released; now coach of Dplus Esports"
+    },
+    "Raxcal (to VARREL, vlr transfer)"
+   ],
+   "complete": true
+  },
+  "Global Esports": {
+   "players": [],
+   "departed": [
+    {
+     "ign": "Autumn",
+     "pid": "872",
+     "note": "released Oct 20; org exited esports; no team on vlr",
+     "team_2026": "Global Esports"
+    },
+    {
+     "ign": "xavi8k",
+     "pid": "7754",
+     "note": "released Oct 20; free agent",
+     "team_2026": "Global Esports"
+    },
+    {
+     "ign": "Kr1stal",
+     "pid": "5796",
+     "note": "released; rumored FULL SENSE",
+     "team_2026": "Global Esports"
+    },
+    {
+     "ign": "PatMen",
+     "pid": "13744",
+     "note": "signed by Paper Rex Nov 19",
+     "team_2026": "Global Esports"
+    },
+    {
+     "ign": "UdoTan",
+     "pid": "4428",
+     "note": "signed by Nongshim RedForce Nov 3",
+     "team_2026": "Global Esports"
+    }
+   ],
+   "complete": true,
+   "team_note": "Global Esports exited esports entirely Oct 20, 2026 (becomes 'GE Studios' AI studio; vlr 777318). Not selected as partner.",
+   "note": "no 2027 roster (released / left VALORANT / merged), per thespike 12/08"
+  },
+  "KIWOOM DRX": {
+   "players": [
+    {
+     "ign": "yong",
+     "pid": "51238",
+     "status": "confirmed",
+     "from_2026_team": "KIWOOM DRX",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Flicker",
+     "pid": "51100",
+     "status": "confirmed",
+     "from_2026_team": "KIWOOM DRX",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "XoNs",
+     "pid": "63154",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "apeX",
+     "pid": "34973",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "NGen",
+     "pid": "40279",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    {
+     "ign": "MaKo",
+     "pid": "4462",
+     "note": "released Oct 22; signed Gen.G Nov 6",
+     "team_2026": "KIWOOM DRX"
+    },
+    {
+     "ign": "BeYN",
+     "pid": "4678",
+     "note": "released Oct 22; free agent on vlr",
+     "team_2026": "KIWOOM DRX"
+    },
+    {
+     "ign": "HYUNMIN",
+     "pid": "28400",
+     "note": "released Oct 22; thespike lists as G2 Esports incoming (Rumored)",
+     "team_2026": "KIWOOM DRX"
+    },
+    {
+     "ign": "free1ng",
+     "pid": "1916",
+     "note": "released Oct 22; free agent",
+     "team_2026": "KIWOOM DRX"
+    },
+    {
+     "ign": "Hermes",
+     "pid": "17049",
+     "note": "joined Dplus Esports Nov 18",
+     "team_2026": "KIWOOM DRX"
+    },
+    {
+     "ign": "termi (head coach)",
+     "pid": null,
+     "note": "released"
+    }
+   ],
+   "complete": true,
+   "team_note": "Not selected as 2027 partner; announced mass exodus Oct 22 but says it will continue in Valorant (vlr 778910)."
+  },
+  "Nongshim RedForce": {
+   "players": [
+    {
+     "ign": "Rb",
+     "pid": "488",
+     "status": "confirmed",
+     "from_2026_team": "Nongshim RedForce",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Xross",
+     "pid": "42772",
+     "status": "confirmed",
+     "from_2026_team": "Nongshim RedForce",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "UdoTan",
+     "pid": "4428",
+     "status": "confirmed",
+     "from_2026_team": "Global Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Francis",
+     "pid": "31828",
+     "status": "confirmed",
+     "from_2026_team": "Nongshim RedForce",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Ivy",
+     "pid": "31829",
+     "status": "confirmed",
+     "from_2026_team": "Nongshim RedForce",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "WoohyuN",
+     "pid": "66086",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08 (sub)",
+     "sub": true
+    }
+   ],
+   "departed": [
+    {
+     "ign": "Dambi",
+     "pid": "31827",
+     "note": "released Oct 20; signed Gen.G Nov 6",
+     "team_2026": "Nongshim RedForce"
+    },
+    {
+     "ign": "sungmin (coach)",
+     "pid": "35015",
+     "note": "released; now T1 coach"
+    },
+    {
+     "ign": "yoman (coach)",
+     "pid": null,
+     "note": "left Oct 25"
+    }
+   ],
+   "complete": true,
+   "team_note": "Not selected as 2027 partner. New coaches Hype and Persia (Nov 5)."
+  },
+  "Paper Rex": {
+   "players": [
+    {
+     "ign": "invy",
+     "pid": "8504",
+     "status": "confirmed",
+     "from_2026_team": "Paper Rex",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "f0rsakeN",
+     "pid": "9801",
+     "status": "confirmed",
+     "from_2026_team": "Paper Rex",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "something",
+     "pid": "17086",
+     "status": "confirmed",
+     "from_2026_team": "Paper Rex",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "primmie",
+     "pid": "25255",
+     "status": "confirmed",
+     "from_2026_team": "FULL SENSE",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "PatMen",
+     "pid": "13744",
+     "status": "confirmed",
+     "from_2026_team": "Global Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    }
+   ],
+   "departed": [
+    {
+     "ign": "Jinggg",
+     "pid": "7378",
+     "note": "released Oct 31; thespike: All Gamers (Rumored)",
+     "team_2026": "Paper Rex"
+    },
+    {
+     "ign": "d4v41",
+     "pid": "9803",
+     "note": "benched/free agent Oct 25; thespike: Xi Lai Gaming (Rumored)",
+     "team_2026": "Paper Rex"
+    },
+    {
+     "ign": "Wendler (asst coach)",
+     "pid": "55829",
+     "note": "released"
+    }
+   ],
+   "complete": true
+  },
+  "Rex Regum Qeon": {
+   "players": [
+    {
+     "ign": "Monyet",
+     "pid": "8497",
+     "status": "confirmed",
+     "from_2026_team": "Rex Regum Qeon",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "xffero",
+     "pid": "4871",
+     "status": "confirmed",
+     "from_2026_team": "Rex Regum Qeon",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Jemkin",
+     "pid": "24895",
+     "status": "confirmed",
+     "from_2026_team": "Rex Regum Qeon",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    }
+   ],
+   "departed": [
+    {
+     "ign": "Kushy",
+     "pid": "4866",
+     "note": "allowed to explore options Nov 23 (vlr 793823); inactive",
+     "team_2026": "Rex Regum Qeon"
+    },
+    {
+     "ign": "crazyguy",
+     "pid": "1430",
+     "note": "reported (Sheep Esports Nov 9, via WebFetch) to join GAM Esports; vlr team page still lists him on RRQ",
+     "team_2026": "Rex Regum Qeon"
+    },
+    {
+     "ign": "Xan",
+     "pid": "11737",
+     "note": "left RRQ; now BOOM Team Secret",
+     "team_2026": "Rex Regum Qeon"
+    },
+    {
+     "ign": "Rebecca (performance coach)",
+     "pid": "50175",
+     "note": "left Nov 2"
+    }
+   ],
+   "complete": false,
+   "_notes": [
+    "Faded removed: he is the reported incoming head coach, not a player"
+   ]
+  },
+  "T1": {
+   "players": [
+    {
+     "ign": "stax",
+     "pid": "485",
+     "status": "confirmed",
+     "from_2026_team": "T1",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "TenZ",
+     "pid": "9",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "BuZz",
+     "pid": "804",
+     "status": "confirmed",
+     "from_2026_team": "T1",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "iZu",
+     "pid": "29833",
+     "status": "confirmed",
+     "from_2026_team": "T1",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "crashies",
+     "pid": "4",
+     "status": "confirmed",
+     "from_2026_team": "FNATIC",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "EMEA",
+     "sub": false
+    }
+   ],
+   "departed": [
+    {
+     "ign": "Meteor",
+     "pid": "13039",
+     "note": "released; joined QT DIG∞ Nov 7",
+     "team_2026": "T1"
+    },
+    {
+     "ign": "Munchkin",
+     "pid": "2489",
+     "note": "released Nov 1",
+     "team_2026": "T1"
+    },
+    {
+     "ign": "DH",
+     "pid": null,
+     "note": "released"
+    },
+    {
+     "ign": "KDG (head coach)",
+     "pid": "37518",
+     "note": "left"
+    },
+    {
+     "ign": "CheongGak",
+     "pid": null,
+     "note": "released"
+    }
+   ],
+   "complete": true,
+   "team_note": "Head coach Sacy (Nov 12), coach sungmin. T1 Academy disbanded."
+  },
+  "Team Secret": {
+   "players": [],
+   "departed": [
+    {
+     "ign": "kellyS",
+     "pid": "7437",
+     "note": "moved to BOOM Team Secret Nov 21",
+     "team_2026": "Team Secret"
+    },
+    {
+     "ign": "natz",
+     "pid": "7049",
+     "note": "moved to BOOM Team Secret Nov 21",
+     "team_2026": "Team Secret"
+    },
+    {
+     "ign": "Zeus",
+     "pid": "46135",
+     "note": "left Nov 4; free agent",
+     "team_2026": "Team Secret"
+    },
+    {
+     "ign": "Sylvan",
+     "pid": "4056",
+     "note": "vlr Inactive; no team",
+     "team_2026": "Team Secret"
+    },
+    {
+     "ign": "STYRON",
+     "pid": "11704",
+     "note": "no team on vlr",
+     "team_2026": "Team Secret"
+    },
+    {
+     "ign": "JessieVash",
+     "pid": "2334",
+     "note": "gone",
+     "team_2026": "Team Secret"
+    },
+    {
+     "ign": "BerserX",
+     "pid": "4874",
+     "note": "gone",
+     "team_2026": "Team Secret"
+    }
+   ],
+   "complete": true,
+   "team_note": "Not selected as partner. BOOM Esports and Team Secret merged Nov 21/23 into 'BOOM Team Secret' (vlr 793903), roster natz, NcSlasher, Xan, Iceyyy, kellyS, coach Meow; competes in Predator League 2027 APAC, not a confirmed VCT team.",
+   "note": "no 2027 roster (released / left VALORANT / merged), per thespike 12/08"
+  },
+  "VARREL": {
+   "players": [
+    {
+     "ign": "Raxcal",
+     "pid": "48925",
+     "status": "confirmed",
+     "from_2026_team": "Gen.G",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "XuNa",
+     "pid": "42733",
+     "status": "confirmed",
+     "from_2026_team": "VARREL",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Ash",
+     "pid": "25017",
+     "status": "confirmed",
+     "from_2026_team": "Gen.G",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Foxy9",
+     "pid": "11600",
+     "status": "confirmed",
+     "from_2026_team": "VARREL",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Jinboong",
+     "pid": "4052",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    {
+     "ign": "Foxy9",
+     "pid": "11600",
+     "note": "released Nov 2 (mutual)",
+     "team_2026": "VARREL"
+    },
+    {
+     "ign": "Zexy",
+     "pid": "37532",
+     "note": "released Nov 2",
+     "team_2026": "VARREL"
+    },
+    {
+     "ign": "oonzmlp",
+     "pid": "34926",
+     "note": "released Nov 2",
+     "team_2026": "VARREL"
+    },
+    {
+     "ign": "XuNa",
+     "pid": "42733",
+     "note": "released Nov 2",
+     "team_2026": "VARREL"
+    },
+    {
+     "ign": "Klaus",
+     "pid": "4426",
+     "note": "released Nov 2",
+     "team_2026": "VARREL"
+    },
+    {
+     "ign": "C1ndeR",
+     "pid": "2149",
+     "note": "released Nov 2",
+     "team_2026": "VARREL"
+    },
+    {
+     "ign": "TK9 (head coach)",
+     "pid": "25614",
+     "note": "released"
+    },
+    {
+     "ign": "R3THME (analyst)",
+     "pid": "51241",
+     "note": "released"
+    }
+   ],
+   "complete": true,
+   "team_note": "Entire roster released Nov 2; not selected as 2027 partner (vlr 784050). Not in thespike partner lists."
+  },
+  "ZETA DIVISION": {
+   "players": [
+    {
+     "ign": "Absol",
+     "pid": "34776",
+     "status": "confirmed",
+     "from_2026_team": "ZETA DIVISION",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "SyouTa",
+     "pid": "12990",
+     "status": "confirmed",
+     "from_2026_team": "ZETA DIVISION",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "eKo",
+     "pid": "1960",
+     "status": "confirmed",
+     "from_2026_team": "ZETA DIVISION",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Ken",
+     "pid": "45962",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "yatsuka",
+     "pid": "29843",
+     "status": "confirmed",
+     "from_2026_team": "DetonatioN FocusMe",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    }
+   ],
+   "departed": [
+    {
+     "ign": "SugarZ3ro",
+     "pid": "6668",
+     "note": "left Nov 20; reported to Crazy Raccoon",
+     "team_2026": "ZETA DIVISION"
+    },
+    {
+     "ign": "Xdll",
+     "pid": "25221",
+     "note": "left Nov 3; signed Murash Gaming Nov 11",
+     "team_2026": "ZETA DIVISION"
+    },
+    {
+     "ign": "ryota- (head coach)",
+     "pid": "1030",
+     "note": "left Nov 20"
+    }
+   ],
+   "complete": true,
+   "team_note": "Partner team. Sheep article via WebFetch showed odd publish date; treat as unofficial."
+  }
+ },
+ "extra_teams_not_requested": {
+  "Crazy Raccoon": {
+   "players": [
+    {
+     "ign": "Meiy",
+     "pid": "6672",
+     "status": "confirmed",
+     "from_2026_team": "DetonatioN FocusMe",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "SugarZ3ro",
+     "pid": "6668",
+     "status": "confirmed",
+     "from_2026_team": "ZETA DIVISION",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "CLZ",
+     "pid": "2615",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Akame",
+     "pid": "13002",
+     "status": "confirmed",
+     "from_2026_team": "DetonatioN FocusMe",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Aace",
+     "pid": "43064",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [],
+   "complete": true,
+   "team_note": "New/returning 2027 partner (Japan). Coach Vorz expected."
+  },
+  "GAM Esports": {
+   "players": [
+    {
+     "ign": "crazyguy",
+     "pid": "1430",
+     "status": "confirmed",
+     "from_2026_team": "Rex Regum Qeon",
+     "new_to_vct": false,
+     "note": "sheepesports",
+     "from_2026_region": "Pacific",
+     "sub": false
+    }
+   ],
+   "departed": [],
+   "complete": false,
+   "team_note": "New Vietnamese 2027 partner."
+  },
+  "BOOM Team Secret": {
+   "players": [
+    {
+     "ign": "NcSlasher",
+     "pid": "7043",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "natz",
+     "pid": "7049",
+     "status": "confirmed",
+     "from_2026_team": "Team Secret",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Xan",
+     "pid": "11737",
+     "status": "confirmed",
+     "from_2026_team": "Rex Regum Qeon",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    },
+    {
+     "ign": "Iceyyy",
+     "pid": "46046",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "kellyS",
+     "pid": "7437",
+     "status": "confirmed",
+     "from_2026_team": "Team Secret",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "from_2026_region": "Pacific",
+     "sub": false
+    }
+   ],
+   "departed": [],
+   "complete": true,
+   "team_note": "Not a VCT partner."
+  }
+ },
+ "league_changes": [
+  "VCT Pacific shrinks from 10 partners (+2 Ascension) to 8 partners for 2027-28; Pacific split into sub-regions (Korea, Japan, Thailand, Indonesia, Vietnam, SEA, South Asia, Oceania) (vlr 777336)",
+  "2027 Pacific partners (8): Paper Rex, T1, Gen.G, Rex Regum Qeon, ZETA DIVISION, FULL SENSE, GAM Esports (new, Vietnam), Crazy Raccoon (returns, Japan) (thespike all-partnered-teams)",
+  "Joined: GAM Esports, Crazy Raccoon",
+  "Out of partnership: Nongshim RedForce, KIWOOM DRX, DetonatioN FocusMe, Team Secret, BOOM Esports, VARREL (also Global Esports, S8UL per thespike list, which exited esports/Rejected)",
+  "Global Esports exited esports entirely Oct 20 2026",
+  "Academy rosters expected not allowed in 2027 (T1 Academy disbanded)",
+  "Pacific Kickoff starts Jan 11 2027; regional qualifiers Nov 21-Dec 12 2026"
+ ],
+ "_sources": [
+  "https://www.vlr.gg/transfers",
+  "https://www.vlr.gg/news",
+  "https://www.vlr.gg/team/278,4050,17,11060,624,878,14,6199,5448,8185,918,11229,277,23700",
+  "https://www.vlr.gg/793903",
+  "https://www.vlr.gg/777336",
+  "https://www.vlr.gg/777318",
+  "https://www.vlr.gg/778910",
+  "https://www.vlr.gg/784043",
+  "https://www.vlr.gg/784050",
+  "https://www.vlr.gg/790068",
+  "https://www.vlr.gg/792604",
+  "https://www.vlr.gg/790063",
+  "https://www.vlr.gg/791594",
+  "https://www.vlr.gg/787826",
+  "https://www.vlr.gg/793823",
+  "https://www.thespike.gg/valorant/news/vct-2027-roster-changes/9236",
+  "https://www.thespike.gg/valorant/news/all-vct-2027-partnered-teams/9049",
+  "https://insider-gaming.com/paper-rex-full-roster-for-vct-2027-confirmed-primmie-joins-prx/",
+  "sheepesports.com articles (blocked by bot check; only WebFetch summaries/search snippets, unverified)"
+ ]
+}

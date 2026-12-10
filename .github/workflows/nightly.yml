@@ -1,0 +1,32 @@
+name: Nightly card update
+# New VCT 2027 matches from vlr.gg and the day's fan picks -> rebuilt cards -> index.html.
+# A night with nothing new rebuilds identical files and commits nothing.
+on:
+  schedule:
+    - cron: "41 9 * * *"      # every day, 09:41 UTC (after the day's matches in every region)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install "numpy==2.5.*"
+      - name: Scrape, rate and build
+        env:
+          VALCARDS_VOTE_URL: https://valcards-votes.omofkmg.workers.dev
+        run: python pipeline/nightly.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "valcards-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html pipeline
+          if git diff --cached --quiet; then echo "Nothing new tonight."; else git commit -m "Nightly update: VCT 2027 stats and fan picks" && git push; fi

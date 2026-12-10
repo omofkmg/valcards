@@ -1,0 +1,623 @@
+{
+ "2026": {
+  "100T": {
+   "ign": "Nbs",
+   "pid": "1622",
+   "nat": "lt",
+   "note": ""
+  },
+  "C9": {
+   "ign": "Veer",
+   "pid": "3877",
+   "nat": "us",
+   "note": "joined Jul 2026 (promoted from assistant, vlr 2026/07/29; Immi moved to assistant)"
+  },
+  "ENVY": {
+   "ign": "Stunner",
+   "pid": "13109",
+   "nat": "ca",
+   "note": ""
+  },
+  "EG": {
+   "ign": "potter",
+   "pid": "3104",
+   "nat": "us",
+   "note": ""
+  },
+  "FUR": {
+   "ign": "shaW",
+   "pid": "19156",
+   "nat": "br",
+   "note": ""
+  },
+  "G2": {
+   "ign": "JoshRT",
+   "pid": "52",
+   "nat": "us",
+   "note": ""
+  },
+  "KRÜ": {
+   "ign": "ZONYK",
+   "pid": "2933",
+   "nat": "cl",
+   "note": ""
+  },
+  "LEV": {
+   "ign": "Onur",
+   "pid": "2455",
+   "nat": "ar",
+   "note": ""
+  },
+  "LOUD": {
+   "ign": "Romanilly",
+   "pid": "20833",
+   "nat": "ar",
+   "note": ""
+  },
+  "MIBR": {
+   "ign": "fRoD",
+   "pid": "145",
+   "nat": "us",
+   "note": ""
+  },
+  "NRG": {
+   "ign": "bonkar",
+   "pid": "7",
+   "nat": "se",
+   "note": ""
+  },
+  "SEN": {
+   "ign": "Ewok",
+   "pid": "8347",
+   "nat": "za",
+   "note": "joined Feb 2026 (vlr 2026/02/22; replaced kaplan)"
+  },
+  "BBL": {
+   "ign": "KEY",
+   "pid": "15042",
+   "nat": "tr",
+   "note": ""
+  },
+  "EF": {
+   "ign": "afr0nfire",
+   "pid": "4891",
+   "nat": "tr",
+   "note": "joined Mar 2026 (vlr transactions 2026/03/20)"
+  },
+  "FNC": {
+   "ign": "ENGH",
+   "pid": "460",
+   "nat": "ru",
+   "note": "joined May 2026 (vlr transactions 2026/05/29)"
+  },
+  "FUT": {
+   "ign": "Vlad",
+   "pid": "19814",
+   "nat": "tr",
+   "note": "joined Mar 2026 (vlr transactions 2026/03/27)"
+  },
+  "GX": {
+   "ign": "pipsoN",
+   "pid": "319",
+   "nat": "ru",
+   "note": ""
+  },
+  "M8": {
+   "ign": "KUNDIKUNDI",
+   "pid": "1363",
+   "nat": "fi",
+   "note": "joined May 2026 (vlr transactions 2026/05/06)"
+  },
+  "KC": {
+   "ign": "ZE1SH",
+   "pid": "302",
+   "nat": "eg",
+   "note": "joined May 2026 (vlr transactions 2026/05/01)"
+  },
+  "NAVI": {
+   "ign": "ANGE1",
+   "pid": "109",
+   "nat": "ua",
+   "note": ""
+  },
+  "PCF": {
+   "ign": "thinkii",
+   "pid": "8810",
+   "nat": "es",
+   "note": ""
+  },
+  "TH": {
+   "ign": "neilzinho",
+   "pid": "2039",
+   "nat": "gb",
+   "note": ""
+  },
+  "TL": {
+   "ign": "LohaN",
+   "pid": "2881",
+   "nat": "pt",
+   "note": ""
+  },
+  "VIT": {
+   "ign": "PAL",
+   "pid": "30280",
+   "nat": "sx",
+   "note": "vlr labels PAL and Scuttt both 'coach'; vlr news 788631 calls PAL 'former head coach' and thespike 10/27 says PAL released 'as head coach'. In place since Nov 2025 offseason. Scuttt (42554) was the other coach"
+  },
+  "DFM": {
+   "ign": "Vorz",
+   "pid": "19725",
+   "nat": "jp",
+   "note": ""
+  },
+  "FS": {
+   "ign": "FrosT",
+   "pid": "8707",
+   "nat": "us",
+   "note": "joined Jul 2026 (vlr transactions 2026/07/04)"
+  },
+  "GEN": {
+   "ign": "solo",
+   "pid": "4562",
+   "nat": "kr",
+   "note": ""
+  },
+  "GE": {
+   "ign": "Platoon",
+   "pid": "54685",
+   "nat": "ca",
+   "note": "joined Jun 2026 (vlr transactions 2026/06/26)"
+  },
+  "KRX": {
+   "ign": "termi",
+   "pid": "775",
+   "nat": "kr",
+   "note": ""
+  },
+  "NS": {
+   "ign": "SilKanoN",
+   "pid": "4124",
+   "nat": "kr",
+   "note": ""
+  },
+  "PRX": {
+   "ign": "alecks",
+   "pid": "9804",
+   "nat": "fr",
+   "note": "vlr lists role as plain 'coach' but bo3.gg reports alecks as Paper Rex head coach (contract extended)"
+  },
+  "RRQ": {
+   "ign": "Jovi",
+   "pid": "6570",
+   "nat": "cu",
+   "note": ""
+  },
+  "T1": {
+   "ign": "KDG",
+   "pid": "37518",
+   "nat": "kr",
+   "note": ""
+  },
+  "TS": {
+   "ign": "Spin",
+   "pid": "4355",
+   "nat": "gb",
+   "note": "joined Jul 2026 (vlr transactions 2026/07/15)"
+  },
+  "VL": {
+   "ign": "TK9",
+   "pid": "25614",
+   "nat": "kr",
+   "note": ""
+  },
+  "ZETA": {
+   "ign": "ryota-",
+   "pid": "1030",
+   "nat": "jp",
+   "note": "joined Apr 2026 (vlr transactions 2026/04/02)"
+  },
+  "EDG": {
+   "ign": "Autumn",
+   "pid": "2504",
+   "nat": "kr",
+   "note": ""
+  },
+  "XLG": {
+   "ign": "hvoya",
+   "pid": "1348",
+   "nat": "ru",
+   "note": ""
+  },
+  "AG": {
+   "ign": "ED101",
+   "pid": "40619",
+   "nat": "cn",
+   "note": ""
+  },
+  "BLG": {
+   "ign": "Anaks",
+   "pid": "2331",
+   "nat": "kr",
+   "note": "joined Jun 2026 (vlr transactions 2026/06/30)"
+  },
+  "DRG": {
+   "ign": "NaThanD",
+   "pid": "3532",
+   "nat": "cn",
+   "note": ""
+  },
+  "FPX": {
+   "ign": "LEGIJA",
+   "pid": "22782",
+   "nat": "de",
+   "note": ""
+  },
+  "JDG": {
+   "ign": "bail",
+   "pid": "980",
+   "nat": "kr",
+   "note": ""
+  },
+  "NOVA": {
+   "ign": "24K",
+   "pid": "44580",
+   "nat": "cn",
+   "note": "joined Jun 2026 (vlr transactions 2026/06/10)"
+  },
+  "TE": {
+   "ign": "destroyeR",
+   "pid": "15249",
+   "nat": "cn",
+   "note": ""
+  },
+  "TEC": {
+   "ign": "AfteR",
+   "pid": "8643",
+   "nat": "tw",
+   "note": ""
+  },
+  "TYL": {
+   "ign": "hypnotizing",
+   "pid": "48568",
+   "nat": "cn",
+   "note": ""
+  },
+  "WOL": {
+   "ign": "alexRr",
+   "pid": "1163",
+   "nat": "de",
+   "note": "joined May 2026 (vlr transactions 2026/05/19)"
+  }
+ },
+ "2027": {
+  "SEN": {
+   "ign": "Ewok",
+   "pid": "8347",
+   "nat": "za",
+   "status": "confirmed",
+   "note": "vlr roster HC; rosters_2027_americas"
+  },
+  "NRG": {
+   "ign": "bonkar",
+   "pid": "7",
+   "nat": "se",
+   "status": "confirmed",
+   "note": "vlr roster HC"
+  },
+  "G2": {
+   "ign": "JoshRT",
+   "pid": "52",
+   "nat": "us",
+   "status": "confirmed",
+   "note": "vlr roster HC; reported thru 2028"
+  },
+  "100T": {
+   "ign": "Nbs",
+   "pid": "1622",
+   "nat": "lt",
+   "status": "confirmed",
+   "note": "vlr roster HC"
+  },
+  "LEV": {
+   "ign": "Onur",
+   "pid": "2455",
+   "nat": "ar",
+   "status": "confirmed",
+   "note": "vlr roster HC"
+  },
+  "LOUD": {
+   "ign": "Romanilly",
+   "pid": "20833",
+   "nat": "ar",
+   "status": "confirmed",
+   "note": "vlr roster HC"
+  },
+  "KRÜ": {
+   "ign": "ZONYK",
+   "pid": "2933",
+   "nat": "cl",
+   "status": "confirmed",
+   "note": "vlr roster HC (vlr team slug kr-esports id 2355)"
+  },
+  "MIBR": {
+   "ign": "Happy",
+   "pid": "255",
+   "nat": "fr",
+   "status": "reported",
+   "note": "thespike BR: head coach"
+  },
+  "C9": {
+   "ign": "Immi",
+   "pid": "9815",
+   "nat": "gb",
+   "status": "confirmed",
+   "note": "vlr lists Immi as assistant coach (only staff, Veer left 11/01 and joined Oafs 11/20); thespike 11/7 says C9 signed players \"under coach Immi\" so he is acting lead coach; HC title unconfirmed"
+  },
+  "ENVY": {
+   "ign": "Stunner",
+   "pid": "13109",
+   "nat": "ca",
+   "status": "confirmed",
+   "note": "vlr roster HC; thespike 2027 roster changes: Stunner returns to ENVY as Head Coach"
+  },
+  "VIT": {
+   "ign": "Scuttt",
+   "pid": "42554",
+   "nat": "ie",
+   "status": "confirmed",
+   "note": "vlr transfer 2026-11-10: promoted coach -> head coach; PAL left 10/26"
+  },
+  "KC": {
+   "ign": "ZE1SH",
+   "pid": "302",
+   "nat": "eg",
+   "status": "confirmed",
+   "note": "vlr roster HC (since May 2026)"
+  },
+  "FUT": {
+   "ign": "Mavera",
+   "pid": "557",
+   "nat": "tr",
+   "status": "confirmed",
+   "note": "vlr join as head coach 11/26"
+  },
+  "GX": {
+   "ign": "Aska",
+   "pid": "8663",
+   "nat": "es",
+   "status": "confirmed",
+   "note": "vlr transfer 11/19 joined as plain coach (jtay asst). GIANTX not a 2027 partner"
+  },
+  "EF": {
+   "ign": "afr0nfire",
+   "pid": "4891",
+   "nat": "tr",
+   "status": "confirmed",
+   "note": "vlr roster HC. Eternal Fire not a 2027 partner"
+  },
+  "PCF": {
+   "ign": "pedro7",
+   "pid": "57344",
+   "nat": "tr",
+   "status": "confirmed",
+   "note": "vlr transfer 11/19 joined as plain coach (thinkii left 11/05). PCIFIC not a 2027 partner"
+  },
+  "TH": {
+   "ign": "neilzinho",
+   "pid": "2039",
+   "nat": "gb",
+   "status": "confirmed",
+   "note": "vlr roster HC"
+  },
+  "BBL": {
+   "ign": "KEY",
+   "pid": "15042",
+   "nat": "tr",
+   "status": "confirmed",
+   "note": "vlr roster HC"
+  },
+  "TL": {
+   "ign": "LohaN",
+   "pid": "2881",
+   "nat": "pt",
+   "status": "confirmed",
+   "note": "vlr roster HC"
+  },
+  "FNC": {
+   "ign": "ANGE1",
+   "pid": "109",
+   "nat": "ua",
+   "status": "rumored",
+   "note": "Sheep Esports completed-roster article lists ANGE1 (Kyrylo Karasov) as head coach; not yet on vlr Fnatic page (ENGH left 9/9; vlr still lists ANGE1 under NAVI); thespike 11/2 had no confirmation"
+  },
+  "M8": {
+   "ign": "kaplan",
+   "pid": "757",
+   "nat": "us",
+   "status": "confirmed",
+   "note": "Sheep Esports: verbal agreement to be Gentle Mates HC for 2027; vlr Gentle Mates page shows no coach. KUNDIKUNDI released 10/20; Desmo reported as assistant; vlr join as head coach 11/25"
+  },
+  "FS": {
+   "ign": "Crws",
+   "pid": "3977",
+   "nat": "th",
+   "status": "confirmed",
+   "note": "vlr transfer 2026-11-17 / vlr 791594 signed as head coach (ex-player/ex-coach); FrosT left 11/20"
+  },
+  "GEN": {
+   "ign": "solo",
+   "pid": "4562",
+   "nat": "kr",
+   "status": "confirmed",
+   "note": "vlr roster HC; HSK coach"
+  },
+  "NS": {
+   "ign": "SilKanoN",
+   "pid": "4124",
+   "nat": "kr",
+   "status": "confirmed",
+   "note": "vlr roster HC; Hype and Persia added as coaches 11/05. NS not a 2027 partner"
+  },
+  "PRX": {
+   "ign": "alecks",
+   "pid": "9804",
+   "nat": "fr",
+   "status": "confirmed",
+   "note": "vlr roster lists as plain coach; Paper Rex extended him as head coach"
+  },
+  "RRQ": {
+   "ign": "Faded",
+   "pid": "41776",
+   "nat": "us",
+   "status": "rumored",
+   "note": "Sheep Esports: Faded (Daniel Hwang) set to be RRQ next head coach; Jovi released ~Oct. vlr RRQ page lists no coach"
+  },
+  "T1": {
+   "ign": "Sacy",
+   "pid": "659",
+   "nat": "br",
+   "status": "confirmed",
+   "note": "vlr transfer 2026-11-12; thespike/strafe confirmed"
+  },
+  "ZETA": {
+   "ign": "Astell",
+   "pid": "10585",
+   "nat": "kr",
+   "status": "confirmed",
+   "note": "vlr transfer 11/27: ZETA DIVISION head coach"
+  },
+  "CR": {
+   "ign": "Vorz",
+   "pid": "19725",
+   "nat": "jp",
+   "status": "confirmed",
+   "note": "vlr transfer 11/30: Crazy Raccoon head coach"
+  },
+  "GAM": null,
+  "BTS": {
+   "ign": "Meow",
+   "pid": "9805",
+   "nat": "kr",
+   "status": "confirmed",
+   "note": "vlr transfer 2026-11-21 joined BOOM Team Secret as coach (plain coach). Not a confirmed VCT 2027 team"
+  },
+  "AG": {
+   "ign": "Fayde",
+   "pid": "11216",
+   "nat": "my",
+   "status": "confirmed",
+   "note": "vlr transfer 11/30: joined All Gamers as head coach (Septem7 joined 11/25 as coach)"
+  },
+  "BLG": {
+   "ign": "itopata",
+   "pid": "333",
+   "nat": "bg",
+   "status": "rumored",
+   "note": "Sheep Esports 11/12 and a vlr thread post: itopata to be BLG HC; Anaks left 11/11 for Titan"
+  },
+  "EDG": {
+   "ign": "Autumn",
+   "pid": "2504",
+   "nat": "kr",
+   "status": "confirmed",
+   "note": "vlr roster HC"
+  },
+  "DRG": {
+   "ign": "NaThanD",
+   "pid": "3532",
+   "nat": "cn",
+   "status": "confirmed",
+   "note": "vlr roster HC (visitor team)"
+  },
+  "FPX": {
+   "ign": "Ann",
+   "pid": "47630",
+   "nat": "cn",
+   "status": "confirmed",
+   "note": "vlr transfer 2026-11-17 joined as HC; LEGIJA left 11/09"
+  },
+  "JDG": {
+   "ign": "bail",
+   "pid": "980",
+   "nat": "kr",
+   "status": "confirmed",
+   "note": "vlr roster HC"
+  },
+  "NOVA": {
+   "ign": "24K",
+   "pid": "44580",
+   "nat": "cn",
+   "status": "confirmed",
+   "note": "vlr roster HC (visitor team)"
+  },
+  "TEC": {
+   "ign": "Anaks",
+   "pid": "2331",
+   "nat": "kr",
+   "status": "confirmed",
+   "note": "vlr transfer 2026-11-11 joined Titan Esports Club as HC from BLG"
+  },
+  "TE": {
+   "ign": "AfteR",
+   "pid": "8643",
+   "nat": "tw",
+   "status": "confirmed",
+   "note": "Sheep Esports 11/7: AfteR to be Trace HC (he left Titan 11/04); vlr Trace page still lists destroyeR (15249, cn) as head coach; vlr join as head coach 11/24"
+  },
+  "TYL": {
+   "ign": "pipsoN",
+   "pid": "319",
+   "nat": "ru",
+   "status": "reported",
+   "note": "sheepesports: head coach 2027; hypnotizing assistant"
+  },
+  "XLG": null,
+  "WBG": {
+   "ign": "Milan",
+   "pid": "4010",
+   "nat": "nl",
+   "status": "confirmed",
+   "note": "vlr roster HC (joined Jul 2026)"
+  },
+  "AUR": {
+   "ign": "hvoya",
+   "pid": "1348",
+   "nat": "ru",
+   "status": "confirmed",
+   "note": "thespike: signed 11/02"
+  },
+  "DFM": {
+   "ign": "Enza",
+   "pid": "76289",
+   "nat": "jp",
+   "status": "confirmed",
+   "note": "vlr transfer 11/30: DFM head coach"
+  },
+  "KRX": {
+   "ign": "glow",
+   "pid": "770",
+   "nat": "kr",
+   "status": "confirmed",
+   "note": "vlr transfer 11/27: KIWOOM DRX head coach"
+  },
+  "VL": {
+   "ign": "TK9",
+   "pid": "25614",
+   "nat": "kr",
+   "status": "confirmed",
+   "note": "vlr transfer 11/27: VARREL head coach"
+  }
+ },
+ "_sources": [
+  "https://www.vlr.gg/team/<id>/<slug> (roster staff, fetched 2026-11-23, all 2026+2027 teams)",
+  "https://www.vlr.gg/team/transactions/<id>/<slug>/ (staff join/leave history, replayed backward from current roster to each team's last-2026-event date: Champions 10/18 for Shanghai teams, else Stage 2 end 9/6 Americas/Pacific, 8/30 EMEA, 8/23 China)",
+  "https://www.vlr.gg/transfers (2026-11-23)",
+  "https://www.thespike.gg/valorant/news/vct-2027-roster-changes/9236",
+  "https://www.vlr.gg/788631/team-vitality-finalizes-its-2027-coaching-staff",
+  "https://www.vlr.gg/post/5854091/vitality-announces-pal-and-scuttt",
+  "https://bo3.gg/valorant/news/paper-rex-valorant-extended-head-coach-alecks-contract-for-his-achievements",
+  "Sheep Esports (via WebFetch/search): faded->RRQ, kaplan->M8, vorz->CR, itopata->BLG, pipsoN->TYLOO, AfteR->Trace, fayde->AG, fnatic completed roster (ANGE1)",
+  "existing /home/claude/research/rosters_2027_*.json notes"
+ ],
+ "_notes": "nat = vlr flag code (lowercase ISO-2; vlr uses 'sx' for PAL, 'cu' for Jovi - take with salt). KRU 2027 vlr id 2355. 2026 head coach = vlr 'head coach' role; where vlr only uses 'coach' (VIT, PRX) resolved via news."
+}

@@ -1,0 +1,617 @@
+{
+ "teams": {
+  "Sentinels": {
+   "players": [
+    {
+     "ign": "johnqt",
+     "pid": "1265",
+     "status": "confirmed",
+     "from_2026_team": "Sentinels",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "keiko",
+     "pid": "11494",
+     "status": "confirmed",
+     "from_2026_team": "NRG",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "OXY",
+     "pid": "18796",
+     "status": "confirmed",
+     "from_2026_team": "Cloud9",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "brawk",
+     "pid": "2172",
+     "status": "confirmed",
+     "from_2026_team": "NRG",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "canezerra",
+     "pid": "36560",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Zellsis",
+     "pid": "729",
+     "status": "confirmed",
+     "from_2026_team": "Cloud9",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08 (sub)",
+     "sub": true
+    }
+   ],
+   "departed": [
+    "JonahP (released 2026-10-30)",
+    "Jerrwin (released 2026-10-30; joined YFP 11-17)",
+    "Reduxx (released 2026-11-10; free agent)",
+    "cortezia (released 2026-11-10; reported verbal to LOUD)"
+   ],
+   "coach": "Ewok (HC), GUNTER (asst), Zyto (mgr)",
+   "complete": true
+  },
+  "NRG": {
+   "players": [
+    {
+     "ign": "Ethan",
+     "pid": "11225",
+     "status": "confirmed",
+     "from_2026_team": "NRG",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "mada",
+     "pid": "5132",
+     "status": "confirmed",
+     "from_2026_team": "NRG",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "eeiu",
+     "pid": "796",
+     "status": "confirmed",
+     "from_2026_team": "FURIA",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "skuba",
+     "pid": "11118",
+     "status": "confirmed",
+     "from_2026_team": "NRG",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "zekken",
+     "pid": "4004",
+     "status": "confirmed",
+     "from_2026_team": "MIBR",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "keiko (to Sentinels)",
+    "brawk (to Sentinels)"
+   ],
+   "coach": "bonkar (HC), mitch (asst), Ry (mgr)",
+   "complete": true
+  },
+  "G2 Esports": {
+   "players": [
+    {
+     "ign": "kiNgg",
+     "pid": "8549",
+     "status": "confirmed",
+     "from_2026_team": "LEVIATÁN",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "trent",
+     "pid": "15500",
+     "status": "confirmed",
+     "from_2026_team": "G2 Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "leaf",
+     "pid": "7873",
+     "status": "confirmed",
+     "from_2026_team": "G2 Esports",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Sato",
+     "pid": "21659",
+     "status": "confirmed",
+     "from_2026_team": "LEVIATÁN",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "HYUNMIN",
+     "pid": "28400",
+     "from_2026_team": "KIWOOM DRX",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "status": "confirmed",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "valyn (announced 10-27)",
+    "BABYBAY (left 11-03; Weibo Gaming rumored)",
+    "jawgemo (to Team Vitality, vlr 11-11)",
+    "not on vlr roster 12/08: HYUNMIN"
+   ],
+   "coach": "JoshRT (HC, thru 2028), shhhack (asst, re-listed 11-16), Robert (perf coach), Ambrose (mgr)",
+   "complete": true
+  },
+  "100 Thieves": {
+   "players": [
+    {
+     "ign": "vora",
+     "pid": "20140",
+     "status": "confirmed",
+     "from_2026_team": "100 Thieves",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Cryocells",
+     "pid": "4147",
+     "status": "confirmed",
+     "from_2026_team": "100 Thieves",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Asuna",
+     "pid": "601",
+     "status": "confirmed",
+     "from_2026_team": "100 Thieves",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Timotino",
+     "pid": "29893",
+     "status": "confirmed",
+     "from_2026_team": "100 Thieves",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "bang",
+     "pid": "3880",
+     "status": "confirmed",
+     "from_2026_team": "100 Thieves",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [],
+   "coach": "Nbs (HC), d00mbr0s (asst), Kaimera (analyst)",
+   "complete": true
+  },
+  "LEVIATÁN": {
+   "players": [
+    {
+     "ign": "spike",
+     "pid": "21661",
+     "status": "confirmed",
+     "from_2026_team": "LEVIATÁN",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "blowz",
+     "pid": "21251",
+     "status": "confirmed",
+     "from_2026_team": "LEVIATÁN",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Neon",
+     "pid": "29243",
+     "status": "confirmed",
+     "from_2026_team": "LEVIATÁN",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "erde",
+     "pid": "29242",
+     "status": "confirmed",
+     "from_2026_team": "LOUD",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "lukxo",
+     "pid": "28716",
+     "status": "confirmed",
+     "from_2026_team": "LOUD",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "kiNgg (left 11-12; to G2)",
+    "Sato (left 11-20; to G2)"
+   ],
+   "coach": "Onur (HC)",
+   "complete": true
+  },
+  "LOUD": {
+   "players": [
+    {
+     "ign": "artzin",
+     "pid": "5957",
+     "status": "confirmed",
+     "from_2026_team": "FURIA",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "basic",
+     "pid": "37354",
+     "status": "confirmed",
+     "from_2026_team": "FURIA",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "DaviH",
+     "pid": "10885",
+     "status": "confirmed",
+     "from_2026_team": "LOUD",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "cortezia",
+     "pid": "5395",
+     "status": "confirmed",
+     "from_2026_team": "Sentinels",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "tkzin",
+     "pid": "41224",
+     "status": "confirmed",
+     "from_2026_team": "LOUD",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "Darker (contract expired 11-02; vlr 11-13; KRÜ reported)",
+    "erde (to LEVIATÁN reported)",
+    "lukxo (to LEVIATÁN reported)",
+    "Wenty (manager left 11-17)"
+   ],
+   "coach": "Romanilly (HC, extension reported), Bati (asst)",
+   "complete": true
+  },
+  "KRÜ Esports": {
+   "players": [
+    {
+     "ign": "raised",
+     "pid": null,
+     "status": "reported",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "thespike BR: terms agreed, announcement pending"
+    },
+    {
+     "ign": "David",
+     "pid": "12872",
+     "status": "reported",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "thespike BR: terms agreed, announcement pending"
+    },
+    {
+     "ign": "benG",
+     "pid": "38857",
+     "status": "reported",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "thespike BR: terms agreed, announcement pending"
+    },
+    {
+     "ign": "Shyy",
+     "pid": "24007",
+     "status": "reported",
+     "from_2026_team": null,
+     "new_to_vct": false,
+     "note": "thespike BR: terms agreed, announcement pending"
+    },
+    {
+     "ign": "Darker",
+     "pid": "10557",
+     "status": "reported",
+     "from_2026_team": "LOUD",
+     "new_to_vct": false,
+     "note": "thespike BR: terms agreed, announcement pending"
+    }
+   ],
+   "departed": [
+    "saadhak (11-04)",
+    "Dantedeu5 (11-04; to 9z Globant)",
+    "mwzera (10-28; to Team Solid)",
+    "heat (10-28)"
+   ],
+   "coach": "ZONYK (HC), Fadeout (analyst), torito (mgr)",
+   "complete": true
+  },
+  "MIBR": {
+   "players": [
+    {
+     "ign": "Mazino",
+     "pid": "7603",
+     "status": "reported",
+     "from_2026_team": null,
+     "new_to_vct": false,
+     "note": "thespike BR 11/25 probable lineup; Less verbal agreement (strafe)"
+    },
+    {
+     "ign": "dgzin",
+     "pid": "8873",
+     "status": "reported",
+     "from_2026_team": "Evil Geniuses",
+     "new_to_vct": false,
+     "note": "thespike BR 11/25 probable lineup; Less verbal agreement (strafe)"
+    },
+    {
+     "ign": "Kring",
+     "pid": null,
+     "status": "reported",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "thespike BR 11/25 probable lineup; Less verbal agreement (strafe)"
+    },
+    {
+     "ign": "Turkish",
+     "pid": null,
+     "status": "reported",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "thespike BR 11/25 probable lineup; Less verbal agreement (strafe)"
+    },
+    {
+     "ign": "Less",
+     "pid": "8447",
+     "status": "reported",
+     "from_2026_team": null,
+     "new_to_vct": false,
+     "note": "thespike BR 11/25 probable lineup; Less verbal agreement (strafe)"
+    }
+   ],
+   "departed": [
+    "aspas (to FUT Esports 11-17)",
+    "zekken (left 11-19; NRG reported)",
+    "tex (left 11-13)",
+    "Verno (inactive on vlr)",
+    "Mazino (inactive on vlr)",
+    "on another team per vlr 12/08: Less"
+   ],
+   "coach": "fRoD (HC), Happy (asst), Nandinnn (mgr)",
+   "complete": true
+  },
+  "Cloud9": {
+   "players": [
+    {
+     "ign": "FireBallOps",
+     "pid": "10053",
+     "status": "confirmed",
+     "from_2026_team": "Cloud9",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "GLYPH",
+     "pid": "8286",
+     "status": "confirmed",
+     "from_2026_team": "ENVY",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "alym",
+     "pid": "48025",
+     "status": "confirmed",
+     "from_2026_team": "FURIA",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Derrek",
+     "pid": "1533",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "nightz",
+     "pid": "41798",
+     "status": "confirmed",
+     "from_2026_team": "ENVY",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "OXY, Zellsis (to Sentinels)",
+    "v1c, Xeppaa (to ENVY)",
+    "Jackk (11-03)",
+    "Veer (head coach, left 11-01)"
+   ],
+   "coach": "Immi (asst coach on vlr; strafe lists as coach)",
+   "complete": true
+  },
+  "ENVY": {
+   "players": [
+    {
+     "ign": "Paincakes",
+     "pid": "2164",
+     "status": "confirmed",
+     "from_2026_team": "Evil Geniuses",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "Xeppaa",
+     "pid": "7871",
+     "status": "confirmed",
+     "from_2026_team": "Cloud9",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "exa",
+     "pid": "30556",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "v1c",
+     "pid": "17433",
+     "status": "confirmed",
+     "from_2026_team": "Cloud9",
+     "new_to_vct": false,
+     "note": "vlr team page 12/08",
+     "sub": false
+    },
+    {
+     "ign": "ion2x",
+     "pid": "29547",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/08",
+     "sub": false
+    }
+   ],
+   "departed": [
+    "GLYPH, nightz (to Cloud9)",
+    "Demon1, Rossy, keznit, Inspire, Eggsterr, P0PPIN (2026 ENVY; not on 2027 page; Rossy joined EDward Gaming per spike table)"
+   ],
+   "coach": "Stunner (HC, returns)",
+   "complete": true
+  },
+  "Evil Geniuses": {
+   "players": [],
+   "departed": [
+    "Org ceased VALORANT operations 2026-10-21",
+    "bao (stepping away)",
+    "zerona (Wildcard 11-05)",
+    "Paincakes (ENVY)",
+    "dgzin (MIBR rumored)",
+    "supamen (unknown)",
+    "Okeanos (dropped earlier)"
+   ],
+   "complete": true,
+   "note": "no 2027 roster (released / left VALORANT / merged), per thespike 12/08"
+  },
+  "FURIA": {
+   "players": [],
+   "departed": [
+    "koalanoob (Any Questions Gaming)",
+    "eeiu (NRG)",
+    "nerve (Wildcard)",
+    "alym (Cloud9)",
+    "C0M (left 10-30)",
+    "artzin, basic (LOUD reported)",
+    "Shyy (free agent)",
+    "shaW HC, Kamino asst (left)"
+   ],
+   "complete": true,
+   "note": "no 2027 roster (released / left VALORANT / merged), per thespike 12/08"
+  }
+ },
+ "league_changes": [
+  "2027 Americas partners (8, down from 10-slot model): 100 Thieves, G2 Esports, KRÜ Esports, LEVIATÁN, LOUD, MIBR, NRG, Sentinels (esports.gg; vlr post 778768)",
+  "No new partners among the 12 teams; Cloud9 and ENVY are not partnered, and go through open qualifiers (invited to NA Qualifier Playoffs; strafe)",
+  "FURIA not selected and left the circuit; Evil Geniuses ceased VALORANT operations 2026-10-21; Shopify Rebellion also missed out (esports.gg)",
+  "Partners get direct entry to Kickoff only; they must return via Open Playoffs if they miss top spots at Cups/Masters (relegation risk). Kickoff = 8 partners + 4 open qualifier teams",
+  "esports.gg's 'missed out' text conflicts on MIBR but its table, strafe and spike.gg list MIBR as a partner"
+ ],
+ "_sources": [
+  "https://www.vlr.gg/team/<id>/ pages (sentinels 2, cloud9 188, envy 427, EG 5248, furia 2406, g2 11058, kru 2355, leviatan 2359, loud 6961, mibr 7386, nrg 1034, 100t 120) fetched 2026-11-23",
+  "https://www.vlr.gg/transfers",
+  "https://www.thespike.gg/valorant/news/vct-2027-roster-changes/9236",
+  "https://esports.gg/news/valorant/all-32-partnered-teams-for-vct-2027/",
+  "https://www.vlr.gg/778768/all-vct-2027-partnered-teams-confirmed",
+  "https://www.strafe.com/news/read/valorant-off-season-roster-tracker-2026-2027/",
+  "https://www.strafe.com/news/read/zekken-reportedly-set-to-join-nrg-valorant-for-vct-2027/",
+  "https://www.strafe.com/news/read/champions-duo-erde-and-lukxo-reportedly-set-to-complete-leviatan-s-vct-2027-roster/",
+  "https://www.strafe.com/news/read/loud-reportedly-reach-agreements-with-cortezia-artzin-and-basic-for-2027/",
+  "https://www.strafe.com/news/read/loud-reportedly-reaches-verbal-agreement-to-keep-tkzin-for-vct-2027/",
+  "https://www.strafe.com/news/read/darker-reportedly-agrees-to-join-kru-after-winning-valorant-champions-with-loud/",
+  "https://www.strafe.com/news/read/less-reportedly-reaches-verbal-agreement-with-mibr-for-vct-2027/",
+  "https://www.strafe.com/news/read/g2-esports-reportedly-adding-hyunmin-to-its-2027-valorant-roster/",
+  "https://www.strafe.com/news/read/vct-americas-2027-reveals-eight-invited-teams-for-na-qualifier-playoffs/",
+  "https://www.sheepesports.com/de/articles/g2-esports-complete-roster-for-vct-americas-2027/en"
+ ]
+}

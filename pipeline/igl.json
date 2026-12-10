@@ -1,0 +1,222 @@
+{
+ "100T": [
+  "vora"
+ ],
+ "C9": [
+  "Zellsis"
+ ],
+ "ENVY": [
+  "P0PPIN"
+ ],
+ "EG": null,
+ "FUR": [
+  "artzin",
+  "C0M"
+ ],
+ "G2": [
+  "valyn"
+ ],
+ "KRÜ": [
+  "Saadhak"
+ ],
+ "LEV": [
+  "kiNgg"
+ ],
+ "LOUD": [
+  "erde"
+ ],
+ "MIBR": [
+  "Verno"
+ ],
+ "NRG": [
+  "Ethan"
+ ],
+ "SEN": [
+  "johnqt"
+ ],
+ "BBL": [
+  "Rosé"
+ ],
+ "EF": [
+  "nekky"
+ ],
+ "FNC": [
+  "Boaster"
+ ],
+ "FUT": [
+  "sociablEE"
+ ],
+ "GX": [
+  "neT"
+ ],
+ "M8": [
+  "starxo"
+ ],
+ "KC": [
+  "Sheydos",
+  "Avez"
+ ],
+ "NAVI": [
+  "Shao"
+ ],
+ "PCF": [
+  "qpert"
+ ],
+ "TH": [
+  "Boo"
+ ],
+ "TL": [
+  "nAts"
+ ],
+ "VIT": [
+  "Jamppi"
+ ],
+ "DFM": [
+  "SSeeS"
+ ],
+ "FS": [
+  "Crws",
+  "seph1roth"
+ ],
+ "GEN": [
+  "Lakia",
+  "Efina"
+ ],
+ "GE": [
+  "xavi8k"
+ ],
+ "KRX": [
+  "MaKo"
+ ],
+ "NS": [
+  "Rb"
+ ],
+ "PRX": [
+  "f0rsakeN"
+ ],
+ "RRQ": [
+  "crazyguy"
+ ],
+ "T1": [
+  "Munchkin"
+ ],
+ "TS": [
+  "JessieVash",
+  "STYRON"
+ ],
+ "VL": null,
+ "ZETA": [
+  "SugarZ3ro"
+ ],
+ "EDG": [
+  "CHICHOO"
+ ],
+ "XLG": [
+  "WSleo"
+ ],
+ "AG": [
+  "K1ra"
+ ],
+ "BLG": [
+  "nephh"
+ ],
+ "DRG": [
+  "Flex1n"
+ ],
+ "FPX": [
+  "KovaQ",
+  "coconut"
+ ],
+ "JDG": [
+  "jkuro",
+  "BerLIN"
+ ],
+ "NOVA": null,
+ "TE": [
+  "Viva"
+ ],
+ "TEC": [
+  "lucas"
+ ],
+ "TYL": [
+  "sword9",
+  "SiuFatBB"
+ ],
+ "WOL": null,
+ "_note": "Keyed by team tag. Two names = shotcaller changed mid-season (both get credit for their own games). null = no 2026 source names an IGL.",
+ "_sources_added_2026-11-24": [
+  "https://www.thespike.gg/valorant/news/sen-johnqt-interview-i-m-not-interested-in-being-a-mid-player-on-a-mid-team/7910",
+  "https://www.thespike.gg/valorant/news/giantx-sign-net-as-new-igl-ahead-of-vct-emea-2026-stage-2/8363",
+  "https://www.thespike.gg/br/valorant/news/artzin-volta-a-ser-igl-da-furia-apos-pedido-do-proprio-elenco/8579",
+  "https://cryptobriefing.com/fpx-signs-coconut-igl-valorant/",
+  "https://cryptobriefing.com/jdgaming-berlin-crownfisher-roster-stage-2/",
+  "https://valo2asia.com/news/tyloo-announce-siufatbb-xihe-signings-sword9-back-to-coaching-staff",
+  "https://www.thespike.gg/valorant/news/crws-confirms-seph1roth-as-full-sense-s-future-igl-he-was-the-plan-he-was-the-future-for-this-team/8405",
+  "https://www.vlr.gg/755210/eternal-fire-allows-igl-nekky-to-explore-options",
+  "https://www.vlr.gg/712262/gen-g-ushers-in-new-era-with-efina-raxcal",
+  "https://www.sheepesports.com/es/cs/articles/sources-team-secret-set-to-sign-styron-natz-and-spin-ahead-of-vct-pacific-stage-2/en",
+  "https://www.vlr.gg/post/6026960/vct26-cn-rosters",
+  "https://insider-gaming.com/n4rrate-karmine-corp-return/"
+ ],
+ "_sources": [
+  "NOTE: Liquipedia API returned 'Rate Limited' (IP blocked, still blocked after retry); not used, no workaround attempted",
+  "https://www.esports.net/wiki/teams/vct-roster-tracker/",
+  "https://medium.com/@sidhant.212.pandey/vct-americas-2026-rosters-2715c4ebc960",
+  "https://medium.com/@sidhant.212.pandey/vct-pacific-2026-roster-mania-dad0d4f49f7a",
+  "https://www.thespike.gg/valorant/news/rb-nongshim-redforce-valorant-champions-qualifying-interview-pacific-2026/8709",
+  "https://www.sheepesports.com/de/all/articles/sources-jessievash-set-to-step-away-again-from-team-secret-ahead-of-vct-pacific-stage-2/en",
+  "https://www.thespike.gg/valorant/news/gen-g-parts-ways-with-lakia-after-3-years/8322",
+  "https://www.thespike.gg/valorant/news/zyppan-joins-eintracht-frankfurt-for-intel-monsters-reloaded-2026/8866",
+  "https://esports.gg/guides/valorant/champions-2026-teams/ (only TYLOO IGL labeled)"
+ ],
+ "_confidence_old": {
+  "two_sources_or_explicit_2026_text": [
+   "100 Thieves",
+   "Cloud9",
+   "FURIA",
+   "KRÜ Esports",
+   "MIBR (Medium wording ambiguous)",
+   "Sentinels",
+   "T1",
+   "Gen.G (until 2026-07-01 release; successor unknown)",
+   "Nongshim RedForce (Rb, thespike interview)",
+   "Team Secret (JessieVash until ~June 2026; successor unknown)"
+  ],
+  "single_source_esports_net_preseason_snapshot": [
+   "ENVY",
+   "Evil Geniuses",
+   "G2 Esports",
+   "LEVIATÁN",
+   "NRG",
+   "Sentinels",
+   "BBL Esports",
+   "FNATIC",
+   "FUT Esports",
+   "GIANTX",
+   "Gentle Mates",
+   "Karmine Corp",
+   "Natus Vincere",
+   "PCIFIC Esports",
+   "Team Heretics",
+   "Team Liquid",
+   "Team Vitality",
+   "DetonatioN FocusMe",
+   "KIWOOM DRX",
+   "Paper Rex",
+   "Rex Regum Qeon",
+   "ZETA DIVISION",
+   "EDward Gaming"
+  ],
+  "unverified_or_conflicting": [
+   "LOUD (erde was user-supplied; fetched roster lists did not include erde and flagged no IGL)",
+   "Gentle Mates (H1ber from Aug is user-supplied, not verified)",
+   "Nongshim (user said Francis; fetched thespike says Rb is IGL)",
+   "Team Secret (Medium Pacific article says kellyS retained as IGL, conflicts with Sheep Esports saying JessieVash was IGL in 2026)",
+   "Eintracht Frankfurt (Zyppan described as 'experienced leader', not confirmed IGL)",
+   "Global Esports (Medium: unconfirmed report Xavi8k takes IGL)"
+  ]
+ },
+ "_user_supplied": [
+  "FUT: sociablEE (user, 2026-11-24)"
+ ]
+}

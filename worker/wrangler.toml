@@ -1,0 +1,8 @@
+name = "valcards-votes"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "valcards-votes"
+database_id = "51be0b79-ab63-4355-ba7d-6b7d9745cf34"
