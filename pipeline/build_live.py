@@ -151,7 +151,20 @@ for e in ev_list:
     e["clip"] = clips.get("events", {}).get(e["slug"])
 for c in cards:
     k = clips.get("cards", {}).get(c["id"])
-    if k: c["clip"] = k
+    if k: c["clip"] = dict(k, src=c.get("label") or "")
+# season cards borrow the player's best clip for the play button: his PRIME-year clip, else his most recent special-card clip
+import re as _re
+def _yr(c):
+    m = _re.search(r"(20\d\d)", c["id"]); return int(m.group(1)) if m else 0
+by_pid = {}
+for c in cards:
+    if c.get("clip") and c.get("kind") != "season": by_pid.setdefault(c["pid"], []).append(c)
+for c in cards:
+    if c.get("kind") != "season" or c.get("clip"): continue
+    cand = by_pid.get(c["pid"]) or []
+    if not cand: continue
+    best = sorted(cand, key=lambda x: (x.get("kind") == "prime", _yr(x) or x.get("prime_year") or 0), reverse=True)[0]
+    c["clip"] = dict(best["clip"], src=best.get("label") or "", borrowed=True)
 
 ids = [c["id"] for c in cards] + [c["id"] for c in coaches]
 assert len(ids) == len(set(ids)), "duplicate ids"
