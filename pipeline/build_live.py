@@ -115,6 +115,21 @@ for c in (c26.get("coaches") or {}).values():
     hit = next((k for k in coaches if k["ign"].lower() == c["ign"].lower()), None)
     if hit: alias[c["id"]] = hit["id"]
 
+# ---------------- free agents who have signed since (fa_check.py -> signings.json) ----------------
+signings = json.load(open("signings.json", encoding="utf-8")) if os.path.exists("signings.json") else {}
+TNAME = {t["tag"]: t["name"] for t in c27["teams"]}
+for c in cards:
+    s = signings.get(str(c.get("pid")))
+    if not s or c["kind"] not in ("season", "prime"): continue
+    base = season.get(str(c["pid"])) if isinstance(season, dict) else None
+    if c["kind"] == "season" and c["team"] != "FA": continue
+    if c["kind"] == "prime" and base is not None and base.get("team") not in ("FA", s["team"]): continue
+    if s["team"] and s["team"] in TNAME:
+        c["team"], c["team_full"] = s["team"], TNAME[s["team"]]
+        c["signed"] = s.get("joined") or True
+    else:
+        c["signed_with"] = s["vlr_team"]                 # still a free agent for the site, but shows where he went
+
 # ---------------- teams ----------------
 teams = []
 for t in c27["teams"]:

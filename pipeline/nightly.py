@@ -13,6 +13,8 @@ STEPS = [
     ("fan picks", ["community.py"]),
     ("PRIME: each player's best year", ["primes.py"]),
     ("live card set", ["build_live.py"]),
+    ("free-agent signings from vlr.gg", ["fa_check.py"]),
+    ("live card set with signings", ["build_live.py"]),
 ]
 def run(label, args, allow_fail=False):
     t = time.time()
@@ -25,6 +27,6 @@ def run(label, args, allow_fail=False):
     return r.returncode == 0
 if __name__ == "__main__":
     for label, args in STEPS:
-        run(label, args, allow_fail=label.startswith("2027 matches") or label == "fan picks")   # vlr.gg or the vote server being down never blocks the rebuild
+        run(label, args, allow_fail=label.startswith("2027 matches") or label in ("fan picks", "free-agent signings from vlr.gg"))   # vlr.gg or the vote server being down never blocks the rebuild
     site = os.path.join(HERE, "..", "site", "build.py")
     if os.path.exists(site): run("site", [site])

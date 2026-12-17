@@ -1609,6 +1609,7 @@ dialog.pkd{width:min(1100px,calc(100vw - 20px))}
   .pk-head h3{font-size:24px}
 }
 
+.chips .mv.to{max-width:62cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2158,7 +2159,7 @@ function coachFaceHTML(c, interactive){
       <div class="pos">COACH</div>
       <hr>
       ${shelfHTML(c)}
-      <div class="chips">${c.rumored ? '<i class="rm" title="Reported move, not confirmed">RUMORED</i>' : ""}${c.moved_from ? `<i class="mv" title="2026 team: ${esc((TEAMS[c.moved_from] || {}).name || c.moved_from)}">from ${esc(c.moved_from)}</i>` : ""}</div>
+      <div class="chips">${c.rumored ? '<i class="rm" title="Reported move, not confirmed">RUMORED</i>' : ""}${c.signed_with ? `<i class="mv to" title="Signed with ${esc(c.signed_with)}, a team not on this site${c.moved_from ? "; 2026 team: " + esc((TEAMS[c.moved_from] || {}).name || c.moved_from) : ""}">to ${esc(c.signed_with)}</i>` : c.moved_from ? `<i class="mv" title="2026 team: ${esc((TEAMS[c.moved_from] || {}).name || c.moved_from)}">from ${esc(c.moved_from)}</i>` : ""}</div>
     </div>
     <div class="vlr hc" title="Head coach"><b>HEAD COACH</b></div>
     <div class="lower">
@@ -2204,7 +2205,7 @@ function faceHTML(c, interactive){
       <div class="pos" title="${esc(c.role)}">${esc(c.pos)}</div>
       <hr>
       ${shelfHTML(c)}
-      <div class="chips">${c.igl ? '<i class="igl" title="In-game leader">IGL</i>' : ""}${c.rookie ? '<i class="rk" title="First year in VCT">ROOKIE</i>' : ""}${c.provisional ? '<i class="rk" title="Under 300 rounds: stats shrunk harder toward the role average">PROV</i>' : ""}${c.sub ? '<i class="sb" title="Lost his spot in the team\'s last event">SUB</i>' : ""}${c.dropped && !c.sub ? '<i class="dp" title="Replaced mid-season">DROPPED</i>' : ""}${c.rumored ? '<i class="rm" title="Reported move, not confirmed">RUMORED</i>' : ""}${c.moved_from ? `<i class="mv" title="2026 team: ${esc((TEAMS[c.moved_from] || {}).name || c.moved_from)}">from ${esc(c.moved_from)}</i>` : ""}</div>
+      <div class="chips">${c.igl ? '<i class="igl" title="In-game leader">IGL</i>' : ""}${c.rookie ? '<i class="rk" title="First year in VCT">ROOKIE</i>' : ""}${c.provisional ? '<i class="rk" title="Under 300 rounds: stats shrunk harder toward the role average">PROV</i>' : ""}${c.sub ? '<i class="sb" title="Lost his spot in the team\'s last event">SUB</i>' : ""}${c.dropped && !c.sub ? '<i class="dp" title="Replaced mid-season">DROPPED</i>' : ""}${c.rumored ? '<i class="rm" title="Reported move, not confirmed">RUMORED</i>' : ""}${c.signed_with ? `<i class="mv to" title="Signed with ${esc(c.signed_with)}, a team not on this site${c.moved_from ? "; 2026 team: " + esc((TEAMS[c.moved_from] || {}).name || c.moved_from) : ""}">to ${esc(c.signed_with)}</i>` : c.moved_from ? `<i class="mv" title="2026 team: ${esc((TEAMS[c.moved_from] || {}).name || c.moved_from)}">from ${esc(c.moved_from)}</i>` : ""}</div>
     </div>
     <div class="vlr" title="VLR rating, ${esc(c.vlr_scope)}"><span>VLR</span><b>${f2(c.vlr)}</b></div>
     ${interactive && (c.prime ? BASE_OF.has(c.pid) : !c._sp && PRIME_OF.has(c.pid)) ? `<button type="button" class="prime-sw${c.prime ? " on" : ""}" data-pid="${esc(c.pid)}" title="${c.prime ? "Back to his season card" : "Show his PRIME card: his best year, " + esc(PRIME_OF.get(c.pid).featured_event)}">${c.prime ? "SEASON" : "PRIME"}</button>` : ""}
@@ -2386,7 +2387,7 @@ function cardsHTML(){
   if (state.region === FA_TAB){
     secTeams = []; state.page = 1;
     const cards = FA27.slice().sort(ovrSort);
-    return `<section class="sec"><h2>Free agents<small>${cards.length} players with no ${esc(SEASON_NAME)} roster yet, highest OVR first. The chip shows their last team</small></h2>${gridHTML(cards)}</section>`;
+    return `<section class="sec"><h2>Free agents<small>${cards.length} players not on a team on this site, highest OVR first. The chip shows their last team, or the team they've since joined</small></h2>${gridHTML(cards)}</section>`;
   }
   secTeams = regionTeams(state.region);
   const pages = Math.max(1, Math.ceil(secTeams.length / PER_TEAMS)); state.page = Math.min(Math.max(1, state.page), pages);
