@@ -2911,7 +2911,9 @@ $("#tabs").addEventListener("click", e => {
 (function(){
   const d = LIVE.as_of ? new Date(LIVE.as_of + "T00:00:00") : null, u = LIVE.updated ? new Date(LIVE.updated) : null;
   const fmt = x => x && !isNaN(x) ? x.toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}) : "";
-  $("#banner").textContent = `${SEASON_NAME} rosters as of ${fmt(d) || LIVE.as_of || ""}. Ratings start from 2026 and update nightly from vlr.gg as ${SEASON_NAME} matches are played${u && !isNaN(u) ? ` (last update ${fmt(u)})` : ""}. Rumored moves are marked and may change.`;
+  const sc = LIVE.signings_checked ? new Date(LIVE.signings_checked + "T00:00:00") : null;
+  const chk = sc && !isNaN(sc) && (!d || sc > d) ? `, with free-agent signings checked ${fmt(sc)}` : "";
+  $("#banner").textContent = `${SEASON_NAME} rosters as of ${fmt(d) || LIVE.as_of || ""}${chk}. Ratings start from 2026 and update nightly from vlr.gg as ${SEASON_NAME} matches are played${u && !isNaN(u) ? ` (last update ${fmt(u)})` : ""}. Rumored moves are marked and may change.`;
 })();
 
 /* ---------- my team ---------- */

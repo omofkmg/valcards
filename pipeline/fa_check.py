@@ -49,6 +49,10 @@ for pid in fa_pids:
         break
 
 json.dump(out, open("signings.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+if fa_pids and checked >= 0.9 * len(fa_pids):   # a full check counts as the roster date shown on the site
+    import datetime
+    json.dump({"at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"), "checked": checked, "of": len(fa_pids)},
+              open("signings_checked.json", "w", encoding="utf-8"))
 print(f"checked {checked} of {len(fa_pids)} free agents | site team: {sum(1 for v in out.values() if v['team'])} | other team: {sum(1 for v in out.values() if not v['team'])}")
 for pid, s in sorted(out.items(), key=lambda x: (x[1]["team"] is None, x[1]["team"] or x[1]["vlr_team"])):
     c = next((c for c in L["cards"] if c["pid"] == pid and c["kind"] == "season"), None)

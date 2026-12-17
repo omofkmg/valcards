@@ -168,7 +168,13 @@ for c in cards:
 
 ids = [c["id"] for c in cards] + [c["id"] for c in coaches]
 assert len(ids) == len(set(ids)), "duplicate ids"
-out = dict(as_of=upd.get("as_of") or c27.get("as_of"), season=upd.get("season", "2027"), updated=upd.get("updated"),
+# roster date stays the 2027 roster scrape; the nightly free-agent check date is shown next to it
+import datetime as _dt
+_chk = None
+try: _chk = json.load(open("signings_checked.json", encoding="utf-8")).get("at")
+except (OSError, ValueError): pass
+out = dict(as_of=upd.get("as_of") or c27.get("as_of"), signings_checked=_chk, season=upd.get("season", "2027"),
+           updated=upd.get("updated") or _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            cards=cards, coaches=coaches, teams=teams, free_agents=fa, events=ev_list, alias=alias,
            teams26={k: dict(name=v["name"], region=v["region"]) for k, v in c26["teams"].items()},
            icon_rule=ic.get("rule"))
