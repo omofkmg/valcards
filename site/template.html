@@ -3358,6 +3358,7 @@ readHash(); renderFilters(); render();
     var cards = (opts.cards || []).map(normCard);
     var clipsOK = opts.clips !== false;
     var clipTimeout = opts.clipTimeout > 0 ? opts.clipTimeout : 4000;
+    var rmClips = opts.reducedMotionClips !== false;   /* a <=6 s muted, skippable clip still autoplays with reduced motion (WCAG 2.2.2 covers motion over 5 s); false = "Watch highlight" button instead */
     var embedBase = typeof opts._embedBase === "string" && opts._embedBase ? opts._embedBase : YT;   /* tests only */
     var embedOrigin = originOf(embedBase);
     var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -3484,7 +3485,7 @@ readHash(); renderFilters(); render();
       phase = "idle";
       setAdv(idx + 1 < cards.length ? "Next card" : "View summary", idx + 1 >= cards.length);
       /* reduced motion: the highlight never plays by itself, it is offered once the card is shown */
-      setWatch(rm && cards[idx].special && clipUsable(cards[idx]) && !!clipFit());
+      setWatch(rm && !rmClips && cards[idx].special && clipUsable(cards[idx]) && !!clipFit());
     }
     function setWatch(on) { watch.hidden = !on; watch.parentNode.classList.toggle("pfx-two", !!on); }
     function showCard(i) {
@@ -3532,7 +3533,7 @@ readHash(); renderFilters(); render();
     }
     function walkout(c, noClip) {
       /* the snippet only joins when a 9:16 player of legal size fits beside the beats (and never under reduced motion) */
-      var fit = !rm && !noClip && clipUsable(c) ? clipFit() : null;
+      var fit = (!rm || rmClips) && !noClip && clipUsable(c) ? clipFit() : null;
       var wo = el("div", "pfx-wo");
       var v = el("div", "pfx-view");
       var main = el("div", "pfx-wo-main"), side = null, at = idx;
@@ -3921,7 +3922,7 @@ readHash(); renderFilters(); render();
         var f = clipFit();
         if (f) applyFit(clip, f); else clip.cb.end();
       }
-      if (state === "card" && phase === "idle" && rm) setWatch(cards[idx].special && clipUsable(cards[idx]) && !!clipFit());
+      if (state === "card" && phase === "idle" && rm && !rmClips) setWatch(cards[idx].special && clipUsable(cards[idx]) && !!clipFit());
     }
 
     function close() {
