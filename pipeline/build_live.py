@@ -46,6 +46,21 @@ for c in c27["cards"]:
 for c in upd.get("new_cards", []):
     pid = str(c["pid"]); c = dict(c, id=sid(pid), kind="season")
     if pid not in season: season[pid] = c; cards.append(c)
+# ---------------- cards that must not disappear ----------------
+# A rated card can be pulled, owned and traded, so a player who drops off every roster keeps his last card (and PRIME) as a free agent.
+KEPT_PATH = "kept_cards.json"
+kept = {}
+if os.path.exists(KEPT_PATH):
+    for line in open(KEPT_PATH, encoding="utf-8"):
+        if line.strip(): k = json.loads(line); kept[k["pid"]] = k
+for pid, k in kept.items():
+    if pid in season or not k.get("season"): continue
+    c = dict(k["season"], team="FA", team_full="Free agent", free_agent=True, rumored=False,
+             moved_from=(k["season"]["team"] if k["season"].get("team") not in (None, "FA") else k["season"].get("moved_from")))
+    for x in ("signed", "signed_with", "clip"): c.pop(x, None)
+    season[pid] = c; cards.append(c)
+for pid, c in season.items():   # a free agent's "from" chip names the 2027 team he left, when he was on one
+    if c.get("team") == "FA" and (kept.get(pid) or {}).get("left"): c["moved_from"] = kept[pid]["left"]
 for c in c26["cards"]:
     if c["tier"] in ("emerald", "diamond", "gold", "silver", "bronze") and not c.get("prime") and str(c["pid"]) in season:
         alias[c["id"]] = season[str(c["pid"])]["id"]
@@ -54,6 +69,9 @@ for c in c26["cards"]:
 primes = json.load(open("primes.json", encoding="utf-8"))
 for pid, s in season.items():
     v = primes.get(pid)
+    if not v and not s.get("unrated") and (kept.get(pid) or {}).get("prime"):     # kept free agent: his last PRIME
+        pc = dict(kept[pid]["prime"], team=s["team"], team_full=s["team_full"], moved_from=s.get("moved_from"), free_agent=s.get("free_agent", False))
+        pc.pop("clip", None); cards.append(pc); continue
     if not v or s.get("unrated"): continue
     u = upd.get("primes", {}).get(pid)
     pc = dict(s, id="pr-" + s["id"][2:], kind="prime", rookie=False, titles=[], **{k: x for k, x in v.items()})
@@ -179,6 +197,18 @@ out = dict(as_of=upd.get("as_of") or c27.get("as_of"), signings_checked=_chk, se
            teams26={k: dict(name=v["name"], region=v["region"]) for k, v in c26["teams"].items()},
            icon_rule=ic.get("rule"))
 json.dump(out, open("live.json", "w", encoding="utf-8"), ensure_ascii=False)
+# remember every rated card for next time (one line per player, so nightly diffs stay small)
+for c in cards:
+    if c.get("kind") == "season" and not c.get("unrated") and c.get("attrs"):
+        k = kept.setdefault(str(c["pid"]), {"pid": str(c["pid"])})
+        was = (k.get("season") or {}).get("team")
+        if c.get("team") == "FA" and was and was != "FA": k["left"] = was
+        elif c.get("team") != "FA": k.pop("left", None)
+        k["season"] = {x: v for x, v in c.items() if x not in ("clip", "signed", "signed_with")}
+    elif c.get("kind") == "prime":
+        kept.setdefault(str(c["pid"]), {"pid": str(c["pid"])})["prime"] = {k: v for k, v in c.items() if k != "clip"}
+with open(KEPT_PATH, "w", encoding="utf-8") as f:
+    for pid in sorted(kept): f.write(json.dumps(kept[pid], ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
 
 if __name__ == "__main__":
     import collections

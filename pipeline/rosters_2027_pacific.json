@@ -8,7 +8,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -17,7 +17,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -26,7 +26,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -35,7 +35,7 @@
      "status": "confirmed",
      "from_2026_team": "Gen.G",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -44,7 +44,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -100,8 +100,7 @@
      "status": "confirmed",
      "from_2026_team": "FULL SENSE",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -110,16 +109,16 @@
      "status": "confirmed",
      "from_2026_team": "FULL SENSE",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
      "ign": "JitBoyS",
      "pid": "13788",
+     "status": "confirmed",
      "from_2026_team": "FULL SENSE",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "status": "confirmed",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -128,8 +127,7 @@
      "status": "confirmed",
      "from_2026_team": "FULL SENSE",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -138,17 +136,16 @@
      "status": "confirmed",
      "from_2026_team": "Global Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
      "ign": "ara",
      "pid": "11332",
+     "status": "confirmed",
      "from_2026_team": "GIANTX",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "status": "confirmed",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -204,7 +201,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -213,8 +210,7 @@
      "status": "confirmed",
      "from_2026_team": "Gen.G",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -223,8 +219,7 @@
      "status": "confirmed",
      "from_2026_team": "Gen.G",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -233,8 +228,7 @@
      "status": "confirmed",
      "from_2026_team": "Nongshim RedForce",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -243,8 +237,7 @@
      "status": "confirmed",
      "from_2026_team": "KIWOOM DRX",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -253,7 +246,7 @@
      "status": "confirmed",
      "from_2026_team": "ONSIDE GAMING (Gen.G loan)",
      "new_to_vct": true,
-     "note": "vlr team page 12/08 (sub)",
+     "note": "vlr team page 12/17 (sub)",
      "sub": true
     }
    ],
@@ -337,8 +330,16 @@
      "status": "confirmed",
      "from_2026_team": "KIWOOM DRX",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
+     "sub": false
+    },
+    {
+     "ign": "winter",
+     "pid": "62035",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -347,8 +348,7 @@
      "status": "confirmed",
      "from_2026_team": "KIWOOM DRX",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -357,7 +357,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -366,7 +366,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -375,7 +375,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -427,8 +427,7 @@
      "status": "confirmed",
      "from_2026_team": "Nongshim RedForce",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -437,8 +436,7 @@
      "status": "confirmed",
      "from_2026_team": "Nongshim RedForce",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -447,8 +445,7 @@
      "status": "confirmed",
      "from_2026_team": "Global Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -457,8 +454,7 @@
      "status": "confirmed",
      "from_2026_team": "Nongshim RedForce",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -467,8 +463,7 @@
      "status": "confirmed",
      "from_2026_team": "Nongshim RedForce",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -477,7 +472,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08 (sub)",
+     "note": "vlr team page 12/17 (sub)",
      "sub": true
     }
    ],
@@ -510,8 +505,7 @@
      "status": "confirmed",
      "from_2026_team": "Paper Rex",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -520,8 +514,7 @@
      "status": "confirmed",
      "from_2026_team": "Paper Rex",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -530,8 +523,7 @@
      "status": "confirmed",
      "from_2026_team": "Paper Rex",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -540,8 +532,7 @@
      "status": "confirmed",
      "from_2026_team": "FULL SENSE",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -550,8 +541,7 @@
      "status": "confirmed",
      "from_2026_team": "Global Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -584,8 +574,7 @@
      "status": "confirmed",
      "from_2026_team": "Rex Regum Qeon",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -594,8 +583,7 @@
      "status": "confirmed",
      "from_2026_team": "Rex Regum Qeon",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -604,8 +592,25 @@
      "status": "confirmed",
      "from_2026_team": "Rex Regum Qeon",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
+     "sub": false
+    },
+    {
+     "ign": "Autumn",
+     "pid": "872",
+     "status": "confirmed",
+     "from_2026_team": "GE",
+     "new_to_vct": false,
+     "note": "vlr team page 12/17",
+     "sub": false
+    },
+    {
+     "ign": "xavi8k",
+     "pid": "7754",
+     "status": "confirmed",
+     "from_2026_team": "GE",
+     "new_to_vct": false,
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -634,7 +639,7 @@
      "note": "left Nov 2"
     }
    ],
-   "complete": false,
+   "complete": true,
    "_notes": [
     "Faded removed: he is the reported incoming head coach, not a player"
    ]
@@ -647,8 +652,7 @@
      "status": "confirmed",
      "from_2026_team": "T1",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -657,7 +661,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -666,8 +670,7 @@
      "status": "confirmed",
      "from_2026_team": "T1",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -676,8 +679,7 @@
      "status": "confirmed",
      "from_2026_team": "T1",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -686,8 +688,7 @@
      "status": "confirmed",
      "from_2026_team": "FNATIC",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "EMEA",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -781,7 +782,7 @@
      "status": "confirmed",
      "from_2026_team": "Gen.G",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -790,7 +791,7 @@
      "status": "confirmed",
      "from_2026_team": "VARREL",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -799,7 +800,7 @@
      "status": "confirmed",
      "from_2026_team": "Gen.G",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -808,7 +809,7 @@
      "status": "confirmed",
      "from_2026_team": "VARREL",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -817,7 +818,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -880,8 +881,7 @@
      "status": "confirmed",
      "from_2026_team": "ZETA DIVISION",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -890,8 +890,7 @@
      "status": "confirmed",
      "from_2026_team": "ZETA DIVISION",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -900,17 +899,16 @@
      "status": "confirmed",
      "from_2026_team": "ZETA DIVISION",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
-     "ign": "Ken",
+     "ign": "KEN",
      "pid": "45962",
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -919,8 +917,7 @@
      "status": "confirmed",
      "from_2026_team": "DetonatioN FocusMe",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -956,8 +953,7 @@
      "status": "confirmed",
      "from_2026_team": "DetonatioN FocusMe",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -966,8 +962,7 @@
      "status": "confirmed",
      "from_2026_team": "ZETA DIVISION",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -976,7 +971,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -985,8 +980,7 @@
      "status": "confirmed",
      "from_2026_team": "DetonatioN FocusMe",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -995,7 +989,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -1011,8 +1005,7 @@
      "status": "confirmed",
      "from_2026_team": "Rex Regum Qeon",
      "new_to_vct": false,
-     "note": "sheepesports",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -1028,7 +1021,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -1037,8 +1030,7 @@
      "status": "confirmed",
      "from_2026_team": "Team Secret",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -1047,8 +1039,7 @@
      "status": "confirmed",
      "from_2026_team": "Rex Regum Qeon",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -1057,7 +1048,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -1066,8 +1057,7 @@
      "status": "confirmed",
      "from_2026_team": "Team Secret",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
-     "from_2026_region": "Pacific",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -1105,5 +1095,6 @@
   "https://www.thespike.gg/valorant/news/all-vct-2027-partnered-teams/9049",
   "https://insider-gaming.com/paper-rex-full-roster-for-vct-2027-confirmed-primmie-joins-prx/",
   "sheepesports.com articles (blocked by bot check; only WebFetch summaries/search snippets, unverified)"
- ]
+ ],
+ "_pulled": "2026-12-17"
 }

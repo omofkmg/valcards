@@ -12,3 +12,4 @@ pipeline/season_update.json
 worker/node_modules/
 *.part
 worker/.wrangler/
+pipeline/cache_rosters/

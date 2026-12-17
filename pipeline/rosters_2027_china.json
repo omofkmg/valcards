@@ -8,7 +8,7 @@
      "status": "confirmed",
      "from_2026_team": "All Gamers",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -17,7 +17,7 @@
      "status": "confirmed",
      "from_2026_team": "Wolves Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -26,7 +26,7 @@
      "status": "confirmed",
      "from_2026_team": "Paper Rex",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -35,7 +35,7 @@
      "status": "confirmed",
      "from_2026_team": "All Gamers",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -44,7 +44,7 @@
      "status": "confirmed",
      "from_2026_team": "All Gamers",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -66,7 +66,7 @@
      "status": "confirmed",
      "from_2026_team": "Bilibili Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -75,7 +75,7 @@
      "status": "confirmed",
      "from_2026_team": "Bilibili Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -84,7 +84,7 @@
      "status": "confirmed",
      "from_2026_team": "Bilibili Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -93,7 +93,7 @@
      "status": "confirmed",
      "from_2026_team": "Bilibili Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -102,43 +102,43 @@
      "status": "confirmed",
      "from_2026_team": "EDward Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
-     "ign": "alvinboy",
+     "ign": "alvin",
      "pid": "17770",
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
      "ign": "yilai",
      "pid": "62947",
+     "status": "confirmed",
      "from_2026_team": "Bilibili Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08 (sub)",
-     "status": "confirmed",
+     "note": "vlr team page 12/17 (sub)",
      "sub": true
     },
     {
      "ign": "bud",
      "pid": "56260",
+     "status": "confirmed",
      "from_2026_team": "Bilibili Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08 (sub)",
-     "status": "confirmed",
+     "note": "vlr team page 12/17 (sub)",
      "sub": true
     },
     {
      "ign": "FT",
      "pid": "64029",
+     "status": "confirmed",
      "from_2026_team": "Bilibili Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08 (sub)",
-     "status": "confirmed",
+     "note": "vlr team page 12/17 (sub)",
      "sub": true
     }
    ],
@@ -153,12 +153,21 @@
   "EDward Gaming": {
    "players": [
     {
+     "ign": "Jieni7",
+     "pid": "51244",
+     "status": "confirmed",
+     "from_2026_team": "EDward Gaming",
+     "new_to_vct": false,
+     "note": "vlr team page 12/17",
+     "sub": false
+    },
+    {
      "ign": "stew",
      "pid": "16924",
      "status": "confirmed",
      "from_2026_team": "EDward Gaming",
      "new_to_vct": false,
-     "note": "sheepesports sources 11/19",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -176,15 +185,6 @@
      "from_2026_team": "ENVY",
      "new_to_vct": false,
      "note": "sheepesports sources 11/19"
-    },
-    {
-     "ign": "Jieni7",
-     "pid": "51244",
-     "status": "confirmed",
-     "from_2026_team": "EDward Gaming",
-     "new_to_vct": false,
-     "note": "sheepesports sources 11/19",
-     "sub": false
     }
    ],
    "departed": [
@@ -204,7 +204,7 @@
      "status": "confirmed",
      "from_2026_team": "Dragon Ranger Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -213,7 +213,7 @@
      "status": "confirmed",
      "from_2026_team": "Dragon Ranger Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -222,7 +222,7 @@
      "status": "confirmed",
      "from_2026_team": "FunPlus Phoenix",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -231,7 +231,7 @@
      "status": "confirmed",
      "from_2026_team": "Dragon Ranger Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -240,16 +240,16 @@
      "status": "confirmed",
      "from_2026_team": "Titan Esports Club",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
      "ign": "Verse",
      "pid": "55817",
+     "status": "confirmed",
      "from_2026_team": "Dragon Ranger Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08 (sub)",
-     "status": "confirmed",
+     "note": "vlr team page 12/17 (sub)",
      "sub": true
     }
    ],
@@ -269,7 +269,7 @@
      "status": "confirmed",
      "from_2026_team": "FunPlus Phoenix",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -278,7 +278,7 @@
      "status": "confirmed",
      "from_2026_team": "FunPlus Phoenix",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -287,7 +287,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -296,7 +296,7 @@
      "status": "confirmed",
      "from_2026_team": "FunPlus Phoenix",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -305,7 +305,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -325,7 +325,7 @@
      "status": "confirmed",
      "from_2026_team": "JD Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -334,7 +334,7 @@
      "status": "confirmed",
      "from_2026_team": "JD Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -343,7 +343,7 @@
      "status": "confirmed",
      "from_2026_team": "JD Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -352,7 +352,7 @@
      "status": "confirmed",
      "from_2026_team": "JD Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -361,7 +361,7 @@
      "status": "confirmed",
      "from_2026_team": "Wolves Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -370,7 +370,7 @@
      "status": "confirmed",
      "from_2026_team": "JD Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -387,7 +387,7 @@
      "status": "confirmed",
      "from_2026_team": "Nova Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -396,7 +396,7 @@
      "status": "confirmed",
      "from_2026_team": "Nova Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -405,7 +405,7 @@
      "status": "confirmed",
      "from_2026_team": "Nova Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -414,7 +414,7 @@
      "status": "confirmed",
      "from_2026_team": "Nova Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -423,16 +423,16 @@
      "status": "confirmed",
      "from_2026_team": "Nova Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
      "ign": "kodeth",
      "pid": "39060",
+     "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08 (sub)",
-     "status": "confirmed",
+     "note": "vlr team page 12/17 (sub)",
      "sub": true
     },
     {
@@ -441,7 +441,7 @@
      "status": "confirmed",
      "from_2026_team": "Nova Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08 (sub)",
+     "note": "vlr team page 12/17 (sub)",
      "sub": true
     }
    ],
@@ -459,7 +459,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -468,7 +468,7 @@
      "status": "confirmed",
      "from_2026_team": "Titan Esports Club",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -477,7 +477,7 @@
      "status": "confirmed",
      "from_2026_team": "Titan Esports Club",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -486,7 +486,7 @@
      "status": "confirmed",
      "from_2026_team": "Titan Esports Club",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -495,7 +495,7 @@
      "status": "confirmed",
      "from_2026_team": "Titan Esports Club",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -515,7 +515,7 @@
      "status": "confirmed",
      "from_2026_team": "Trace Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -524,7 +524,7 @@
      "status": "confirmed",
      "from_2026_team": "Trace Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -533,7 +533,7 @@
      "status": "confirmed",
      "from_2026_team": "Dragon Ranger Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -542,7 +542,7 @@
      "status": "confirmed",
      "from_2026_team": "EDward Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -551,7 +551,7 @@
      "status": "confirmed",
      "from_2026_team": "EDward Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -560,7 +560,7 @@
      "status": "confirmed",
      "from_2026_team": "Trace Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -569,7 +569,7 @@
      "status": "confirmed",
      "from_2026_team": "Trace Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -578,7 +578,7 @@
      "status": "confirmed",
      "from_2026_team": "Trace Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08 (sub)",
+     "note": "vlr team page 12/17 (sub)",
      "sub": true
     },
     {
@@ -587,7 +587,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08 (sub)",
+     "note": "vlr team page 12/17 (sub)",
      "sub": true
     }
    ],
@@ -607,7 +607,7 @@
      "status": "confirmed",
      "from_2026_team": "TYLOO",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -616,7 +616,7 @@
      "status": "confirmed",
      "from_2026_team": "TYLOO",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -625,7 +625,7 @@
      "status": "confirmed",
      "from_2026_team": "TYLOO",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -634,7 +634,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -664,7 +664,7 @@
      "status": "confirmed",
      "from_2026_team": "Wolves Esports",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -673,7 +673,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08 (sub)",
+     "note": "vlr team page 12/17 (sub)",
      "sub": true
     }
    ],
@@ -696,7 +696,7 @@
      "status": "confirmed",
      "from_2026_team": "Paper Rex",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -705,7 +705,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -714,7 +714,7 @@
      "status": "confirmed",
      "from_2026_team": "EDward Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -723,7 +723,7 @@
      "status": "confirmed",
      "from_2026_team": "Xi Lai Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -732,7 +732,7 @@
      "status": "confirmed",
      "from_2026_team": "Xi Lai Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -754,7 +754,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -763,7 +763,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -772,7 +772,7 @@
      "status": "confirmed",
      "from_2026_team": null,
      "new_to_vct": true,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -781,7 +781,7 @@
      "status": "confirmed",
      "from_2026_team": "Xi Lai Gaming",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     },
     {
@@ -790,7 +790,7 @@
      "status": "confirmed",
      "from_2026_team": "TYLOO",
      "new_to_vct": false,
-     "note": "vlr team page 12/08",
+     "note": "vlr team page 12/17",
      "sub": false
     }
    ],
@@ -822,5 +822,6 @@
   "https://www.thespike.gg/valorant/news/vct-2027-roster-changes/9236",
   "https://www.thespike.gg/valorant/news/riot-games-reveals-vct-2027-season-structure-qualification-paths-financial-support-and-open-ecosystem/8266",
   "Sheep Esports articles surfaced in search results only (site blocked by bot check)"
- ]
+ ],
+ "_pulled": "2026-12-17"
 }
