@@ -127,6 +127,47 @@ details.how[open] summary::before{transform:rotate(45deg)}
 .card:has(> .face:focus-visible)::after{content:"";position:absolute;inset:-6px;border:2px solid var(--bone);pointer-events:none}
 .plate{position:absolute;inset:1cqw;clip-path:var(--shape);background:var(--plate);color:var(--c-ink);overflow:hidden}
 
+/* ---------- special-card banner: a tab on the card's top edge (PRIME / MVP / CHAMP / WINNER / ICON) ----------
+   Lives outside .face (which is clipped), under it in paint order, and continues the card's shoulder chamfer. */
+.card:has(> .cban){isolation:isolate}
+.cban{--bh:max(8.6cqw,13px);position:absolute;z-index:-1;left:0;right:0;bottom:100%;height:var(--bh);pointer-events:none;
+  transform-origin:50% calc(100% + 76cqw);transition:transform .18s ease-out}
+.card.is-tilting > .cban{transform:var(--tilt,none)}
+.cban b{position:absolute;left:13cqw;top:0;height:calc(var(--bh) + 1.2cqw);min-width:54cqw;box-sizing:border-box;
+  padding:.7cqw 4.4cqw 1.2cqw calc(var(--bh) * 1.14 + 4.4cqw);display:flex;align-items:center;justify-content:center;
+  font-family:var(--cond);font-weight:800;font-size:max(6.4cqw,9.5px);line-height:1;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;white-space:nowrap;
+  background:var(--bn-rim);color:var(--bn-ink);
+  clip-path:polygon(calc(var(--bh) * 1.14) 0,calc(100% - 3.2cqw) 0,100% 3.2cqw,100% 100%,0 100%,0 var(--bh))}
+.cban b::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bn-fill);
+  clip-path:polygon(calc(var(--bh) * 1.14 + .2cqw) .8cqw,calc(100% - 3.5cqw) .8cqw,calc(100% - .8cqw) 3.5cqw,calc(100% - .8cqw) 100%,1.1cqw 100%,1.1cqw var(--bh))}
+.cban-prime{--bn-rim:linear-gradient(100deg,#eafff6,#3fd99a 30%,#ffffff 52%,#1e9e6a 78%,#bff5dc);
+  --bn-fill:linear-gradient(100deg,#bff5dc,#3fd99a 34%,#eafff6 50%,#5fe3ad 64%,#1e9e6a);--bn-ink:#062016}
+.cban-mvp{--bn-rim:linear-gradient(100deg,#ff4655,#ece8e1 30%,#ff4655 55%,#6d0d1c 78%,#ece8e1);
+  --bn-fill:linear-gradient(100deg,#ff4655,#d62f40 52%,#8e1326);--bn-ink:#fff}
+.cban-champions{--bn-rim:linear-gradient(100deg,#f6e3a1,#a87a22 34%,#fff1b8 52%,#7d5812 76%,#f0d584);
+  --bn-fill:linear-gradient(100deg,#e2bd5c,#f6e3a1 42%,#e2bd5c 62%,#b88d32);--bn-ink:#060606}
+.cban-masters{--bn-rim:linear-gradient(100deg,#c4b4ff,#5b3fd6 34%,#e6deff 52%,#3a2596 76%,#a48cff);
+  --bn-fill:linear-gradient(100deg,#7a5cf0,#5b3fd6 48%,#3a2596);--bn-ink:#f4f0ff}
+.cban-icon{--bn-rim:linear-gradient(100deg,#c9a04a,#f1dc9c 30%,#a67c22 55%,#ecd592 78%,#9a7220);
+  --bn-fill:linear-gradient(100deg,#fffdf3,#f7ecc9 46%,#fffdf3 62%,#ead9ab);--bn-ink:#2a1d08}
+/* gray with the card */
+.card.is-dropped > .cban{filter:grayscale(.75) brightness(.72)}
+.card.is-dropped:hover > .cban,.mf .card.is-dropped > .cban{filter:grayscale(.4)}
+.card.unowned > .cban{filter:grayscale(1) brightness(.6) contrast(.92)}
+.card.unowned:hover > .cban{filter:grayscale(.55) brightness(.8)}
+/* room: a card with a banner reserves the banner's height above itself; rows line up on the card bottoms */
+.card:has(> .cban){margin-top:max(8.6%,13px)}
+.grid,.pkd-grid{align-items:end}
+.cl-c:has(.cban)[data-n]::after{top:calc(5.35% - 8px)}
+/* My Team: one banner on the pitch lowers every slot the same, so the six stay level */
+.slot .card:has(> .cban){margin-top:0}
+.form:has(.cban) .s-lab{margin-bottom:calc(6px + max(8.6%,13px))}
+/* dialog: the opened card shrinks a little so card + banner still fit the stage height */
+.mf .card:has(> .cban){width:min(100%,calc(var(--H) / 1.606));margin-top:calc(min(100%,var(--H) / 1.606) * .086)}
+/* pack opening: the card fills a fixed slot there, the stage and the summary grid leave the room instead */
+.pfx-front .card:has(> .cban){margin-top:0}
+@media (prefers-reduced-motion:reduce){.cban{transition:none}}
+
 /* tiers */
 .t-mvp{--frame:linear-gradient(140deg,#ff4655,#ece8e1 30%,#ff4655 55%,#6d0d1c 78%,#ece8e1);
   --plate:radial-gradient(110% 70% at 85% 0%,#5a1022 0%,transparent 62%),radial-gradient(80% 50% at 0% 100%,#3b0a17,transparent 70%),linear-gradient(165deg,#1b0b11,#0b0d13 55%,#17080e);
@@ -1465,6 +1506,7 @@ dialog.pfx-dlg::backdrop{background:#05080b}
 .pfx-sum-grid{display:grid;grid-template-columns:repeat(var(--pfx-cols,3),var(--pfx-sw,100px));gap:var(--pfx-gap,12px);justify-content:center;list-style:none;margin:0;padding:0}
 .pfx-sum-cell{position:relative;width:var(--pfx-sw,100px);aspect-ratio:300/456;--pfx-cw:var(--pfx-sw,100px);animation:pfxFadeUp .32s ease-out both;animation-delay:calc(var(--i,0) * 35ms)}
 .pfx-sum-cell .pfx-front{position:absolute;inset:0}
+.pfx-sum-grid:has(.cban) .pfx-sum-cell{margin-top:max(3px,calc(var(--pfx-sw,100px) * .086 - 10px))}
 .pfx-sum-cell .pfx-dupe{opacity:1;font-size:clamp(8px,calc(var(--pfx-sw) * .062),13px)}
 .pfx-sum-foot{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 16px max(16px,env(safe-area-inset-bottom));width:100%}
 .pfx-sum-note{font-family:var(--pfx-cond);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--pfx-dim);text-align:center}
@@ -2190,6 +2232,7 @@ function newFaceHTML(c, interactive){
     </div>
   </div></div>`;
 }
+const banHTML = c => SPECIAL[c.kind] != null && c.tier !== "pick" ? `<div class="cban cban-${esc(c.kind)}" aria-hidden="true"><b>${esc(TIER_NAME[c.kind])}</b></div>` : "";
 function faceHTML(c, interactive){
   if (c.coach) return coachFaceHTML(c, interactive);
   if (c.unrated || !c.attrs) return newFaceHTML(c, interactive);
@@ -2216,7 +2259,7 @@ function faceHTML(c, interactive){
       <div class="attrs">${ATTRS.map(([k, tip], i) => i < 3 ? `<div data-k="${k}" title="${tip}"><span>${k}</span><b>${esc(a[k])}</b></div>` : `<div data-k="${k}" title="${tip}"><b>${esc(a[k])}</b><span>${k}</span></div>`).join("")}</div>
       ${TURN}
     </div>
-  </div></div>`;
+  </div></div>${banHTML(c)}`;
 }
 const cardHTML = c => `<article class="card${c.dropped ? " is-dropped" : ""}${c.coach ? " is-coach" : ""}${(c.attrs || c.coach) && !owns(c.id) ? " unowned" : ""}" data-id="${esc(c.id)}">${faceHTML(c, true)}</article>`;
 
@@ -2462,10 +2505,12 @@ main.addEventListener("click", e => {
   const art = sw.closest(".card"); if (!art) return;
   const cur = cardById.get(art.dataset.id), next = cur && cur.prime ? BASE_OF.get(cur.pid) : PRIME_OF.get(sw.dataset.pid);
   if (!next) return;
+  const y0 = art.getBoundingClientRect().top, hold = el => { const d = el ? el.getBoundingClientRect().top - y0 : 0; if (Math.abs(d) > .5) window.scrollBy({top: d, behavior: "instant"}); };
   const sl = art.closest(".slot");
-  if (sl && state.tab === "team"){ const sk = squad(); if (sk.slots[sl.dataset.slot] === cur.id && fits(next, sl.dataset.slot)){ sk.slots[sl.dataset.slot] = next.id; teamChanged(); const nb = main.querySelector(`.slot.s-${sl.dataset.slot} .prime-sw`); if (nb) nb.focus(); return; } }
+  if (sl && state.tab === "team"){ const sk = squad(); if (sk.slots[sl.dataset.slot] === cur.id && fits(next, sl.dataset.slot)){ sk.slots[sl.dataset.slot] = next.id; teamChanged(); const nb = main.querySelector(`.slot.s-${sl.dataset.slot} .prime-sw`); if (nb){ nb.focus(); hold(nb.closest(".card")); } return; } }
   art.dataset.id = next.id; art.innerHTML = faceHTML(next, true);
   const nb = art.querySelector(".prime-sw"); if (nb) nb.focus();
+  hold(art);
 }, true);
 main.addEventListener("click", e => {
   const b = e.target.closest(".pager button[data-page]"); if (!b || b.disabled) return;
@@ -2858,6 +2903,7 @@ main.addEventListener("pointermove", e => {
     card.classList.add("is-tilting");
     card.firstElementChild.style.transform = `perspective(900px) rotateX(${((.5 - y) * 9).toFixed(2)}deg) rotateY(${((x - .5) * 11).toFixed(2)}deg)`;
     card.style.setProperty("--sx", (x * 100).toFixed(1) + "%"); card.style.setProperty("--sy", (y * 100).toFixed(1) + "%");
+    card.style.setProperty("--tilt", card.firstElementChild.style.transform);
   });
 });
 main.addEventListener("pointerleave", untilt);
@@ -3064,7 +3110,7 @@ const PACK_META = {
 };
 const staticCard = c => `<article class="card${c.coach ? " is-coach" : ""}" inert data-id="${esc(c.id)}">${faceHTML(c, false)}</article>`;
 function clipOf(c){
-  if (!c._sp) return null;
+  if (!c._sp && c.kind !== "prime") return null;
   /* only the player's own highlight from that tournament; no event fallback */
   const k = c.clip;
   return k && k.yt && k.end > k.start ? {yt: String(k.yt), start: k.start || 0, end: k.end} : null;
@@ -3087,7 +3133,7 @@ async function openPack(kind){
 function showPack(kind, res){
   const meta = PACK_META[kind];
   const cards = res.map(({c, dupe}) => ({
-    html: staticCard(c), rarity: rarityOf(c), special: !!c._sp, ign: c.ign, team: c.team, teamFull: c.team_full || "",
+    html: staticCard(c), rarity: rarityOf(c), special: !!(c._sp || c.kind === "prime"), ign: c.ign, team: c.team, teamFull: c.team_full || "",
     pos: c.coach ? "COACH" : c.pos, ovr: c.coach ? "" : c.ovr, label: c.label || TIER_NAME[c.tier] || (c.coach ? "Head coach" : ""),
     flagHTML: c.nat ? flag(c.nat) : "", logoHTML: logoImg(c.team, "lg"), dupe, clip: clipOf(c)
   }));
@@ -3835,7 +3881,8 @@ readHash(); renderFilters(); render();
       var gap = W < 520 ? 10 : 16, bestW = 0, bestCols = 1;
       for (var cols = 1; cols <= n; cols++) {
         var rows = Math.ceil(n / cols);
-        var w = Math.min((W - gap * (cols - 1)) / cols, ((H - gap * (rows - 1)) / rows) / 1.52, 250);
+        var rowH = (H - gap * (rows - 1)) / rows, ban = grid.querySelector(".cban");
+        var w = Math.min((W - gap * (cols - 1)) / cols, ban ? Math.min((rowH + 10) / 1.606, (rowH - 3) / 1.52) : rowH / 1.52, 250);
         if (w > bestW + .5) { bestW = w; bestCols = cols; }
       }
       var minW = Math.min(96, (W - gap * 2) / 3);
