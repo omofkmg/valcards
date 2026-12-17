@@ -1127,6 +1127,8 @@ dialog.pfx-dlg::backdrop{background:#05080b}
 
 /* ---------- bottom bar ---------- */
 .pfx-bar{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 16px max(14px,env(safe-area-inset-bottom))}
+.pfx-bar-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+@media (max-width:440px){.pfx-bar-row.pfx-two{flex-wrap:nowrap}.pfx-bar-row.pfx-two .pfx-btn{padding:0 14px;font-size:16px;letter-spacing:.04em;min-width:0}}
 .pfx-hint{font-family:var(--pfx-cond);font-weight:500;font-size:14px;letter-spacing:.05em;color:var(--pfx-dim)}
 .pfx-bar[hidden]{display:none}
 .pfx-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
@@ -1391,40 +1393,69 @@ dialog.pfx-dlg::backdrop{background:#05080b}
 .pfx-wait{font-family:var(--pfx-display);font-weight:900;font-size:clamp(34px,min(8vw,9 * var(--pfx-vh)),72px);line-height:.9;letter-spacing:.04em;text-transform:uppercase;text-align:center;color:transparent;-webkit-text-stroke:1.5px var(--pfx-c1);animation:pfxBreath 1.1s ease-in-out infinite alternate}
 @keyframes pfxBreath{from{opacity:.35;transform:scale(.97)}to{opacity:1;transform:scale(1.02)}}
 
-/* clip panel */
-.pfx-clip{position:relative;flex:none;width:min(92vw,720px,(100 * var(--pfx-vh) - 420px) * 16 / 9);min-width:min(92vw,300px);aspect-ratio:16/9;padding:2px;cursor:default;
-  background:linear-gradient(135deg,var(--pfx-c3),var(--pfx-c1) 30%,var(--pfx-c2) 70%,var(--pfx-c1));
-  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);animation:pfxFade .3s ease-out both}
-.pfx-clip-in{position:absolute;inset:2px;background:#05080b;overflow:hidden;clip-path:polygon(17px 0,100% 0,100% calc(100% - 17px),calc(100% - 17px) 100%,0 100%,0 17px)}
-.pfx-clip-ph{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;
-  background:radial-gradient(70% 90% at 50% 50%,var(--pfx-c2),transparent 75%),repeating-linear-gradient(118deg,rgba(236,232,225,.05) 0 1px,transparent 1px 12px),#070b0f}
-.pfx-clip-ph b{font-family:var(--pfx-display);font-weight:900;font-size:min(17vw,130px);line-height:1;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--pfx-c1);opacity:.5}
-.pfx-clip-ph::after{content:"";position:absolute;inset:0;background:rgba(5,8,11,.45)}
-.pfx-clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s ease-out}
-.pfx-clip.pfx-live iframe{opacity:1}
-.pfx-clip-tag{position:absolute;left:0;top:0;z-index:2;font-family:var(--pfx-cond);font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;line-height:1;padding:8px 14px 7px 22px;background:rgba(5,8,11,.78);color:var(--pfx-c3);pointer-events:none}
-.pfx-clip-ctl{position:absolute;right:10px;bottom:10px;z-index:2;display:flex;gap:8px}
-.pfx-clip-ctl .pfx-btn{background:rgba(5,8,11,.82);padding:0 14px;font-size:15px}
-.pfx-clip-ctl .pfx-btn:hover{background:rgba(30,38,46,.95)}
-.pfx-clip.pfx-dim .pfx-clip-in > iframe{opacity:0}
+/* ---------- highlight snippet: a vertical "replay insert" beside the beats ----------
+   YouTube's player rules shape this block. The iframe is a plain 9:16 rectangle of --pfx-fw x --pfx-fh (set by
+   packfx.js, never under 207 x 368). NOTHING may overlap it and no ancestor may clip, round, mask, filter or
+   transform it: the tag, meter and buttons are siblings laid out around the frame, the bezel is padding, the glow
+   is a box-shadow. Keep clip-path / overflow / border-radius / transform / opacity animations off .pfx-clip-frame
+   and everything above it while the player is shown. */
+.pfx-wo-side{display:flex;flex-direction:column;min-width:0;min-height:0}
+.pfx-wo.pfx-hasclip{gap:0;padding:8px 12px}
+.pfx-hasclip .pfx-wo-main{flex:1 1 0;width:auto;min-width:0;min-height:0;aspect-ratio:auto;container-type:size;overflow:hidden}
+/* row: player left, beats right (desktop, tablets in landscape) */
+.pfx-wo.pfx-m-row{flex-direction:row;gap:clamp(28px,5vw,84px);padding:10px 24px}
+.pfx-m-row .pfx-wo-side{flex:0 1 520px;align-self:stretch;justify-content:center}
+.pfx-m-row .pfx-wo-main{flex:0 1 min(100%,440px)}
+/* stack: beats under the player (tall phones, tablets in portrait) */
+.pfx-wo.pfx-m-stack{justify-content:flex-start;gap:12px}
+.pfx-m-stack .pfx-wo-side{flex:1 1 0;width:100%}
+/* rail: beats and controls in a narrow column right of the player (short phones) */
+.pfx-wo.pfx-m-rail{flex-direction:row;align-items:stretch;justify-content:center;gap:10px;padding:8px 10px}
+.pfx-m-rail .pfx-clip{align-self:center}
+.pfx-m-rail .pfx-wo-side{flex:1 1 0;max-width:260px;gap:8px}
 
-/* wide screens: clip left, card right */
-@media (min-width:860px) and (min-aspect-ratio:5/4){
-  .pfx-wo{flex-direction:row;gap:clamp(28px,5vw,80px);padding:8px 4vw 30px}
-  .pfx-clip{width:min(56vw,820px,(100 * var(--pfx-vh) - 220px) * 16 / 9)}
-  .pfx-wo.pfx-hasclip .pfx-beat{width:calc(var(--pfx-cw) + min(8vw,120px))}
-  .pfx-wo.pfx-hasclip .pfx-beat strong{font-size:clamp(34px,4.4vw,68px)}
-  .pfx-wo.pfx-hasclip .pfx-beat strong.pfx-long{font-size:clamp(26px,3vw,46px)}
-  .pfx-wo.pfx-hasclip .pfx-ribbon{font-size:clamp(20px,2.3vw,34px)}
-}
-/* narrow screens with a clip: the card shares the height with the panel */
-@media not ((min-width:860px) and (min-aspect-ratio:5/4)){
-  .pfx-wo.pfx-hasclip{justify-content:flex-start;--pfx-cw:max(110px,min(32 * var(--pfx-vh),300px,70vw,(100 * var(--pfx-vh) - 236px - min(92vw,720px) * 9 / 16) / 1.52))}
-  .pfx-wo.pfx-hasclip .pfx-beat strong{font-size:clamp(38px,min(11vw,8 * var(--pfx-vh)),84px)}
-  .pfx-wo.pfx-hasclip .pfx-beat strong.pfx-long{font-size:clamp(28px,min(7.4vw,6 * var(--pfx-vh)),60px)}
-  .pfx-wo.pfx-hasclip .pfx-flagbox{width:min(40vw,18 * var(--pfx-vh),200px)}
-  .pfx-wo.pfx-hasclip .pfx-logobox{height:min(34vw,16 * var(--pfx-vh),180px)}
-}
+.pfx-clip{flex:none;display:flex;flex-direction:column;width:calc(var(--pfx-fw) + 4px);cursor:default}
+.pfx-clip-tag{flex:none;display:flex;align-items:stretch;gap:10px;height:30px;margin-bottom:6px;animation:pfxFade .25s ease-out both}
+.pfx-clip-tag b{flex:none;display:flex;align-items:center;gap:8px;padding:1px 20px 0 12px;font-family:var(--pfx-cond);font-weight:800;font-size:14px;letter-spacing:.2em;text-transform:uppercase;line-height:1;
+  background:var(--pfx-c1);color:#0a0f14;clip-path:polygon(10px 0,100% 0,calc(100% - 12px) 100%,0 100%,0 10px)}
+.pfx-clip-tag b::before{content:"";width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.pfx-clip-tag span{flex:1;min-width:0;align-self:center;text-align:right;font-family:var(--pfx-cond);font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;line-height:1;color:var(--pfx-c3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the bezel: 2px of rarity gradient around the player, nothing else */
+.pfx-clip-frame{position:relative;flex:none;padding:2px;background:linear-gradient(160deg,var(--pfx-c3),var(--pfx-c1) 28%,var(--pfx-c2) 72%,var(--pfx-c1));box-shadow:0 0 0 1px rgba(5,8,11,.9),0 0 46px -8px var(--pfx-c1)}
+.pfx-clip-frame iframe{position:relative;display:block;width:var(--pfx-fw);height:var(--pfx-fh);border:0;margin:0;background:#05080b}
+.pfx-clip-frame iframe.pfx-cold{opacity:0}       /* still loading, not playing: the standby card shows instead */
+.pfx-clip-ph{position:absolute;inset:2px;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(90% 60% at 50% 50%,var(--pfx-c2),transparent 78%),repeating-linear-gradient(118deg,rgba(236,232,225,.05) 0 1px,transparent 1px 12px),#070b0f}
+.pfx-clip-ph::after{content:"";position:absolute;inset:0;background:rgba(5,8,11,.55)}
+.pfx-clip-ph b{font-family:var(--pfx-display);font-weight:900;font-size:calc(var(--pfx-fw) * .24);line-height:1;letter-spacing:.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px var(--pfx-c1);animation:pfxBreath 1.1s ease-in-out infinite alternate}
+/* meter: one segment per beat, filling while that beat runs */
+.pfx-clip-meter{flex:none;display:flex;gap:5px;height:4px;margin:6px 2px 0}
+.pfx-clip-meter i{position:relative;flex:1;background:rgba(236,232,225,.18);overflow:hidden}
+.pfx-clip-meter i::after{content:"";position:absolute;inset:0;background:var(--pfx-c1);transform:scaleX(0);transform-origin:0 50%}
+.pfx-clip-meter i.pfx-on::after{animation:pfxMeter var(--pfx-bt,1s) linear both}
+@keyframes pfxMeter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pfx-clip-ctl{flex:none;display:flex;gap:8px;margin-top:8px}
+.pfx-clip-ctl .pfx-btn{flex:1 1 0;padding:0 10px;font-size:15px}
+.pfx-m-rail .pfx-clip-ctl{flex-direction:column;margin-top:0}
+.pfx-m-rail .pfx-clip-ctl .pfx-btn{flex:none}
+
+/* beats beside a snippet: sized from their own column, and they never grow or slide toward the player */
+.pfx-hasclip .pfx-beat{width:100%;gap:min(14px,5cqh);animation-name:pfxBeatIn}
+.pfx-hasclip .pfx-beat.pfx-still{animation:none}
+.pfx-hasclip .pfx-beat small{font-size:clamp(12px,7cqw,15px);letter-spacing:.3em;padding-left:.3em}
+.pfx-hasclip .pfx-beat strong{font-size:clamp(20px,min(21cqw,44cqh),104px)}
+.pfx-hasclip .pfx-beat strong.pfx-long{font-size:clamp(17px,min(15cqw,34cqh),76px)}
+.pfx-hasclip .pfx-beat em{font-size:clamp(12px,6.5cqw,19px);letter-spacing:.1em;max-width:100%;overflow-wrap:anywhere}
+.pfx-hasclip .pfx-flagbox{width:min(70cqw,62cqh,230px)}
+.pfx-hasclip .pfx-logobox{height:min(50cqh,62cqw,210px)}
+.pfx-hasclip .pfx-logobox > *{max-width:92cqw !important}
+.pfx-hasclip .pfx-ribbon{font-size:clamp(15px,min(8.5cqw,22cqh),52px)}
+.pfx-hasclip .pfx-wait{font-size:clamp(20px,min(20cqw,40cqh),72px)}
+@keyframes pfxBeatIn{
+  0%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.15,.8,.3,1)}
+  16%{opacity:1;transform:none}
+  86%{opacity:1;transform:none}
+  100%{opacity:0;transform:none}}
 
 /* ==========================================================================
    SUMMARY
@@ -1454,10 +1485,13 @@ dialog.pfx-dlg::backdrop{background:#05080b}
 .pfx-rm .pfx-run .pfx-pulse{animation:none !important}
 .pfx-rm .pfx-run .pfx-glow{animation:pfxGlowFade .25s ease-out both !important}
 .pfx-rm .pfx-run .pfx-dupe,.pfx-rm .pfx-run .pfx-cap{animation:pfxFade .2s ease-out .1s both !important}
-.pfx-rm .pfx-beat{animation:pfxBeatFade var(--pfx-bt,.8s) linear both !important}
+.pfx-rm .pfx-beat.pfx-still{animation:none !important}
+.pfx-rm .pfx-beat:not(.pfx-still){animation:pfxBeatFade var(--pfx-bt,.8s) linear both !important}
 .pfx-rm .pfx-beat small::after{animation:none !important}
 .pfx-rm .pfx-sum-cell{animation:pfxFade .2s ease-out both !important;animation-delay:0s !important}
-.pfx-rm .pfx-tint,.pfx-rm .pfx-clip iframe{transition-duration:.15s}
+.pfx-rm .pfx-tint{transition-duration:.15s}
+.pfx-rm .pfx-clip-tag,.pfx-rm .pfx-clip-ph b{animation:none !important}
+.pfx-rm .pfx-clip-meter i.pfx-on::after{animation:none !important;transform:none}
 @keyframes pfxFadeOut{from{opacity:1}to{opacity:0}}
 @keyframes pfxGlowFade{from{opacity:0}to{opacity:var(--pfx-glow-o)}}
 @keyframes pfxBeatFade{0%{opacity:0}18%,82%{opacity:1}100%{opacity:0}}
@@ -3030,8 +3064,9 @@ const PACK_META = {
 const staticCard = c => `<article class="card${c.coach ? " is-coach" : ""}" inert data-id="${esc(c.id)}">${faceHTML(c, false)}</article>`;
 function clipOf(c){
   if (!c._sp) return null;
-  const k = c.clip || (EVS.find(e => e.slug === c.event) || {}).clip;
-  return k && k.yt ? {yt: String(k.yt), start: k.start || 0, end: k.end || 0} : null;
+  /* only the player's own highlight from that tournament; no event fallback */
+  const k = c.clip;
+  return k && k.yt && k.end > k.start ? {yt: String(k.yt), start: k.start || 0, end: k.end} : null;
 }
 let packBusy = false;
 async function openPack(kind){
@@ -3224,7 +3259,16 @@ readHash(); renderFilters(); render();
 </script>
 <script>
 /* PackFX: pack opening for valcards. Vanilla JS, no dependencies.
-   PackFX.open({pack, cards, clips}) -> Promise (resolves when the summary is closed). */
+   PackFX.open({pack, cards, clips}) -> Promise (resolves when the summary is closed).
+
+   Highlight snippet (special cards with card.clip = {yt, start, end}; every clip is a vertical YouTube Short):
+   a 9:16 player sits beside the walkout beats for end - start seconds (kept to 3..6 s, 5 s when end is missing),
+   muted, and is taken out before the card is revealed. It follows YouTube's player rules:
+   the frame is at least 207 x 368 px, nothing is drawn over it and nothing crops it, it is loaded without autoplay
+   and playVideo is only sent once it is whole, opaque and on top; at the end it is paused and removed.
+   Options: clips (false = never), clipTimeout (ms the player gets to answer, and then to start; default 4000),
+   clipReady ("load" = treat the frame's load event as ready when the player API is silent; not recommended),
+   _embedBase (TESTS ONLY: URL prefix the video id is appended to, instead of youtube-nocookie.com/embed/). */
 (function () {
   "use strict";
 
@@ -3237,7 +3281,11 @@ readHash(); renderFilters(); render();
   var REVEAL_MS = {l0: 600, l1: 1020, l2: 1050, l3: 1150, lp: 1150, ls: 1050};
   var ROLE = {DUEL: "Duelist", INIT: "Initiator", CTRL: "Controller", SENTI: "Sentinel", FLEX: "Flex", COACH: "Coach"};
   var KINDS = {starter: "Starter", daily: "Daily", weekly: "Weekly special", monthly: "Monthly ICON"};
-  var YT = "https://www.youtube-nocookie.com";
+  var YT = "https://www.youtube-nocookie.com/embed/";
+  var CLIP_MIN = 3, CLIP_MAX = 6, CLIP_DEF = 5;   /* seconds a snippet may run */
+  var FRAME_MIN = 207;                            /* 207 x 368: the smallest 9:16 frame over YouTube's 200 px minimum */
+  var DEAD_MS = 300000;                           /* after a player failed to answer, skip clips from that host for 5 min */
+  var deadHosts = {};
   var ICON_MUTED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 9.500h4l5-4v13l-5-4H4z" fill="currentColor" stroke="none"/><path d="M16.500 9.500l5 5M21.500 9.500l-5 5"/></svg>';
   var ICON_SOUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 9.500h4l5-4v13l-5-4H4z" fill="currentColor" stroke="none"/><path d="M16.500 9a4.500 4.500 0 010 6M19 6.500a8 8 0 010 11"/></svg>';
 
@@ -3255,6 +3303,8 @@ readHash(); renderFilters(); render();
     return n;
   }
   function rnd(a, b) { return a + Math.random() * (b - a); }
+  function originOf(url) { var a = document.createElement("a"); a.href = url; return a.protocol + "//" + a.host; }
+  function unhook(n) { if (n && n.parentNode) n.parentNode.removeChild(n); }
 
   function normCard(c) {
     c = c || {};
@@ -3263,7 +3313,8 @@ readHash(); renderFilters(); render();
     var clip = null;
     if (c.clip && typeof c.clip.yt === "string" && /^[\w-]{6,20}$/.test(c.clip.yt)) {
       var s = Math.max(0, Math.floor(Number(c.clip.start) || 0)), e = Math.floor(Number(c.clip.end) || 0);
-      clip = {yt: c.clip.yt, start: s, end: e > s ? e : 0};
+      var len = Math.max(CLIP_MIN, Math.min(CLIP_MAX, e > s ? e - s : CLIP_DEF));
+      clip = {yt: c.clip.yt, start: s, end: s + len, len: len};
     }
     return {
       html: String(c.html || ""), rarity: rarity, special: c.special == null ? !!SPECIAL[rarity] : !!c.special,
@@ -3307,6 +3358,8 @@ readHash(); renderFilters(); render();
     var cards = (opts.cards || []).map(normCard);
     var clipsOK = opts.clips !== false;
     var clipTimeout = opts.clipTimeout > 0 ? opts.clipTimeout : 4000;
+    var embedBase = typeof opts._embedBase === "string" && opts._embedBase ? opts._embedBase : YT;   /* tests only */
+    var embedOrigin = originOf(embedBase);
     var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
     var rm = opts.reducedMotion == null ? !!(mq && mq.matches) : !!opts.reducedMotion;
     var beatMs = rm ? 800 : 850;
@@ -3329,12 +3382,13 @@ readHash(); renderFilters(); render();
         '<div class="pfx-count" aria-hidden="true"></div>' +
         '<button type="button" class="pfx-btn pfx-skipall">Skip all</button></div>' +
       '<div class="pfx-stage"></div>' +
-      '<div class="pfx-bar"><button type="button" class="pfx-btn pfx-pri pfx-go pfx-adv">Open pack</button>' +
+      '<div class="pfx-bar"><div class="pfx-bar-row"><button type="button" class="pfx-btn pfx-pri pfx-go pfx-adv">Open pack</button>' +
+        '<button type="button" class="pfx-btn pfx-watch" hidden>Watch highlight</button></div>' +
         '<div class="pfx-hint" aria-hidden="true">Tap, Space or Enter · Esc for summary</div></div>' +
       '<div class="pfx-sr" aria-live="polite" aria-atomic="true"></div>';
     var tint = dlg.querySelector(".pfx-tint"), stage = dlg.querySelector(".pfx-stage"), bar = dlg.querySelector(".pfx-bar"),
         adv = dlg.querySelector(".pfx-adv"), count = dlg.querySelector(".pfx-count"), skipAll = dlg.querySelector(".pfx-skipall"),
-        live = dlg.querySelector(".pfx-sr");
+        live = dlg.querySelector(".pfx-sr"), watch = dlg.querySelector(".pfx-watch");
     skipAll.setAttribute("aria-label", "Skip to summary");
 
     function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
@@ -3429,11 +3483,15 @@ readHash(); renderFilters(); render();
     function settle() {
       phase = "idle";
       setAdv(idx + 1 < cards.length ? "Next card" : "View summary", idx + 1 >= cards.length);
+      /* reduced motion: the highlight never plays by itself, it is offered once the card is shown */
+      setWatch(rm && cards[idx].special && clipUsable(cards[idx]) && !!clipFit());
     }
+    function setWatch(on) { watch.hidden = !on; watch.parentNode.classList.toggle("pfx-two", !!on); }
     function showCard(i) {
       clearTimers();
       dropClip();
       state = "card"; idx = i; seen = Math.max(seen, i + 1);
+      setWatch(false);
       var c = cards[i];
       count.innerHTML = (i + 1) + " <i>/ " + cards.length + "</i>";
       if (c.special) return walkout(c);
@@ -3457,28 +3515,31 @@ readHash(); renderFilters(); render();
       if (c.label) out.push('<small>' + esc(NAME[c.rarity]) + '</small><div class="pfx-ribbon">' + esc(c.label) + '</div>');
       return out;
     }
-    function walkout(c) {
-      var useClip = !!(c.clip && clipsOK);
-      var wo = el("div", "pfx-wo" + (useClip ? " pfx-hasclip" : ""));
-      var v = el("div", "pfx-view");
-      if (!rm) {
-        v.appendChild(el("div", "pfx-beams", "<i></i><i></i><i></i><i></i>"));
-        var conf = el("div", "pfx-conf");
-        for (var k = 0; k < (useClip ? 12 : 22); k++) {
-          var s = document.createElement("i");
-          s.style.setProperty("--x", Math.round(rnd(2, 98)) + "%");
-          s.style.setProperty("--s", Math.round(rnd(8, 18)) + "px");
-          s.style.setProperty("--d", rnd(2.4, 4.6).toFixed(2) + "s");
-          s.style.setProperty("--dl", rnd(-4, .6).toFixed(2) + "s");
-          s.style.setProperty("--dx", Math.round(rnd(-90, 90)) + "px");
-          s.style.setProperty("--rot", Math.round(rnd(-540, 540)) + "deg");
-          conf.appendChild(s);
-        }
-        v.appendChild(conf);
+    function ambient(v, before) {
+      v.insertBefore(el("div", "pfx-beams", "<i></i><i></i><i></i><i></i>"), before);
+      var conf = el("div", "pfx-conf");
+      for (var k = 0; k < 22; k++) {
+        var s = document.createElement("i");
+        s.style.setProperty("--x", Math.round(rnd(2, 98)) + "%");
+        s.style.setProperty("--s", Math.round(rnd(8, 18)) + "px");
+        s.style.setProperty("--d", rnd(2.4, 4.6).toFixed(2) + "s");
+        s.style.setProperty("--dl", rnd(-4, .6).toFixed(2) + "s");
+        s.style.setProperty("--dx", Math.round(rnd(-90, 90)) + "px");
+        s.style.setProperty("--rot", Math.round(rnd(-540, 540)) + "deg");
+        conf.appendChild(s);
       }
-      var main = el("div", "pfx-wo-main");
+      v.insertBefore(conf, before);
+    }
+    function walkout(c, noClip) {
+      /* the snippet only joins when a 9:16 player of legal size fits beside the beats (and never under reduced motion) */
+      var fit = !rm && !noClip && clipUsable(c) ? clipFit() : null;
+      var wo = el("div", "pfx-wo");
+      var v = el("div", "pfx-view");
+      var main = el("div", "pfx-wo-main"), side = null, at = idx;
       wo.appendChild(main);
       v.appendChild(wo);
+      /* beams and confetti cross the whole stage, so with a snippet they wait until the player is gone */
+      if (!rm && !fit) ambient(v, wo);
       setView(v);
       setTint(c.rarity, true, .2);
       setAdv("Skip walkout", false);
@@ -3486,90 +3547,193 @@ readHash(); renderFilters(); render();
       slot = null;
 
       var beats = beatsFor(c), pips = null;
-      function startBeats() {
+      function startBeats(ms) {
         phase = "beats";
         main.textContent = "";
-        if (beats.length) {
+        if (beats.length && !side) {
           pips = el("div", "pfx-pips", beats.map(function () { return "<i></i>"; }).join(""));
           pips.setAttribute("aria-hidden", "true");
           v.appendChild(pips);
         }
+        if (side && !beats.length) clipSeg(0, ms);
         beats.forEach(function (html, n) {
           later(function () {
             main.textContent = "";
             var b = el("div", "pfx-beat", html);
-            b.style.setProperty("--pfx-bt", beatMs + "ms");
+            b.style.setProperty("--pfx-bt", ms + "ms");
             b.setAttribute("aria-hidden", "true");
             main.appendChild(b);
             if (pips) pips.children[n].classList.add("pfx-on");
-          }, n * beatMs);
+            if (side) clipSeg(n, ms);          /* with a snippet the meter under the player does the pips' job */
+          }, n * ms);
         });
-        later(reveal, beats.length * beatMs);
+        if (!side) later(reveal, beats.length * ms);   /* with a snippet the reveal comes from the clip's own end */
       }
       function reveal() {
         clearTimers();
-        if (clip && !clip.ready) dropClip();     /* never leave a half-loaded frame behind the card */
-        if (!clip) wo.classList.remove("pfx-hasclip");
-        if (pips && pips.parentNode) pips.parentNode.removeChild(pips);
+        dropClip();                             /* the player is paused and out before anything bursts in */
+        if (side) {
+          wo.className = "pfx-wo";
+          wo.appendChild(main);
+          unhook(side);
+          side = null;
+          if (!rm) ambient(v, wo);
+        }
+        unhook(pips);
         main.textContent = "";
         slot = buildSlot(c, "ls");
         main.appendChild(slot);
         setAdv("Skip", false);
         runReveal(c, "ls");
-        if (clip && clip.ready) armClipEnd();
       }
       walkout.reveal = reveal;
 
-      if (!useClip) return startBeats();
+      if (!fit) return startBeats(beatMs);
 
-      /* clip: wait for the player (4 s at most), then run the beats over it */
+      /* snippet: wait for the player (clipTimeout at most); the beats start when it is really playing and share its length */
       phase = "wait";
+      side = el("div", "pfx-wo-side");
+      wo.appendChild(side);
+      side.appendChild(main);
       main.appendChild(el("div", "pfx-wait", "Walkout"));
-      mountClip(c, wo, function (ok) {
-        if (state !== "card" || phase !== "wait") return;
-        if (!ok) wo.classList.remove("pfx-hasclip");
-        startBeats();
+      mountClip(c, wo, side, fit, Math.max(1, beats.length), {
+        play: function () { if (state === "card" && phase === "wait") startBeats(c.clip.len * 1000 / Math.max(1, beats.length)); },
+        end: function () { if (state === "card" && idx === at) reveal(); },
+        fail: function () { if (state === "card" && idx === at) walkout(c, true); }   /* no player: the plain walkout, nothing left behind */
       });
     }
 
-    /* ---------- clip ---------- */
-    function mountClip(c, wo, done) {
-      var box = el("div", "pfx-clip");
-      box.innerHTML = '<div class="pfx-clip-in"><div class="pfx-clip-ph" aria-hidden="true"><b>' + esc(c.ign) + '</b></div></div>' +
-        '<div class="pfx-clip-tag">Highlight</div>' +
-        '<div class="pfx-clip-ctl"><button type="button" class="pfx-btn pfx-mute" aria-pressed="false">' + ICON_MUTED + '<span>Unmute</span></button>' +
-        '<button type="button" class="pfx-btn pfx-skipclip">Skip</button></div>';
-      var inner = box.firstChild, muteBtn = box.querySelector(".pfx-mute"), skipBtn = box.querySelector(".pfx-skipclip");
-      skipBtn.setAttribute("aria-label", "Skip clip");
-      var q = "start=" + c.clip.start + (c.clip.end ? "&end=" + c.clip.end : "") + "&autoplay=1&mute=1&playsinline=1&controls=0&rel=0&modestbranding=1&enablejsapi=1";
+    /* ---------- highlight snippet ---------- */
+    function clipUsable(c) {
+      return !!(c.clip && clipsOK && !(deadHosts[embedBase] && Date.now() - deadHosts[embedBase] < DEAD_MS));
+    }
+    /* Where a 9:16 player fits on this stage, or null. The numbers mirror packfx.css (.pfx-clip*):
+       tag 36, bezel 4, meter 10, controls 52. row = player left, beats right; stack = beats under the player;
+       rail = narrow column right of the player holding the beats and the controls. */
+    function clipFit() {
+      var W = stage.clientWidth, H = stage.clientHeight, f;
+      function f9(w) { return Math.floor(w / 9) * 9; }
+      if (W >= 700 && W >= H * 1.1) {
+        f = f9(Math.min(405, (H - 20 - 102) * 9 / 16, W - 48 - 28 - 280 - 4));
+        if (f >= FRAME_MIN) return {mode: "row", w: f};
+      }
+      f = f9(Math.min(315, (H - 16 - 102 - 12 - 150) * 9 / 16, W - 24 - 4));
+      if (f >= FRAME_MIN) return {mode: "stack", w: f};
+      f = f9(Math.min(270, (H - 16 - 50) * 9 / 16, W - 20 - 10 - 118 - 4));
+      return f >= FRAME_MIN ? {mode: "rail", w: f} : null;
+    }
+    function applyFit(me, fit) {
+      me.wo.className = "pfx-wo pfx-hasclip pfx-m-" + fit.mode;
+      me.wo.style.setProperty("--pfx-fw", fit.w + "px");
+      me.wo.style.setProperty("--pfx-fh", (fit.w / 9 * 16) + "px");
+      (fit.mode === "rail" ? me.side : me.box).appendChild(me.ctl);
+    }
+    /* true when the whole player is on screen, opaque, untransformed, unclipped and the topmost thing where it sits */
+    function frameShown(fr) {
+      if (document.hidden) return false;
+      var r = fr.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      if (r.width < 200 || r.height < 200 || r.left < 0 || r.top < 0 || r.right > vw + .5 || r.bottom > vh + .5) return false;
+      for (var n = fr; n && n.nodeType === 1; n = n.parentNode) {
+        var cs = getComputedStyle(n);
+        if (cs.display === "none" || cs.visibility !== "visible" || parseFloat(cs.opacity) < 1) return false;
+        if ((cs.transform && cs.transform !== "none") || (cs.filter && cs.filter !== "none") || (cs.clipPath && cs.clipPath !== "none")) return false;
+      }
+      var pts = [[.5, .5], [.02, .02], [.98, .02], [.02, .98], [.98, .98]];
+      for (var k = 0; k < pts.length; k++) {
+        if (document.elementFromPoint(r.left + r.width * pts[k][0], r.top + r.height * pts[k][1]) !== fr) return false;
+      }
+      return true;
+    }
+    function clipSeg(n, ms) {
+      var seg = clip && clip.box.querySelector(".pfx-clip-meter").children[n];
+      if (!seg) return;
+      seg.style.setProperty("--pfx-bt", ms + "ms");
+      seg.classList.add("pfx-on");
+    }
+    /* cb.play: the video is really playing; cb.end: time is up or Skip; cb.fail: no player, everything already removed */
+    function mountClip(c, wo, side, fit, nseg, cb) {
+      dropClip();                                /* never two players */
+      var box = el("div", "pfx-clip"), segs = "";
+      for (var k = 0; k < nseg; k++) segs += "<i></i>";
+      /* label, meter and controls are siblings of the frame: nothing sits on the player, and no ancestor clips it */
+      box.innerHTML = '<div class="pfx-clip-tag"><b>Highlight</b><span>' + esc(c.ign) + '</span></div>' +
+        '<div class="pfx-clip-frame"><div class="pfx-clip-ph" aria-hidden="true"><b>Replay</b></div></div>' +
+        '<div class="pfx-clip-meter" aria-hidden="true">' + segs + '</div>';
+      var ctl = el("div", "pfx-clip-ctl", '<button type="button" class="pfx-btn pfx-mute" aria-pressed="false">' + ICON_MUTED + '<span>Unmute</span></button>' +
+        '<button type="button" class="pfx-btn pfx-skipclip">Skip</button>');
+      var muteBtn = ctl.querySelector(".pfx-mute"), skipBtn = ctl.querySelector(".pfx-skipclip");
+      skipBtn.setAttribute("aria-label", "Skip highlight");
+      /* no autoplay and no end in the URL: playback is started and stopped from here */
+      var q = "start=" + c.clip.start + "&mute=1&playsinline=1&controls=0&rel=0&fs=0&disablekb=1&iv_load_policy=3&enablejsapi=1";
       if (/^https?:$/.test(location.protocol)) q += "&origin=" + encodeURIComponent(location.origin);
       var fr = document.createElement("iframe");
+      fr.className = "pfx-cold";                 /* hidden while it loads; shown before it is told to play */
       fr.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
       fr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
       fr.setAttribute("title", "Highlight clip: " + c.ign);
       fr.setAttribute("tabindex", "-1");
-      var me = clip = {box: box, frame: fr, ready: false, muted: true, timer: 0, ping: 0, endTimer: 0, onMsg: null, card: c, t0: 0, api: false};
+      var me = clip = {box: box, ctl: ctl, frame: fr, wo: wo, side: side, cb: cb, card: c, ready: false, api: false, sent: false, playing: false, done: false,
+        muted: true, seen: 0, stopAt: c.clip.end, timer: 0, ping: 0, gate: 0, blind: 0, endTimer: 0, onMsg: null};
 
       function post(obj) { try { fr.contentWindow.postMessage(JSON.stringify(obj), "*"); } catch (e) {} }
       me.cmd = function (func, args) { post({event: "command", func: func, args: args || []}); };
+      function fail() {
+        if (clip !== me) return;
+        deadHosts[embedBase] = Date.now();
+        dropClip();
+        cb.fail();
+      }
       function ready() {
         if (me.ready || clip !== me) return;
-        me.ready = true; me.t0 = Date.now();
-        clearTimeout(me.timer);
+        me.ready = true;
+        unhook(box.querySelector(".pfx-clip-ph"));
+        fr.className = "";
         box.classList.add("pfx-live");
-        done(true);
+        clearTimeout(me.timer);
+        me.timer = setTimeout(fail, clipTimeout);     /* shown and playing by then, or the clip is dropped */
+        me.gate = setInterval(gate, 60);
+      }
+      /* playVideo only goes out after the player has been fully visible for three checks in a row (about 0.2 s) */
+      function gate() {
+        if (clip !== me) return;
+        if (!frameShown(fr)) { me.seen = 0; return; }
+        if (++me.seen < 3) return;
+        clearInterval(me.gate);
+        me.sent = true;
+        me.cmd(me.muted ? "mute" : "unMute");
+        me.cmd("playVideo");
+        if (!me.api) me.blind = setTimeout(playing, 500);   /* clipReady "load": no state messages to wait for */
+      }
+      function playing() {
+        if (me.playing || clip !== me) return;
+        me.playing = true;
+        clearTimeout(me.timer); clearTimeout(me.blind);
+        me.endTimer = setTimeout(finish, c.clip.len * 1000);
+        cb.play();
+      }
+      /* time is up: pause, then (a beat later, so the pause lands) the frame is removed. Never an end screen, never a fade. */
+      function finish() {
+        if (clip !== me || me.done) return;
+        me.done = true;
+        clearTimeout(me.endTimer);
+        me.cmd("pauseVideo");
+        me.endTimer = setTimeout(function () { if (clip === me) cb.end(); }, 60);
       }
       /* the player answers a "listening" ping once it is really up; a blocked or error page never does */
       me.onMsg = function (ev) {
-        if (ev.origin !== YT || ev.source !== fr.contentWindow) return;
+        if (clip !== me || ev.origin !== embedOrigin || ev.source !== fr.contentWindow) return;
         var d = ev.data;
         if (typeof d === "string") { try { d = JSON.parse(d); } catch (e) { return; } }
         if (!d || typeof d !== "object") return;
         me.api = true;
         clearInterval(me.ping);
         ready();
-        var st = d.event === "onStateChange" ? d.info : (d.info && typeof d.info === "object" ? d.info.playerState : undefined);
-        if (st === 0) endClip(me);
+        var info = d.info && typeof d.info === "object" ? d.info : null;
+        var st = d.event === "onStateChange" ? d.info : (info ? info.playerState : undefined);
+        if (info && info.duration > 0) me.stopAt = Math.min(c.clip.end, info.duration - .3);   /* stay ahead of the video's own end */
+        if (!me.sent) return;
+        if (st === 1) playing();
+        if (st === 0 || (me.playing && info && info.currentTime >= me.stopAt)) finish();
       };
       window.addEventListener("message", me.onMsg);
       fr.addEventListener("load", function () {
@@ -3579,62 +3743,83 @@ readHash(); renderFilters(); render();
         me.ping = setInterval(ping, 250);
         if (opts.clipReady === "load") ready();
       });
-      me.timer = setTimeout(function () {
-        if (clip !== me || me.ready) return;
-        dropClip();
-        done(false);
-      }, clipTimeout);
+      me.timer = setTimeout(fail, clipTimeout);
 
       muteBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         me.muted = !me.muted;
         muteBtn.setAttribute("aria-pressed", String(!me.muted));
         muteBtn.innerHTML = (me.muted ? ICON_MUTED : ICON_SOUND) + "<span>" + (me.muted ? "Unmute" : "Mute") + "</span>";
-        if (me.api) {
-          me.cmd(me.muted ? "mute" : "unMute");
-          if (!me.muted) { me.cmd("setVolume", [100]); me.cmd("playVideo"); }
-        } else {
-          /* no player API answer: reload the frame with the other mute setting, from where the clip is now */
-          var at = c.clip.start + Math.max(0, Math.round((Date.now() - me.t0) / 1000));
-          fr.src = YT + "/embed/" + c.clip.yt + "?" + q.replace(/start=\d+/, "start=" + at).replace("mute=1", "mute=" + (me.muted ? 1 : 0));
-        }
+        if (!me.sent || me.done) return;         /* before playback starts the choice is applied by gate() */
+        me.cmd(me.muted ? "mute" : "unMute");
+        if (!me.muted) { me.cmd("setVolume", [100]); me.cmd("playVideo"); }
       });
       skipBtn.addEventListener("click", function (e) {
         e.stopPropagation();
-        var wasBeats = phase === "wait" || phase === "beats";
-        if (clip === me) endClip(me);
-        if (wasBeats && walkout.reveal) walkout.reveal();
+        if (clip === me) cb.end();
         focusAdv();
       });
+      /* clicks on the insert's own chrome do nothing; the player itself gets no handlers of ours at all */
       box.addEventListener("click", function (e) { e.stopPropagation(); });
+      ctl.addEventListener("click", function (e) { e.stopPropagation(); });
 
-      inner.appendChild(fr);
+      box.querySelector(".pfx-clip-frame").appendChild(fr);
       wo.insertBefore(box, wo.firstChild);
-      fr.src = YT + "/embed/" + c.clip.yt + "?" + q;
+      applyFit(me, fit);
+      fr.src = embedBase + c.clip.yt + (embedBase.indexOf("?") < 0 ? "?" : "&") + q;
     }
-    function armClipEnd() {
-      var me = clip;
-      if (!me || !me.card.clip.end || me.endTimer) return;
-      var left = (me.card.clip.end - me.card.clip.start) * 1000 + 1500 - (Date.now() - me.t0);
-      me.endTimer = setTimeout(function () { endClip(me); }, Math.max(0, left));
-    }
-    /* the clip is over or skipped: take the frame out, keep the panel so nothing jumps */
-    function endClip(me) {
-      if (!me || !me.frame) return;
-      clearTimeout(me.timer); clearInterval(me.ping); clearTimeout(me.endTimer);
-      window.removeEventListener("message", me.onMsg);
-      if (me.frame.parentNode) me.frame.parentNode.removeChild(me.frame);
-      me.frame = null;
-      me.box.classList.remove("pfx-live");
-      var ctl = me.box.querySelector(".pfx-clip-ctl");
-      if (ctl) ctl.parentNode.removeChild(ctl);
-    }
+    /* pause, then take the player and everything that belongs to it out of the page */
     function dropClip() {
       var me = clip;
       if (!me) return;
       clip = null;
-      endClip(me);
-      if (me.box.parentNode) me.box.parentNode.removeChild(me.box);
+      clearTimeout(me.timer); clearInterval(me.ping); clearInterval(me.gate); clearTimeout(me.blind); clearTimeout(me.endTimer);
+      window.removeEventListener("message", me.onMsg);
+      if (me.sent && !me.done) me.cmd("pauseVideo");
+      unhook(me.frame); unhook(me.ctl); unhook(me.box);
+      me.frame = null;
+    }
+    /* reduced motion: the card as it stands after its reveal, and the highlight on request */
+    function showStill(c) {
+      var v = el("div", "pfx-view"), wo = el("div", "pfx-wo"), main = el("div", "pfx-wo-main");
+      slot = buildSlot(c, "ls");
+      slot.classList.add("pfx-run");
+      slot.classList.add("pfx-fin");
+      main.appendChild(slot);
+      wo.appendChild(main);
+      v.appendChild(wo);
+      setView(v);
+      settle();
+    }
+    function watchClip() {
+      var c = cards[idx], at = idx, fit;
+      if (state !== "card" || phase !== "idle" || !c || !c.special || !clipUsable(c)) return;
+      setWatch(false);                          /* first, so the stage is measured as it will be while the clip shows */
+      setAdv("Back to card", false);
+      fit = clipFit();
+      if (!fit) return settle();
+      clearTimers();
+      phase = "clip"; slot = null;
+      var v = el("div", "pfx-view"), wo = el("div", "pfx-wo"), side = el("div", "pfx-wo-side"), main = el("div", "pfx-wo-main");
+      main.innerHTML = '<div class="pfx-beat pfx-still" aria-hidden="true"><small>' + esc(NAME[c.rarity]) + '</small><strong' + (c.ign.length > 9 ? ' class="pfx-long"' : "") + '>' + esc(c.ign) + '</strong></div>';
+      side.appendChild(main);
+      wo.appendChild(side);
+      v.appendChild(wo);
+      setView(v);
+      focusAdv();                               /* the Watch button is hidden now: keep the keyboard inside the dialog */
+      say("Highlight clip, " + c.clip.len + " seconds");
+      function back(ok) {
+        if (state !== "card" || idx !== at) return;
+        dropClip();
+        showStill(c);
+        if (!ok) say("Highlight not available");
+        focusAdv();
+      }
+      mountClip(c, wo, side, fit, 1, {
+        play: function () { clipSeg(0, c.clip.len * 1000); },
+        end: function () { back(true); },
+        fail: function () { back(false); }
+      });
     }
 
     /* ---------- summary ---------- */
@@ -3701,6 +3886,7 @@ readHash(); renderFilters(); render();
       else if (state === "opening") { clearTimers(); afterOpen(); }
       else if (state === "card") {
         if (phase === "wait" || phase === "beats") walkout.reveal();
+        else if (phase === "clip") { if (clip) clip.cb.end(); }
         else if (phase === "anim") { clearTimers(); slot.classList.add("pfx-fin"); announce(cards[idx]); settle(); }
         else next();
       }
@@ -3708,7 +3894,7 @@ readHash(); renderFilters(); render();
     function onClick(e) {
       if (state === "summary" || state === "closed") return;
       var t = e.target;
-      if (t.closest && t.closest("button,a,iframe,.pfx-clip")) { if (t.closest(".pfx-adv")) advance(); return; }
+      if (t.closest && t.closest("button,a,iframe,.pfx-clip,.pfx-clip-ctl")) { if (t.closest(".pfx-adv")) advance(); return; }
       advance();
       focusAdv();
     }
@@ -3729,7 +3915,14 @@ readHash(); renderFilters(); render();
       if ((e.key === " " || e.key === "Spacebar") && e.target === adv) e.preventDefault();
     }
     function onCancel(e) { e.preventDefault(); if (state === "summary") close(); else showSummary(); }
-    function onResize() { if (state === "summary") layout(); }
+    function onResize() {
+      if (state === "summary") layout();
+      if (clip) {                               /* keep the player legal after a rotate or resize, or end it */
+        var f = clipFit();
+        if (f) applyFit(clip, f); else clip.cb.end();
+      }
+      if (state === "card" && phase === "idle" && rm) setWatch(cards[idx].special && clipUsable(cards[idx]) && !!clipFit());
+    }
 
     function close() {
       if (state === "closed") return;
@@ -3750,6 +3943,7 @@ readHash(); renderFilters(); render();
     dlg.addEventListener("keyup", onKeyUp);
     dlg.addEventListener("cancel", onCancel);
     skipAll.addEventListener("click", function (e) { e.stopPropagation(); showSummary(); });
+    watch.addEventListener("click", function (e) { e.stopPropagation(); watchClip(); });
     window.addEventListener("resize", onResize);
 
     document.body.appendChild(dlg);
@@ -3770,7 +3964,7 @@ readHash(); renderFilters(); render();
     toSummary: function () { if (current) current.toSummary(); },
     get isOpen() { return !!current; },
     get state() { return current ? {state: current.state, phase: current.phase, index: current.index} : null; },
-    version: "1.0.0"
+    version: "1.1.0"
   };
 })();
 
