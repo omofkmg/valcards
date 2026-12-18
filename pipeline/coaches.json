@@ -571,7 +571,13 @@
    "status": "confirmed",
    "note": "vlr roster HC 12/17"
   },
-  "XLG": null,
+  "XLG": {
+   "ign": "steady",
+   "pid": "1874",
+   "nat": "ru",
+   "status": "confirmed",
+   "note": "vlr roster HC 12/18"
+  },
   "WBG": {
    "ign": "Milan",
    "pid": "4010",
