@@ -153,6 +153,33 @@
   "EDward Gaming": {
    "players": [
     {
+     "ign": "yosemite",
+     "pid": "6022",
+     "status": "confirmed",
+     "from_2026_team": "WOL",
+     "new_to_vct": false,
+     "note": "vlr team page 12/21",
+     "sub": false
+    },
+    {
+     "ign": "iamgrq",
+     "pid": "58959",
+     "status": "confirmed",
+     "from_2026_team": "All Gamers",
+     "new_to_vct": false,
+     "note": "vlr team page 12/21",
+     "sub": false
+    },
+    {
+     "ign": "Rossy",
+     "pid": "1129",
+     "status": "confirmed",
+     "from_2026_team": "ENVY",
+     "new_to_vct": false,
+     "note": "vlr team page 12/21",
+     "sub": false
+    },
+    {
      "ign": "Jieni7",
      "pid": "51244",
      "status": "confirmed",
@@ -169,22 +196,6 @@
      "new_to_vct": false,
      "note": "vlr team page 12/21",
      "sub": false
-    },
-    {
-     "ign": "iamgrq",
-     "pid": "58959",
-     "status": "reported",
-     "from_2026_team": "All Gamers",
-     "new_to_vct": false,
-     "note": "sheepesports sources 11/19"
-    },
-    {
-     "ign": "Rossy",
-     "pid": "1129",
-     "status": "reported",
-     "from_2026_team": "ENVY",
-     "new_to_vct": false,
-     "note": "sheepesports sources 11/19"
     }
    ],
    "departed": [
@@ -194,7 +205,7 @@
     "ZmjjKK (left 11/18 -> XLG reported)",
     "on another team per vlr 12/08: Yosemite"
    ],
-   "complete": false
+   "complete": true
   },
   "Dragon Ranger Gaming": {
    "players": [
