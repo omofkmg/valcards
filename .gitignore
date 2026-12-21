@@ -13,3 +13,4 @@ worker/node_modules/
 *.part
 worker/.wrangler/
 pipeline/cache_rosters/
+pipeline/cache_t2/

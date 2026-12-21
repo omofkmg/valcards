@@ -12,7 +12,7 @@
  "12670": {
   "joined": "November 2026",
   "team": null,
-  "vlr_team": "Galatasaray Esports"
+  "vlr_team": "Galatasaray"
  },
  "12793": {
   "joined": "November 2026",
@@ -74,11 +74,6 @@
   "team": null,
   "vlr_team": "Murash Gaming"
  },
- "2653": {
-  "joined": "October 2026",
-  "team": null,
-  "vlr_team": "WIP Esports"
- },
  "29841": {
   "joined": "November 2026",
   "team": null,
@@ -139,6 +134,11 @@
   "team": null,
   "vlr_team": "Joblife"
  },
+ "55085": {
+  "joined": "December 2026",
+  "team": "WBG",
+  "vlr_team": "Weibo Gaming"
+ },
  "55823": {
   "joined": "June 2026",
   "team": null,
@@ -148,6 +148,11 @@
   "joined": "October 2026",
   "team": null,
   "vlr_team": "Mandatory"
+ },
+ "6022": {
+  "joined": "December 2026",
+  "team": "EDG",
+  "vlr_team": "EDward Gaming"
  },
  "6193": {
   "joined": "November 2026",

@@ -121,6 +121,28 @@ for f in ["americas", "emea", "pacific", "china"]:
             if line: report.append(f"{name}: " + "; ".join(line))
     j["_pulled"] = TODAY
     pending.append((path, j))
+# reported / rumored players without a vlr.gg id: look the handle up, and accept a player only if his page ties him to this
+# organisation (a current or past team that carries its name, e.g. its academy). That gives the card his record to rate.
+def resolve_pid(ign, team):
+    h = vlr.fetch("https://www.vlr.gg/search/?q=" + urllib.parse.quote(ign) + "&type=players", min_bytes=3000, cache=False)
+    hits = [m.group(1) for m in re.finditer(r'href="/player/(\d+)/([^"]+)"', h) if norm(m.group(2)) == norm(ign)]
+    ok = []
+    for pid in list(dict.fromkeys(hits))[:4]:
+        ph = vlr.fetch(f"https://www.vlr.gg/player/{pid}", min_bytes=8000, cache=False)
+        a = ph.find("Current Teams"); z = ph.find("Event Placements"); sec = ph[a:z if z > a else a + 12000] if a > 0 else ""
+        names = [norm(txt(x)) for x in re.findall(r'font-weight: 500;">\s*(.*?)\s*</div>', sec, re.S)]
+        org = norm(team)
+        if org and any(n.startswith(org) or org.startswith(n) for n in names if len(n) >= 3): ok.append(pid)
+    return ok[0] if len(ok) == 1 else None
+for path, j in pending:
+    for g in ("teams", "extra_teams_not_requested"):
+        for name, t in (j.get(g) or {}).items():
+            for p in t.get("players", []):
+                if not p.get("pid") and p.get("ign") and p.get("status") in ("reported", "rumored", "unclear"):
+                    pid = resolve_pid(p["ign"], name)
+                    if pid:
+                        p["pid"] = pid; p["note"] = (p.get("note") or "") + f"; vlr id matched by handle and team history {MD}"
+                        report.append(f"{name}: vlr id found for {p['ign']} ({pid})")
 # a player confirmed on one team's vlr page wins over a reported / rumored listing on another team
 conf = {}
 for path, j in pending:

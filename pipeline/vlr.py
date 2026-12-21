@@ -27,8 +27,74 @@ def event_links(h):
 def match_ids(h):
     return sorted(set(re.findall(r'href="/(\d{5,8})/[a-z0-9-]+', h)))
 
+STATS_URL = "https://www.vlr.gg/event/stats/{}/x?event_group_id=all&region=all&min_rounds=0&min_rating=0&agent=all&map_id=all&timespan=all"
+
+# --- first kills / first deaths: the row files do not share a unit -----------------------------------------------------------
+# vlr.gg's event stats table has both FK% / FD% (per 100 rounds, whole numbers) and the FK / FD counts. Files pulled with the
+# first scraper kept the percent columns, later ones the counts. Every reader goes through fk_rates() with the file's unit.
+FK_UNIT = {"old_rows.json": "pct", "rows.json": "pct", "icons/icon_rows.json": "pct",
+           "rows23.json": "n", "rows27.json": "n", "t2_rows.json": "n"}
+def fk_rates(r, unit):
+    """(first kills per round, first deaths per round) of an event-level row, or (None, None)."""
+    n = r.get("rounds") or 0
+    if not n or r.get("FK") is None: return None, None
+    d = 100.0 if unit == "pct" else float(n)
+    return r["FK"] / d, (r.get("FD") or 0) / d
+def check_fk(rows, unit, name):
+    """Every round has exactly one first kill among ten players, so the round-weighted mean must sit near 0.10.
+    Stops the build if a file is read in the wrong unit."""
+    num = den = 0.0
+    for r in rows:
+        fk, _ = fk_rates(r, unit)
+        if fk is not None and (r.get("rounds") or 0) >= 100: num += fk * r["rounds"]; den += r["rounds"]
+    if den >= 20000:
+        m = num / den
+        assert 0.085 <= m <= 0.125, f"{name}: first kills per round average {m:.3f}, expected about 0.10 (wrong FK unit?)"
+
+def player_events(h):
+    """vlr.gg player page -> every event in 'Event Placements': [{eid, slug, name, year, team}] (newest first)."""
+    i = h.find("Event Placements"); seg = h[i:] if i > 0 else ""
+    t = lambda s: H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))).strip()
+    out = []
+    for m in re.finditer(r'<a class="wf-module-item player-event-item[^"]*"\s+href="/event/(\d+)/([^"]+)">(.*?)</a>', seg, re.S):
+        body = m.group(3)
+        name = re.search(r'class="text-of"[^>]*>(.*?)</div>', body, re.S); yr = re.findall(r"<div>\s*(20\d\d)\s*</div>", body)
+        team = re.search(r"</span>\s*<br>\s*(.*?)\s*</div>", body, re.S)
+        out.append(dict(eid=m.group(1), slug=m.group(2), name=t(name.group(1)) if name else m.group(2), year=int(yr[-1]) if yr else None,
+                        team=re.sub(r"^\$[\d,]+\s*", "", t(team.group(1))) if team else ""))
+    return out
+
+def player_recent(h):
+    """vlr.gg player page -> 'Recent Results': [(match id, event label, year)] (newest first). Covers events that are not
+    in 'Event Placements' yet, e.g. one still being played."""
+    a = h.find("Recent Results"); b = h.find("Current Teams", a)
+    seg = h[a:b] if 0 < a < b else ""
+    t = lambda s: H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))).strip()
+    out = []
+    for m in re.finditer(r'<a href="/(\d+)/[^"]*" class="wf-card fc-flex m-item">(.*?)</a>', seg, re.S):
+        lab = re.search(r'class="text-of">\s*(.*?)\s*</div>', m.group(2), re.S); d = re.search(r"(20\d\d)/\d\d/\d\d", m.group(2))
+        if lab and d: out.append((m.group(1), t(lab.group(1)), int(d.group(1))))
+    return out
+
+def match_event(h):
+    """Match page -> (event id, slug, event name) from the match header."""
+    m = re.search(r'<a href="/event/(\d+)/([^"]+)"[^>]*class="match-header-event', h) or re.search(r'class="match-header-event[^"]*"[^>]*href="/event/(\d+)/([^"]+)"', h)
+    if not m: return None
+    k = h.find("match-header-event"); n = re.search(r'<div style="font-weight: 700;">\s*(.*?)\s*</div>', h[k:k + 1500], re.S)
+    return m.group(1), m.group(2).split("/")[0], H.unescape(re.sub(r"\s+", " ", n.group(1))).strip() if n else m.group(2)
+
+def tier_of(slug, name=""):
+    """VCT = the partner leagues and internationals; T2 = the official path below them (Challengers leagues, Ascension,
+    China Evolution Series / Threshold); GC = Game Changers; T3 = everything else (qualifiers, third-party cups, off-season)."""
+    s = (slug + " " + name).lower()
+    if "game-changers" in s or "game changers" in s: return "GC"
+    q = "qualifier" in s
+    if re.search(r"ascension|china[- ]evolution[- ]series|threshold|challengers", s) and not q: return "T2"
+    if re.match(r"(champions-tour-20\d\d|vct-20\d\d|valorant-champions|valorant-masters)", slug) and not q: return "VCT"
+    return "T3"
+
 def stats_rows(h, eid):
-    """Event stats page -> one row per player (old_rows.json format; FK/FD are counts)."""
+    """Event stats page -> one row per player (FK / FD are counts here; see FK_UNIT)."""
     rows = []
     body = h[h.find("<tbody"):h.find("</tbody>")]
     for tr in body.split("<tr>")[1:]:

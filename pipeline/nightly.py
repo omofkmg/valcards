@@ -7,7 +7,8 @@ STEPS = [
     ("2026 model and cards", ["build_cards2.py"]),
     ("2027 rosters from vlr.gg team pages", ["roster_pull.py"]),
     ("current rosters", ["build_2027.py"]),
-    ("returning players' history", ["hist.py"]),
+    ("newcomers' record below VCT from vlr.gg", ["t2_pull.py"]),
+    ("returning players' history and newcomers' ratings", ["hist.py"]),
     ("head coaches", ["coaches_build.py"]),
     ("ICON, MVP and winner cards 2021-2025", ["icons_build.py"]),
     ("2027 stats into the cards", ["season27.py"]),
@@ -28,6 +29,6 @@ def run(label, args, allow_fail=False):
     return r.returncode == 0
 if __name__ == "__main__":
     for label, args in STEPS:
-        run(label, args, allow_fail=label.startswith("2027 matches") or label in ("fan picks", "free-agent signings from vlr.gg", "2027 rosters from vlr.gg team pages"))   # vlr.gg or the vote server being down never blocks the rebuild
+        run(label, args, allow_fail=label.startswith("2027 matches") or label in ("fan picks", "free-agent signings from vlr.gg", "2027 rosters from vlr.gg team pages", "newcomers' record below VCT from vlr.gg"))   # vlr.gg or the vote server being down never blocks the rebuild
     site = os.path.join(HERE, "..", "site", "build.py")
     if os.path.exists(site): run("site", [site])

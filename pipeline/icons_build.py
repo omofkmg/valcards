@@ -1,10 +1,11 @@
 import unicodedata
 import json, math, statistics as st, collections, re
 D = json.load(open("icons/icon_rows.json"))
+import vlr as _v; _v.check_fk(D["rows"], _v.FK_UNIT["icons/icon_rows.json"], "icons/icon_rows.json")
 src = open("model2.py").read()
 ROLE = {}
 exec("\n".join(l for l in src.split("\n")[6:11]))
-import stats3
+import stats3, vlr
 RW = stats3.RW
 AM = json.load(open("icons/agent_apr.json"))       # agent assist means from the 2026 map data
 MIN_R = 50
@@ -32,7 +33,7 @@ for ev in D["events"]:
     P = [r for r in D["rows"] if r["eid"] == ev["eid"] and (r["rounds"] or 0) >= MIN_R and r["R"] is not None]
     for r in P:
         r["role"] = role_of(r["agents"]); n = r["rounds"]
-        r["fkpr"] = (r["FK"] or 0) / n; r["fdpr"] = (r["FD"] or 0) / n
+        r["fkpr"], r["fdpr"] = vlr.fk_rates(dict(r, FK=r["FK"] or 0), vlr.FK_UNIT["icons/icon_rows.json"])   # this file stores FK% / FD%, not counts
         r["kd"] = r["KD"] or 1; r["kpr"] = r["KPR"] or 0
     fkrole = {ro: st.mean([r["fkpr"] for r in P if r["role"] == ro] or [st.mean(r["fkpr"] for r in P)]) for ro in RW}
     # damage beyond kills: ADR - b*KPR, b fitted on this event

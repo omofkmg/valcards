@@ -6,7 +6,7 @@ reliability k, then the 2026 role-relative score (stats3.Model.zscore). Event-le
 clutch-round or plant data, so those parts sit at the role average for every year alike.
 Used to find each player's best year for his PRIME card."""
 import json, collections, os
-import stats3
+import stats3, vlr
 from model2 import ROLE, RW, LAYER, MODEL, FACE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,13 +44,16 @@ def all_rows():
         if not r.get("rounds") or r.get("R") is None: return
         yr, code, reg, short = info(title)
         by[str(r["pid"])].append(dict(r, _yr=yr, _code=code, _reg=reg, _ev=f"{short} '{str(yr)[2:]}"))
+    def rates(r, f):   # first kills / deaths per round: the files do not share a unit (see vlr.FK_UNIT)
+        fk, fd = vlr.fk_rates(r, vlr.FK_UNIT[f]); return dict(r, _fkpr=fk or 0.0, _fdpr=fd or 0.0)
     for f in ("rows23.json", "old_rows.json", "rows27.json"):
         d = _load(f)
         if not d: continue
-        for r in d["rows"]: add(r, d["meta"][str(r["eid"])])
+        vlr.check_fk(d["rows"], vlr.FK_UNIT[f], f)
+        for r in d["rows"]: add(rates(r, f), d["meta"][str(r["eid"])])
     for r in _load("rows.json") or []:
         t = EV26[r["ev"]] if r["ev"] in ("M1", "M2", "CH") else f"VCT 2026: {r['region']} {EV26[r['ev']]}"
-        add(r, t)
+        add(rates(r, "rows.json"), t)
     return by
 
 def row_factor(r, k):
@@ -68,7 +71,7 @@ def fallback(rs):
         n = r["rounds"]; w = SWT[r["_code"]] * n
         kpr = r["KPR"]; kd = r["KD"] or 1
         vals = dict(R=r["R"], kpr=kpr, dpr=kpr / kd if kd else None, apr_n=agent_norm(r, r["APR"] or 0, "apr"),
-                    fkpr_n=agent_norm(r, (r["FK"] or 0) / n, "fkpr"), fdpr_n=agent_norm(r, (r["FD"] or 0) / n, "fdpr"),
+                    fkpr_n=agent_norm(r, r["_fkpr"], "fkpr"), fdpr_n=agent_norm(r, r["_fdpr"], "fdpr"),
                     adr=r["ADR"], kast=r["KAST"])
         for k, v in vals.items():
             if v is None: continue
@@ -116,7 +119,7 @@ def year_scores(rs):
         for r in yrs: tm[r["team"]] += r["rounds"]
         rounds = sum(r["rounds"] for r in yrs); maps = sum(r["maps"] or 0 for r in yrs)
         stats = {k: wavg(yrs, k) for k in ("R", "ACS", "KD", "KAST", "ADR", "KPR", "APR")}
-        fk = sum(r["FK"] or 0 for r in yrs); fd = sum(r["FD"] or 0 for r in yrs)
+        fk = sum(r["_fkpr"] * r["rounds"] for r in yrs); fd = sum(r["_fdpr"] * r["rounds"] for r in yrs)   # first kills / deaths in the year
         out[yr] = dict(z=z, AF=AF, role=role, rounds=rounds, maps=maps, team=tm.most_common(1)[0][0], R=stats["R"],
                        stats=dict(R=round(stats["R"], 2), ACS=round(stats["ACS"] or 0), KD=round(stats["KD"] or 0, 2),
                                   KAST=round(stats["KAST"] or 0), ADR=round(stats["ADR"] or 0, 1), KPR=round(stats["KPR"] or 0, 2),
@@ -124,6 +127,6 @@ def year_scores(rs):
                                   CL=round(wavg(yrs, "CL") or 0, 1), maps=int(maps), rounds=int(rounds)),
                        events=[dict(code=r["_code"], event=r["_ev"], team=r["team"], placement=None, maps=int(r["maps"] or 0),
                                     rounds=int(r["rounds"]), R=r["R"], ACS=r["ACS"], KD=r["KD"], KAST=r["KAST"], ADR=r["ADR"],
-                                    KPR=r["KPR"], APR=r["APR"], FK=r["FK"], FD=r["FD"], HS=r.get("HS"), CL=r.get("CL"),
+                                    KPR=r["KPR"], APR=r["APR"], FK=round(100 * r["_fkpr"]), FD=round(100 * r["_fdpr"]), HS=r.get("HS"), CL=r.get("CL"),
                                     clw=None, cla=None, agents=[list(a) for a in r["agents"][:3]]) for r in yrs])
     return out
