@@ -33,6 +33,8 @@ Fan-made VCT player cards, live at https://valcards.app. Ratings come from vlr.g
 
 Event shots (file names with `icon-`, `event-`, `-mvp`, `-champions` or `-masters`) fill the card. If a face is cut off, give the photo a line in `SHOT_Y` in `site/src/js/02-photos.js`.
 
+**The copy on claude.ai** may hold 512 files, so it goes without the small photos: `VALCARDS_SMALL=0 VALCARDS_OUT=/somewhere/index.html python3 site/build.py`, then publish that folder's `index.html` and `details.json` there, and any new photo.
+
 **Ratings:** nothing by hand. GitHub Actions runs `pipeline/nightly.py` every day at 09:41 UTC and commits what changed.
 
 ## One look

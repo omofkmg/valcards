@@ -48,7 +48,7 @@ for c in data["cards"]:
 det = dump({"s": SE, "e": EV, "c": details}); det_v = hashlib.md5(det.encode()).hexdigest()[:8]; n_det = write("details.json", det)
 
 # ---------------------------------------------------------------- photos: "name" for photos/name.webp, "name+" when photos/s/ has the small copy
-man = {k: v for k, v in load(ROOT, "photos", "manifest.json").items() if isinstance(v, str) and v}; small = set(os.listdir(os.path.join(ROOT, "photos", "s")))
+man = {k: v for k, v in load(ROOT, "photos", "manifest.json").items() if isinstance(v, str) and v}; small = set() if os.environ.get("VALCARDS_SMALL") == "0" else set(os.listdir(os.path.join(ROOT, "photos", "s")))
 def short(v):
     m = re.fullmatch(r"photos/([^/]+)\.webp", v)
     return m.group(1) + ("+" if m.group(1) + ".webp" in small else "") if m else v
