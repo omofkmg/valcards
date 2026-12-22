@@ -1009,7 +1009,12 @@
      "sub": false
     }
    ],
-   "departed": [],
+   "departed": [
+    "Mihlog (not on vlr team page 12/22)",
+    "gin (not on vlr team page 12/22)",
+    "K1LLERS (not on vlr team page 12/22)",
+    "Suka (not on vlr team page 12/22)"
+   ],
    "complete": false,
    "team_note": "New Vietnamese 2027 partner."
   },
