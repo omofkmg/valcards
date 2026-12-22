@@ -7,12 +7,14 @@ coaches.json["2027"] head coaches, then prints what changed. Rules:
 - rumored / reported players not on the VLR page are kept only while the VLR roster has fewer than 5 players;
 - players who left the VLR page are moved to "departed" with the date.
 """
-import datetime, json, os, re, unicodedata, urllib.parse
+import datetime, json, os, re, unicodedata, urllib.parse, time
 import vlr
 
 TODAY = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
 MD = TODAY[5:7] + "/" + TODAY[8:10]
 CACHE = os.path.join("cache_rosters", TODAY); os.makedirs(CACHE, exist_ok=True)
+for _f in os.listdir(CACHE):          # a page from this morning can miss a signing from this afternoon: only the last hour is reused
+    if time.time() - os.path.getmtime(os.path.join(CACHE, _f)) > 3600: os.remove(os.path.join(CACHE, _f))
 IDS_PATH = "vlr_team_ids.json"
 ids = json.load(open(IDS_PATH, encoding="utf-8")) if os.path.exists(IDS_PATH) else {}
 norm = lambda s: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower())
