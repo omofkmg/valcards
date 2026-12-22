@@ -2780,6 +2780,39 @@ dialog.pfx-dlg.fx-fly .pfx-stage{overflow:visible}
 dialog.pfx-dlg.fx-fly .pfx-pack{animation-play-state:paused}
 .pk-tile.fx-gone .pk-pack,.pk-tile.fx-gone .pk-floor,.pk-tile.fx-gone .pk-glow{visibility:hidden}
 
+/* ---------- foils: every few seconds a light passes over the shiny cards, one after the other, then they rest ----------
+   They used to drift without a pause. That repainted every shiny card on every frame: 52 fps and a busy GPU on a laptop with
+   nothing happening on screen, 230 fps with the foils at rest. Both ends of the sweep have the light off the card, so the jump
+   from one side to the other is not visible; it comes to rest where the still version has it. */
+html[data-motion="full"] .t-emerald .sheen,html[data-motion="full"] .t-diamond .sheen,html[data-motion="full"] .t-mvp .sheen,html[data-motion="full"] .t-icon .sheen{
+  animation-duration:9s;animation-timing-function:linear;animation-iteration-count:infinite;animation-direction:normal;animation-delay:calc(1.4s + var(--fx-i,0) * .1s)}
+html[data-motion="full"] .t-emerald .sheen{animation-name:fx-foil-e}
+html[data-motion="full"] .t-diamond .sheen{animation-name:fx-foil-d}
+html[data-motion="full"] .t-mvp .sheen{animation-name:fx-foil-m}
+html[data-motion="full"] .t-icon .sheen{animation-name:fx-foil-i}
+html[data-motion="full"] .hcard-1 .sheen{animation-delay:2.2s}html[data-motion="full"] .hcard-2 .sheen{animation-delay:2.05s}html[data-motion="full"] .hcard-3 .sheen{animation-delay:2.35s}
+html[data-motion="full"] .card.is-tilting .sheen{animation:none}
+@keyframes fx-foil-e{
+  0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0,30% 26%;animation-timing-function:cubic-bezier(.45,0,.9,.7)}
+  8%{background-position:0 0,0 0,0 0,0 0,0 0,0 0,100% 85%;animation-timing-function:step-end}
+  8.1%{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0% 15%;animation-timing-function:cubic-bezier(.1,.6,.3,1)}
+  17%,100%{background-position:0 0,0 0,0 0,0 0,0 0,0 0,30% 26%}}
+@keyframes fx-foil-d{
+  0%{background-position:32% 28%;animation-timing-function:cubic-bezier(.45,0,.9,.7)}
+  8%{background-position:100% 85%;animation-timing-function:step-end}
+  8.1%{background-position:0% 15%;animation-timing-function:cubic-bezier(.1,.6,.3,1)}
+  17%,100%{background-position:32% 28%}}
+@keyframes fx-foil-m{
+  0%{background-position:0 0,50% 50%;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  9%{background-position:0 0,100% 80%;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  26%{background-position:0 0,0% 20%;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  36%,100%{background-position:0 0,50% 50%}}
+@keyframes fx-foil-i{
+  0%{background-position:35% 30%;animation-timing-function:cubic-bezier(.45,0,.9,.7)}
+  8%{background-position:100% 80%;animation-timing-function:step-end}
+  8.1%{background-position:0% 20%;animation-timing-function:cubic-bezier(.1,.6,.3,1)}
+  17%,100%{background-position:35% 30%}}
+
 </style>
 </head>
 <body data-tab="cards">
