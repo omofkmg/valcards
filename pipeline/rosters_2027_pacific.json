@@ -1000,6 +1000,42 @@
   "GAM Esports": {
    "players": [
     {
+     "ign": "Mihlog",
+     "pid": "36180",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/22",
+     "sub": false
+    },
+    {
+     "ign": "gin",
+     "pid": "14254",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/22",
+     "sub": false
+    },
+    {
+     "ign": "K1LLERS",
+     "pid": "8036",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/22",
+     "sub": false
+    },
+    {
+     "ign": "Suka",
+     "pid": "14209",
+     "status": "confirmed",
+     "from_2026_team": null,
+     "new_to_vct": true,
+     "note": "vlr team page 12/22",
+     "sub": false
+    },
+    {
      "ign": "crazyguy",
      "pid": "1430",
      "status": "confirmed",
@@ -1010,7 +1046,7 @@
     }
    ],
    "departed": [],
-   "complete": false,
+   "complete": true,
    "team_note": "New Vietnamese 2027 partner."
   },
   "BOOM Team Secret": {
