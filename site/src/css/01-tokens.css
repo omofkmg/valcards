@@ -1,0 +1,52 @@
+/* ==== Tokens. The whole interface is built from these; the cards have palettes of their own (02-cards.css).
+   Text sizes: 13 14 15 16 18 for reading, 22 26 30 40 54 72 for headings and numbers. site/src/make.py stops on any other. ==== */
+:root{
+  --ink:#0a0f14;--base:#080b10;                                 /* text on light surfaces, the page */
+  --sheet:#0c1016;--sheet-2:#12171e;--sheet-3:#1c2430;          /* solid panels, their rows, a row under the pointer */
+  --well:rgba(8,11,16,.72);                                     /* see-through panels and fields */
+  --bone:#ece8e1;--soft:#c4c9cf;--mid:#a9b2bd;--dim:#8d97a3;    /* text in four steps */
+  --crimson:#ff4655;                                            /* lines, icons, numerals, light */
+  --red:#de2f40;--red-2:#c92536;                                /* filled surfaces with white text on them (4.6:1), and pressed or hovered */
+  --rose:#ffb3ba;--gold:#e9c765;
+  --line:rgba(236,232,225,.14);--line-2:rgba(236,232,225,.24);
+  --panel:rgba(236,232,225,.05);--panel-2:rgba(236,232,225,.1);--panel-3:rgba(236,232,225,.18);
+  --display:"Big Shoulders Display","Sofia Sans Condensed","Arial Narrow",Impact,sans-serif;
+  --cond:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* cut corners everywhere, no round ones. --shape is the card: chamfered shoulder, side notch, shallow point */
+  --shape:polygon(13% 0,100% 0,100% 31%,97.4% 33%,97.4% 43%,100% 45%,100% 91%,50% 100%,0 91%,0 7.5%);
+  --cut:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+  --chev:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --wrap:1420px;--pad:clamp(14px,3.4vw,44px);--barh:62px;--tabh:0px;
+  --ctl:38px;                                                   /* height of a button, chip or field; 44px on phones */
+}
+@media (max-width:860px){:root{--barh:0px;--tabh:62px;--ctl:44px}}
+@media (min-width:1760px){:root{--wrap:1860px;--pad:48px;--barh:70px}}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-anchor:none}     /* Safari nudged the scroll position while cards were animating in; nothing here grows above the fold */
+body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--base);color:var(--bone);font:400 16px/1.5 var(--body)}
+button,input,select{font:inherit;color:inherit;border-radius:0}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- atmosphere: teal light from the left, red from the right, a fine grid ---------- */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:
+    linear-gradient(118deg,transparent 0 27%,rgba(236,232,225,.04) 27% 27.1%,transparent 27.1% 63%,rgba(255,70,85,.09) 63% 63.1%,transparent 63.1%),
+    linear-gradient(118deg,rgba(236,232,225,.018) 0 27%,transparent 27% 63%,rgba(0,0,0,.28) 63%),
+    radial-gradient(120% 85% at 50% -12%,#172634 0%,#0d151d 42%,var(--base) 100%)}
+.bg::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(236,232,225,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(236,232,225,.05) 1px,transparent 1px);
+  background-size:76px 76px;background-position:50% 0;
+  -webkit-mask-image:radial-gradient(95% 62% at 50% 0%,#000 8%,transparent 78%);mask-image:radial-gradient(95% 62% at 50% 0%,#000 8%,transparent 78%)}
+.bg::after{content:"";position:absolute;inset:0;opacity:.2;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bg i{position:absolute;display:block;border-radius:50%;will-change:transform}
+.bg-a{width:78vmax;height:78vmax;right:-30vmax;top:-40vmax;background:radial-gradient(closest-side,rgba(255,70,85,.3),rgba(255,70,85,.09) 56%,transparent)}
+.bg-b{width:70vmax;height:70vmax;left:-32vmax;top:-26vmax;background:radial-gradient(closest-side,rgba(30,112,134,.34),rgba(30,112,134,.08) 60%,transparent)}
+.bg-c{width:60vmax;height:60vmax;left:24vw;bottom:-46vmax;background:radial-gradient(closest-side,rgba(142,19,38,.3),transparent)}

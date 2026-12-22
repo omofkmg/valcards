@@ -1,0 +1,165 @@
+/* ==== Trade: the board, offers, listings ==== */
+#trseg{margin-top:18px}
+.tr-view{margin-top:18px}
+.tr-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tr-bar .search{max-width:380px}
+.tr-new{margin-left:auto}
+.tr-lead{flex:1 1 300px;max-width:72ch;margin:0;color:var(--soft)}
+.tr-count{min-height:1.3em;margin:14px 0 0;color:var(--dim);font:500 15px/1.4 var(--cond);letter-spacing:.03em}
+.tr-wait,.tr-none{margin:14px 0;color:var(--mid);font:500 16px/1.4 var(--cond)}
+.tr-err{margin:12px 0;padding:9px 14px;background:rgba(255,70,85,.12);box-shadow:inset 3px 0 0 var(--crimson);color:var(--rose);font:500 16px/1.4 var(--cond)}
+#bdchip{margin-top:10px}
+#bdchip:empty{display:none}
+/* offers: three columns side by side on a wide screen */
+.tr-grps{display:grid;gap:30px 24px}
+.tr-grp > h3{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;font-size:26px}
+.tr-grp > h3 i{color:var(--dim);font:800 16px/1 var(--cond)}
+@media (min-width:1000px){.tr-grps.is-empty{grid-template-columns:repeat(3,minmax(0,1fr))}.tr-grps.is-empty .tr-grp{padding:18px 20px 12px;border:1px solid var(--line);background:var(--panel)}}
+
+/* ---------- one trade: what you get, what you give ---------- */
+.deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:14px;margin-top:12px}
+.deal{display:flex;flex-direction:column;gap:13px;min-width:0;padding:15px 16px 16px}
+.deal.is-mine{border-color:rgba(233,199,101,.38)}
+.deal.is-mine::before{border-color:var(--gold)}
+.deal-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;color:var(--soft);font:500 16px/1.4 var(--cond)}
+.deal-h time{margin-left:auto;color:var(--dim);font-size:14px}
+.deal-who b,.u-me{color:var(--bone);font-weight:800}
+.deal-st{padding:3px 9px 2px;background:var(--panel-2);clip-path:var(--cut);color:var(--soft);font:800 13px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+.deal-st.st-accepted{background:rgba(51,214,154,.16);color:#7ff0c2}
+.deal-st:is(.st-declined,.st-failed){background:rgba(255,70,85,.14);color:var(--rose)}
+.deal-b{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}
+.deal-side{display:flex;flex-direction:column}
+.deal-side h3{margin:0 0 12px;text-align:center}
+.deal-x{align-self:center;display:grid;place-items:center;width:32px;height:32px;background:var(--panel-2);clip-path:var(--cut);color:var(--crimson)}
+.deal-x svg{width:18px;height:18px}
+.deal-cards{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;align-content:flex-end;gap:14px 10px;--mc:104px}
+.deal-cards .mc{flex:0 1 var(--mc);max-width:var(--mc)}
+.deal-cards .mc:only-child{--mc:168px}
+.deal-cards .mc:first-child:nth-last-child(2),.deal-cards .mc:first-child:nth-last-child(2) ~ .mc{--mc:min(128px,calc(50% - 5px))}
+.deal-note{margin:0;padding:8px 12px;background:var(--panel);box-shadow:inset 2px 0 0 var(--line-2);font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.deal-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+.deal-need{margin-right:auto;color:var(--mid);font:500 15px/1.3 var(--cond)}
+@media (min-width:1760px){.deals{grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:18px}.deal-cards{--mc:124px}.deal-cards .mc:only-child{--mc:200px}.deal-cards .mc:first-child:nth-last-child(2),.deal-cards .mc:first-child:nth-last-child(2) ~ .mc{--mc:min(150px,calc(50% - 5px))}}
+
+/* small cards: the real card face with its name under it. The button lies over the card */
+.mc{position:relative;width:100%;min-width:0;max-width:150px}
+.mc-b{appearance:none;position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;padding:0;border:0;background:none;cursor:pointer}
+.mc-in{display:block;text-align:center}
+.mc .card{width:100%;max-width:none}
+.mc-b:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+.mc-b + .mc-in .card{transition:transform .18s var(--ease)}
+.mc-b:hover + .mc-in .card{transform:translateY(-3px)}
+.mc-cap{display:block;margin-top:6px;font-family:var(--cond);line-height:1.15}
+.mc-cap b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--bone);font-size:15px;font-weight:800}
+.mc-cap i{color:var(--dim);font-size:13px;font-style:normal;letter-spacing:.03em;text-transform:uppercase}
+.mc-n{position:absolute;z-index:4;top:-7px;right:-5px;padding:2px 6px 1px;background:var(--bone);color:var(--ink);font:800 13px/1.2 var(--cond);pointer-events:none}
+.mc-n.mc-ok{background:var(--red);color:#fff}
+.mc.lack .card{filter:grayscale(1) brightness(.6)}
+.mc.lack .mc-cap i::after{content:" · not yours";color:var(--rose)}
+.mc-x{display:grid;place-items:center;aspect-ratio:300/456;padding:6px;border:1px dashed var(--line-2);color:var(--dim);font:700 13px/1.3 var(--cond);text-align:center}
+/* tiny cards: labels that could not be read anyway stay off. The smallest (a phone's pack summary, trades on a phone) keep the photo, the rating and the name, larger */
+@container (max-width:132px){.card .vlr span,.card .chips{display:none}}
+@container (max-width:100px){
+  .face :is(.vlr,.attrs,.cres,.crec,.nodata,.turn,.meta > span:not(.flag,.tag),.rate hr){display:none}
+  .photo{height:76%}
+  .ovr{font-size:27cqw}.pos{font-size:10cqw}.rate{width:30cqw}
+  .lower{top:auto;bottom:13.5cqw}
+  .ign{margin-top:2cqw;font-size:17cqw}.ign.long{font-size:13.4cqw}
+  .meta{gap:4cqw;margin-top:2.4cqw}
+  .meta .flag{width:12cqw;height:8.6cqw}.tag img.lg{height:10.5cqw;max-width:24cqw}
+}
+
+/* ---------- finding someone ---------- */
+.tr-find{display:grid;gap:9px;max-width:560px}
+.tr-find .search{flex:none;max-width:none;min-height:48px;font-size:18px}
+.tr-find .tr-lead{flex:none}
+.tr-lead .tr-chip{margin:0 2px;vertical-align:1px}
+.u-list{display:grid;gap:3px;min-height:48px}
+.u-row{appearance:none;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:48px;margin:0;padding:6px 14px 6px 10px;border:0;border-left:3px solid var(--crimson);background:var(--sheet-2);color:var(--mid);font:500 15px/1.1 var(--cond);text-align:left;cursor:pointer;transition:background-color .15s}
+.u-row b{overflow:hidden;text-overflow:ellipsis;color:#fff;font-size:18px;font-weight:800}
+button.u-row:is(:hover,:focus-visible){background:var(--sheet-3)}
+.u-row.is-me{border-left-color:var(--line-2);cursor:default;opacity:.7}
+.u-row .acct-av{width:28px;height:28px}
+.tr-to{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;font-family:var(--cond)}
+.tr-to .acct-av{width:38px;height:38px;font-size:22px}
+.tr-to div{display:grid;line-height:1.05}
+.tr-to div b{font:900 26px/1 var(--display);letter-spacing:.02em}
+.tr-to-n{color:var(--dim);font-size:15px}
+.tr-to .tbtn{margin-left:auto}
+
+/* ---------- putting a trade together: two card lists and what you have so far ---------- */
+.tr-side,.tr-mini{display:none}
+.tr-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:14px}
+.pkr{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px 14px 10px}
+.pkr-h{display:flex;align-items:baseline;gap:12px}
+.pkr-h h3{overflow:hidden;font-size:26px;text-overflow:ellipsis;white-space:nowrap}
+.pkr-n{flex:none;margin-left:auto;color:var(--rose);font:800 15px/1 var(--cond);letter-spacing:.04em}
+.pkr-hint{margin:-5px 0 0;color:var(--mid);font-size:15px;line-height:1.35}
+.pkr-tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.pkr-tools .search{flex:1 1 180px;max-width:none}
+.pkr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:16px 10px;align-items:end;justify-items:center;max-height:min(600px,64vh);margin:0 -4px;padding:12px 8px 10px 6px;overflow-y:auto;overscroll-behavior:contain}
+.pkr-grid .mc-in{padding:5px 5px 4px;transition:background-color .15s,box-shadow .15s}
+.pkr-grid .mc-b:hover + .mc-in{background:var(--panel-2)}
+.pkr-grid .mc-b:hover + .mc-in .card{transform:none}
+.pkr-grid .mc.sel .mc-in{background:rgba(255,70,85,.14);box-shadow:0 0 0 2px var(--crimson)}
+.pkr-grid .mc-b:focus-visible{outline-offset:1px}
+.pkr-grid .tr-none,.pkr-more{grid-column:1/-1}
+.pkr-grid .tr-none{justify-self:start}
+.mc-minus{appearance:none;position:absolute;z-index:5;top:-9px;left:-7px;display:grid;place-items:center;width:32px;height:32px;margin:0;padding:0;border:0;background:var(--bone);clip-path:var(--cut);color:var(--ink);font:900 22px/1 var(--cond);cursor:pointer}
+.mc-minus:hover{background:#fff}
+.mc-minus:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--red)}
+.tr-sum{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px 14px;align-items:start;margin-top:16px;padding:14px 16px;border-color:var(--line-2);background:radial-gradient(60% 90% at 100% 0%,rgba(255,70,85,.12),transparent 70%),var(--sheet);box-shadow:0 -14px 40px rgba(0,0,0,.45)}
+.tr-sum-s h3{margin:0 0 8px}
+.tr-sum-n,.tr-sum-a{grid-column:1/-1}
+.tr-sum-n{display:grid;gap:6px}
+.tr-sum-n .search{max-width:none}
+.tr-sum-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.tr-help{margin-right:auto;color:var(--mid);font:500 15px/1.3 var(--cond)}
+.tr-help:empty{position:absolute}      /* takes no room, and stays there for screen readers */
+.tr-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:28px}
+.tr-chip b{color:#fff}
+.tr-chip button{appearance:none;margin:-3px -9px -2px 0;padding:0 9px;border:0;background:none;color:inherit;font:700 18px/1.5 var(--cond);cursor:pointer;opacity:.75}
+.tr-chip button:hover{opacity:1;color:#fff}
+.tr-nochip{color:var(--dim);font:500 15px/1.4 var(--cond)}
+@media (min-width:900px){      /* one row until both sides have a card, then the note joins it */
+  .tr-sum{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;gap:10px 16px;margin-top:14px;padding:11px 14px 11px 16px}
+  .tr-sum-s{display:flex;align-items:center;gap:14px;min-height:30px}
+  .tr-sum-s h3{margin:0;white-space:nowrap}
+  .tr-sum-a{grid-area:1/4;flex-wrap:nowrap}
+  .tr-help{max-width:138px;font-size:14px;line-height:1.2}
+  .tr-sum:not(.is-ready) .tr-sum-n{display:none}
+  .tr-sum-n label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pkr-grid{max-height:clamp(230px,100vh - 346px,660px)}      /* down to the offer bar, once the page stands at the builder */
+}
+@media (min-width:900px) and (min-height:560px){.tr-sum{position:sticky;bottom:0;z-index:6}}
+@media (max-width:860px){
+  /* one list at a time, with tabs above it that say how many cards are picked */
+  .tr-two{grid-template-columns:1fr;margin-top:0}
+  .tr-side{display:flex;margin-top:14px}
+  .tr-side button{flex:1 1 0;min-width:0;padding:1px 6px 0;overflow:hidden;text-overflow:ellipsis}
+  .tr-two[data-side="0"] .pkr:nth-child(2),.tr-two[data-side="1"] .pkr:nth-child(1){display:none}
+  .pkr{border-top:0}
+  .pkr-h{display:none}
+  .pkr-hint{margin:0}
+  .pkr-grid{max-height:min(460px,52vh)}
+  .tr-mini{position:sticky;bottom:calc(var(--tabh) + 8px + env(safe-area-inset-bottom));z-index:6;display:block;height:0}      /* no height of its own: the line hangs over the cards and leaves no gap when it goes */
+  .tr-mini > div{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:7px 8px 7px 16px;border-left:3px solid var(--crimson);background:#17202a;box-shadow:0 -10px 34px rgba(0,0,0,.6),inset 0 0 0 1px var(--line-2);color:var(--soft);font:500 16px/1.25 var(--cond)}
+  .tr-mini b{color:#fff;font-weight:800}
+  .tr-mini.is-off{visibility:hidden}
+  .tr-sum{scroll-margin-bottom:calc(var(--tabh) + 14px + env(safe-area-inset-bottom))}
+}
+@media (max-width:560px){
+  #trseg button{flex:1 1 auto;padding:1px 4px 0;letter-spacing:.03em;font-size:15px}
+  .tr-bar .search,.tr-new{flex:1 1 100%;max-width:none;margin-left:0}
+  #bdside{width:100%}
+  #bdside button{flex:1 1 0}
+  .deal{padding:13px 12px 14px}
+  .deal-b{gap:8px}
+  .deal-x{width:26px;height:26px}
+  .deal-cards{gap:10px 6px;--mc:76px}
+  .deal-f .tbtn,.tr-sum-a .tbtn{flex:1 1 auto}
+  .tr-sum{grid-template-columns:1fr}
+  .tr-sum > .deal-x{display:none}
+  .tr-to .tbtn{flex:1 1 100%;margin-left:0}
+  .pkr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

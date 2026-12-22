@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* Motion setting: the device's reduced-motion preference is the default; the person's own choice on this site wins. */
+(function(){var d=document.documentElement,v=null;try{v=localStorage.getItem("vctcards.motion")}catch(e){}
+var os=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),mine=v==="full"||v==="reduced";
+d.setAttribute("data-motion",mine?v:(os?"reduced":"full"));d.setAttribute("data-motion-by",mine?"you":"device");d.setAttribute("data-motion-os",os?"reduced":"full");
+window.__motionMQ={get matches(){return d.getAttribute("data-motion")==="reduced"},addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){}};
+/* fx-hold keeps the intro on its first frame until the display fonts are in (a small script further down lifts it; this timer is the safety net) */
+if(d.getAttribute("data-motion")==="full"){d.className+=" fx-hold";setTimeout(function(){d.classList.remove("fx-hold")},1500)}})();</script>
+<title>VALCARDS · VCT 2027 Player Cards</title>
+<meta name="description" content="FIFA-style cards for every VCT pro, rated from vlr.gg match stats and team results. Open packs, build a team, trade cards.">
+<meta name="theme-color" content="#080b10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VALCARDS">
+<meta property="og:title" content="VCT 2027 Player Cards">
+<meta property="og:description" content="FIFA-style cards for every VCT pro, rated from vlr.gg match stats and team results. Open packs, build a team, trade cards.">
+<meta property="og:url" content="https://valcards.app/">
+<meta property="og:image" content="https://valcards.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VALCARDS: VCT player cards with ratings">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Big Shoulders Display';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/big-shoulders.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/big-shoulders-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-display:swap;font-weight:1 1000;src:url(fonts/sofia-sans.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-display:swap;font-weight:1 1000;src:url(fonts/sofia-sans-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans Condensed';font-style:normal;font-display:swap;font-weight:1 1000;src:url(fonts/sofia-condensed.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans Condensed';font-style:normal;font-display:swap;font-weight:1 1000;src:url(fonts/sofia-condensed-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}</style><!-- fonts -->
+<script>(function(){var d=document.documentElement;if(!/\bfx-hold\b/.test(d.className))return;
+function go(){d.classList.remove("fx-hold")}
+try{Promise.all([document.fonts.load('900 48px "Big Shoulders Display"'),document.fonts.load('700 16px "Sofia Sans Condensed"')]).then(go,go)}catch(e){go()}
+setTimeout(go,700)})();</script>
+<style>
+{{css}}</style>
+<style>/*__FLAGS_CSS__*/</style>
+</head>
+<body data-tab="cards" data-list="region" data-land>
+<script>(function(){var b=document.body,h=location.hash.slice(1).toLowerCase(),t={myteam:"team",packs:"packs",picks:"packs",club:"club",trade:"trade",trades:"trade",legacy:"events",icons:"events"}[h]||(/^events/.test(h)?"events":"");if(t)b.setAttribute("data-tab",t);if(h&&h!=="cards"&&!/^card-/.test(h))b.removeAttribute("data-land")})()</script>
+<div class="bg" aria-hidden="true"><i class="bg-a"></i><i class="bg-b"></i><i class="bg-c"></i></div>
+<header class="bar at-top" id="bar"><div class="bar-in">
+  <a class="brand-home" id="brandhome" href="#cards" aria-label="Valcards, all cards"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name" aria-hidden="true">Val<b>cards</b></span></a>
+  <nav class="nav" aria-label="Main" id="tabs">
+    <button type="button" data-tab="cards" aria-pressed="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3H19v14l-6.3 4L6 17V5.5z"/></svg><span>Cards</span></button>
+    <button type="button" data-tab="events" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.5c0 3.2 1.4 5 4 5.3M17 6h3.5c0 3.2-1.4 5-4 5.3M12 15v4M8 20h8"/></svg><span>Events</span></button>
+    <button type="button" data-tab="packs" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6zM6 8l2 1.6L10 8l2 1.6L14 8l2 1.6L18 8"/></svg><span>Packs</span><i id="packdot" hidden></i></button>
+    <button type="button" data-tab="club" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg><span>Club</span></button>
+    <button type="button" data-tab="trade" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg><span>Trade</span><i id="tradedot" hidden></i></button>
+    <button type="button" data-tab="team" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.8-3.3 7.6-8 9-4.7-1.4-8-4.2-8-9V6z"/></svg><span><span class="w">My </span>Team</span></button>
+  </nav>
+  <span class="next" id="nextev"><i aria-hidden="true"></i><span id="nexttxt">Data from vlr.gg</span></span>
+  <div class="acct" id="acct"></div>
+</div></header>
+<div class="wrap">
+  <main>
+  <h1 class="sr" id="h1page" hidden>Valcards: VCT 2027 player cards</h1>
+  <div class="top">
+    <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker"><i aria-hidden="true"></i>Pro Valorant, rated by the numbers</p>
+      <h1><span id="h1season">VCT 2027</span><span class="l2">Player Cards</span></h1>
+      <p class="sub" id="sub"></p>
+      <div class="hero-cta" id="herocta"></div>
+    </div>
+    <div class="hero-cards" id="herocards" role="group" aria-label="Top rated cards"></div>
+    </div>
+    <div class="dock">
+    <div class="controls" id="vrow">
+      <div class="utabs" role="group" aria-label="View" id="views">
+        <button type="button" data-view="region" aria-pressed="true">By region</button>
+        <button type="button" data-view="top" aria-pressed="false">Top 30</button>
+        <button type="button" data-view="rank" aria-pressed="false">Rankings</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Search player or team" aria-label="Search player or team" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="controls" id="frow">
+      <div class="seg" role="group" aria-label="Filter by tier" id="filters"></div>
+    </div>
+    </div>
+  </div>
+
+  <dialog class="dlg how-dlg" id="how" tabindex="-1" aria-labelledby="howtitle"><div class="p-box">
+    <div class="p-head"><h2 id="howtitle">How ratings work</h2><button type="button" id="howclose">Close</button></div>
+    <div class="p-scroll">
+    <div class="how-body">
+      <section class="hw">
+        <h3>What an OVR is made of</h3>
+        <div class="hw-bar" role="img" aria-label="About 64% VLR rating, 21% role stats, 15% team results"><i style="flex:64"><b>64%</b>VLR rating</i><i style="flex:21"><b>21%</b>Role stats</i><i style="flex:15"><b>15%</b>Team results</i></div>
+        <ul class="hw-l">
+          <li><b>VLR rating</b>from every VCT map, adjusted for the opponent, the agent and Operator use. Masters and Champions count two to three times as much as league matches.</li>
+          <li><b>Role stats</b>the six numbers on the card, weighed by role: opening duels for duelists, utility for controllers and initiators.</li>
+          <li><b>Team results</b>where his team finished at each event.</li>
+        </ul>
+        <p id="howavg"></p>
+      </section>
+      <section class="hw">
+        <h3>The cards</h3>
+        <ul class="hw-k">
+          <li><i class="k-season">Season</i>How good he is now. Checked every night, moves when he plays.</li>
+          <li><i class="k-prime">PRIME</i>His best VCT year since 2023. Always above his season card.</li>
+          <li><i class="k-mvp">MVP</i>MVP of Champions, a Masters or LOCK//IN. Always 99.</li>
+          <li><i class="k-champ">CHAMP</i>Won Champions. 90 to 99.</li>
+          <li><i class="k-winner">WINNER</i>Won a Masters or LOCK//IN. 90 to 99.</li>
+          <li><i class="k-icon">ICON</i>One of an event's five best-rated players. One per player, 95 to 99.</li>
+          <li><i class="k-coach">Coach</i>No rating. Adds chemistry to a squad.</li>
+        </ul>
+      </section>
+      <section class="hw">
+        <h3>The six numbers</h3>
+        <dl class="hw-d"><dt>FIREPOWER</dt><dd>Kills and K:D</dd><dt>ENTRY</dt><dd>Winning the first duel of the round</dd><dt>IMPACT</dt><dd>Damage and multi-kill rounds</dd><dt>CLUTCH</dt><dd>1vX rounds won, harder ones count more</dd><dt>UTILITY</dt><dd>Assists, plants and defuses</dd><dt>CONSIST</dt><dd>Rounds with a kill, assist, trade or survival</dd></dl>
+        <p>Around 70 is average for a player's role. 99 is the top.</p>
+        <h3>Season card colors</h3>
+        <ul class="hw-t" id="howtiers"></ul>
+        <p>Fans move ratings a little too: the daily "Who's better?" picks can shift a card by up to 3.</p>
+      </section>
+    </div>
+    <details class="hw-math"><summary>The full math</summary>
+    <div class="how-full">
+      <section><h3>OVR</h3><div>
+<pre class="f">Perf   = 0.25·Σ(role weight × attr z) + 0.75·z(R)
+Z      = ½·(Perf − role avg) ÷ role SD
+       + ½·(Perf − all avg) ÷ all SD
+Player = Z + 0.10·z(FIREPOWER) + IGL
+C      = 0.85·Player + 0.15·TeamZ
+OVR    = 77 + 8·(C − avg) ÷ SD</pre>
+        <p>Curve: straight 60–92. Above 92: 92 + 5.45·tanh((x − 92) ÷ 5.45), max <b>97</b>. Below 60: 60 + 4.45·tanh((x − 60) ÷ 4.45).</p>
+      </div></section>
+      <section><h3>Role weights</h3><div>
+<div class="ft-x" tabindex="0" role="group" aria-label="Table"><table class="ft">
+        <tr><td></td><th>FIRE&shy;POWER</th><th>ENTRY</th><th>IMPACT</th><th>CLUTCH</th><th>UTILITY</th><th>CONSIST</th></tr>
+        <tr><td>DUEL</td><td>.30</td><td>.30</td><td>.20</td><td>.05</td><td>.03</td><td>.12</td></tr>
+        <tr><td>INIT</td><td>.15</td><td>.05</td><td>.175</td><td>.05</td><td>.35</td><td>.225</td></tr>
+        <tr><td>CTRL</td><td>.15</td><td>.03</td><td>.185</td><td>.05</td><td>.35</td><td>.235</td></tr>
+        <tr><td>SENTI</td><td>.30</td><td>.10</td><td>.25</td><td>.05</td><td>.10</td><td>.20</td></tr>
+        <tr><td>FLEX</td><td>.22</td><td>.15</td><td>.205</td><td>.05</td><td>.15</td><td>.225</td></tr>
+        </table></div>
+        <p>CLUTCH capped at .05 (noisiest stat). IGL = 0.05 + 0.10 × team overperformance × maps ÷ (maps + 40), clamped 0.05–0.25. Matched by team + name; mid-season changes credit both.</p>
+      </div></section>
+      <section><h3>Roles</h3><div>
+<p>≥ 60% agent usage in one role → that role, else FLEX. Viper = SENTI. Chamber = ½ DUEL, ½ SENTI. Five roles are set by hand: Neon FLEX · Sato, spike DUEL · kiNgg, erde CTRL.</p>
+      </div></section>
+      <section><h3>Attributes</h3><div>
+<div class="ft-x" tabindex="0" role="group" aria-label="Table"><table class="ft">
+          <tr><td>FIREPOWER</td><td>50·(KD − 0.7) + 60·(KPR − 0.5)</td></tr>
+          <tr><td>ENTRY</td><td>250·(FK − FD) + 100·(FK − role FK); FK, FD per round vs agent avg, Operator effect removed</td></tr>
+          <tr><td>IMPACT</td><td>½ z(ADRa) + ½ z(multi-kills ÷ rounds)</td></tr>
+          <tr><td>CLUTCH</td><td>(1v1 + 2·1v2 + 3.5·1v3 + 5·1v4 + 7·1v5) ÷ rounds</td></tr>
+          <tr><td>UTILITY</td><td>½ z(APR) + ¼ z(KAST − kill-round %) + ¼ z(plants + defuses, SENTI/CTRL only), each vs agent avg</td></tr>
+          <tr><td>CONSIST</td><td>KAST</td></tr>
+        </table></div>
+        <pre class="f">ADRa = ADR − 165·KPR + 22·OP share
+MK   = 2K + 2·3K + 3·4K + 4·5K
+Face = 71 + 13·z + boost</pre>
+        <p>Above 93: 93 + 7·tanh((x − 93) ÷ 7), max <b>99</b>. Below 50 bends to min <b>40</b>. Winner raw = 0.75·event + 0.25·season. Boost: Masters +3, Champions +4, MVP +6. China-hosted maps lack multi-kill/clutch data → role average.</p>
+      </div></section>
+      <section><h3>Stats (per map, 1,588 maps)</h3><div>
+<pre class="f">Stat  = Σ(w·rounds·stat′) ÷ Σ(w·rounds)
+stat′ = stat ÷ (1 + γ·(Opp Elo − 1419) ÷ 100)
+Shrunk = (n·stat + k·role avg) ÷ (n + k)
+n      = rounds × (Intl 1.5 · league 1 · China league 0.5)</pre>
+        <ul class="weights"><li>Kickoff<b>1</b></li><li>Stage 1<b>1.2</b></li><li>Stage 2<b>1.4</b></li><li>Masters<b>2.5</b></li><li>Champions<b>3</b></li></ul>
+        <p>Opp Elo: every 2026 map, K = 24, starting from Riot GPR league ratings (AMER 1523 · EMEA 1430 · PAC 1428 · CN 1219). γ(R) = −0.038 per 100 Elo. Replaces the region discount.</p>
+        <p>Rating only: each agent's and the Operator's effect is removed (fitted on players who switch: e.g. Brimstone +0.08 R, Chamber +0.04, Neon −0.03, Harbor −0.05; Operator +0.16 R per 100% OP kills). Card faces show stats as played.</p>
+        <div class="ft-x" tabindex="0" role="group" aria-label="Table"><table class="ft">
+          <tr><th>k (rounds)</th><td>FK 70</td><td>FD 80</td><td>DPR 160</td><td>ADR 180</td><td>KPR 220</td><td>MK 250</td></tr>
+          <tr><td></td><td>R 310</td><td>KAST 390</td><td>APR 590</td><td>Clutch 2260</td><td colspan="2">from odd/even map splits</td></tr>
+        </table></div>
+      </div></section>
+      <section><h3>Team results</h3><div>
+<pre class="f">Team = Σ(w·pts) ÷ Σ w</pre>
+        <ul class="weights"><li>Kickoff<b>1</b></li><li>Stage 1<b>1.5</b></li><li>Stage 2<b>2</b></li><li>Santiago<b>3</b></li><li>London<b>3.5</b></li><li>Shanghai<b>4</b></li></ul>
+        <div class="ft-x" tabindex="0" role="group" aria-label="Table"><table class="ft">
+          <tr><th>Place</th><td>1st</td><td>2nd</td><td>3rd</td><td>4th</td><td>5–6</td><td>7–8</td><td>9–12</td><td>else</td></tr>
+          <tr><th>Pts</th><td>10</td><td>7</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0.5</td></tr>
+        </table></div>
+        <p>Missed Masters/Champions: adds 0.5·w to Σ w.</p>
+      </div></section>
+      <section><h3>Special cards</h3><div>
+<pre class="f">Special = Season OVR + boost
+        + 0.75·Lift + Dom + (MVP 6)
+Lift = 6.8·(event z − season z) ÷ SD
+Dom  = 1.2·run dominance z ÷ SD
+Run  = avg opp Elo + 400·log10(rds won ÷ lost)
+MVP    = international MVP: 99
+CHAMP  = Champions winners: 90–99
+WINNER = Masters winners: 90–99
+PRIME  = best VCT year, same card upgraded
+           year OVR, floored at season + 2, eased:
+           max 94 (97 if season card is 90+)
+ICON   = an event's top 5, best event: 95–99
+Normal = 50–97</pre>
+        <ul class="weights"><li>CHAMP<b>+5</b></li><li>WINNER<b>+3</b></li><li>MVP<b>+6</b></li><li>PRIME<b>+3</b></li></ul>
+        <p>PRIME: every player's best VCT year (2023 on, 300+ rounds; else his most-played year with 100+). Year score = the same steps on that year's event stats (opponent league strength, agent averages out, shrunk by k) with a neutral team part; best year = highest score. His card with upgraded numbers, always at least +1, each attribute the better of season and year. The PRIME switch flips between them. First-year players get one after a season.</p>
+        <p>Event z uses event stats shrunk to his own season; every winning run counts as 355 rounds, so a sweep isn't marked down. Dominance z is vs every team at that year's internationals (NS Santiago 1586, LOUD Shanghai 1574, LEV London 1520).</p>
+      </div></section>
+      <section><h3>Events since 2021</h3><div>
+<p>Every Masters (LOCK//IN counts as one) and Champions has an MVP card (99) and CHAMP or WINNER cards for the whole winning roster (50+ rounds). 2021–2025 winners: 85 + 5·event z + boost (Champions 5, Masters 3), eased into 99, min 90. 2026 on: the special-card formula above. A 2027 MVP is a formula pick until the official MVP is entered.</p>
+      </div></section>
+      <section><h3>ICON</h3><div>
+<pre class="f">z     = role score within that one event (≥ 50 rounds)
+Score = 85 + 5·z + boost   (Champions 5, Masters/LOCK//IN 3)
+MVP   = 99
+TOP 5 = 97 + 1.5·(Score − TOP 5 avg) ÷ TOP 5 SD, kept to 95–99
+Attr  = 71 + 13·event z + 6</pre>
+        <p>MVP cards: Riot's official MVP (Champions 2024 on), else the VLR.gg MVP Award (2023), else the media/community pick. LOCK//IN: MVP only. TOP 5 cards: strictly the event's top 5 map-weighted VLR ratings, any team, min(median rounds, 100), one ICON per player; Score uses rating z.</p>
+      </div></section>
+      <section><h3>2027 season</h3><div>
+<pre class="f">S = (n27·stat27 + 2k·stat26) ÷ (n27 + 2k)
+Team = (Σ w·pts27 + 3·team26) ÷ (Σ w + 3)</pre>
+        <p>Updated nightly from vlr.gg. Every 2027 map goes through the 2026 model unchanged (Elo carried on, same opponent slopes and agent effects); a player's 2026 line counts as 2k rounds, so 2027 takes over as he plays. A player's team follows his latest matches. No 2027 maps: card unchanged. Returning players with no 2026 maps: older seasons, z′ = prior + r·(z − prior), r = 0.69 (2025), 0.65 (2024).</p>
+      </div></section>
+      <section><h3>Newcomers</h3><div>
+<pre class="f">stat_VCT = stat below VCT × factor
+z′ = prior + r·(z − prior)</pre>
+        <p>No VCT games yet: rated from the record below VCT since 2024 (Challengers leagues, Ascension, China Evolution Series; qualifiers and third-party cups only when a player has under 100 rounds anywhere else). Factor = what the 209 players who made the same jump in 2025 or 2026 did in VCT ÷ what they did the year before: rating ×0.89, kills ×0.89, deaths ×1.04, assists ×0.92, first kills ×0.85, damage ×0.90, KAST ×0.96. r = 0.63 for Challengers, 0.52 for cups and qualifiers, times the season r above for older years; prior = the average first-year player (OVR 75). Tested on the 2026 arrivals with factors fitted on 2025 only: average miss 5 OVR, against 5.4 for a flat −12%. Events vlr.gg lists without a rating (most of China's tier 2): rating, ADR and KAST estimated from K:D, kills, assists and ACS, rating shown with ~. A player with no recorded match stays unrated until he has 100 VCT rounds.</p>
+      </div></section>
+      <section><h3>Fan picks</h3><div>
+<pre class="f">P(A beats B) = σ(0.2·((OVR_A + d_A) − (OVR_B + d_B)))
+d ~ Normal(0, 2), fitted on every pick</pre>
+        <p>Daily picks show two players of the same role with ratings hidden. Each device counts once per pair. A player's d reaches his card once he has 10+ picks, rounded, within ±3 OVR.</p>
+      </div></section>
+      <section><h3>Tags · Tiers · Coaches</h3><div>
+<p>Rookie: no VCT maps 2024–25. PROV: under 300 rounds. Dropped: replaced mid-season (hidden by default). Tiers: 90–99 emerald · 80–89 diamond · 70–79 gold · 60–69 silver · 50–59 bronze. Coaches: record only, unrated.</p>
+        <p>Data: vlr.gg match pages (overview + performance).</p>
+      </div></section>
+    </div>
+  </details>
+    </div>
+  </div></dialog>
+
+  <div class="asof"><p class="banner" id="banner">Rosters as of today. Ratings update nightly from vlr.gg. Rumored moves are marked.</p><p class="graykey">Gray cards aren't in your club yet.</p><button type="button" class="lnk" data-how>How ratings work</button></div>
+  <nav class="jump" id="jump" aria-label="Sections and teams"><div class="j-sec utabs" id="jsec"></div><div class="j-teams" id="jteams"></div></nav>
+  <div id="main"><noscript><div class="none"><b>JavaScript is off</b><span>The cards are drawn in your browser. Turn JavaScript on for this site to see them.</span></div></noscript></div>
+  </main>
+
+  <footer class="note"><span class="f-mark" aria-hidden="true">Val<b>cards</b></span><span class="f-txt">A fan project with stats from vlr.gg. Not affiliated with Riot Games or any team.</span><span class="f-links"><button type="button" class="lnk" data-how>How ratings work</button><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></footer>
+</div>
+
+<dialog class="dlg" id="dlg" tabindex="-1" aria-label="Player stats">
+  <div class="d-bar"><span class="d-pos" id="dpos"></span><span class="dlock" id="dlock" hidden>Not in your club yet: pull it from a pack</span><button type="button" id="dadd">Add to team</button><button type="button" id="dtrade" hidden>Trade</button><button type="button" id="dshare" class="d-ico" aria-label="Share this card"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.8M4.8 4.6 8 1.6l3.2 3M3 7.5v6.7h10V7.5"/></svg><span>Share</span></button><button type="button" id="dflip">Show front</button><button type="button" id="dclose">Close</button></div>
+  <button type="button" class="d-nav d-prev" id="dprev" aria-label="Previous card" hidden><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M14 4 5 15l9 11"/></svg></button>
+  <button type="button" class="d-nav d-next" id="dnext" aria-label="Next card" hidden><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M6 4l9 11-9 11"/></svg></button>
+  <div class="stage"><div class="flipper" id="flipper"><div class="mf" id="mf"></div><div class="mb" id="mb"></div></div></div>
+</dialog>
+<dialog class="dlg pick" id="pick" tabindex="-1" aria-labelledby="picktitle">
+  <div class="p-box">
+    <div class="p-head"><h2 id="picktitle">Pick a player</h2><button type="button" id="pickclose">Close</button></div>
+    <input class="search" id="pickq" type="search" placeholder="Search player or team" aria-label="Search player or team" autocomplete="off" spellcheck="false">
+    <div class="p-sets" id="picksets" role="group" aria-label="Card set"></div>
+    <div class="p-list" id="picklist"></div>
+  </div>
+</dialog>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="logofile" accept="image/*" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="live-data">__LIVE__</script>
+<script>
+{{app}}</script>
+<script>
+{{packfx}}</script>
+</body>
+</html>

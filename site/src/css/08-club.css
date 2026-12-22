@@ -1,0 +1,123 @@
+/* ==== Club and My Team ==== */
+/* a card missing from your club is gray with a small lock */
+.card.unowned > .face{filter:grayscale(1) brightness(.6) contrast(.92)}
+.card.unowned:hover > .face{filter:grayscale(.55) brightness(.8)}
+.card.unowned::before{content:"";position:absolute;z-index:3;right:6%;bottom:6.5%;width:9.5cqw;height:9.5cqw;min-width:16px;min-height:16px;pointer-events:none;
+  background:no-repeat center/62% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece8e1' stroke-width='2.4' stroke-linecap='square'%3E%3Cpath d='M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"),rgba(10,15,20,.82);clip-path:polygon(22% 0,100% 0,100% 78%,78% 100%,0 100%,0 22%)}
+/* visitors with no club yet, and the claude.ai copy (no accounts there), browse in full colour */
+body:not(.fx-club) .card.unowned > :is(.face,.cban),body:not(.fx-club) .card.unowned:hover > :is(.face,.cban),body.offsite .card.unowned > :is(.face,.cban){filter:none}
+body:not(.fx-club) .card.unowned::before,body.offsite .card.unowned::before{display:none}
+
+.cl-meter{max-width:520px;height:6px;margin-top:16px;background:var(--panel-2)}
+.cl-meter i{display:block;height:100%;background:var(--crimson)}
+.cl-bar{margin-top:16px}
+.cl-bar + :is(.grid,.pager){margin-top:30px}         /* room for the PRIME / CHAMP tab on the first row */
+.cl-c{position:relative;width:100%;max-width:290px}
+.cl-c[data-n]::after{content:attr(data-n);position:absolute;z-index:4;top:-8px;right:-6px;padding:2px 7px;background:var(--bone);color:var(--ink);font:800 13px/1.4 var(--cond)}
+
+/* ---------- sign-in panel ---------- */
+.gate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;align-items:center;margin-top:24px;padding:24px clamp(16px,2.6vw,30px)}
+.gate-art{padding:4px 8px 4px 4px}
+.gate-t{display:grid;gap:10px;justify-items:start;min-width:0}
+.gate-t b{font:900 clamp(28px,3.4vw,40px)/.95 var(--display);letter-spacing:.01em;text-transform:uppercase}
+.gate-t span{max-width:64ch;color:var(--soft);line-height:1.45}
+.gate-t .tbtn{margin-top:6px}
+@media (max-width:560px){.gate{grid-template-columns:1fr}.gate-art{display:none}.gate-t .tbtn{width:100%}}
+
+/* ---------- the five sets, shown while the club is empty ---------- */
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:14px;margin-top:16px}
+.set{display:flex;flex-direction:column;min-width:0;padding:20px 18px 16px;border-top:3px solid var(--sc,var(--line-2));font-family:var(--cond)}
+.set-fan{position:relative;height:clamp(196px,17.5vw,286px);margin-bottom:16px}
+.set-fan .card{position:absolute;left:50%;bottom:4px;width:47%;max-width:160px;margin:0;translate:-50% 0;transform-origin:50% 118%;transition:rotate .45s cubic-bezier(.2,.9,.25,1.12),translate .45s cubic-bezier(.2,.9,.25,1.12)}
+.set-fan :is(.prime-sw,.clip-btn){display:none}      /* the fan is a picture; the buttons are on the cards themselves */
+.set-fan .card:nth-child(1){rotate:-10deg;translate:-77% 0;z-index:1}
+.set-fan .card:nth-child(2){rotate:10deg;translate:-23% 0;z-index:1}
+.set-fan .card:nth-child(3){z-index:2;width:52%;max-width:176px}
+@media (hover:hover){.set:hover .set-fan .card:nth-child(1){rotate:-14deg;translate:-84% 0}.set:hover .set-fan .card:nth-child(2){rotate:14deg;translate:-16% 0}.set:hover .set-fan .card:nth-child(3){translate:-50% -8px}}
+.set h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:26px}
+.set h3 i{color:var(--mid);font:800 18px/1 var(--cond);letter-spacing:.03em}
+.set p{margin:8px 0 0;color:var(--soft);font-size:16px;line-height:1.36}
+.set .set-in{margin:8px 0 14px;color:var(--dim);font-size:15px}
+.set .tbtn{align-self:flex-start;margin-top:auto}
+@media (max-width:640px){
+  .sets{grid-template-columns:1fr;gap:10px}
+  .set{display:grid;grid-template-columns:minmax(0,41%) minmax(0,1fr);column-gap:16px;padding:14px 14px 14px 10px}
+  .set-fan{grid-row:1 / span 4;height:158px;margin:0;align-self:center}
+  .set-fan .card{width:54%}.set-fan .card:nth-child(3){width:60%}
+  .set h3{font-size:22px}.set p{font-size:15px}.set .set-in{margin-bottom:10px;font-size:14px}
+}
+
+/* ==== My Team: a board with five player slots and a coach, and what the squad adds up to ==== */
+.tb-bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:18px}
+.tb-bar .search{flex:0 1 170px}
+.tb-bar .tb-name{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d97a3' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-5L16 4l4 4L9 19zM13 7l4 4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:15px}      /* a pencil: this is the squad's name, and it can be changed */
+.tb-bar .tb-code{flex:1 1 200px;max-width:340px}
+.tb-share{display:none}
+.tb-body{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px 44px;align-items:start;margin-top:22px}
+.form{--slot:clamp(176px,calc((100vh - 360px) / 2.6),230px);position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px;max-width:860px;padding:20px 18px 18px;border:1px solid var(--line-2);      /* the cards give way on low screens, so more of the board is in view */
+  background:radial-gradient(60% 50% at 50% 46%,rgba(255,70,85,.12),transparent 75%),repeating-linear-gradient(0deg,transparent 0 39px,rgba(236,232,225,.045) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(236,232,225,.045) 39px 40px),rgba(8,12,17,.5)}
+.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.links line{stroke-linecap:round}
+.links .l-team{stroke:var(--gold);stroke-width:5}
+.links .l-nat{stroke:var(--bone);stroke-width:3}
+.links .l-region{stroke:#6f7b88;stroke-width:2;stroke-dasharray:3 7}
+.links circle{fill:var(--ink);stroke:var(--bone);stroke-width:2}
+.slot{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.s-DUEL{grid-area:1/1/auto/span 2}.s-FLEX{grid-area:1/3/auto/span 2}.s-INIT{grid-area:1/5/auto/span 2}
+.s-SENTI{grid-area:2/1/auto/span 2}.s-CTRL{grid-area:2/3/auto/span 2}.s-COACH{grid-area:2/5/auto/span 2}
+.slot .card,.s-lab,.s-empty{max-width:var(--slot)}
+/* labels line up along the top of a row, cards along the bottom, whether a card has a banner or not */
+.slot .card{margin-top:7px}
+.slot .card:has(> .cban){margin-top:calc(5px + max(8.6%,13px))}
+.s-lab{position:relative;display:flex;align-items:baseline;justify-content:space-between;width:100%;margin-bottom:auto;padding:1px 6px;background:var(--ink);font-family:var(--cond)}
+.s-lab b{font:900 22px/1.35 var(--display);letter-spacing:.03em}
+.s-lab b.open{color:var(--dim)}
+.s-lab span{color:var(--dim);font-size:14px}
+.s-lab .lockt{color:var(--crimson);font-weight:800}
+.s-act{position:relative;gap:4px;margin-top:8px}
+.s-act button{min-height:30px;padding:1px 10px 0;background:#1a222c;font-size:14px}
+.s-empty{appearance:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;aspect-ratio:300/456;margin:7px 0 0;padding:0;border:0;clip-path:var(--shape);background:repeating-linear-gradient(135deg,var(--panel) 0 8px,rgba(236,232,225,.02) 8px 16px),var(--sheet-2);color:var(--soft);font:700 16px/1.2 var(--cond);cursor:pointer}
+.s-empty i{color:var(--crimson);font:800 54px/.8 var(--display)}
+.s-empty:is(:hover,:focus-visible){outline:none;background-color:var(--sheet-3);color:#fff}
+.tb-sum{color:var(--soft);font:500 16px/1.5 var(--cond)}
+.tb-rate b{display:block;color:var(--bone);font:900 96px/.82 var(--display)}
+.tb-rate b.none{color:var(--dim);font-size:54px;line-height:1}
+.tb-rate span{display:block;margin-top:8px;color:var(--dim)}
+.tb-sum dl{display:grid;grid-template-columns:1fr auto;gap:5px 16px;margin:18px 0;padding:12px 0;border:solid var(--line);border-width:1px 0}
+.tb-sum dt{color:var(--dim)}.tb-sum dd{margin:0;color:var(--bone);font-weight:700;text-align:right}
+.tb-sum dd i{margin-left:6px;color:var(--gold);font-style:normal}
+.tb-links{display:grid;gap:3px;margin:0 0 14px;padding:0;list-style:none}
+.tb-links li{display:flex;gap:8px;align-items:baseline;line-height:1.3}
+.tb-links b{min-width:1.8em;color:var(--gold)}
+.tb-links .l-nat b{color:var(--bone)}.tb-links .l-region b{color:var(--dim)}
+.tb-links i{margin-left:auto;color:var(--dim);font-style:normal;text-align:right;white-space:nowrap}
+.tb-none,.tb-how{max-width:46ch;margin:0 0 12px;color:var(--dim);line-height:1.4}
+.tb-key{display:flex;gap:16px;margin:0;padding:0;list-style:none;color:var(--dim);font-size:14px}
+.tb-key li::before{content:"";display:inline-block;width:22px;height:0;margin-right:6px;border-top:4px solid var(--gold);vertical-align:middle}
+.tb-key .l-nat::before{border-top:3px solid var(--bone)}
+.tb-key .l-region::before{border-top:2px dashed #6f7b88}
+/* the total in one line above the board, where the summary itself is further down */
+.tb-mini{display:none;align-items:baseline;gap:4px 14px;margin:14px 0 0;color:var(--mid);font:500 15px/1.2 var(--cond)}
+.tb-mini b{color:var(--bone);font:900 30px/1 var(--display)}
+.tb-mini + .tb-body{margin-top:12px}
+@media (min-width:1760px){.form{--slot:clamp(214px,calc((100vh - 500px) / 3.04),290px);max-width:none;gap:34px 44px;padding:28px 26px}}      /* both rows fit on the screen */
+@media (max-width:1040px){.tb-body{grid-template-columns:1fr}.form{--slot:230px;max-width:none}.tb-sum{max-width:640px}.tb-mini{display:flex}}
+@media (max-width:860px){
+  .tb-bar{gap:8px}
+  .tb-bar [data-tb="clear"]{order:1;margin-left:auto}
+  .tb-bar .tb-name{order:2;flex:1 1 90px}
+  .tb-bar [data-tb="best"]{order:3}
+  .tb-bar .tb-share{order:4;display:inline-flex}
+  .tb-bar :is([data-tb="copy"],.tb-code,[data-tb="load"]){order:5}
+  .tb-bar:not(.show-codes) :is([data-tb="copy"],.tb-code,[data-tb="load"]){display:none}
+  .s-act button{min-height:38px}
+}
+@media (max-width:640px){
+  .form{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 12px;padding:14px 10px}
+  .s-DUEL{grid-area:1/1/auto/span 2}.s-FLEX{grid-area:1/3/auto/span 2}.s-INIT{grid-area:2/1/auto/span 2}
+  .s-SENTI{grid-area:2/3/auto/span 2}.s-CTRL{grid-area:3/1/auto/span 2}.s-COACH{grid-area:3/3/auto/span 2}
+  .s-empty{aspect-ratio:300/236}          /* an empty board fits on one screen */
+  .s-empty i{font-size:40px}
+  .tb-rate b{font-size:72px}
+  .tb-bar > .seg{flex:1 1 auto}
+}

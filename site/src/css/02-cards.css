@@ -1,0 +1,442 @@
+/* ---------- card ---------- */
+.card{width:100%;max-width:290px;aspect-ratio:300/456;container-type:inline-size;position:relative}
+.face{position:absolute;inset:0;clip-path:var(--shape);background:var(--frame)}
+.card > .face{cursor:pointer;transition:transform .18s ease-out;outline:none}
+#main .card > .face{content-visibility:auto}        /* the browser skips the inside of cards that are far off screen; .card keeps their size */
+.open{appearance:none;position:absolute;inset:0;z-index:5;margin:0;padding:0;border:0;background:none;outline:none;pointer-events:none}
+.card:has(> .face .open:focus-visible)::after{content:"";position:absolute;inset:-6px;border:2px solid var(--bone);pointer-events:none}
+.plate{position:absolute;inset:1cqw;clip-path:var(--shape);background:var(--plate);color:var(--c-ink);overflow:hidden}
+
+/* ---------- special-card banner: a tab on the card's top edge (PRIME / MVP / CHAMP / WINNER / ICON) ----------
+   Lives outside .face (which is clipped), under it in paint order, and continues the card's shoulder chamfer. */
+.card:has(> .cban){isolation:isolate}
+.cban{--bh:max(8.6cqw,13px);position:absolute;z-index:-1;left:0;right:0;bottom:100%;height:var(--bh);pointer-events:none;
+  transform-origin:50% calc(100% + 76cqw);transition:transform .18s ease-out}
+.card.is-tilting > .cban{transform:var(--tilt,none)}
+.cban b{position:absolute;left:13cqw;top:0;height:calc(var(--bh) + 1.2cqw);min-width:54cqw;box-sizing:border-box;
+  padding:.7cqw 4.4cqw 1.2cqw calc(var(--bh) * 1.14 + 4.4cqw);display:flex;align-items:center;justify-content:center;
+  font-family:var(--cond);font-weight:800;font-size:max(6.4cqw,9.5px);line-height:1;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;white-space:nowrap;
+  background:var(--bn-rim);color:var(--bn-ink);
+  clip-path:polygon(calc(var(--bh) * 1.14) 0,calc(100% - 3.2cqw) 0,100% 3.2cqw,100% 100%,0 100%,0 var(--bh))}
+.cban b::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bn-fill);
+  clip-path:polygon(calc(var(--bh) * 1.14 + .2cqw) .8cqw,calc(100% - 3.5cqw) .8cqw,calc(100% - .8cqw) 3.5cqw,calc(100% - .8cqw) 100%,1.1cqw 100%,1.1cqw var(--bh))}
+.cban-prime{--bn-rim:linear-gradient(100deg,#eafff6,#3fd99a 30%,#ffffff 52%,#1e9e6a 78%,#bff5dc);
+  --bn-fill:linear-gradient(100deg,#bff5dc,#3fd99a 34%,#eafff6 50%,#5fe3ad 64%,#1e9e6a);--bn-ink:#062016}
+.cban-mvp{--bn-rim:linear-gradient(100deg,#ff4655,#ece8e1 30%,#ff4655 55%,#6d0d1c 78%,#ece8e1);
+  --bn-fill:linear-gradient(100deg,#ff4655,#d62f40 52%,#8e1326);--bn-ink:#fff}
+.cban-champions{--bn-rim:linear-gradient(100deg,#f6e3a1,#a87a22 34%,#fff1b8 52%,#7d5812 76%,#f0d584);
+  --bn-fill:linear-gradient(100deg,#e2bd5c,#f6e3a1 42%,#e2bd5c 62%,#b88d32);--bn-ink:#060606}
+.cban-masters{--bn-rim:linear-gradient(100deg,#c4b4ff,#5b3fd6 34%,#e6deff 52%,#3a2596 76%,#a48cff);
+  --bn-fill:linear-gradient(100deg,#7a5cf0,#5b3fd6 48%,#3a2596);--bn-ink:#f4f0ff}
+.cban-icon{--bn-rim:linear-gradient(100deg,#c9a04a,#f1dc9c 30%,#a67c22 55%,#ecd592 78%,#9a7220);
+  --bn-fill:linear-gradient(100deg,#fffdf3,#f7ecc9 46%,#fffdf3 62%,#ead9ab);--bn-ink:#2a1d08}
+/* gray with the card */
+.card.is-dropped > .cban{filter:grayscale(.75) brightness(.72)}
+.card.is-dropped:hover > .cban,.mf .card.is-dropped > .cban{filter:grayscale(.4)}
+.card.unowned > .cban{filter:grayscale(1) brightness(.6) contrast(.92)}
+.card.unowned:hover > .cban{filter:grayscale(.55) brightness(.8)}
+/* room: a card with a banner reserves the banner's height above itself; rows line up on the card bottoms */
+.card:has(> .cban){margin-top:max(8.6%,13px)}
+.grid,.pkd-grid{align-items:end}
+.cl-c:has(.cban)[data-n]::after{top:calc(5.35% - 8px)}
+/* dialog: the opened card shrinks a little so card + banner still fit the stage height */
+.mf .card:has(> .cban){width:min(100%,calc(var(--H) / 1.606));margin-top:calc(min(100%,var(--H) / 1.606) * .086)}
+/* pack opening: the card fills a fixed slot there, the stage and the summary grid leave the room instead */
+.pfx-front .card:has(> .cban){margin-top:0}
+/* motion: reduced */:where(:root[data-motion="reduced"]) .cban{transition:none}
+
+/* tiers */
+.t-mvp{--frame:linear-gradient(140deg,#ff4655,#ece8e1 30%,#ff4655 55%,#6d0d1c 78%,#ece8e1);
+  --plate:radial-gradient(110% 70% at 85% 0%,#5a1022 0%,transparent 62%),radial-gradient(80% 50% at 0% 100%,#3b0a17,transparent 70%),linear-gradient(165deg,#1b0b11,#0b0d13 55%,#17080e);
+  --c-ink:#ece8e1;--c-sub:rgba(236,232,225,.7);--c-accent:#ff4655;--c-chip:rgba(255,70,85,.16);--c-rule:rgba(236,232,225,.22);--b-accent:#ff4655;--tro-cut:#14090d;--c-halo:rgba(0,0,0,.9);--chip-ink:#fff;--vlr-bg:#14090d}
+.t-champions{--frame:linear-gradient(150deg,#f6e3a1,#a87a22 34%,#fff1b8 52%,#7d5812 76%,#f0d584);
+  --plate:radial-gradient(90% 55% at 50% 0%,rgba(226,189,92,.26),transparent 70%),repeating-linear-gradient(62deg,rgba(226,189,92,.085) 0 1px,transparent 1px 9px),#060606;
+  --c-ink:#f6e3a1;--c-sub:rgba(246,227,161,.7);--c-accent:#e2bd5c;--c-chip:rgba(226,189,92,.15);--c-rule:rgba(226,189,92,.34);--b-accent:#e2bd5c;--tro-cut:#060606;--c-halo:rgba(0,0,0,.9);--chip-ink:#060606;--vlr-bg:#060606}
+.t-masters{--frame:linear-gradient(150deg,#c4b4ff,#5b3fd6 34%,#e6deff 52%,#3a2596 76%,#a48cff);
+  --plate:radial-gradient(90% 55% at 80% 0%,rgba(140,105,255,.42),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(120,80,255,.26),transparent 70%),repeating-linear-gradient(62deg,rgba(180,156,255,.07) 0 1px,transparent 1px 9px),linear-gradient(158deg,#24135a,#140a36 55%,#0d0626);
+  --c-ink:#efe9ff;--c-sub:rgba(239,233,255,.72);--c-accent:#b49cff;--c-chip:rgba(180,156,255,.16);--c-rule:rgba(180,156,255,.34);--b-accent:#a493ff;--tro-cut:#140a36;--c-halo:rgba(0,0,0,.9);--chip-ink:#140a36;--vlr-bg:#140a36}
+
+/* front */
+.photo{position:absolute;left:0;right:0;top:0;height:63%;z-index:1}
+.photo img{position:absolute;inset:0;width:100%;height:100%;display:none;
+  -webkit-mask-image:linear-gradient(#000 0 62%,transparent 97%);mask-image:linear-gradient(#000 0 62%,transparent 97%)}
+.photo.has-img img{display:block}
+/* regular cards show the whole cutout, standing on the bottom edge with a little headroom. Event shots and the special cards fill the frame */
+.photo img{box-sizing:border-box;padding-top:3.5%;object-fit:contain;object-position:50% 100%}
+.photo.is-shot img,.front:is(.t-mvp,.t-masters,.t-champions,.t-icon) .photo img{padding-top:0;object-fit:cover;object-position:50% var(--fy,18%)}
+/* NS solo trophy shots: trophy sits low, so start the fade later on these two assets only */
+.photo img:is([src="photos/refresh-ns-solo-francis-masters.webp"],[src="photos/refresh-ns-solo-rb-masters.webp"]){-webkit-mask-image:linear-gradient(#000 0 82%,transparent 100%);mask-image:linear-gradient(#000 0 82%,transparent 100%)}
+/* dark figures on light plates: the plate's own colour comes back under the rating, so it reads over any event shot */
+:is(.t-gold,.t-silver,.t-bronze) .photo.is-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 0% 0%,var(--under) 0 36%,color-mix(in srgb,var(--under) 60%,transparent) 62%,transparent 100%)}
+.t-gold{--under:#ecd189}.t-silver{--under:#dde0e4}.t-bronze{--under:#cfa27a}
+.photo.has-img .ph-empty{display:none}
+.ph-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:17cqw;color:var(--c-ink);text-align:center}
+.ph-empty svg{position:absolute;left:21%;width:70%;bottom:11%;height:auto;opacity:.17}
+.ph-empty b{position:relative;font-family:var(--cond);font-weight:800;font-size:5cqw;line-height:1.1;border:1px dashed currentColor;padding:1.4cqw 3.4cqw;opacity:.8}
+.photo.is-over::after{content:"";position:absolute;inset:3cqw;border:2px dashed var(--c-accent);background:var(--c-chip);pointer-events:none}
+.ph-remove{position:absolute;right:4cqw;bottom:40%;z-index:3;display:none;border:0;cursor:pointer;background:rgba(8,10,14,.72);color:#ece8e1;font-family:var(--cond);font-weight:700;font-size:max(3.4cqw,10px);line-height:1;padding:1.4cqw 2.2cqw;opacity:0;transition:opacity .15s}
+.card:hover .ph-remove,.card:focus-within .ph-remove{opacity:1}
+@media (hover:none){.ph-remove{opacity:1}}
+.ph-remove:hover{background:var(--crimson)}
+.photo.has-img.can-rm .ph-remove{display:block}
+.ph-mine{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);z-index:3;display:none;flex-direction:column;align-items:center;gap:.5cqw;white-space:nowrap;
+  background:rgba(8,10,14,.8);color:#ece8e1;font-family:var(--cond);font-weight:700;font-size:max(3.3cqw,10px);line-height:1.15;padding:1.2cqw 2.4cqw 1.3cqw;text-align:center}
+.photo.is-local .ph-mine{display:flex}
+.ph-mine a{color:#fff;text-decoration:underline;text-underline-offset:2px;font-weight:800}
+.ph-mine a:hover{color:var(--crimson)}
+
+.emblem-bg{position:absolute;right:-4%;top:6%;width:62%;opacity:.13;color:var(--c-accent);pointer-events:none}
+.t-mvp .emblem-bg{opacity:.2;right:-2%;top:9%;width:58%}
+.sheen{position:absolute;inset:0;z-index:2;pointer-events:none;display:none}
+.t-mvp .sheen{display:block;mix-blend-mode:color-dodge;opacity:.55;
+  background:
+    repeating-linear-gradient(118deg,rgba(255,255,255,.05) 0 2px,transparent 2px 7px),
+    linear-gradient(118deg,transparent 18%,rgba(255,70,85,.75) 32%,rgba(255,214,150,.6) 40%,rgba(120,220,255,.55) 47%,rgba(190,130,255,.6) 54%,rgba(255,70,85,.7) 62%,transparent 78%);
+  background-size:auto,260% 260%;
+  background-position:0 0,var(--sx,50%) var(--sy,50%);
+  animation:foil 7s ease-in-out infinite alternate}
+@keyframes foil{from{background-position:0 0,0% 20%}to{background-position:0 0,100% 80%}}
+.card.is-tilting .t-mvp .sheen{animation:none}
+
+.rate{position:absolute;left:6.6cqw;top:7.6cqw;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;width:22cqw;
+  text-shadow:0 0 5cqw var(--c-halo,transparent)}
+.ovr{font-family:var(--display);font-weight:900;font-size:21.5cqw;line-height:.82;letter-spacing:-.02em}
+.pos{font-family:var(--display);font-weight:800;font-size:6.8cqw;line-height:1;margin-top:1.2cqw;letter-spacing:.03em}
+.rate hr{width:11cqw;border:0;border-top:1px solid var(--c-rule);margin:1.8cqw 0}
+.chips{display:flex;flex-direction:column;align-items:center;gap:1.1cqw;margin-top:1.8cqw;text-shadow:none}
+.chips:empty{display:none}
+.chips i{font-style:normal;font-family:var(--cond);font-weight:800;font-size:max(3.7cqw,8.5px);line-height:1;padding:max(1cqw,2px) 1.9cqw max(.8cqw,1.5px);letter-spacing:.05em;white-space:nowrap}
+.chips .igl{background:var(--c-accent);color:var(--chip-ink,#fff)}
+.t-mvp :is(.chips .igl,.ribbon:not(.quiet)){background:#de2f40}          /* white letters this small need the deeper red */
+.chips .rk{background:var(--c-ink);color:var(--vlr-bg,#111)}
+.chips .sb{box-shadow:inset 0 0 0 1px var(--c-ink);color:var(--c-ink);background:var(--c-chip)}
+.chips .dp{background:#2a2f36;color:#d5d9de}
+.chips .rm{background:#f2b33d;color:#16120a}
+.chips .mv{background:var(--c-chip);color:var(--c-ink);letter-spacing:.02em;font-weight:700}
+.t-unrated{--frame:repeating-linear-gradient(45deg,#8b95a1 0 7px,#141a22 7px 13px);
+  --plate:radial-gradient(90% 50% at 80% 0%,rgba(120,140,165,.22),transparent 70%),repeating-linear-gradient(0deg,transparent 0 13px,rgba(215,220,226,.035) 13px 14px),linear-gradient(165deg,#1b222c,#10151c 60%,#171d26);
+  --c-ink:#d7dce2;--c-sub:rgba(215,220,226,.66);--c-accent:#8b95a1;--c-chip:rgba(215,220,226,.1);--c-rule:rgba(215,220,226,.22);--b-accent:#aab3bd;--c-halo:rgba(0,0,0,.9);--chip-ink:#10151c;--vlr-bg:#10151c}
+.t-unrated .ovr{color:#8b95a1}
+.nodata{margin-top:2.6cqw;padding-top:3.4cqw;border-top:1px solid var(--c-rule);width:80%;font-family:var(--cond);font-weight:700;font-size:5cqw;line-height:1.2;color:var(--c-sub)}
+/* ---------- ICON tier: all-time event MVPs (2021–2025). Ivory plate, gold trim, espresso ink ---------- */
+.t-icon{--frame:linear-gradient(150deg,#fff6d6,#c9a04a 20%,#fffdf3 40%,#b48a2e 58%,#f7e7b0 76%,#8f6a1c 90%,#f3dc98);
+  --plate:radial-gradient(85% 46% at 50% 0%,rgba(255,255,255,.95),transparent 72%),
+    radial-gradient(70% 34% at 50% 104%,rgba(214,176,92,.4),transparent 72%),
+    repeating-conic-gradient(from -6deg at 50% 30%,rgba(196,156,66,.12) 0 5deg,transparent 5deg 12deg),
+    linear-gradient(168deg,#fdf9ec,#f4ead0 46%,#fbf4e0 62%,#ead9ab);
+  --c-ink:#2a1d08;--c-sub:rgba(42,29,8,.78);--c-accent:#8a6210;--c-chip:rgba(138,98,16,.14);--c-rule:rgba(122,88,20,.42);
+  --b-accent:#ecd592;--tro-cut:#fbf4e0;--c-halo:rgba(255,250,235,.95);--chip-ink:#fffaf0;--vlr-bg:#fbf4e0}
+
+/* inner gold keyline that follows the badge outline */
+.t-icon .plate::before,.t-icon .plate::after{content:"";position:absolute;clip-path:var(--shape);pointer-events:none}
+.t-icon .plate::before{inset:1.5cqw;background:linear-gradient(150deg,#b88d32,#f1dc9c 30%,#a67c22 55%,#ecd592 78%,#9a7220);opacity:.9}
+.t-icon .plate::after{inset:1.95cqw;background:var(--plate)}
+.t-icon .photo,.t-icon .emblem-bg{z-index:1}
+
+/* watermark trophy in soft gold */
+.t-icon .emblem-bg{opacity:.2;color:#b48a2e;right:-2%;top:8%;width:58%}
+
+/* pearl / champagne sweep (sits under the text layer, so contrast is unaffected) */
+.t-icon .sheen{display:block;mix-blend-mode:soft-light;opacity:.9;
+  background:
+    linear-gradient(118deg,transparent 30%,rgba(255,255,255,.95) 43%,rgba(255,226,150,.75) 50%,rgba(255,255,255,.9) 56%,transparent 70%);
+  background-size:260% 260%;background-position:var(--sx,35%) var(--sy,30%);
+  animation:iconfoil 8s ease-in-out infinite alternate}
+@keyframes iconfoil{from{background-position:0% 20%}to{background-position:100% 80%}}
+.card.is-tilting .t-icon .sheen{animation:none}
+/* motion: reduced */:where(:root[data-motion="reduced"]) .t-icon .sheen{animation:none}
+
+/* rating: engraved bronze numerals */
+.t-icon .ovr{background:linear-gradient(180deg,#6a4a0c,#2a1d08 62%,#4a3308);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  text-shadow:none;filter:drop-shadow(0 .3cqw 0 rgba(255,255,255,.7))}
+.t-icon .pos{color:#5c4109}
+.t-icon .rate hr{border-top:1.5px solid #b48a2e;width:13cqw}
+
+/* ribbon: polished gold bar with dark ink (6:1+) */
+.t-icon .ribbon:not(.quiet){background:linear-gradient(100deg,#c79a36,#f0d98f 28%,#d9b452 52%,#f3e0a0 74%,#c2952f);color:#2a1d08;
+  box-shadow:inset 0 0 0 1px rgba(90,62,8,.35)}
+.t-icon .ribbon.quiet{box-shadow:inset 0 0 0 1px #b48a2e}
+.t-icon .ign{letter-spacing:.02em}
+.t-icon .attrs{border-top:1.5px solid #b48a2e}
+.t-icon .attrs b{color:#4a3308}
+
+/* trophies / emblem on the shelf */
+.t-icon .tro{color:#8a6210}
+.t-icon .emblem{width:13cqw;color:#2a1d08;padding:1.4cqw 2.4cqw 1cqw;background:linear-gradient(160deg,#f3e0a0,#c2952f);clip-path:polygon(22% 0,100% 0,100% 82%,50% 100%,0 82%,0 14%)}
+.t-icon .emblem svg{--tro-cut:#d9b452}
+
+/* VLR tab: ink label, ivory value */
+.t-icon .vlr b{background:#fffaf0;color:#2a1d08;box-shadow:inset 0 0 0 1px rgba(122,88,20,.5)}
+.t-icon .vlr em{background:#fffaf0;color:rgba(42,29,8,.78)}
+
+/* the photo fades to ivory under the rating so it reads over any picture */
+.t-icon .photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 62% 48% at 0% 0%,rgba(251,244,224,.97) 0%,rgba(251,244,224,.9) 38%,rgba(251,244,224,.55) 62%,rgba(251,244,224,0) 100%)}
+.t-icon .ovr{filter:drop-shadow(0 .3cqw 0 rgba(255,255,255,.8))}
+
+
+
+/* gradient-text numerals: background-clip:text only paints inside the box, and line-height .82 cut the top of the digits */
+.t-icon .ovr,.t-diamond .ovr{padding:.14em .04em .02em;margin:-.14em -.04em -.02em}
+/* ---------- PRIME switch on base cards ---------- */
+/* like the clip button: a clear hit box of 24px or more, and only the label in it is drawn, on its lower edge */
+.prime-sw{--h:calc(1.8cqw + max(3.4cqw,8px));position:absolute;z-index:6;right:2.6cqw;top:calc(14.5cqw + var(--h) - max(24px,var(--h)));height:max(24px,var(--h));min-width:24px;display:flex;align-items:flex-end;justify-content:flex-end;margin:0;padding:0 2cqw 0 3.4cqw;border:0;background:none;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.prime-sw b{height:var(--h);padding:1cqw 2cqw .8cqw;font-family:var(--cond);font-weight:800;font-size:max(3.4cqw,8px);line-height:1;letter-spacing:.07em;
+  color:#062016;background:linear-gradient(135deg,#bff5dc,#3fd99a 55%,#1e9e6a);clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.35)}
+.prime-sw.on b{color:#e9fff4;background:linear-gradient(135deg,#2b3b35,#14201b)}
+.prime-sw:hover{filter:brightness(1.08)}
+.prime-sw:focus-visible{outline:2px solid #3fd99a;outline-offset:-1px}
+/* ---------- clip button on card faces ----------
+   A two-cell tab under the VLR tab (and under the PRIME switch when a card has one): red play cell + dark CLIP cell.
+   The button itself is a clear hit box (24px or more); only .clip-chip is drawn. Clicks are taken in the capture phase
+   by the clip viewer module, so the card's own click handlers never see them. */
+.clip-btn{position:absolute;z-index:6;right:3.4cqw;top:13.6cqw;display:flex;justify-content:flex-end;align-items:flex-start;min-width:24px;min-height:24px;margin:0;padding:.9cqw 2cqw 3cqw 3.4cqw;border:0;background:none;color:inherit;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.prime-sw + .clip-btn{top:calc(16.9cqw + max(3.4cqw,8px))}
+.clip-chip{display:flex;align-items:stretch;font-family:var(--cond);line-height:1;clip-path:polygon(0 0,100% 0,100% 100%,2.4cqw 100%,0 calc(100% - 2.4cqw))}
+.clip-chip i{display:flex;align-items:center;padding:0 1.6cqw 0 2.2cqw;background:var(--crimson);color:#fff}
+.clip-chip svg{display:block;width:max(3.1cqw,7px);height:max(3.1cqw,7px);fill:currentColor}
+.clip-chip b{padding:1.5cqw 2cqw 1.2cqw 1.7cqw;background:rgba(8,10,14,.82);color:#ece8e1;font-weight:800;font-size:max(3.6cqw,8px);letter-spacing:.1em}
+.t-icon .clip-chip b{background:#fffaf0;color:#2a1d08;box-shadow:inset 0 0 0 1px rgba(122,88,20,.5)}
+.clip-btn:hover .clip-chip i,.clip-btn:focus-visible .clip-chip i{background:#fff;color:var(--crimson)}
+.clip-btn:hover .clip-chip b,.clip-btn:focus-visible .clip-chip b{background:var(--crimson);color:#fff;box-shadow:none}
+.clip-btn:focus-visible{outline:2px solid #fff;outline-offset:-1px}
+.clip-btn:active .clip-chip{transform:translateY(1px)}
+/* motion: full */:where(:root[data-motion="full"]) .clip-chip i,:where(:root[data-motion="full"]) .clip-chip b{transition:background-color .15s,color .15s}
+/* never on blind picks, pick tiles, pack openings, pack results, the hero stack or any inert card */
+.pfx-root .clip-btn,.pfx-dlg .clip-btn,.pkd .clip-btn,.card[inert] .clip-btn,.card.blind .clip-btn,.picks .clip-btn,.pk-tile .clip-btn,.hcard .clip-btn{display:none !important}
+
+/* ---------- 90-99: Emerald ---------- */
+/* ---------- 90-99 tier: "Emerald Crown" — the top regular card ----------
+   Saturated brilliant-cut emerald plate: a lit gem core behind the player, radiating facet rays, crystal shards
+   in the corners and a dark emerald floor under the text. Glowing bright-emerald / white-gold frame with a
+   white-gold keyline, white-to-emerald glowing numerals, white-gold ribbon. One animation layer (the .sheen). */
+.t-emerald{
+  --frame:linear-gradient(150deg,#f4fff8,#3dffa6 10%,#0cc670 22%,#fff8d2 34%,#22f593 46%,#058a4c 58%,#fffbe2 70%,#3dffa6 82%,#0a9c58 92%,#eafff3);
+  --plate:
+    linear-gradient(180deg,transparent 40%,rgba(1,24,14,.62) 56%,rgba(1,20,12,.93) 70%),
+    radial-gradient(82% 58% at 50% 30%,transparent 52%,rgba(1,34,19,.62) 100%),
+    radial-gradient(90% 20% at 50% 104%,rgba(40,255,150,.42),transparent 72%),
+    radial-gradient(46% 28% at 50% 30%,rgba(215,255,232,.60),rgba(70,255,165,.34) 46%,transparent 76%),
+    conic-gradient(from 196deg at 104% 14%,rgba(190,255,222,.30) 0 16deg,rgba(0,58,33,.34) 16deg 34deg,rgba(110,255,185,.22) 34deg 52deg,transparent 52deg 66deg,rgba(215,255,235,.16) 66deg 78deg,transparent 78deg),
+    conic-gradient(from 58deg at -4% 12%,rgba(200,255,228,.26) 0 15deg,rgba(0,58,33,.32) 15deg 32deg,rgba(100,255,180,.20) 32deg 50deg,transparent 50deg 62deg,rgba(215,255,235,.14) 62deg 74deg,transparent 74deg),
+    conic-gradient(from 316deg at 50% 66%,transparent 0 12deg,rgba(150,255,205,.16) 12deg 30deg,rgba(0,52,30,.30) 30deg 44deg,rgba(190,255,222,.18) 44deg 58deg,rgba(0,52,30,.30) 58deg 76deg,transparent 76deg),
+    repeating-conic-gradient(from 7.5deg at 50% 30%,rgba(200,255,228,.15) 0 7deg,transparent 7deg 15deg,rgba(0,64,36,.20) 15deg 23deg,transparent 23deg 30deg),
+    radial-gradient(115% 78% at 50% 30%,#12c070,#089253 30%,#055f38 56%,#023420 100%);
+  --c-ink:#f4fff8;--c-sub:rgba(226,250,238,.84);--c-accent:#3dffa6;--c-chip:rgba(61,255,166,.17);--c-rule:rgba(170,255,214,.42);
+  --b-accent:#fff0b8;--tro-cut:#04301e;--c-halo:rgba(1,16,10,.92);--chip-ink:#03241a;--vlr-bg:#04301e}
+
+/* thicker glowing frame + white-gold keyline following the badge outline */
+.t-emerald .plate{inset:1.5cqw}
+.t-emerald .plate::before,.t-emerald .plate::after{content:"";position:absolute;clip-path:var(--shape);pointer-events:none}
+.t-emerald .plate::before{inset:1.1cqw;
+  background:linear-gradient(150deg,#fffdf0,#ffe9a6 18%,#ffffff 34%,#8dffca 48%,#fff3c4 62%,#ffffff 78%,#f5d98a)}
+.t-emerald .plate::after{inset:1.5cqw;background:var(--plate)}
+.t-emerald .photo,.t-emerald .emblem-bg{z-index:1}
+
+/* watermark emblem as an etched facet */
+.t-emerald .emblem-bg{opacity:.20;color:#c9ffe4}
+
+/* gem shimmer: star glints (static) + one light sweep; static by default (follows tilt via --sx/--sy), slow drift only when motion is allowed */
+.t-emerald .sheen{display:block;mix-blend-mode:screen;opacity:.34;
+  background:
+    radial-gradient(circle at 16% 40%,#fff 0,rgba(180,255,220,.7) .5cqw,transparent 1.5cqw),
+    radial-gradient(circle at 87% 23%,#fff 0,rgba(180,255,220,.7) .6cqw,transparent 1.9cqw),
+    radial-gradient(circle at 73% 47%,#fff 0,rgba(180,255,220,.6) .4cqw,transparent 1.2cqw),
+    radial-gradient(circle at 30% 12%,#fff 0,rgba(255,244,196,.7) .4cqw,transparent 1.3cqw),
+    radial-gradient(circle at 9% 78%,#fff 0,rgba(180,255,220,.6) .35cqw,transparent 1.1cqw),
+    radial-gradient(circle at 92% 71%,#fff 0,rgba(255,244,196,.6) .35cqw,transparent 1.1cqw),
+    linear-gradient(118deg,transparent 40%,rgba(61,255,166,.6) 45%,rgba(255,255,255,.95) 48.5%,rgba(255,240,180,.7) 51.5%,rgba(120,255,195,.45) 55%,transparent 60%) var(--sx,30%) var(--sy,26%)/260% 260% no-repeat}
+@keyframes emeraldfoil{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0% 15%}to{background-position:0 0,0 0,0 0,0 0,0 0,0 0,100% 85%}}
+/* motion: full */:where(:root[data-motion="full"]) .t-emerald .sheen{animation:emeraldfoil 8s ease-in-out infinite alternate}
+.card.is-tilting .t-emerald .sheen{animation:none}
+
+/* rating: white numerals falling into bright emerald, lit from behind (padding keeps background-clip:text from cutting digit tops) */
+.t-emerald .ovr{background:linear-gradient(177deg,#ffffff 22%,#eafff3 44%,#7dffc0 68%,#22f593 88%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  text-shadow:none;filter:drop-shadow(0 .4cqw .5cqw rgba(1,22,13,.95)) drop-shadow(0 0 2.2cqw rgba(1,30,17,.8)) drop-shadow(0 0 3.4cqw rgba(61,255,166,.55));
+  padding:.14em .04em .02em;margin:-.14em -.04em -.02em}
+.t-emerald .pos{color:#fff3c4;text-shadow:0 .3cqw .8cqw rgba(1,22,13,.95),0 0 2cqw rgba(1,22,13,.8)}
+.t-emerald .rate hr{border-top:2px solid #ffe9a6;width:14cqw}
+.t-emerald .ign{text-shadow:0 .4cqw 1cqw rgba(1,16,10,.9),0 0 3.6cqw rgba(61,255,166,.5)}
+
+/* ribbon: white-gold bar, dark-green ink */
+.t-emerald .ribbon:not(.quiet){background:linear-gradient(100deg,#f1d27c,#fff8d8 24%,#ffe9a6 48%,#ffffff 70%,#eccb72);color:#03241a;
+  box-shadow:inset 0 -1px 0 rgba(3,36,26,.3)}
+.t-emerald .ribbon.quiet{box-shadow:inset 0 0 0 1px rgba(255,233,166,.7);background:rgba(1,24,14,.45)}
+.t-emerald .attrs{border-top:1.5px solid rgba(255,233,166,.7)}
+.t-emerald .attrs b{color:#fff;text-shadow:0 0 2cqw rgba(61,255,166,.45)}
+/* accents that would be mint-on-mint move to white-gold */
+.t-emerald .chips .igl{background:linear-gradient(100deg,#ffe9a6,#fffbe6);color:#03241a}
+.t-emerald .prime-sw:not(.on) b{color:#03241a;background:linear-gradient(135deg,#fffdf0,#ffe9a6 55%,#e9c768);box-shadow:0 0 0 1px rgba(3,36,26,.55),0 .4cqw 1.2cqw rgba(0,0,0,.4)}
+
+/* ---------- 80-89 tier: "Prism" — black-opal plate, holographic frame, ice-white ink ----------
+   Drop-in replacement for the existing .t-diamond{...} and .t-diamond .sheen{...} rules. */
+.t-diamond{
+  --frame:linear-gradient(150deg,#e9fdff,#35e0ff 14%,#3d7bff 28%,#f9fdff 40%,#ff7fd0 52%,#ffd27a 63%,#5ff5c4 75%,#19b8ff 87%,#eafcff);
+  --plate:
+    radial-gradient(70% 38% at 90% -2%,rgba(60,225,255,.62),transparent 70%),
+    radial-gradient(46% 26% at -4% 26%,rgba(255,105,200,.26),transparent 72%),
+    radial-gradient(90% 34% at 20% 106%,rgba(40,245,190,.34),transparent 70%),
+    radial-gradient(50% 26% at 104% 86%,rgba(255,196,110,.20),transparent 72%),
+    conic-gradient(from 208deg at 80% 10%,rgba(150,238,255,.17) 0 26deg,transparent 26deg 58deg,rgba(80,150,255,.14) 58deg 96deg,transparent 96deg 150deg,rgba(255,150,215,.07) 150deg 176deg,transparent 176deg),
+    conic-gradient(from 22deg at 6% 92%,rgba(80,245,205,.12) 0 36deg,transparent 36deg 96deg,rgba(110,190,255,.10) 96deg 130deg,transparent 130deg),
+    conic-gradient(from 292deg at 52% 56%,rgba(120,220,255,.07) 0 34deg,transparent 34deg 180deg,rgba(60,120,255,.09) 180deg 226deg,transparent 226deg),
+    linear-gradient(164deg,#0a2a4a,#051426 40%,#020a16 68%,#061d30);
+  --c-ink:#f1fbff;--c-sub:rgba(222,243,252,.80);--c-accent:#62e6ff;--c-chip:rgba(98,230,255,.15);--c-rule:rgba(140,228,255,.36);
+  --b-accent:#62e6ff;--tro-cut:#061a2c;--c-halo:rgba(1,10,20,.92);--chip-ink:#04131f;--vlr-bg:#061a2c}
+
+/* inner prismatic keyline following the badge outline */
+.t-diamond .plate::before,.t-diamond .plate::after{content:"";position:absolute;clip-path:var(--shape);pointer-events:none}
+.t-diamond .plate::before{inset:1.5cqw;opacity:.85;
+  background:linear-gradient(150deg,#5ff5c4,#35e0ff 22%,#ffffff 38%,#ff8fd6 52%,#ffd98a 66%,#35e0ff 82%,#7aa2ff)}
+.t-diamond .plate::after{inset:1.85cqw;background:var(--plate)}
+.t-diamond .photo,.t-diamond .emblem-bg{z-index:1}
+
+/* watermark emblem in icy cyan */
+.t-diamond .emblem-bg{opacity:.16;color:#7fe9ff}
+
+/* holographic sweep (under the text layer, so contrast is unaffected) */
+.t-diamond .sheen{display:block;mix-blend-mode:screen;opacity:.26;
+  background:
+    linear-gradient(118deg,transparent 34%,rgba(60,225,255,.8) 42%,rgba(255,255,255,.9) 47%,rgba(255,140,215,.65) 51%,rgba(255,214,130,.6) 55%,rgba(90,245,200,.65) 59%,transparent 67%);
+  background-size:260% 260%;background-position:var(--sx,32%) var(--sy,28%);
+  animation:prismfoil 9s ease-in-out infinite alternate}
+@keyframes prismfoil{from{background-position:0% 15%}to{background-position:100% 85%}}
+.card.is-tilting .t-diamond .sheen{animation:none}
+/* motion: reduced */:where(:root[data-motion="reduced"]) .t-diamond .sheen{animation:none}
+
+/* rating: cut-crystal numerals, white into ice cyan */
+.t-diamond .ovr{background:linear-gradient(176deg,#ffffff 18%,#c9f6ff 48%,#5fdcff 78%,#a6ffe6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  text-shadow:none;filter:drop-shadow(0 .5cqw 1.6cqw rgba(1,10,20,.85))}
+.t-diamond .pos{color:#9ff0ff}
+.t-diamond .rate hr{border-top:1.5px solid #62e6ff;width:13cqw}
+
+/* ribbon: iridescent bar with dark ink */
+.t-diamond .ribbon:not(.quiet){background:linear-gradient(100deg,#5ff5c4,#4fe3ff 30%,#eafcff 52%,#ffb0e2 76%,#ffd98a);color:#04131f}
+.t-diamond .ribbon.quiet{box-shadow:inset 0 0 0 1px rgba(140,228,255,.55)}
+
+/* ---------- Regular metal tiers: a ladder of richness below the 90+ Prism ----------
+   Drop-in replacement for the existing .t-gold{...}, .t-silver{...}, .t-bronze{...} rules.
+   60+ bronze: matte, flat, thin frame.  70+ silver: brushed steel, chrome rim, fixed highlight.
+   80+ gold: polished gold, sunburst + pinstripe foil, bevelled double frame with keyline, static sheen that follows tilt. */
+
+/* 60+ BRONZE: matte stamped plate. No highlight, no pattern, no sheen. */
+.t-bronze{--frame:linear-gradient(165deg,#b58865,#8b5d3d);
+  --plate:linear-gradient(180deg,#cda27f,#bf9069);
+  --c-ink:#2a160b;--c-sub:rgba(42,22,11,.78);--c-accent:#6a3b1b;--c-chip:rgba(42,22,11,.11);--c-rule:rgba(42,22,11,.26);--b-accent:#d1936a;--c-halo:rgba(222,180,145,.75);--chip-ink:#fbeee2;--vlr-bg:#f1e6da}
+.t-bronze .plate{inset:.8cqw}
+.t-bronze .emblem-bg{opacity:.09}
+
+/* 70+ SILVER: brushed steel with a chrome rim and one fixed diagonal highlight. */
+.t-silver{--frame:linear-gradient(150deg,#ffffff,#8a929d 20%,#f6f8fa 40%,#69717c 62%,#e3e7eb 82%,#525a65);
+  --plate:
+    linear-gradient(116deg,transparent 22%,rgba(255,255,255,.62) 36%,rgba(255,255,255,.10) 45%,transparent 56%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 3px,rgba(24,32,44,.055) 3px 4px,transparent 4px 7px),
+    linear-gradient(172deg,#eceff3,#c6ccd4 48%,#aab1bb);
+  --c-ink:#171b21;--c-sub:rgba(23,27,33,.78);--c-accent:#36404c;--c-chip:rgba(23,27,33,.11);--c-rule:rgba(23,27,33,.32);--b-accent:#c3c9d2;--c-halo:rgba(255,255,255,.9);--chip-ink:#fff;--vlr-bg:#f4f5f7}
+.t-silver .plate{inset:1.05cqw}
+.t-silver .ovr{text-shadow:0 .3cqw 0 rgba(255,255,255,.7),0 0 5cqw var(--c-halo)}
+.t-silver .attrs b{text-shadow:0 1px 0 rgba(255,255,255,.55)}
+
+/* 80+ GOLD: polished gold foil. Bright rim, dark channel, bright keyline, then the plate. */
+.t-gold{--frame:linear-gradient(150deg,#fff7d2,#c3952c 13%,#fff1b4 29%,#8a6212 47%,#ffe9a2 63%,#a5771a 81%,#f8e194);
+  --plate:
+    radial-gradient(90% 45% at 30% 18%,rgba(255,250,228,.55),transparent 70%),
+    linear-gradient(118deg,transparent 30%,rgba(255,252,236,.35) 44%,transparent 58%),
+    linear-gradient(180deg,transparent 50%,rgba(196,150,52,.55) 100%),
+    linear-gradient(160deg,#f2dc98,#dcb558 40%,#ecd08a 62%,#c79d46);
+  --c-ink:#2a1c05;--c-sub:rgba(42,28,5,.8);--c-accent:#5e3f07;--c-chip:rgba(42,28,5,.12);--c-rule:rgba(74,50,6,.42);--b-accent:#dcb655;--c-halo:rgba(255,244,200,.92);--chip-ink:#ffeeb4;--vlr-bg:#fff6d8}
+.t-gold .plate{inset:1.25cqw;background:linear-gradient(150deg,#7c560e,#b98a26 30%,#6f4c0b 55%,#a97c1f 80%,#63430a)}
+.t-gold .plate::before,.t-gold .plate::after{content:"";position:absolute;clip-path:var(--shape);pointer-events:none}
+.t-gold .plate::before{inset:.95cqw;background:linear-gradient(150deg,#fff6cf,#e9c765 30%,#fffbe6 50%,#d9b04a 72%,#fff0b6)}
+.t-gold .plate::after{inset:1.3cqw;background:var(--plate)}
+.t-gold .photo,.t-gold .emblem-bg{z-index:1}
+.t-gold .emblem-bg{opacity:.16;color:#8a6212}
+/* gentle static sheen; follows the pointer on tilt via --sx/--sy, never animates */
+.t-gold .sheen{display:block;mix-blend-mode:soft-light;opacity:.85;
+  background:linear-gradient(118deg,transparent 37%,rgba(255,255,255,.95) 46%,rgba(255,244,200,.55) 51%,transparent 61%);
+  background-size:260% 260%;background-position:var(--sx,30%) var(--sy,24%)}
+.t-gold .ovr{text-shadow:0 .38cqw 0 rgba(255,247,208,.8),0 0 5cqw var(--c-halo)}
+.t-gold .pos{color:#5e3f07}
+.t-gold .rate hr{border-top:1.5px solid #8a6212;width:13cqw}
+.t-gold .ribbon:not(.quiet){background:linear-gradient(100deg,#4a3206,#6d4a0a 50%,#4a3206);color:#ffeeb4}
+.t-gold .ribbon.quiet{box-shadow:inset 0 0 0 1px rgba(94,63,7,.6)}
+.t-gold .attrs{border-top:1.5px solid rgba(94,63,7,.6)}
+.t-gold .attrs b{text-shadow:0 1px 0 rgba(255,247,208,.6)}
+
+
+.vlr.hc{align-items:center;background:rgba(8,10,14,.82);color:#ece8e1;padding:1.3cqw 2.2cqw 1.2cqw 1.8cqw;gap:1.4cqw}
+.vlr.hc svg{width:4.6cqw;height:4.6cqw;flex:none}
+.vlr.hc b{background:none;padding:0;font-size:max(3.9cqw,8px);letter-spacing:.07em}
+.t-staff{--frame:linear-gradient(150deg,#aeb6c0,#3d444e 38%,#c9d0d8 56%,#2b3139 80%,#9aa3ae);
+  --plate:linear-gradient(#ece8e1,#ece8e1) 0 0/100% 1.1cqw no-repeat,radial-gradient(90% 50% at 85% 0%,rgba(150,165,185,.28),transparent 70%),repeating-linear-gradient(90deg,transparent 0 11px,rgba(236,232,225,.03) 11px 12px),linear-gradient(165deg,#2c333c,#1a1f26 58%,#252b33);
+  --c-ink:#e3e6ea;--c-sub:rgba(227,230,234,.7);--c-accent:#c3cad3;--c-chip:rgba(227,230,234,.1);--c-rule:rgba(227,230,234,.24);--b-accent:#c3cad3;--c-halo:rgba(0,0,0,.9);--chip-ink:#1a1f26;--vlr-bg:#1a1f26;--tro-cut:#1a1f26}
+.card.is-coach .pos{font-size:6.4cqw;margin-top:1.6cqw}
+.cglyph{width:15cqw;height:15cqw;color:var(--c-ink);margin-top:1cqw}
+.cglyph svg{display:block;width:100%;height:100%}
+.vlr.hc{padding:1.5cqw 2.4cqw 1.3cqw}
+.cres{display:grid;row-gap:.6cqw;margin-top:2.6cqw;padding-top:2.4cqw;border-top:1px solid var(--c-rule);width:64%;font-family:var(--cond);font-size:5.6cqw;line-height:1.2;pointer-events:auto}
+.cres div{display:flex;justify-content:space-between;gap:1.5cqw;white-space:nowrap}
+.cres span{color:var(--c-sub)}
+.cres b{font-weight:800;color:var(--c-ink)}
+.cres b.first{color:#e9c765}
+.crec{display:flex;flex-direction:column;gap:1.4cqw;margin-top:2.6cqw;padding-top:3cqw;border-top:1px solid var(--c-rule);width:84%;font-family:var(--cond);font-size:min(max(4.8cqw,9px),5.8cqw);line-height:1.2;color:var(--c-sub)}
+.crec b{color:var(--c-ink);font-weight:800}
+.card.is-dropped > .face{filter:grayscale(.75) brightness(.72)}
+.card.is-dropped:hover > .face,.mf .card.is-dropped > .face{filter:grayscale(.4)}
+.shelf{display:flex;flex-direction:column;align-items:center;gap:1.4cqw;pointer-events:auto;text-shadow:none}
+.tro{display:block;color:var(--c-accent);filter:drop-shadow(0 0 1.2cqw var(--c-halo,transparent))}
+.tro svg{display:block;width:100%;height:auto}
+.tro.k-champions,.tro.k-masters{width:11cqw}
+.tro.k-stage{width:8.8cqw}
+.tro.k-kickoff{width:8.2cqw}
+.t-mvp .tro{color:#ece8e1;filter:none}
+.t-mvp .tro.k-champions,.t-mvp .tro.k-masters{width:11cqw}
+.emblem{width:11cqw;color:var(--c-accent)}
+.t-mvp .emblem{width:13cqw;color:#ece8e1;padding:1.4cqw 2.4cqw 1cqw;background:linear-gradient(160deg,#ff4655,#8e1326);clip-path:polygon(22% 0,100% 0,100% 82%,50% 100%,0 82%,0 14%)}
+.t-mvp .emblem svg{--tro-cut:#8e1326}
+.emblem svg,.emblem-bg svg{display:block;width:100%;height:auto}
+
+.vlr{position:absolute;right:5.4cqw;top:5cqw;z-index:3;pointer-events:none;display:flex;align-items:stretch;font-family:var(--cond);line-height:1;
+  clip-path:polygon(0 0,100% 0,100% 100%,2.4cqw 100%,0 calc(100% - 2.4cqw))}
+.vlr span{background:var(--c-ink);color:var(--vlr-bg,#111);font-weight:800;font-size:max(3.6cqw,7.5px);padding:1.7cqw 1.7cqw 1.4cqw 2cqw;letter-spacing:.06em;display:flex;align-items:center}
+.vlr b{background:rgba(8,10,14,.82);color:#ece8e1;font-weight:800;font-size:5.4cqw;padding:1.1cqw 1.8cqw 1cqw;font-variant-numeric:tabular-nums}
+.vlr em{background:rgba(8,10,14,.82);color:rgba(236,232,225,.7);font-style:normal;font-size:3.5cqw;padding:0 2cqw 0 0;display:flex;align-items:center}
+
+.lower{position:absolute;left:0;right:0;top:54.5%;bottom:0;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ribbon{font-family:var(--cond);font-weight:800;font-size:min(max(3.75cqw,8px),calc(136cqw/var(--n,16)));line-height:1;letter-spacing:.13em;text-transform:uppercase;padding:1.5cqw 5cqw 1.3cqw;background:var(--c-accent);color:var(--chip-ink,#fff);
+  clip-path:polygon(2.4cqw 0,100% 0,calc(100% - 2.4cqw) 100%,0 100%);white-space:nowrap;min-height:6.6cqw}
+.ribbon:empty{visibility:hidden}
+.ribbon.quiet{background:none;color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-rule);clip-path:none;font-size:min(max(3.4cqw,7.5px),calc(136cqw/var(--n,16)));letter-spacing:.11em;backdrop-filter:blur(2px)}
+.ign{font-family:var(--display);font-weight:900;font-size:13cqw;line-height:.95;margin-top:1.6cqw;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap;max-width:94cqw}
+.ign.long{font-size:10.6cqw;line-height:1.165}
+.meta{display:flex;align-items:center;justify-content:center;gap:2.2cqw;max-width:92cqw;white-space:nowrap;font-family:var(--cond);font-size:4.5cqw;line-height:1;margin-top:1cqw;color:var(--c-sub);pointer-events:auto}
+.meta .tag{font-weight:800;color:var(--c-ink);letter-spacing:.04em}
+.flag{display:inline-block;width:6.9cqw;height:4.9cqw;background:#9aa0a8 center/cover no-repeat;box-shadow:0 0 0 1px var(--c-rule),0 0 0 .5px rgba(0,0,0,.35);flex:none}
+.flag.nat0{background:repeating-linear-gradient(135deg,rgba(128,128,128,.55) 0 2px,rgba(128,128,128,.25) 2px 4px)}
+.attrs{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(3,auto);margin-top:1.8cqw;padding-top:1.6cqw;border-top:1px solid var(--c-rule);width:80%;position:relative;pointer-events:auto}
+.attrs::before{content:"";position:absolute;left:50%;top:1.8cqw;bottom:.6cqw;border-left:1px solid var(--c-rule)}
+.tag img.lg{display:block;height:6.4cqw;max-height:18px;width:auto;max-width:15cqw;object-fit:contain}
+.rank[data-by="FIREPOWER"] .attrs [data-k="FIREPOWER"],.rank[data-by="ENTRY"] .attrs [data-k="ENTRY"],.rank[data-by="IMPACT"] .attrs [data-k="IMPACT"],.rank[data-by="CLUTCH"] .attrs [data-k="CLUTCH"],.rank[data-by="UTILITY"] .attrs [data-k="UTILITY"],.rank[data-by="CONSIST"] .attrs [data-k="CONSIST"]{background:var(--c-ink);--c-sub:var(--vlr-bg,#fff);color:var(--vlr-bg,#fff)}
+.rank[data-by="vlr"] .vlr b{background:var(--crimson);color:#fff}
+.rank[data-by="ovr"] .ovr{color:inherit}
+.attrs div{display:grid;align-items:baseline;column-gap:1.8cqw;line-height:1.1}
+.attrs div:nth-child(-n+3){grid-template-columns:1fr auto;padding-right:3.4cqw}
+.attrs div:nth-child(-n+3) span{text-align:right}
+.attrs div:nth-child(n+4){grid-template-columns:auto 1fr;padding-left:3.4cqw}
+.attrs div:nth-child(n+4) b{text-align:left}
+.attrs b{font-family:var(--display);font-weight:900;font-size:7.2cqw;font-variant-numeric:tabular-nums;text-align:right}
+.attrs span{font-family:var(--cond);font-weight:700;font-size:4.55cqw;letter-spacing:.04em;text-align:left;color:var(--c-sub)}
+.turn{margin-top:auto;margin-bottom:2.2cqw;width:4.4cqw;height:4.4cqw;opacity:.55;color:var(--c-ink)}
+
+/* ==== The daily picks: the same plain card for everybody, with the ratings hidden ==== */
+.card.blind .face{cursor:pointer}
+.card.blind .rate .ovr,.card.blind .attrs,.card.blind .vlr,.card.blind .ribbon{visibility:hidden}
+.card.blind .rate .ovr{position:relative}
+.card.blind .rate::before{content:"?";position:absolute;left:0;right:0;top:0;font-family:var(--display);font-weight:900;font-size:21cqw;line-height:1;color:var(--c-accent);text-align:center}
+.t-pick{--frame:linear-gradient(150deg,#b9c2cc,#3c4652 40%,#ece8e1 58%,#2a323c 80%,#b9c2cc);
+  --plate:radial-gradient(90% 55% at 80% 0%,rgba(185,194,204,.18),transparent 70%),linear-gradient(165deg,#1c232c,#0f141a 60%,#171d25);
+  --c-ink:#ece8e1;--c-sub:rgba(236,232,225,.66);--c-accent:#ece8e1;--c-chip:rgba(236,232,225,.1);--c-rule:rgba(236,232,225,.2);--b-accent:#b9c2cc;--tro-cut:#10151c;--c-halo:rgba(0,0,0,.9);--chip-ink:#10151c;--vlr-bg:#10151c}
+#main .ph-empty b{display:none}
+.chips i{max-width:42cqw;overflow:hidden;text-overflow:ellipsis}
+.chips .mv.to{max-width:62cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:where(:root[data-motion="reduced"]) .t-mvp .sheen{animation:none}

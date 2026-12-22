@@ -1,56 +1,91 @@
-"""Builds index.html (repo root) from site/template.html plus pipeline/live.json.
-Data is read at build time; nothing is hand-edited. Re-run after the JSON changes."""
-import base64, json, os, re, urllib.parse
+"""Fills site/template.html with the card data and writes the site's built files (never edited by hand):
+  index.html     the page, with what the cards show on their faces
+  details.json   what is behind them: season lines, event tables, model lines, clip notes. The page fetches it when it is idle
+  pool.json      the card list the accounts Worker draws packs from
+Reads pipeline/live.json, photos/manifest.json, logos/manifest.json and site/flags.json. Run it again after any of those change.
+Needs nothing but Python, so the nightly job can run it."""
+import hashlib, json, os, re
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-R = os.environ.get('VALCARDS_DATA') or os.path.join(HERE, '..', 'pipeline') + os.sep
-OUT = os.environ.get('VALCARDS_OUT') or os.path.join(HERE, '..', 'index.html')
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
+DATA = os.environ.get("VALCARDS_DATA") or os.path.join(ROOT, "pipeline") + os.sep
+OUT = os.environ.get("VALCARDS_OUT") or os.path.join(ROOT, "index.html")
+SITE = os.path.dirname(OUT)
+load = lambda *p: json.load(open(os.path.join(*p), encoding="utf-8"))
+dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+def setting(env, name, default=""):
+    v = os.environ.get(env, "")
+    try: return v or open(os.path.join(HERE, name), encoding="utf-8").read().strip()
+    except OSError: return default
+def write(name, text):
+    os.makedirs(SITE, exist_ok=True); open(os.path.join(SITE, name), "w", encoding="utf-8").write(text); return len(text.encode())
 
-data = json.load(open(R + 'live.json', encoding='utf-8'))
-VOTE_URL = os.environ.get('VALCARDS_VOTE_URL', '')
-GOOGLE_CLIENT_ID = os.environ.get('VALCARDS_GOOGLE_CLIENT_ID', '')
-try: GOOGLE_CLIENT_ID = GOOGLE_CLIENT_ID or open(os.path.join(HERE, 'google_client_id.txt')).read().strip()
-except OSError: pass
-try: VOTE_URL = VOTE_URL or open(os.path.join(HERE, 'vote_url.txt')).read().strip()
-except OSError: pass
-flags = json.load(open(R + 'flags.json', encoding='utf-8'))
-tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
+data = load(DATA, "live.json"); tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
+VOTE_URL = setting("VALCARDS_VOTE_URL", "vote_url.txt"); GOOGLE_CLIENT_ID = setting("VALCARDS_GOOGLE_CLIENT_ID", "google_client_id.txt")
 
-# flags: one CSS class per country, embedded once
-css, codes = [], []
-for code, uri in sorted(flags.items()):
-    code = code.lower()
-    if not re.fullmatch(r'[a-z0-9-]+', code) or not uri.startswith('data:image/svg+xml'):
-        continue
-    head, body = uri.split(',', 1)
-    raw = base64.b64decode(body) if ';base64' in head else urllib.parse.unquote(body).encode('utf-8')
-    raw = re.sub(rb'>\s+<', b'><', raw.strip())
-    css.append('.fl-%s{background-image:url(data:image/svg+xml;base64,%s)}' % (code, base64.b64encode(raw).decode()))
+# ---------------------------------------------------------------- details.json: rows in a fixed order, the names once
+EV = ["code", "event", "team", "placement", "maps", "rounds", "R", "ACS", "KD", "KAST", "ADR", "KPR", "APR", "FK", "FD", "HS", "CL", "clw", "cla", "agents", "R_est"]
+SE = ["R", "ACS", "KD", "KAST", "ADR", "KPR", "APR", "FK", "FD", "CL", "maps", "rounds"]
+MODEL = ("role_z", "team_score", "igl_bonus", "scout_adj", "base_ovr", "year_z", "comm", "mvp_basis", "mvp_note", "r_estimated")       # the ones the sheet prints
+SHORT = "https://www.youtube.com/shorts/"
+def row(o, keys):
+    extra = set(o or {}) - set(keys); assert not extra, "a stat the page does not know: %s" % extra
+    r = [int(v) if isinstance(v, float) and v == int(v) else v for v in ((o or {}).get(k) for k in keys)]
+    while r and r[-1] in (None, False): r.pop()
+    return r
+details, cards = {}, []
+for c in data["cards"]:
+    clip = c.get("clip") or {}
+    if c.get("season"):
+        d = [row(c["season"], SE), {k: v for k, v in (c.get("model") or {}).items() if k in MODEL and v is not None}, [row(e, EV) for e in c.get("events") or []]]
+        notes = {k: clip[k] for k in ("what", "agent", "src", "borrowed") if clip.get(k)}
+        details[c["id"]] = d + [notes] if notes else d
+    # the face: no empty fields, nothing only the pipeline uses
+    f = {k: v for k, v in c.items() if k not in ("season", "events", "model", "clip", "featured_code", "hist_years", "prime_team", "free_agent", "event") and v not in (None, False, "", [])}
+    if clip.get("yt"):
+        f["clip"] = {k: clip[k] for k in ("yt", "start", "end") if k in clip}
+        if clip.get("url") and clip["url"] != SHORT + clip["yt"]: f["clip"]["url"] = clip["url"]
+    cards.append(f)
+det = dump({"s": SE, "e": EV, "c": details}); det_v = hashlib.md5(det.encode()).hexdigest()[:8]; n_det = write("details.json", det)
+
+# ---------------------------------------------------------------- photos: "name" for photos/name.webp, "name+" when photos/s/ has the small copy
+man = {k: v for k, v in load(ROOT, "photos", "manifest.json").items() if isinstance(v, str) and v}; small = set(os.listdir(os.path.join(ROOT, "photos", "s")))
+def short(v):
+    m = re.fullmatch(r"photos/([^/]+)\.webp", v)
+    return m.group(1) + ("+" if m.group(1) + ".webp" in small else "") if m else v
+missing = sorted({v for v in man.values() if not v.startswith("http") and not os.path.exists(os.path.join(ROOT, v))}); assert not missing, "photos in the manifest but not in the folder: %s" % missing[:5]
+page = {k: v for k, v in data.items() if k not in ("cards", "icon_rule")}
+coaches = [{k: v for k, v in c.items() if k != "note" and v not in (None, False, "", [])} for c in data.get("coaches", [])]      # note: where the signing was read, for the pipeline only
+page.update(cards=cards, coaches=coaches, photos={k: short(v) for k, v in man.items()}, logos={k: v for k, v in load(ROOT, "logos", "manifest.json").items() if isinstance(v, str) and v})
+
+# ---------------------------------------------------------------- flags: one sheet for the usual countries, a small file each for the rest of the world
+F = load(HERE, "flags.json"); w, h = F["tile"]; g = F["gap"]; cw, ch = w + 2 * g, h + 2 * g; pc = lambda x: ("%.3f" % x).rstrip("0").rstrip(".") + "%"
+used = {(c.get("nat") or "").lower() for c in data["cards"] + data.get("coaches", [])} - {"", "un"}
+css = [".flag{background-image:url(flags/%s);background-size:%s %s}" % (F["sheet"], pc(F["cols"] * cw / w * 100), pc(F["rows"] * ch / h * 100))]
+codes, lost = [], []
+for code in sorted(used):
+    if code in F["codes"]:
+        i = F["codes"].index(code)
+        css.append(".fl-%s{background-position:%s %s}" % (code, pc(((i % F["cols"]) * cw + g) / (F["cols"] * cw - w) * 100), pc(((i // F["cols"]) * ch + g) / (F["rows"] * ch - h) * 100)))
+    elif code in F["single"]: css.append(".fl-%s{background:url(flags/%s.webp) center/cover}" % (code, code))
+    else: lost.append(code); continue
     codes.append(code)
 
-js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-for ph in ('/*__LIVE__*/', '/*__FLAGS_CSS__*/', '/*__FLAG_CODES__*/', '/*__VOTE_URL__*/'):
-    assert tpl.count(ph) == 1, ph
-out = (tpl.replace('/*__FLAGS_CSS__*/', '\n'.join(css))
-          .replace('/*__FLAG_CODES__*/', json.dumps(codes))
-          .replace('/*__VOTE_URL__*/', json.dumps(VOTE_URL))
-          .replace('/*__GOOGLE_CLIENT_ID__*/""', json.dumps(GOOGLE_CLIENT_ID))
-          .replace('/*__LIVE__*/', js))
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
-open(OUT, 'w', encoding='utf-8').write(out)
-nats = {(c.get('nat') or '').lower() for c in data['cards'] if c.get('nat')}
-print('ok %d bytes, %d cards, %d coaches, %d teams, %d events, %d flags, nat codes without a flag: %s'
-      % (len(out.encode()), len(data['cards']), len(data['coaches']), len(data['teams']), len(data['events']), len(codes), sorted(nats - set(codes)) or 'none'))
-print('vote url:', VOTE_URL or '(none yet)')
+# ---------------------------------------------------------------- index.html
+fills = {"/*__FLAGS_CSS__*/": "".join(css), "__FLAG_CODES__": dump(codes), "__VOTE_URL__": dump(VOTE_URL), "__GOOGLE_CLIENT_ID__": dump(GOOGLE_CLIENT_ID),
+         "__DETAILS_URL__": dump("details.json?v=" + det_v), "__LIVE__": dump(page).replace("</", "<\\/")}
+out = tpl
+for mark, text in fills.items():
+    assert out.count(mark) == 1, (mark, out.count(mark)); out = out.replace(mark, text)
+n_out = write("index.html" if OUT.endswith("index.html") else os.path.basename(OUT), out)
 
-# pool.json: the card list the accounts Worker draws packs from (kept in step with index.html)
-def _pc(c):
+# ---------------------------------------------------------------- pool.json
+def pool_card(c):
     d = {"id": c["id"], "pid": str(c.get("pid") or ""), "k": c.get("kind") or "season", "t": c.get("tier") or "", "o": c.get("ovr") or 0, "pos": c.get("pos") or ""}
     if c.get("team") == "FA": d["fa"] = 1
     if c.get("provisional"): d["pv"] = 1
-    if (c.get("kind") == "season") and not c.get("unrated") and c.get("attrs"): d["r"] = 1
+    if c.get("kind") == "season" and not c.get("unrated") and c.get("attrs"): d["r"] = 1
     return d
-pool = {"v": data.get("updated") or data.get("as_of") or "", "cards": [_pc(c) for c in data["cards"]],
-        "coaches": [{"id": c["id"], "k": "coach"} for c in data.get("coaches", [])], "alias": data.get("alias", {})}
-open(os.path.join(os.path.dirname(OUT), 'pool.json'), 'w', encoding='utf-8').write(json.dumps(pool, separators=(",", ":")))
-print('pool.json', len(pool["cards"]), 'cards', len(pool["coaches"]), 'coaches')
+pool = {"v": data.get("updated") or data.get("as_of") or "", "cards": [pool_card(c) for c in data["cards"]], "coaches": [{"id": c["id"], "k": "coach"} for c in data.get("coaches", [])], "alias": data.get("alias", {})}
+write("pool.json", dump(pool))
+print("ok index.html %d bytes, details.json %d; %d cards, %d coaches, %d teams, %d events, %d flags%s" % (n_out, n_det, len(cards), len(data["coaches"]), len(data["teams"]), len(data["events"]), len(codes), "; no flag for: " + ", ".join(lost) if lost else ""))
+print("accounts API:", VOTE_URL or "(none)")

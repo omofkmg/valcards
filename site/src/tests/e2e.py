@@ -1,4 +1,8 @@
-import sys, secrets, json, re, urllib.request
+"""The whole game with three accounts: packs, picks, trades, board, team, sign out, phones, the claude.ai copy.
+Needs the local API (wrangler dev on 8787) and the lab build on 8792.  python3 site/src/tests/e2e.py   (MOTION=full|reduced, SHOTS=folder for screenshots)"""
+import sys, secrets, json, re, os, urllib.request
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+SHOTS = os.environ.get("SHOTS", "/tmp/valcards-shots"); os.makedirs(SHOTS, exist_ok=True)
 from playwright.sync_api import sync_playwright
 U="http://127.0.0.1:8792/index.html"; API="http://127.0.0.1:8787"
 sfx=secrets.token_hex(2)
@@ -25,7 +29,7 @@ def shot(pg,name,full=False):
     w=pg.viewport_size["width"]
     if not full: pg.evaluate("(()=>{const s=document.querySelector('#trseg');if(s&&!document.querySelector('dialog[open]')&&document.body.dataset.tab==='trade')window.scrollTo(0,s.getBoundingClientRect().top+scrollY-16)})()")
     pg.wait_for_timeout(600)
-    pg.screenshot(path=f"shots/{name}_{'1366' if w>1000 else '390'}.png",full_page=full)
+    pg.screenshot(path=f"{SHOTS}/{name}_{'1366' if w>1000 else '390'}.png",full_page=full)
 def toast(pg): return pg.inner_text("#toast")
 def finish_pack(pg,click_open=True):
     pg.wait_for_selector("dialog.pfx-dlg .pfx-adv")
@@ -40,6 +44,8 @@ def uid(h): return [u for u in get("/users?q="+h)["users"] if u["handle"]==h][0]
 def owned(h): return get("/users/"+uid(h))["owned"]
 def tab(pg,t): pg.click(f"#tabs [data-tab={t}]"); pg.wait_for_timeout(500)
 def trv(pg,v): pg.click(f"#trseg [data-trv={v}]"); pg.wait_for_timeout(700)
+def side(pg,i):          # on phones the two lists are tabs
+    if pg.locator(".tr-side").is_visible(): pg.click(f"[data-tr-side='{i}']"); pg.wait_for_timeout(150)
 def compose_offer(pg,to,note,give_id=None):
     tab(pg,"trade"); trv(pg,"offer")
     if pg.locator("[data-tr-change]").count(): pg.click("[data-tr-back]"); pg.wait_for_timeout(300)
@@ -47,6 +53,7 @@ def compose_offer(pg,to,note,give_id=None):
     pg.click(f"#trusers [data-handle='{to}']"); pg.wait_for_selector("[data-pkr=theirs] [data-pk-add]")
     get_id=pg.get_attribute("[data-pkr=theirs] [data-pk-add]","data-pk-add")
     pg.click(f"[data-pkr=theirs] [data-pk-add='{get_id}']")
+    side(pg,1)
     if not give_id: give_id=pg.get_attribute("[data-pkr=mine] [data-pk-add]","data-pk-add")
     pg.click(f"[data-pkr=mine] [data-pk-add='{give_id}']")
     pg.fill("#trnote",note)
@@ -115,6 +122,10 @@ with sync_playwright() as p:
       C=mk(b,"C"); load(C); hC=handle(C); C.click("[data-open-pack=starter]"); finish_pack(C)
       # ---------- direct offer A -> B, accepted ----------
       tab(A,"trade"); trv(A,"offer"); A.fill("#trwho",hB[:4]); A.wait_for_selector(f"#trusers [data-handle='{hB}']"); shot(A,"20_offer_find_player")
+      # the builder on a laptop: lists and offer fit one screen, nothing covers the cards that are in sight
+      A.click(f"#trusers [data-handle='{hB}']"); A.wait_for_selector("[data-pkr=theirs] [data-pk-add]"); A.wait_for_timeout(900)
+      bl=A.evaluate("(()=>{const t=document.querySelector('.tr-to').getBoundingClientRect(),g=document.querySelector('[data-pkr=theirs] .pkr-grid').getBoundingClientRect(),s=document.querySelector('#trsum').getBoundingClientRect(),b=document.querySelector('#bar').getBoundingClientRect();return [t.top-b.bottom,s.top-g.bottom,innerHeight-s.bottom,s.height].map(Math.round)})()")
+      ok("trade builder: starts under the bar, lists end above the offer, offer at the bottom", 0<=bl[0]<=24 and bl[1]>=-4 and 0<=bl[2]<=2 and bl[3]<=70, bl); A.click("[data-tr-back]"); A.wait_for_timeout(400)
       g1,t1=compose_offer(A,hB,"Fair swap?"); shot(A,"21_offer_builder",True); shot(A,"21b_offer_builder_view")
       send(A); ok("offer sent toast", f"Offer sent to {hB}" in toast(A), toast(A)); shot(A,"22_offers_outgoing")
       B.reload(); B.wait_for_selector("#acctbtn .acct-n"); ok("B sees badge for incoming offer", B.inner_text("#acctbtn .acct-n")=="1" and B.locator("#tradedot:not([hidden])").count()==1)
@@ -146,7 +157,7 @@ with sync_playwright() as p:
       # ---------- board: listing by A wanting a card B owns ----------
       ob=owned(hB); oa=owned(hA); want=[k for k in ob if k not in oa][0]
       ign=B.evaluate("id=>{const a=document.createElement('div');return null}",want)
-      tab(A,"trade"); trv(A,"mine"); A.click("[data-tr-new]"); A.wait_for_selector("[data-pkr=lgive] [data-pk-add]")
+      tab(A,"trade"); trv(A,"mine"); A.click("[data-tr-new]"); A.wait_for_selector("[data-pkr=lgive] [data-pk-add]"); A.wait_for_timeout(1200)      # the club is read again here: a card swapped away in another window leaves the list
       lg=A.get_attribute("[data-pkr=lgive] [data-pk-add]","data-pk-add"); A.click(f"[data-pkr=lgive] [data-pk-add='{lg}']")
       pid=want.split("-")[1]
       name=json.load(open("pipeline/live.json")); nm=[c for c in name["cards"]+name["coaches"] if c["id"]==want][0]["ign"]
@@ -178,7 +189,7 @@ with sync_playwright() as p:
       tab(A,"club"); A.click("#main .card:not(.unowned) > .face"); A.click("#dtrade"); A.click("#cardmenu [data-cm=offer]"); A.wait_for_selector("#trwho"); ok("Offer from card: asks for player, keeps card", "offering" in A.inner_text("#trwho-h"))
       A.fill("#trwho",hC[:4]); A.click(f"#trusers [data-handle='{hC}']"); A.wait_for_selector("#trsum-give .tr-chip"); ok("card carried into offer", A.locator("#trsum-give .tr-chip").count()==1)
       tab(A,"cards"); A.click("#main .card.unowned > .face"); A.wait_for_selector("#dlg[open]"); ok("unowned card: Find on board, no add button", A.inner_text("#dtrade")=="FIND ON BOARD" or A.inner_text("#dtrade").lower()=="find on board"); shot(A,"41_card_unowned")
-      A.click("#dtrade"); A.wait_for_selector("#bdchip .tr-chip"); ok("jump to board listings that give the card", "Giving" in A.inner_text("#bdchip") and A.get_attribute("[data-bd-side=give]","aria-pressed")=="true"); shot(A,"42_board_card_filter")
+      A.click("#dtrade"); A.wait_for_selector("#bdchip .tr-chip"); ok("jump to board listings that give the card", "you get" in A.inner_text("#bdchip").lower() and A.get_attribute("[data-bd-side=give]","aria-pressed")=="true"); shot(A,"42_board_card_filter")
       # ---------- handle + team in account ----------
       A.click("#acctbtn"); A.click("[data-am=name]"); A.fill("#handlein","x"); A.click("#handleform [type=submit]"); ok("bad name refused inline", "3 to 16" in A.inner_text("#handleerr"))
       A.fill("#handlein",hB); A.click("#handleform [type=submit]"); A.wait_for_timeout(600); ok("taken name: 409 shown", "taken" in A.inner_text("#handleerr"), A.inner_text("#handleerr")); shot(A,"43_change_name")
@@ -201,9 +212,15 @@ with sync_playwright() as p:
       tab(mA,"trade"); mA.wait_for_selector(".deal"); shot(mA,"35_board",True); trv(mA,"offers"); mA.wait_for_selector(".deal"); shot(mA,"22_offers_outgoing",True)
       trv(mA,"mine"); mA.wait_for_selector(".deal"); shot(mA,"31_my_listings"); 
       compose_offer(mA,hB,"Phone offer"); shot(mA,"21_offer_builder",True); mA.locator("#trsum").scroll_into_view_if_needed(); shot(mA,"21b_offer_builder_view")
+      # the line that follows the cards on a phone: what is picked, what is next, and the way to the offer
+      mA.click("[data-tr-back]"); mA.fill("#trwho",hB[:4]); mA.click(f"#trusers [data-handle='{hB}']"); mA.wait_for_selector("[data-pkr=theirs] [data-pk-add]"); mA.wait_for_timeout(300)
+      m0=mA.locator("#trmini").is_visible(); mA.locator("[data-pkr=theirs] [data-pk-add]").first.click(); mA.wait_for_timeout(200); m1=(mA.inner_text("#trmini span"),mA.inner_text("#trmini button")); mA.click("#trmini button"); mA.wait_for_timeout(300); m2=mA.get_attribute(".tr-two","data-side"); h2=mA.locator("#trmini button").is_hidden()
+      mA.locator("[data-pkr=mine] [data-pk-add]").first.click(); mA.wait_for_timeout(200); m3=(mA.inner_text("#trmini span"),mA.inner_text("#trmini button")); mA.click("#trmini button"); mA.wait_for_timeout(1500)
+      vis=mA.evaluate("(()=>{const r=document.querySelector('#trsend').getBoundingClientRect(),t=document.querySelector('#tabs').getBoundingClientRect();return r.top>0&&r.bottom<=t.top&&getComputedStyle(document.querySelector('#trmini')).visibility==='hidden'})()")
+      ok("phone trade line: hidden, then the next step, then the offer", not m0 and m1[0]=="You give 0 and get 1" and m1[1].lower()=="pick yours" and m2=="1" and h2 and m3[0]=="You give 1 and get 1" and m3[1].lower()=="review offer" and vis and mA.locator("#trsend").is_enabled(), (m0,m1,m2,h2,m3,vis))
       mA.click("[data-tr-back]"); mA.fill("#trwho",hB[:4]); mA.wait_for_selector("#trusers .u-row"); shot(mA,"20_offer_find_player")
       trv(mA,"mine"); mA.click("[data-tr-new]"); mA.wait_for_selector("[data-pkr=lgive] [data-pk-add]"); mA.click("[data-pkr=lgive] [data-pk-add]"); shot(mA,"30_new_listing",True)
-      tab(mA,"team"); shot(mA,"44_my_team",True); mA.click("#acctbtn"); shot(mA,"23_account_menu_badge"); mA.click("[data-am=name]"); shot(mA,"43_change_name"); mA.keyboard.press("Escape")
+      tab(mA,"team"); mA.click("[data-tb=best]"); mA.wait_for_timeout(500); ok("best squad: told to screen readers, nothing over the cards", "Best squad from your club" in mA.inner_text("#toast") and "sr" in mA.get_attribute("#toast","class").split(), mA.inner_text("#toast")); shot(mA,"44_my_team",True); mA.click("#acctbtn"); shot(mA,"23_account_menu_badge"); mA.click("[data-am=name]"); shot(mA,"43_change_name"); mA.keyboard.press("Escape")
       mB=mk(b,"B",390,844); load(mB,"#trade"); trv(mB,"offers"); mB.wait_for_selector("[data-tr-act=accept]"); shot(mB,"24_offers_incoming",True); mB.click("[data-tr-act=accept]"); mB.wait_for_selector("#confirmdlg[open]"); shot(mB,"25_confirm_swap"); mB.click("#confirmdlg [data-close]")
       trv(mB,"board"); mB.wait_for_selector(".deal"); shot(mB,"33_board_cant_take",True)
       mo=mk(b,"out",390,844,login=False); load(mo,"#cards",False); shot(mo,"01_signed_out_cards"); tab(mo,"packs"); shot(mo,"03_signed_out_packs",True); tab(mo,"team"); shot(mo,"04_signed_out_team"); tab(mo,"trade"); mo.wait_for_timeout(600); shot(mo,"05_signed_out_trade",True); mo.click("#acct [data-signin]"); shot(mo,"06_sign_in_dialog")
