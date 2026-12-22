@@ -14,3 +14,4 @@ worker/node_modules/
 worker/.wrangler/
 pipeline/cache_rosters/
 pipeline/cache_t2/
+site/src/template.html

@@ -191,7 +191,10 @@ import datetime as _dt
 _chk = None
 try: _chk = json.load(open("signings_checked.json", encoding="utf-8")).get("at")
 except (OSError, ValueError): pass
-out = dict(as_of=upd.get("as_of") or c27.get("as_of"), signings_checked=_chk, season=upd.get("season", "2027"),
+_sched = []                                     # events with matches on the calendar (scrape27.py), for the next-event chip
+try: _sched = [dict(name=e["name"], start=e["start"], end=e["end"]) for e in json.load(open("schedule27.json", encoding="utf-8"))]
+except (OSError, ValueError, KeyError): pass
+out = dict(as_of=upd.get("as_of") or c27.get("as_of"), signings_checked=_chk, season=upd.get("season", "2027"), schedule=_sched,
            updated=upd.get("updated") or _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            cards=cards, coaches=coaches, teams=teams, free_agents=fa, events=ev_list, alias=alias,
            teams26={k: dict(name=v["name"], region=v["region"]) for k, v in c26["teams"].items()},

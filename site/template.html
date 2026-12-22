@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* Motion setting: the device's reduced-motion preference is the default; the person's own choice on this site wins. */
 (function(){var d=document.documentElement,v=null;try{v=localStorage.getItem("vctcards.motion")}catch(e){}
 var os=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),mine=v==="full"||v==="reduced";
@@ -10,10 +10,31 @@ d.setAttribute("data-motion",mine?v:(os?"reduced":"full"));d.setAttribute("data-
 window.__motionMQ={get matches(){return d.getAttribute("data-motion")==="reduced"},addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){}};
 /* fx-hold keeps the intro on its first frame until the display fonts are in (fx.js lifts it; this timer is the safety net) */
 if(d.getAttribute("data-motion")==="full"){d.className+=" fx-hold";setTimeout(function(){d.classList.remove("fx-hold")},1500)}})();</script>
-<title>VCT 2027 · Player Cards</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
+<title>VALCARDS · VCT 2027 Player Cards</title>
+<meta name="description" content="FIFA-style cards for every VCT pro, rated from vlr.gg match stats and team results. Open packs, build a team, trade cards.">
+<meta name="theme-color" content="#080b10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VALCARDS">
+<meta property="og:title" content="VCT 2027 Player Cards">
+<meta property="og:description" content="FIFA-style cards for every VCT pro, rated from vlr.gg match stats and team results. Open packs, build a team, trade cards.">
+<meta property="og:url" content="https://valcards.app/">
+<meta property="og:image" content="https://valcards.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VALCARDS: VCT player cards with ratings">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Big Shoulders Display';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/big-shoulders.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/big-shoulders-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-display:swap;font-weight:1 1000;src:url(fonts/sofia-sans.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-display:swap;font-weight:1 1000;src:url(fonts/sofia-sans-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans Condensed';font-style:normal;font-display:swap;font-weight:1 1000;src:url(fonts/sofia-condensed.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans Condensed';font-style:normal;font-display:swap;font-weight:1 1000;src:url(fonts/sofia-condensed-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}</style><!-- fonts -->
 <script>(function(){var d=document.documentElement;if(!/\bfx-hold\b/.test(d.className))return;
 function go(){d.classList.remove("fx-hold")}
 try{Promise.all([document.fonts.load('900 48px "Big Shoulders Display"'),document.fonts.load('700 16px "Sofia Sans Condensed"')]).then(go,go)}catch(e){go()}
@@ -1195,7 +1216,7 @@ dialog.pfx-dlg{
 dialog.pfx-dlg[open]{display:grid}
 dialog.pfx-dlg::backdrop{background:#05080b}
 .pfx-dlg *,.pfx-dlg *::before,.pfx-dlg *::after{box-sizing:border-box}
-.pfx-dlg button{font:inherit;color:inherit}
+:where(.pfx-dlg) button{font:inherit;color:inherit}
 .pfx-dlg :focus-visible{outline:2px solid var(--pfx-bone);outline-offset:3px}
 
 /* rarity palettes: tint of the card on stage (the class sits on the dialog, and on each summary cell) */
@@ -1276,7 +1297,7 @@ dialog.pfx-dlg::backdrop{background:#05080b}
   repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 1.2cqw,rgba(255,255,255,.16) 1.2cqw 2.4cqw),var(--pk-frame)}
 .pfx-pk-crimp.pfx-t{top:0}
 .pfx-pk-crimp.pfx-b{bottom:0}
-.pfx-pk-lines{position:absolute;inset:0;background:
+.pfx-pk-lines{position:absolute;inset:0;-webkit-mask-image:linear-gradient(#000 60%,transparent 73%);mask-image:linear-gradient(#000 60%,transparent 73%);background:
   linear-gradient(118deg,transparent 0 36%,var(--pk-rule) 36% 36.5%,transparent 36.5% 64%,var(--pk-accent) 64% 65.4%,transparent 65.4% 68%,var(--pk-rule) 68% 68.4%,transparent 68.4%)}
 .pfx-pk-kick{position:absolute;left:9cqw;top:10.5cqw;font-family:var(--pfx-cond);font-weight:800;font-size:4.4cqw;letter-spacing:.22em;text-transform:uppercase;line-height:1;opacity:.82}
 .pfx-pk-kick b{color:var(--pk-accent)}
@@ -1590,10 +1611,20 @@ dialog.pfx-dlg::backdrop{background:#05080b}
    ========================================================================== */
 .pfx-sum{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;min-height:0;cursor:default}
 .pfx-sum-scroll{flex:1;min-height:0;width:100%;overflow-y:auto;overflow-x:hidden;display:grid;place-items:center;padding:14px clamp(10px,3vw,32px) 10px;-webkit-overflow-scrolling:touch}
-.pfx-sum-grid{display:grid;grid-template-columns:repeat(var(--pfx-cols,3),var(--pfx-sw,100px));gap:var(--pfx-gap,12px);justify-content:center;list-style:none;margin:0;padding:0}
-.pfx-sum-cell{position:relative;width:var(--pfx-sw,100px);aspect-ratio:300/456;--pfx-cw:var(--pfx-sw,100px);animation:pfxFadeUp .32s ease-out both;animation-delay:calc(var(--i,0) * 35ms)}
+.pfx-sum-grid{display:grid;grid-template-columns:repeat(var(--pfx-cols,3),var(--pfx-sw,100px));gap:var(--pfx-gap,12px);justify-content:center;align-items:center;list-style:none;margin:0;padding:0}
+/* the best pull leads. .pfx-side: big on the left, the rest beside it. .pfx-podium: three cards, best in the middle. .pfx-tall (phones): best on top */
+.pfx-sum-grid.pfx-side{grid-template-columns:var(--pfx-tw) repeat(var(--pfx-cols,3),var(--pfx-sw))}
+.pfx-side .pfx-top1{grid-column:1;grid-row:1 / span var(--pfx-rows,1);margin-right:calc(var(--pfx-gap) * .8)}
+.pfx-sum-grid.pfx-podium{grid-template-columns:var(--pfx-sw) var(--pfx-tw) var(--pfx-sw);align-items:end}
+.pfx-podium .pfx-top1{order:2}.pfx-podium .pfx-sum-cell:nth-child(2){order:1}.pfx-podium .pfx-sum-cell:nth-child(3){order:3}
+.pfx-tall .pfx-top1{grid-column:1 / -1;justify-self:center;margin-bottom:calc(var(--pfx-gap) * .4)}
+.pfx-sum-cell{position:relative;width:var(--pfx-sw,100px);aspect-ratio:300/456;--pfx-cw:var(--pfx-sw,100px);animation:pfxFadeUp .32s ease-out both;animation-delay:calc(140ms + var(--i,0) * 35ms)}
 .pfx-sum-cell .pfx-front{position:absolute;inset:0}
-.pfx-sum-grid:has(.cban) .pfx-sum-cell{margin-top:max(3px,calc(var(--pfx-sw,100px) * .086 - 10px))}
+.pfx-sum-grid:has(.cban) .pfx-sum-cell{margin-top:calc(var(--pfx-sw,100px) * .086)}
+.pfx-sum-grid:has(.cban) .pfx-sum-cell.pfx-top1{margin-top:calc(var(--pfx-tw,100px) * .086)}
+.pfx-sum-cell.pfx-top1{width:var(--pfx-tw,100px);--pfx-cw:var(--pfx-tw,100px);z-index:1;animation:pfxTopIn .5s cubic-bezier(.2,.9,.25,1.15) both}
+.pfx-top1::before{content:"";position:absolute;inset:-24%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--pfx-c1),transparent);opacity:.3}
+@keyframes pfxTopIn{from{opacity:0;transform:translateY(18px) scale(.84)}to{opacity:1;transform:none}}
 .pfx-sum-cell .pfx-dupe{opacity:1;font-size:clamp(8px,calc(var(--pfx-sw) * .062),13px)}
 .pfx-sum-foot{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 16px max(16px,env(safe-area-inset-bottom));width:100%}
 .pfx-sum-note{font-family:var(--pfx-cond);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--pfx-dim);text-align:center}
@@ -1655,27 +1686,7 @@ body.offsite .card.unowned::before{display:none}
 .tgrp-h .own-n{margin-left:auto;color:var(--dim);font-weight:700}
 
 /* ---------- Packs ---------- */
-.packs .pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:22px}
-.pk-tile{display:grid;grid-template-columns:108px minmax(0,1fr);gap:16px;align-items:center;padding:16px;border:1px solid var(--line);background:rgba(10,15,20,.55)}
-.pk-tile.ready{border-color:rgba(255,70,85,.55);background:linear-gradient(120deg,rgba(255,70,85,.1),rgba(10,15,20,.55) 55%)}
-.pk-body h3{margin:0 0 4px;font-family:var(--display);font-weight:900;font-size:24px;line-height:1;text-transform:uppercase}
-.pk-body p{margin:0 0 12px;color:#c4c9cf;font-size:15px;line-height:1.4}
-.pk-art{position:relative;width:108px;aspect-ratio:5/7;clip-path:polygon(16% 0,100% 0,100% 88%,84% 100%,0 100%,0 12%);overflow:hidden;
-  display:flex;flex-direction:column;justify-content:flex-end;padding:9px 9px 11px;font-family:var(--cond);color:#0a0f14;
-  background:linear-gradient(160deg,#f3efe8,#cfc8bc 55%,#f3efe8)}
-.pk-art .pk-foil{position:absolute;inset:0;background:repeating-linear-gradient(118deg,transparent 0 9px,rgba(255,255,255,.22) 9px 10px),linear-gradient(118deg,transparent 30%,rgba(255,255,255,.55) 46%,transparent 60%);mix-blend-mode:overlay}
-.pk-art .pk-mark{position:absolute;top:9px;left:13px;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.02em}
-.pk-art .pk-mark b{color:var(--crimson)}
-.pk-art .pk-name{position:relative;font-family:var(--display);font-weight:900;font-size:19px;line-height:.92;text-transform:uppercase}
-.pk-art .pk-sub{position:relative;font-weight:800;font-size:11px;letter-spacing:.04em;opacity:.75;margin-top:4px}
-.pk-art.pk-daily{background:linear-gradient(160deg,#ff4655,#8c1220 60%,#ff4655);color:#fff}
-.pk-art.pk-daily .pk-mark b{color:#0a0f14}
-.pk-art.pk-weekly{background:linear-gradient(155deg,#0d5c45,#33d69a 35%,#f6e3a1 52%,#b98b2c 70%,#0b3f31);color:#fffbe8}
-.pk-art.pk-weekly .pk-mark b{color:#f6e3a1}
-.pk-art.pk-monthly{background:radial-gradient(90% 60% at 50% 15%,#fffdf6,#efe3c4 60%,#c9a85c);color:#3a260c}
-.pk-art.pk-monthly::after{content:"";position:absolute;inset:5px;border:1.5px solid rgba(160,118,40,.7);clip-path:inherit}
 /* motion: full */
-  :where(:root[data-motion="full"]) .pk-tile.ready .pk-foil{animation:pkfoil 3.2s ease-in-out infinite}
 
 @keyframes pkfoil{0%,100%{transform:translateX(-30%)}50%{transform:translateX(30%)}}
 
@@ -1736,8 +1747,6 @@ dialog.pkd{width:min(1100px,calc(100vw - 20px))}
 .cl-c{position:relative;width:100%;max-width:290px}
 .cl-c[data-n]::after{content:attr(data-n);position:absolute;z-index:4;top:-8px;right:-6px;padding:2px 7px;background:var(--bone);color:var(--ink);font-family:var(--cond);font-weight:800;font-size:13px}
 @media (max-width:600px){
-  .pk-tile{grid-template-columns:84px minmax(0,1fr)}
-  .pk-art{width:84px}
   .pk-pair{gap:8px}
   .pk-head h3{font-size:24px}
 }
@@ -1795,7 +1804,6 @@ dialog.pkd{width:min(1100px,calc(100vw - 20px))}
 .gate::before{left:-1px;top:-1px;border-left:2px solid var(--crimson);border-top:2px solid var(--crimson)}
 .gate::after{right:-1px;bottom:-1px;border-right:2px solid var(--line-2);border-bottom:2px solid var(--line-2)}
 .gate-art{padding:4px 8px 4px 4px}
-.gate-art .pk-art{width:104px;transform:rotate(-6deg);filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
 .gate-t{display:grid;gap:10px;justify-items:start;min-width:0}
 .gate-t b{font:900 clamp(28px,3.4vw,42px)/.95 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .gate-t span{color:#c4c9cf;max-width:64ch;font-size:16.5px;line-height:1.45}
@@ -1834,8 +1842,6 @@ dialog.acd{width:min(460px,calc(100vw - 20px))}
 .pk-cdm{display:block;height:4px;margin:-2px 0 8px;background:rgba(236,232,225,.1);overflow:hidden}
 .pk-cdm i{display:block;height:100%;background:linear-gradient(90deg,var(--crimson),#ffb3ba);transition:width 1s linear}
 .pk-when{display:block;font-family:var(--cond);font-size:14px;color:var(--dim);line-height:1.25}
-.pk-tile.is-locked .pk-art{filter:saturate(.55) brightness(.8)}
-.pk-tile.is-locked .pk-body p{margin-bottom:0}
 
 /* ---------- Trade ---------- */
 .tr-seg{margin-top:20px}
@@ -1983,7 +1989,580 @@ body[data-tab="trade"] .dock,body[data-tab="trade"] #jump{display:none}
 @media (min-width:861px){.seg.yr{flex-wrap:nowrap}.seg.yr button{font-size:clamp(21px,1.72vw,27px);padding:11px clamp(15px,1.75vw,30px) 9px;white-space:nowrap}}
 .ac-fine a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
+/* ==========================================================================
+   PACK SHELF (Packs tab). Append after club.css. Needs packfx.css on the page:
+   the pack face is the opening scene's own .pfx-pk-art markup and palettes
+   (.pfx-k-*). Nothing in packfx.css is changed; the --pfx-* variables it
+   expects are defined on .pk-art below.
+
+   .pk-shelf            container (inline-size), classes pk-n3 / pk-n4, is-out
+     .pk-scene          gate + grid (framed when signed out)
+       .pk-gate         sign-in copy, only when signed out
+       .pk-grid         the tiles
+         .pk-tile[data-tile][data-state]   ready | wait | progress | opened | locked
+           .pk-art.pk-foil.pk-k-KIND       100/138 box: glow, floor shadow, pack
+             .pk-pack.pfx-k-KIND           THE PACK. One element, exact pack outline.
+           .pk-body                        tag, name, status, countdown, button
+
+   Motion: loops and transitions run only under :root[data-motion="full"].
+   Without it every state is a finished still.
+   ========================================================================== */
+
+.pk-shelf{container-type:inline-size;container-name:pkshelf;position:relative;margin:26px 0 34px}
+.pk-scene{position:relative;overflow-x:clip}
+
+/* ---------- grid ---------- */
+.pk-shelf .pk-grid{
+  --pkn:3;--pkw:264px;--pkgap:clamp(28px,6cqw,96px);
+  position:relative;display:grid;grid-template-columns:repeat(var(--pkn),minmax(0,var(--pkw)));
+  justify-content:center;gap:34px var(--pkgap);margin:0;padding:30px calc(var(--pkgap) / 2) 0}
+.pk-shelf.pk-n4 .pk-grid{--pkn:4;--pkw:248px;--pkgap:clamp(20px,4.4cqw,72px)}
+@container pkshelf (min-width:1500px){
+  .pk-shelf .pk-grid{--pkw:300px}
+  .pk-shelf.pk-n4 .pk-grid{--pkw:280px}
+}
+
+/* ---------- tile ---------- */
+.pk-shelf .pk-tile,.pk-shelf .pk-tile.ready{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0;border:0;background:none;box-shadow:none;
+  --pk-glow:236,232,225}
+.pk-tile[data-tile="daily"]{--pk-glow:255,70,85}
+.pk-tile[data-tile="weekly"]{--pk-glow:61,255,166}
+.pk-tile[data-tile="monthly"]{--pk-glow:233,199,101}
+
+/* ---------- the art box: resets the old flat tile art, supplies PackFX variables ---------- */
+.pk-art.pk-foil{
+  --pfx-display:var(--display,"Big Shoulders Display","Sofia Sans Condensed","Arial Narrow",Impact,sans-serif);
+  --pfx-cond:var(--cond,"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif);
+  --pfx-shape:var(--shape,polygon(13% 0,100% 0,100% 31%,97.4% 33%,97.4% 43%,100% 45%,100% 91%,50% 100%,0 91%,0 7.5%));
+  position:relative;display:block;width:100%;aspect-ratio:100/138;padding:0;overflow:visible;clip-path:none;
+  background:none;color:inherit;font-family:inherit;mix-blend-mode:normal}
+.pk-tile .pk-art.pk-foil{animation:none;filter:none}
+/* fx.css had a pulsing box and a tilt for the old flat tile (fx.css 192, 196, 197); the shelf replaces both */
+html .pk-shelf .pk-grid .pk-tile.ready{animation:none}
+html .pk-shelf .pk-tile .pk-art.pk-foil,html .pk-shelf .pk-tile:hover .pk-art.pk-foil{rotate:none;translate:none;transition:none}
+.pk-art.pk-foil *,.pk-art.pk-foil *::before,.pk-art.pk-foil *::after{box-sizing:border-box}
+
+/* the pack: same outline as .pfx-pk-top + .pfx-pk-body joined */
+.pk-pack{position:absolute;inset:0;z-index:2;container-type:inline-size;transform-origin:50% 100%;
+  clip-path:polygon(9% 0,100% 0,100% 94.5%,91% 100%,0 100%,0 5.5%)}
+.pk-pack .pfx-pk-sheen::before{animation:none;transform:translateX(-130%) skewX(-18deg)}
+
+/* light behind, shadow under */
+.pk-glow{position:absolute;z-index:0;left:50%;top:46%;width:190%;aspect-ratio:1;margin:-95% 0 0 -95%;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgba(var(--pk-glow),.5),rgba(var(--pk-glow),.16) 45%,transparent 72%)}
+.pk-floor{position:absolute;z-index:1;left:4%;right:4%;bottom:-5.5%;height:11%;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
+
+/* the shelf edge: one rule that runs under every pack in the row and fades at the ends */
+.pk-tile .pk-art.pk-foil::after{content:"";position:absolute;z-index:1;left:calc(var(--pkgap) / -2);right:calc(var(--pkgap) / -2);bottom:-1px;height:1px;
+  background:rgba(236,232,225,.26)}
+.pk-tile .pk-art.pk-foil::before{content:"";position:absolute;z-index:0;left:calc(var(--pkgap) / -2);right:calc(var(--pkgap) / -2);top:100%;height:22px;pointer-events:none;
+  background:linear-gradient(rgba(236,232,225,.055),transparent)}
+.pk-tile:first-child .pk-art.pk-foil::after{left:calc(var(--pkgap) / -2);background:linear-gradient(90deg,transparent,rgba(236,232,225,.26) calc(var(--pkgap) * .5))}
+.pk-tile:last-child .pk-art.pk-foil::after{right:calc(var(--pkgap) / -2);background:linear-gradient(270deg,transparent,rgba(236,232,225,.26) calc(var(--pkgap) * .5))}
+.pk-tile:first-child .pk-art.pk-foil::before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 calc(var(--pkgap) * .5));mask-image:linear-gradient(90deg,transparent,#000 calc(var(--pkgap) * .5))}
+.pk-tile:last-child .pk-art.pk-foil::before{-webkit-mask-image:linear-gradient(270deg,transparent,#000 calc(var(--pkgap) * .5));mask-image:linear-gradient(270deg,transparent,#000 calc(var(--pkgap) * .5))}
+
+/* ---------- label under the pack ---------- */
+.pk-shelf .pk-body{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;padding-top:20px}
+.pk-tag{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-family:var(--cond);font-weight:800;font-size:13px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--dim,#8d97a3)}
+.pk-tag::before{content:"";flex:none;width:7px;height:7px;background:currentColor;clip-path:polygon(2px 0,100% 0,100% calc(100% - 2px),calc(100% - 2px) 100%,0 100%,0 2px)}
+.pk-shelf .pk-body h3{margin:0 0 8px;font-family:var(--display);font-weight:900;font-size:30px;line-height:.92;letter-spacing:.005em;text-transform:uppercase;color:var(--bone,#ece8e1)}
+.pk-shelf .pk-body p{margin:0 0 14px;color:#c4c9cf;font-size:15.5px;line-height:1.38}
+.pk-shelf .pk-body .tbtn{display:block;width:100%;min-height:48px;margin-top:auto;padding:12px 14px 11px;font-weight:800;font-size:20px;line-height:1.1;letter-spacing:.08em;text-align:center}
+.pk-shelf .pk-body .tbtn:not(.hot){background:rgba(236,232,225,.1);box-shadow:inset 0 0 0 1px rgba(236,232,225,.3)}
+.pk-shelf .pk-body .tbtn:not(.hot):hover{background:var(--bone,#ece8e1);color:var(--ink,#0a0f14)}
+.pk-shelf .tbtn:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+.pk-shelf .tbtn:not(.hot):focus-visible{outline-color:var(--bone,#ece8e1)}
+.pk-shelf .tbtn:not(.hot):hover:focus-visible{outline-color:var(--ink,#0a0f14)}
+
+/* countdown: the number is the hero */
+.pk-shelf .pk-body p.pk-next{margin:0 0 10px;font-family:var(--cond);font-weight:700;font-size:15px;line-height:1.2;color:var(--dim,#8d97a3)}
+/* the lead keeps its trailing space (pre) so innerText reads "Next one in 6 days 23h" in every engine */
+.pk-next span{white-space:pre-wrap}
+.pk-next .cd{display:inline-block;width:100%;margin-top:3px;vertical-align:top;font-family:var(--cond);font-weight:800;font-size:44px;line-height:.95;letter-spacing:-.005em;color:var(--bone,#ece8e1);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pk-shelf .pk-cdm{height:3px;margin:0 0 10px;background:rgba(236,232,225,.14)}
+.pk-shelf .pk-cdm i{background:rgb(var(--pk-glow))}
+.pk-tile[data-tile="daily"] .pk-cdm i{background:var(--crimson,#ff4655)}
+.pk-shelf .pk-when{display:block;margin:0;font-family:var(--cond);font-weight:500;font-size:14.5px;line-height:1.3;color:var(--dim,#8d97a3)}
+
+/* five picks */
+.pk-pips{display:flex;gap:5px;margin:2px 0 10px}
+.pk-pips i{flex:1 1 0;height:8px;background:rgba(236,232,225,.16);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.pk-pips i.on{background:var(--crimson,#ff4655)}
+.pk-shelf .pk-body p.pk-prog{margin:0 0 4px;font-family:var(--cond);font-weight:700;font-size:19px;line-height:1.1;color:var(--dim,#8d97a3)}
+.pk-prog b{font-weight:800;font-size:44px;line-height:.95;color:var(--bone,#ece8e1);font-variant-numeric:tabular-nums;margin-right:4px}
+.pk-tile[data-state="progress"] .pk-when{margin-bottom:16px}
+
+/* ---------- states ---------- */
+/* ready */
+.pk-tile.ready .pk-tag{color:var(--bone,#ece8e1)}
+.pk-tile.ready .pk-tag::before{background:var(--crimson,#ff4655)}
+.pk-tile.ready .pk-glow{opacity:1}
+.pk-tile.ready .pk-art.pk-foil::after{height:2px;bottom:-2px}
+.pk-tile.ready .pk-pack .pfx-pk-sheen::before{transform:translateX(58%) skewX(-18deg);opacity:.5}
+/* in progress */
+.pk-tile[data-state="progress"] .pk-tag{color:var(--bone,#ece8e1)}
+.pk-tile[data-state="progress"] .pk-glow{opacity:.4}
+/* waiting, opened: the pack steps back, the timer steps up */
+.pk-tile[data-state="wait"] .pk-pack,.pk-tile[data-state="opened"] .pk-pack{filter:saturate(.62) brightness(.58)}
+.pk-tile[data-state="wait"] .pk-floor,.pk-tile[data-state="opened"] .pk-floor{opacity:.7}
+/* locked: still worth wanting */
+.pk-tile[data-state="locked"] .pk-pack{filter:saturate(.8) brightness(.74)}
+.pk-tile[data-state="locked"] .pk-tag::before{width:10px;height:11px;clip-path:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22' fill='none' stroke='%238d97a3' stroke-width='2.6' stroke-linecap='round'%3E%3Crect x='2' y='9' width='16' height='11' rx='1.5'/%3E%3Cpath d='M5.5 9V6.5a4.5 4.5 0 0 1 9 0V9'/%3E%3C/svg%3E")}
+.pk-tile[data-state="locked"] .pk-body p{margin-bottom:0}
+/* signed out: packs at full strength, the starter is the offer */
+.pk-shelf.is-out .pk-tile .pk-pack{filter:none}
+.pk-shelf.is-out .pk-tile .pk-glow{opacity:.3}
+.pk-shelf.is-out .pk-tile[data-tile="starter"] .pk-glow{opacity:.8}
+.pk-shelf.is-out .pk-tile[data-tile="starter"] .pk-tag{color:#ff6b77}
+.pk-shelf.is-out .pk-tile .pk-tag::before{width:7px;height:7px;background:currentColor;clip-path:polygon(2px 0,100% 0,100% calc(100% - 2px),calc(100% - 2px) 100%,0 100%,0 2px)}
+.pk-shelf.is-out .pk-tile[data-tile="starter"] .pk-pack .pfx-pk-sheen::before{transform:translateX(58%) skewX(-18deg);opacity:.5}
+
+/* ---------- signed out: copy and shelf in one frame ---------- */
+.pk-shelf.is-out .pk-scene{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:clamp(22px,3.4cqw,44px) clamp(16px,3.4cqw,48px) clamp(24px,3.4cqw,44px);
+  border:1px solid var(--line,rgba(236,232,225,.14));
+  background:radial-gradient(70% 90% at 0% 0%,rgba(255,70,85,.16),transparent 62%),linear-gradient(180deg,rgba(10,15,20,.72),rgba(10,15,20,.4))}
+.pk-shelf.is-out .pk-scene::before,.pk-shelf.is-out .pk-scene::after{content:"";position:absolute;width:24px;height:24px;pointer-events:none}
+.pk-shelf.is-out .pk-scene::before{left:-1px;top:-1px;border-left:2px solid var(--crimson,#ff4655);border-top:2px solid var(--crimson,#ff4655)}
+.pk-shelf.is-out .pk-scene::after{right:-1px;bottom:-1px;border-right:2px solid rgba(236,232,225,.3);border-bottom:2px solid rgba(236,232,225,.3)}
+.pk-gate{display:grid;gap:12px;justify-items:start;align-content:center;min-width:0}
+.pk-gate .pk-kick{font-family:var(--cond);font-weight:800;font-size:13px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:#ff6b77}
+.pk-gate b{font:900 clamp(38px,5.4cqw,68px)/.9 var(--display);text-transform:uppercase;letter-spacing:.005em;max-width:9em}
+.pk-gate span.pk-gate-t{color:#c4c9cf;max-width:44ch;font-size:16.5px;line-height:1.45}
+.pk-gate .tbtn{min-height:48px;margin-top:6px;padding:13px 24px 12px;font-weight:800;font-size:20px;letter-spacing:.06em}
+.pk-gate .tr-wait{margin:0}
+@container pkshelf (min-width:1080px){
+  .pk-shelf.is-out .pk-scene{grid-template-columns:minmax(300px,.6fr) minmax(0,2fr);gap:clamp(28px,4cqw,72px);align-items:center}
+  .pk-shelf.is-out .pk-grid{--pkw:250px;--pkgap:clamp(18px,2.6cqw,44px);padding-top:22px;padding-left:0}
+}
+@container pkshelf (min-width:1500px){
+  .pk-shelf.is-out .pk-grid{--pkw:270px}
+}
+/* the claude.ai copy: the packs, without the sign-in column */
+.pk-shelf.is-off .pk-scene{grid-template-columns:minmax(0,1fr)}
+
+/* ---------- pack art inside the other sign-in panels ---------- */
+.gate-art .pk-art.pk-foil{width:112px}
+.gate-art .pk-art.pk-foil::before,.gate-art .pk-art.pk-foil::after{content:none}
+.gate-art .pk-floor,.gate-art .pk-glow{display:none}
+
+/* ---------- narrower content ---------- */
+@container pkshelf (max-width:980px){
+  .pk-shelf .pk-grid{--pkw:260px;--pkgap:clamp(18px,4cqw,44px)}
+  .pk-shelf.pk-n4 .pk-grid{--pkw:230px;--pkgap:clamp(14px,2.6cqw,28px)}
+  .pk-shelf .pk-body h3{font-size:26px}
+  .pk-next .cd,.pk-prog b{font-size:38px}
+}
+@container pkshelf (max-width:700px){
+  .pk-shelf .pk-body p{font-size:15px}
+  .pk-next .cd,.pk-prog b{font-size:32px}
+}
+/* phones. Four packs: two shelves of two. Three packs: one shelf, all three in view. */
+@container pkshelf (max-width:560px){
+  .pk-shelf .pk-grid{padding-top:18px;row-gap:28px}
+  .pk-shelf.pk-n4 .pk-grid{--pkn:2;--pkw:164px;--pkgap:22px}
+  .pk-shelf.pk-n4 .pk-tile:nth-child(odd) .pk-art.pk-foil::after{left:calc(var(--pkgap) / -2);right:calc(var(--pkgap) / -2);background:linear-gradient(90deg,transparent,rgba(236,232,225,.26) calc(var(--pkgap) * .5))}
+  .pk-shelf.pk-n4 .pk-tile:nth-child(even) .pk-art.pk-foil::after{right:calc(var(--pkgap) / -2);left:calc(var(--pkgap) / -2);background:linear-gradient(270deg,transparent,rgba(236,232,225,.26) calc(var(--pkgap) * .5))}
+  .pk-shelf.pk-n4 .pk-tile .pk-art.pk-foil::before{-webkit-mask-image:none;mask-image:none;left:calc(var(--pkgap) / -2);right:calc(var(--pkgap) / -2)}
+  .pk-shelf.pk-n3 .pk-grid{--pkw:132px;--pkgap:12px;padding-left:0;padding-right:0}
+  .pk-shelf .pk-body{padding-top:16px}
+  .pk-shelf .pk-body h3{font-size:24px}
+  .pk-shelf.pk-n3 .pk-body h3{font-size:21px;min-height:1.84em}
+  .pk-shelf.pk-n3 .pk-body .tbtn:not(.hot){font-size:17px;letter-spacing:.02em}
+  .pk-shelf.pk-n3 .pk-tag{font-size:12px;letter-spacing:.1em;gap:6px}
+  .pk-shelf.pk-n3 .pk-body p{font-size:14px;line-height:1.32;margin-bottom:12px}
+  .pk-shelf.pk-n3 .pk-body p.pk-next{font-size:14px;margin-bottom:8px}
+  .pk-shelf.pk-n3 .pk-next .cd,.pk-shelf.pk-n3 .pk-prog b{font-size:25px}
+  .pk-shelf.pk-n3 .pk-body p.pk-prog{font-size:15px}
+  .pk-shelf.pk-n3 .pk-when{font-size:13.5px}
+  .pk-shelf.pk-n3 .pk-body .tbtn{padding:10px 4px 9px;font-size:19px;letter-spacing:.03em}
+  .pk-shelf.pk-n3 .pk-pips{gap:3px}
+  .pk-shelf.is-out .pk-scene{gap:2px}
+  .pk-gate .tbtn{width:100%}
+}
+
+/* ---------- motion (site switch, not the OS query) ---------- */
+:where(:root[data-motion="full"]) .pk-pack{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+:where(:root[data-motion="full"]) .pk-floor{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s}
+:where(:root[data-motion="full"]) .pk-tile.ready .pk-pack .pfx-pk-sheen::before,
+:where(:root[data-motion="full"]) .pk-shelf.is-out .pk-tile[data-tile="starter"] .pk-pack .pfx-pk-sheen::before{opacity:1;animation:pkSweep 4.6s ease-in-out infinite}
+:where(:root[data-motion="full"]) .pk-tile.ready .pk-glow,
+:where(:root[data-motion="full"]) .pk-shelf.is-out .pk-tile[data-tile="starter"] .pk-glow{animation:pkGlow 3.2s ease-in-out infinite alternate}
+:where(:root[data-motion="full"]) .pk-tile:nth-child(2) .pfx-pk-sheen::before{animation-delay:.7s}
+:where(:root[data-motion="full"]) .pk-tile:nth-child(3) .pfx-pk-sheen::before{animation-delay:1.4s}
+:where(:root[data-motion="full"]) .pk-tile:nth-child(4) .pfx-pk-sheen::before{animation-delay:2.1s}
+@media (hover:hover){
+  :where(:root[data-motion="full"]) .pk-tile.ready:hover .pk-pack{transform:translateY(-3%) rotate(-1.6deg)}
+  :where(:root[data-motion="full"]) .pk-tile.ready:hover .pk-floor{transform:scale(.84);opacity:.6}
+  :where(:root[data-motion="full"]) .pk-tile:not(.ready):hover .pk-pack{transform:translateY(-1.2%)}
+}
+/* first paint of the tab: packs set down on the shelf, left to right */
+:where(:root[data-motion="full"]) .pk-shelf.pk-enter .pk-art.pk-foil{animation:pkSet .5s cubic-bezier(.2,.8,.2,1) both}
+:where(:root[data-motion="full"]) .pk-shelf.pk-enter .pk-tile:nth-child(2) .pk-art.pk-foil{animation-delay:.07s}
+:where(:root[data-motion="full"]) .pk-shelf.pk-enter .pk-tile:nth-child(3) .pk-art.pk-foil{animation-delay:.14s}
+:where(:root[data-motion="full"]) .pk-shelf.pk-enter .pk-tile:nth-child(4) .pk-art.pk-foil{animation-delay:.21s}
+@keyframes pkSweep{0%,30%{transform:translateX(-130%) skewX(-18deg)}72%,100%{transform:translateX(190%) skewX(-18deg)}}
+@keyframes pkGlow{from{opacity:.55}to{opacity:1}}
+@keyframes pkSet{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+
+/* ---------- fly-in hook: add .is-flying to the tile while its .pk-pack travels ---------- */
+.pk-tile.is-flying .pk-pack{transition:none;transform:none;filter:none}
+.pk-tile.is-flying .pk-pack .pfx-pk-sheen::before{animation:none;opacity:0}
+.pk-tile.is-flying .pk-glow,.pk-tile.is-flying .pk-floor{opacity:0;animation:none}
+
 .chips .mv.to{max-width:62cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<style id="ui-css">
+/* ================================ valcards UI layer (Dec 2026) ================================
+   Navigation, page layout and the card viewer. Inlined after the base styles by ui_patch.py, before the FX layer.
+   - one bar with the tabs: sticky at the top on wide screens, a tab bar at the bottom on phones
+   - the big hero belongs to the Cards landing; every other tab starts with its own content
+   - from 1760px the page widens and a whole team fits on one row
+   - card viewer: card and stats side by side on wide screens, previous / next, swipe on phones */
+:root{--wrap:1420px;--pad:clamp(14px,3.4vw,44px);--barh:62px;--tabh:0px;--chev:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-anchor:none}     /* Safari nudged the scroll position while cards were animating in; nothing here grows above the fold, so anchoring is not needed */
+#main:empty{min-height:110vh}       /* before the first cards are drawn: keeps the footer from flashing at the top */
+.tog[hidden]{display:none}          /* a class with display:inline-flex was beating the hidden attribute */
+.wrap{max-width:var(--wrap);padding:0 max(var(--pad),env(safe-area-inset-right)) 80px max(var(--pad),env(safe-area-inset-left))}
+
+/* ---------- the bar ---------- */
+.bar{position:sticky;top:0;z-index:20;margin-bottom:clamp(12px,1.9vw,28px)}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(8,11,16,.88);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:inset 0 -1px 0 var(--line);transition:opacity .25s}
+.bar.at-top::before{opacity:.35}
+.bar-in{display:flex;align-items:center;gap:8px clamp(14px,1.9vw,34px);height:var(--barh);max-width:var(--wrap);margin:0 auto;
+  padding:0 max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left));font-family:var(--cond)}
+.brand-home{display:inline-flex;align-items:center;gap:12px;flex:none;color:inherit;text-decoration:none}
+.brand-home:focus-visible{outline-offset:5px}
+.brand-home .brand-name{margin:0}
+.bar .brand-src{margin-left:auto;white-space:nowrap}
+.bar .brand-src b{font-weight:800;color:var(--bone)}
+.bar .brand-src.is-live{background:rgba(255,70,85,.18);color:#fff}
+.bar .brand-src:not([hidden]) + .acct{margin-left:0}
+.bar .acct{margin-left:auto}
+@media (max-width:1179px){.bar .brand-src{display:none}.bar .brand-src:not([hidden]) + .acct{margin-left:auto}}      /* no room next to the tabs */
+#tabs{isolation:isolate;gap:0;filter:none;flex-wrap:nowrap}
+#tabs button{display:inline-flex;align-items:center;margin:0 -5px 0 0;padding:10px clamp(13px,1.36vw,24px) 8px;background:none;color:#cbc8c1;clip-path:var(--chev);
+  font-size:clamp(17px,1.36vw,22px);letter-spacing:.045em;line-height:1.1;white-space:nowrap}
+#tabs button:hover{background:rgba(236,232,225,.1);color:#fff}
+#tabs button[aria-pressed="true"]{color:#fff}
+#tabs button i{opacity:1}
+#tabs .ti{display:none}
+
+/* ---------- hero: the Cards landing only ---------- */
+body:not([data-tab="cards"]) .hero{display:none}
+body:not([data-tab="cards"]) header.top{margin-bottom:0}
+.hero{grid-template-rows:auto;grid-template-areas:"copy cards";align-items:center;padding-bottom:clamp(20px,2.2vw,34px)}
+.hero-copy{align-self:center}
+.sub{max-width:44ch}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:26px;min-height:50px}
+.sub{min-height:3lh}               /* room for the text and the button before the script fills them in, so nothing jumps */
+.bar .acct{min-height:36px}
+.hero-cta .tbtn{padding:15px 26px 13px;font-size:19px;font-weight:800;line-height:1.15}
+.hero-cta span{max-width:30ch;font-family:var(--cond);font-size:16px;line-height:1.3;color:#aab2bd}
+.hero-cta b{color:var(--bone);font-weight:800}
+@media (min-width:861px){
+  h1{font-size:clamp(56px,min(8.1vw,15.4vh),168px)}
+  .hero-cards{min-height:clamp(290px,min(31vw,49vh),570px)}
+  .hcard{width:clamp(146px,min(16.2vw,24.4vh),286px)}
+}
+
+/* ---------- filters, rosters line, how ratings work ---------- */
+.dock{padding:11px 16px 13px}
+.asof{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:11px 2px 0;font:500 15px/1.4 var(--cond);color:#98a1ac}
+.asof .banner{margin:0;padding:0;background:none;box-shadow:none;border:0;font:inherit;color:inherit}
+.asof .lnk{font-weight:700;letter-spacing:.02em;color:#dcd9d2;padding:4px 0}
+body:not([data-tab="cards"]) .asof{display:none}
+dialog.how-dlg{width:min(1220px,calc(100vw - 20px))}
+.how-dlg .p-box{max-height:calc(100dvh - 28px)}
+.how-dlg .how-body{overflow-y:auto;overscroll-behavior:contain;padding:0 6px 10px 0;margin:0;font-family:var(--body);scrollbar-width:thin;scrollbar-color:rgba(236,232,225,.3) transparent}
+.starter-cta{display:none}          /* the call to sign in lives in the hero now */
+
+/* ---------- Events and Club: search sits on the title row ---------- */
+body[data-tab="events"] .dock,body[data-tab="club"] .dock{padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body[data-tab="club"]:not(.signed-in) .dock{display:none}        /* nothing to search before there is a club */
+body:not(.signed-in) .own-n{display:none}
+body[data-tab="events"] .dock::before,body[data-tab="events"] .dock::after,body[data-tab="club"] .dock::before,body[data-tab="club"] .dock::after{display:none}
+@media (min-width:861px){
+  .wrap{position:relative}
+  body[data-tab="events"] .dock,body[data-tab="club"] .dock{position:absolute;right:var(--pad);top:0;z-index:11;width:min(340px,30vw)}
+  body[data-tab="events"] #vrow .search,body[data-tab="club"] #vrow .search{max-width:none;flex:1 1 100%}
+  body[data-tab="events"] .dock{top:7px}
+  body[data-tab="events"] .jump{margin-top:0}
+  body[data-tab="club"] .dock{top:18px}
+}
+
+/* ---------- sticky section row under the bar ---------- */
+.jump{top:var(--barh);margin:12px calc(50% - 50vw) 8px;padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}      /* edge to edge */
+.sec,.team,.tgrp{scroll-margin-top:calc(var(--barh) + 66px)}
+
+/* ---------- section title with the pages on the same row ---------- */
+.sec{padding-top:34px}
+body:not([data-tab="cards"]):not([data-tab="events"]) .sec{padding-top:10px}
+body[data-tab="events"] .sec{padding-top:26px}
+@media (min-width:1180px){
+  .sec:has(> h2 + .pager){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:26px}
+  .sec:has(> h2 + .pager) > *{grid-column:1/-1;min-width:0}
+  .sec:has(> h2 + .pager) > h2{grid-column:1}
+  .sec:has(> h2 + .pager) > h2 + .pager{grid-column:2;grid-row:1;align-self:end;margin:0 0 5px}
+  .sec > h2 + .pager + .team{margin-top:22px}
+}
+/* rankings: the page numbers share the title row here too, and the place is big enough to read */
+@media (min-width:1180px){
+  .sec.rank:has(> .pager){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:26px}
+  .sec.rank:has(> .pager) > *{grid-column:1/-1;min-width:0}
+  .sec.rank:has(> .pager) > h2{grid-column:1}
+  .sec.rank > .rk-ctl + .pager{grid-column:2;grid-row:1;align-self:end;margin:0 0 5px}
+}
+.rk-n{align-items:flex-end;margin-bottom:9px}
+.rk-n b{font-size:38px;line-height:.78;color:var(--bone);letter-spacing:-.005em}
+.rk-n span{font-size:15px;font-weight:700;line-height:1}
+.rk-1 .rk-n b{color:#f0cf6a}.rk-2 .rk-n b{color:#cfd6de}.rk-3 .rk-n b{color:#d59a6c}
+.rk-top .rk-n b{font-size:56px}
+/* tiny cards (pack summary on a phone, trades with many cards): labels that could not be read anyway stay off */
+@container (max-width:132px){.card .vlr span,.card .chips{display:none}}
+.chips i{max-width:42cqw;overflow:hidden;text-overflow:ellipsis}      /* "to UCAM Esports Club" ran across the portrait */
+.cl-bar + .grid,.cl-bar + .pager{margin-top:30px}         /* room for the PRIME / CHAMP tab on the first row */
+.team{margin-top:32px}
+
+/* white on the brand red is 3.3:1; small button labels get a deeper red (4.6:1), large ones keep the brand colour */
+.tbtn.hot,.acct-btn.hot,.tb-bar .tbtn[data-tb="best"]{background:#de2f40}
+.tbtn.hot:hover,.acct-btn.hot:hover,.tb-bar .tbtn[data-tb="best"]:hover{background:#c92536;color:#fff}
+.pk-shelf .tbtn.hot,.hero-cta .tbtn.hot{background:var(--crimson)}
+.pk-shelf .tbtn.hot:hover,.hero-cta .tbtn.hot:hover{background:#e93a4a}
+
+/* ---------- cards without a photo: the outline is enough in a grid; the upload note belongs in the opened card ---------- */
+#main .ph-empty b,#main .ph-empty small{display:none}
+
+/* ---------- trades: cards big enough to look at, centred on their side of the swap ---------- */
+.deal-b{align-items:stretch}
+.deal-side{display:flex;flex-direction:column}
+.deal-side h4{text-align:center;margin-bottom:12px}
+.deal-cards{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;align-content:flex-end;gap:14px 10px}
+.deal-cards .mc{flex:0 1 104px;max-width:104px}
+.deal-cards .mc:only-child{flex-basis:168px;max-width:168px}
+.deal-cards .mc:first-child:nth-last-child(2),.deal-cards .mc:first-child:nth-last-child(2) ~ .mc{flex-basis:128px;max-width:calc(50% - 5px)}
+
+.form:has(.cban) .s-lab{margin-bottom:6px}
+.slot{justify-content:flex-end}
+.slot .card:has(> .cban){margin-top:max(8.6%,13px)}
+.tb-share{display:none}
+.tb-bar .tbtn[data-tb="best"]{color:#fff}
+
+/* the offer you are putting together: solid, and two rows instead of four, so it does not cover the cards you pick from */
+.tr-sum{background:radial-gradient(60% 90% at 100% 0%,rgba(255,70,85,.12),transparent 70%),#0c1016}
+@media (min-width:900px){
+  .tr-sum{gap:10px 16px;padding:13px 16px}
+  .tr-sum-s{display:flex;align-items:center;gap:14px;min-height:30px}
+  .tr-sum-s h4{margin:0;white-space:nowrap}
+  .tr-sum-n{grid-column:1}
+  .tr-sum-n label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tr-sum-a{grid-column:2 / -1;flex-wrap:nowrap}
+}
+
+/* ---------- before signing in: what a full club and a finished squad look like ---------- */
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:14px;margin-top:16px}
+.set{position:relative;display:flex;flex-direction:column;min-width:0;padding:20px 18px 16px;background:linear-gradient(180deg,rgba(236,232,225,.05),rgba(236,232,225,.015)),rgba(9,12,17,.72);box-shadow:inset 0 0 0 1px var(--line),inset 0 3px 0 var(--sc,var(--line-2));font-family:var(--cond)}
+.set-fan{position:relative;height:clamp(196px,17.5vw,286px);margin-bottom:16px}
+.set-fan .card{position:absolute;left:50%;bottom:4px;width:47%;max-width:160px;margin:0;translate:-50% 0;transform-origin:50% 118%;transition:rotate .45s cubic-bezier(.2,.9,.25,1.12),translate .45s cubic-bezier(.2,.9,.25,1.12)}
+.set-fan .card:nth-child(1){rotate:-10deg;translate:-77% 0;z-index:1}
+.set-fan .card:nth-child(2){rotate:10deg;translate:-23% 0;z-index:1}
+.set-fan .card:nth-child(3){z-index:2;width:52%;max-width:176px}
+@media (hover:hover){.set:hover .set-fan .card:nth-child(1){rotate:-14deg;translate:-84% 0}.set:hover .set-fan .card:nth-child(2){rotate:14deg;translate:-16% 0}.set:hover .set-fan .card:nth-child(3){translate:-50% -8px}}
+.set h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;font:900 27px/1 var(--display);letter-spacing:.01em;text-transform:uppercase}
+.set h3 i{font:800 18px/1 var(--cond);letter-spacing:.03em;color:#aab2bd}
+.set p{margin:8px 0 0;font-size:16.5px;line-height:1.36;color:#c0c6cd}
+.set .set-in{margin:8px 0 14px;font-size:15px;color:#8e97a3}
+.set .tbtn{align-self:flex-start;margin-top:auto}
+.ex-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:30px 0 14px}
+.ex-h h3{margin:0;font:900 30px/1 var(--display);text-transform:uppercase}
+.ex-h span{font:500 16.5px/1.4 var(--cond);color:#aab2bd}
+@media (max-width:640px){
+  .sets{grid-template-columns:1fr;gap:10px}
+  .set{display:grid;grid-template-columns:minmax(0,41%) minmax(0,1fr);column-gap:16px;padding:14px 14px 14px 10px}
+  .set-fan{grid-row:1 / span 4;height:158px;margin:0;align-self:center}
+  .set-fan .card{width:54%}.set-fan .card:nth-child(3){width:60%}
+  .set h3{font-size:24px}.set p{font-size:15.5px}.set .set-in{margin-bottom:10px;font-size:14.5px}
+  .set .tbtn{padding:9px 14px 7px;font-size:15px}
+}
+
+/* ---------- wide screens: a whole team on one row ---------- */
+@media (min-width:1760px){
+  :root{--wrap:1860px;--pad:48px;--barh:70px}
+  .brand-name{font-size:31px}
+  .brand-mark{width:23px;height:33px}
+  .grid{gap:32px 22px}
+  .team .grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .sub{font-size:20px}
+  .kicker{font-size:15px;margin-bottom:24px}
+  .t-head h3{font-size:32px}
+  .t-head .rg,.res{font-size:16px}
+  .res{font-size:16.5px}
+  /* view tabs, tier filters and search share one row */
+  body[data-tab="cards"] .dock{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:11px 18px 12px}
+  body[data-tab="cards"] #vrow,body[data-tab="cards"] #frow{display:contents}
+  body[data-tab="cards"] #views{order:1}
+  body[data-tab="cards"] #filters{order:2}
+  body[data-tab="cards"] #vrow .search{order:3;margin-left:auto;flex:0 1 330px}
+  .deals{grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:18px}
+  .deal-cards .mc{flex-basis:124px;max-width:124px}
+  .deal-cards .mc:only-child{flex-basis:200px;max-width:200px}
+  .deal-cards .mc:first-child:nth-last-child(2),.deal-cards .mc:first-child:nth-last-child(2) ~ .mc{flex-basis:150px}
+  .form{max-width:none;gap:34px 44px;padding:28px 26px}
+  .slot .card,.s-lab,.s-empty{max-width:clamp(214px,calc((100vh - 500px) / 3.04),290px)}      /* both rows fit on the screen */
+}
+
+/* =====================================================================================
+   Phones and small tablets: tabs move to the bottom of the screen
+   ===================================================================================== */
+@media (max-width:860px){
+  :root{--barh:0px;--tabh:62px}
+  .bar{position:relative;z-index:30;margin-bottom:12px}
+  .bar::before{display:none}
+  .bar-in{height:auto;justify-content:space-between;padding-top:calc(11px + env(safe-area-inset-top));padding-bottom:11px;border-bottom:1px solid var(--line)}
+  .bar .brand-src{display:none}
+  .bar .acct{margin-left:auto;min-height:42px}
+  .wrap{overflow-x:clip;padding-bottom:calc(var(--tabh) + 46px + env(safe-area-inset-bottom))}      /* clip: a card flying in from the side must not widen the page */
+
+  #tabs{position:fixed;left:0;right:0;bottom:0;z-index:19;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:auto;margin:0;
+    padding:5px max(5px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));
+    background:#0a0e14;box-shadow:inset 0 1px 0 var(--line-2),0 -14px 30px rgba(0,0,0,.55)}
+  #tabs button{position:relative;flex-direction:column;justify-content:center;gap:4px;min-height:52px;margin:0;padding:6px 0 4px;
+    font-size:12.5px;font-weight:800;letter-spacing:.05em;color:#a9b1bb;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+  #tabs button:hover{background:none}
+  #tabs .ti{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:miter;stroke-linecap:square}
+  #tabs .w{display:none}
+  #tabs #packdot,#tabs #tradedot{position:absolute;top:6px;left:calc(50% + 11px);margin:0}
+
+  .hero{grid-template-areas:"copy" "cards";row-gap:4px;padding-bottom:12px}
+  .hero-cta{margin-top:18px;gap:9px 16px}
+  body:not(.signed-in) .hero-cta{min-height:97px;align-content:flex-start}
+  .hero-cta .tbtn{padding:14px 20px 12px}
+  .hero-cta span{max-width:none;font-size:15.5px}
+  .hero-cards{min-height:clamp(236px,64vw,390px)}
+  .dock{padding:10px 12px 12px;gap:10px}
+  /* filters: one row that scrolls sideways instead of two or three rows of chips */
+  #frow{margin:0 -12px;overflow-x:auto;scrollbar-width:none;padding:0 12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px calc(100% - 30px),transparent)}
+  #frow::-webkit-scrollbar{display:none}
+  #filters{flex-wrap:nowrap}
+  #filters button{flex:none;min-height:38px}
+  body[data-tab="events"] .dock,body[data-tab="club"] .dock{padding:0;margin-bottom:16px}
+  body[data-tab="events"] #vrow .search,body[data-tab="club"] #vrow .search{max-width:none}
+  /* sections and teams share one sideways row, so the sticky strip stays slim */
+  .jump{background:#0a0e14;-webkit-backdrop-filter:none;backdrop-filter:none;flex-wrap:nowrap;gap:0 10px;overflow-x:auto;scrollbar-width:none;padding-top:7px;padding-bottom:7px;margin-top:10px}
+  .jump::-webkit-scrollbar{display:none}
+  .j-sec{flex:none;overflow:visible}
+  .j-teams{flex:none;overflow:visible;border-left:1px solid var(--line);padding-left:10px;padding-right:20px;-webkit-mask-image:none;mask-image:none}
+  .j-teams[hidden]{display:none}
+  .j-sec button,.j-teams button{min-height:38px}
+  .sec,.team,.tgrp{scroll-margin-top:64px}
+  .sec{padding-top:26px}
+  body:not([data-tab="cards"]):not([data-tab="events"]) .sec{padding-top:6px}
+  .sec > h2 + .pager,.sec.rank > .rk-ctl + .pager{display:none}          /* the pages are at the end of the list; the strip above jumps between sections */
+  .team{margin-top:26px}
+  .cl-bar{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding:0 var(--pad);overflow-x:auto;scrollbar-width:none}
+  .cl-bar::-webkit-scrollbar{display:none}
+  .cl-bar .seg{flex-wrap:nowrap;width:max-content}
+  .cl-bar .seg button{min-height:38px}
+  .tb-bar{gap:8px}
+  .tb-bar [data-tb="clear"]{order:1;margin-left:auto}
+  .tb-bar .tb-name{order:2;flex:1 1 90px;min-width:0}
+  .tb-bar [data-tb="best"]{order:3}
+  .tb-bar .tb-share{order:4}
+  .tb-bar [data-tb="copy"],.tb-bar .tb-code,.tb-bar [data-tb="load"]{order:5}
+  .tb-bar:not(.show-codes) [data-tb="copy"],.tb-bar:not(.show-codes) [data-tb="load"],.tb-bar:not(.show-codes) .tb-code{display:none}
+  .tb-bar .tb-share{display:inline-flex}
+  .toast{bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom))}
+  dialog .toast{bottom:22px}
+}
+@media (max-width:640px){
+  .s-empty{aspect-ratio:300/236}          /* an empty board fits on one screen */
+  .s-empty i{font-size:40px}
+  /* ranking controls: one sideways row each, with its label in front */
+  .rk-ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px}
+  .rk-ctl .ctl-l{margin:0}
+  .rk-ctl .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--pad));padding-right:var(--pad);width:auto}
+  .rk-ctl .seg::-webkit-scrollbar{display:none}
+  .rk-ctl .seg button{flex:none;min-height:38px}
+  .rk-ctl > .tbtn{grid-column:2;justify-self:start}
+  .rk-n b{font-size:28px}.rk-top .rk-n b{font-size:40px}.rk-n span{font-size:13px}
+}
+@media (max-width:560px){
+  .t-head .rg{display:none}
+  .kicker{margin-bottom:14px}
+  .sub{font-size:16.5px;line-height:1.45;margin-top:14px}
+}
+
+/* =====================================================================================
+   Card viewer
+   ===================================================================================== */
+.d-nav{appearance:none;position:absolute;z-index:4;top:calc(50% + 20px);width:46px;height:88px;margin-top:-44px;padding:0;border:0;cursor:pointer;color:var(--bone);
+  background:rgba(236,232,225,.12);clip-path:polygon(0 13px,100% 0,100% 100%,0 calc(100% - 13px));display:grid;place-items:center;transition:background-color .18s,color .18s}
+.d-nav svg{width:20px;height:30px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:square}
+.d-nav:hover{background:var(--bone);color:var(--ink)}
+.d-nav:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+.d-nav[hidden]{display:none}
+.d-prev{right:calc(100% + 16px)}
+.d-next{left:calc(100% + 16px);clip-path:polygon(0 0,100% 13px,100% calc(100% - 13px),0 100%)}
+.d-nav:disabled{opacity:.22;cursor:default;background:rgba(236,232,225,.12);color:var(--bone)}
+@media (max-width:820px),(hover:none){.d-nav{display:none}}
+#dlg .d-pos{font:700 15px/1.1 var(--cond);letter-spacing:.06em;color:#98a1ac;font-variant-numeric:tabular-nums;margin-right:auto}
+#dlg .dlock:not([hidden]) + .d-pos{margin-right:0;order:-1}
+#dlg .d-pos:empty{display:none}
+#dlg #dlock:not([hidden]) ~ .d-pos{margin-right:0}
+#dlg .stage{touch-action:pan-y}
+
+/* side by side: the card on the left, its stats sheet on the right, no flip needed */
+@media (min-width:1060px) and (min-height:540px){
+  dialog#dlg{width:min(1270px,calc(100vw - 190px))}
+  #dlg .d-bar{margin-bottom:14px}
+  #dlg #dflip{display:none}
+  #dlg .stage{--H:min(860px,100dvh - 104px,(100vw - 190px) * .63);height:var(--H);perspective:none;filter:none}
+  #dlg .flipper,#dlg .flipper.is-back{display:grid;grid-template-columns:auto minmax(0,680px);gap:clamp(22px,2.4vw,40px);justify-content:center;transform:none;transform-style:flat;transition:none}
+  #dlg .mf,#dlg .mb{position:relative;inset:auto;transform:none;height:var(--H);-webkit-backface-visibility:visible;backface-visibility:visible}
+  #dlg .mf{z-index:2;width:calc(var(--H) / 1.52);filter:drop-shadow(0 26px 34px rgba(0,0,0,.6))}
+  #dlg .mf .card{width:min(100%,calc(var(--H) / 1.52))}
+  #dlg .mf .card:has(> .cban){width:min(100%,calc(var(--H) / 1.606))}
+  #dlg .mf .card > .face{cursor:default}
+  #dlg .mf .turn{display:none}
+}
+@media (min-width:1060px) and (min-height:900px){
+  /* the sheet is taller than the table: use the room */
+  #dlg table.ev{font-size:17px}
+  #dlg table.ev th,#dlg table.ev td{padding:6.5px 2px 5.5px}
+  #dlg table.ev thead th{font-size:16px;padding:8px 2px}
+  #dlg .season b{font-size:24px}
+  #dlg .season div{padding:9px 0 8px}
+  #dlg .b-cap{margin:18px 0 8px}
+}
+/* one card at a time: the side that faces away is also hidden, not only turned (some engines draw it mirrored) */
+@media (max-width:1059px),(max-height:539px){
+  #dlg .mf,#dlg .flipper.is-back .mb{visibility:visible;transition:visibility 0s}
+  #dlg .mb,#dlg .flipper.is-back .mf{visibility:hidden;transition:visibility 0s .42s}
+}
+/* a finished flip lies flat: no 3D layer under the text, so it stays sharp */
+#dlg .flipper.is-rest,#dlg .flipper.is-rest .mb{transform:none;transition:none}
+#dlg .flipper.is-rest{transform-style:flat}
+#dlg .flipper.is-rest .mf,#dlg .flipper.is-rest .mb{transition:none}
+/* phones: the note and "3 of 21" on one line, thumb-sized buttons under it */
+@media (max-width:560px){
+  #dlg .d-bar{gap:6px;margin-bottom:10px}
+  #dlg .d-bar::before{content:"";order:-1;flex:0 0 100%;height:0;margin:-3px 0}
+  #dlg .dlock{order:-3;flex:1 1 auto;max-width:none;font-size:14.5px}
+  #dlg .d-pos{order:-2;margin-left:auto;margin-right:0}
+  #dlg .d-bar > button{flex:1 1 auto;min-height:42px;white-space:nowrap}
+  #dlg .d-ico{flex:0 0 46px;justify-content:center;padding-left:0;padding-right:0}
+  #dlg .d-ico span{display:none}
+  #dlg .stage{--H:min(764px,calc(100dvh - 112px))}
+}
+/* the photo button sat on top of the "from ..." chip: lower, and quiet until the card is hovered */
+#mf .ph-pick{bottom:23%}
+@media (hover:hover){#mf .photo.has-img .ph-pick{opacity:0;transition:opacity .18s,background-color .18s}#mf .card:hover .ph-pick,#mf .ph-pick:focus-visible{opacity:1}}
+.d-ico{display:inline-flex;align-items:center;gap:7px}
+.d-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:square}
+
 </style>
 <style id="fx-css">
 /* ================================ valcards FX layer ================================
@@ -2013,7 +2592,8 @@ body[data-tab="trade"] .dock,body[data-tab="trade"] #jump{display:none}
 .fx-ask p{margin:0 0 12px;font-size:15.5px;line-height:1.35;color:#c9ced5}
 .fx-ask p b{display:block;font-family:var(--display);font-weight:900;font-size:21px;letter-spacing:.03em;text-transform:uppercase;color:var(--bone);margin-bottom:3px}
 .fx-ask-b{display:flex;gap:8px}
-@media (max-width:560px){.fx-ask{left:10px;right:10px;bottom:10px;width:auto}body.fx-asking .toast{bottom:150px}}
+@media (max-width:860px){.fx-ask{bottom:calc(var(--tabh,0px) + 10px + env(safe-area-inset-bottom))}body.fx-asking .toast{bottom:calc(var(--tabh,0px) + 154px + env(safe-area-inset-bottom))}}
+@media (max-width:560px){.fx-ask{left:10px;right:10px;width:auto}}
 
 /* ---------- visitors with no club yet browse in full colour; gray is for cards missing from YOUR club ---------- */
 body:not(.fx-club) .card.unowned > .face,body:not(.fx-club) .card.unowned > .cban,
@@ -2030,7 +2610,8 @@ html.fx-on #main .card:not(.fx-wait) .photo img:not(.fx-ld){opacity:0}
    (700 ms at most); the top bar and the lights start at once, so the page is never blank while it waits.
    ===================================================================================== */
 html[data-motion="full"] .bg{animation:fx-lights 1.5s ease-out both}
-html[data-motion="full"] .brand{animation:fx-brand .7s var(--fx-out) both}
+html[data-motion="full"] .brand-home,html[data-motion="full"] .bar .brand-src,html[data-motion="full"] .bar .acct{animation:fx-brand .7s var(--fx-out) backwards}
+html[data-motion="full"] .hero-cta{animation:fx-rise .7s var(--fx-out) .42s backwards}
 html[data-motion="full"] h1 #h1season{animation:fx-line .95s var(--fx-out) .1s both}
 html[data-motion="full"] h1 .l2{animation:fx-line .95s var(--fx-out) .2s both}
 html[data-motion="full"] .hcard{animation:fx-deal .95s var(--fx-back) both}
@@ -2052,9 +2633,9 @@ html[data-motion="full"] #tabs .fx-plate{animation:fx-fade .4s ease-out .5s back
 @keyframes fx-tab-in{from{opacity:0;transform:translateX(-14px)}}
 @keyframes fx-fade{from{opacity:0}}
 @keyframes fx-rise{from{opacity:0;transform:translateY(14px)}}
-html.fx-hold .kicker,html.fx-hold h1 #h1season,html.fx-hold h1 .l2,html.fx-hold .sub,html.fx-hold .hero > .controls,
+html.fx-hold .kicker,html.fx-hold h1 #h1season,html.fx-hold h1 .l2,html.fx-hold .sub,html.fx-hold .hero-cta,
 html.fx-hold .dock,html.fx-hold .hero-cards::before,html.fx-hold .hero-cards::after,html.fx-hold .hcard,html.fx-hold #tabs button,html.fx-hold #tabs .fx-plate{animation-play-state:paused !important}
-html.fx-reset .bg,html.fx-reset .brand,html.fx-reset .kicker,html.fx-reset h1 #h1season,html.fx-reset h1 .l2,html.fx-reset .sub,html.fx-reset .hero > .controls,
+html.fx-reset .bg,html.fx-reset .brand-home,html.fx-reset .bar .brand-src,html.fx-reset .bar .acct,html.fx-reset .hero-cta,html.fx-reset .kicker,html.fx-reset h1 #h1season,html.fx-reset h1 .l2,html.fx-reset .sub,
 html.fx-reset .dock,html.fx-reset .hero-cards::before,html.fx-reset .hero-cards::after,html.fx-reset .hcard,html.fx-reset #tabs button,html.fx-reset #tabs .fx-plate{animation:none !important}
 
 /* one light sweep across the hero as the lights come up */
@@ -2077,20 +2658,19 @@ html[data-motion="full"] .hero-cards.fx-away .hcard > .card{animation-play-state
 html[data-motion="full"] .hero-cards::before,html[data-motion="full"] .hero-cards::after{translate:calc(var(--fx-px,0) * -9px) calc(var(--fx-py,0) * -6px);transition:translate .9s var(--fx-out)}
 @keyframes fx-float{from{transform:translateY(-1.1%) rotate(-.35deg)}to{transform:translateY(1.1%) rotate(.35deg)}}
 
-/* the blurb keeps room for its longest text, so the title does not jump when the tab changes (two-column hero only) */
-@media (min-width:861px){body:not([data-view="team"]) .hero .sub{min-height:108px;min-height:4lh}}
-/* (the title roll and blurb fade on a tab change are run from fx.js with the Web Animations API) */
 
 /* =====================================================================================
    Tabs: one red plate slides under the labels (fx.js measures and places it)
    ===================================================================================== */
-#tabs.fx-plate-on{position:relative}
+@media (min-width:861px){#tabs.fx-plate-on{position:relative}}
 #tabs.fx-plate-on button[aria-pressed="true"],#tabs.fx-plate-on button[aria-pressed="true"]:hover{background:none}
 .fx-plate{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#ff5d6a,var(--crimson) 55%,#e23446)}
 html[data-motion="full"] .fx-plate{transition:transform .42s var(--fx-out),width .42s var(--fx-out),height .3s var(--fx-out)}
 html[data-motion="full"] #tabs button{transition:background-color .18s,color .18s,translate .2s var(--fx-out)}
-html[data-motion="full"] #tabs button:not([aria-pressed="true"]):hover{translate:0 -2px}
+@media (hover:hover) and (min-width:861px){html[data-motion="full"] #tabs button:not([aria-pressed="true"]):hover{translate:0 -2px}}
 html[data-motion="full"] #tabs button:active{translate:0 1px}
+html[data-motion="full"] #tabs.fx-tapped button[aria-pressed="true"] .ti{animation:fx-hop .42s var(--fx-back)}
+@keyframes fx-hop{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-4px) scale(1.12)}100%{transform:none}}
 
 /* =====================================================================================
    Content entrance: sections rise, cards are dealt in a short stagger (first screen at once, the rest as they scroll in)
@@ -2122,9 +2702,9 @@ html[data-motion="full"] #main .card.is-tilting{scale:1.035;z-index:3}
    ===================================================================================== */
 html[data-motion="full"] dialog#dlg.fx-flip[open]{animation:none}
 html[data-motion="full"] dialog#dlg.fx-flip[open] .mf .card{animation:none}
-html[data-motion="full"] dialog#dlg.fx-flip[open] .d-bar{animation:fx-rise .4s var(--fx-out) .16s backwards}
+html[data-motion="full"] dialog#dlg.fx-flip[open] .d-bar,html[data-motion="full"] dialog#dlg.fx-flip[open] .d-nav{animation:fx-fade .4s ease-out .2s backwards}
 html[data-motion="full"] dialog#dlg.fx-flip[open]::backdrop{animation:fx-fade .32s ease-out both}
-html[data-motion="full"] dialog#dlg.fx-out .d-bar{opacity:0;transition:opacity .14s ease-in}
+html[data-motion="full"] dialog#dlg.fx-out .d-bar,html[data-motion="full"] dialog#dlg.fx-out .d-nav{opacity:0;transition:opacity .14s ease-in}
 html[data-motion="full"] dialog#dlg.fx-out::backdrop{opacity:0;transition:opacity .22s ease-in}
 html[data-motion="full"] #mf .card > .face{transition:transform .2s ease-out}
 .fx-src{visibility:hidden}
@@ -2176,47 +2756,58 @@ html[data-motion="full"] #picks .pk-choice.lost{opacity:.22;transform:translateY
 html[data-motion="full"] .pk-dots i.on:not(:has(~ i.on)){animation:fx-pip .55s var(--fx-back) both}
 @keyframes fx-pip{from{scale:.2 1;background:#fff;box-shadow:0 0 14px #fff}55%{background:#ff9aa2}}
 /* a pack you can open breathes; its Open button catches the light every few seconds */
-html[data-motion="full"] .pk-tile.ready{animation:fx-ready 2.8s ease-in-out infinite}
-@keyframes fx-ready{from,to{box-shadow:0 0 0 rgba(255,70,85,0)}50%{box-shadow:0 0 28px rgba(255,70,85,.28),inset 0 0 22px rgba(255,70,85,.1)}}
 html[data-motion="full"] .pk-tile.ready .tbtn.hot::after{animation:fx-beckon 3.6s ease-in-out 1s infinite}
 @keyframes fx-beckon{from,62%{transform:translateX(-130%)}86%,to{transform:translateX(130%)}}
-html[data-motion="full"] .pk-tile .pk-art,html[data-motion="full"] .gate .gate-art{transition:rotate .35s var(--fx-out),translate .35s var(--fx-out)}
-html[data-motion="full"] .pk-tile:hover .pk-art{rotate:-3deg;translate:0 -3px}
+html[data-motion="full"] .gate .gate-art{transition:rotate .35s var(--fx-out),translate .35s var(--fx-out)}
 
 /* My Team: a card that just went into a slot drops in */
 html[data-motion="full"] #main .slot .card.fx-drop{animation:fx-drop .5s var(--fx-back) backwards}
 @keyframes fx-drop{from{opacity:0;transform:translateY(-34px) scale(1.1)}}
 
+/* ---------- an accepted trade ---------- */
+.fx-swap .deal-side h4{opacity:0;transition:opacity .2s}
+.fx-swap .deal-b{position:relative;z-index:1}
+.fx-swap .mc{position:relative}
+html[data-motion="full"] .deal.fx-swapped::after{content:"Swapped";position:absolute;z-index:4;left:50%;top:50%;padding:10px 26px 7px;background:var(--bone);color:var(--ink);font:900 40px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;
+  clip-path:var(--chamfer-s);translate:-50% -50%;rotate:-4deg;animation:fx-stamp .34s var(--fx-out) both;pointer-events:none}
+@keyframes fx-stamp{0%{opacity:0;scale:1.9}100%{opacity:1;scale:1}}
+
+/* ---------- the pressed pack flies off the shelf into the opening scene ---------- */
+dialog.pfx-dlg.fx-fly{background:none}
+dialog.pfx-dlg.fx-fly::backdrop{animation:fx-fade .5s ease-out both}
+dialog.pfx-dlg.fx-fly .pfx-bg,dialog.pfx-dlg.fx-fly .pfx-top,dialog.pfx-dlg.fx-fly .pfx-bar{animation:fx-fade .5s ease-out both}
+dialog.pfx-dlg.fx-fly .pfx-stage{overflow:visible}
+dialog.pfx-dlg.fx-fly .pfx-pack{animation-play-state:paused}
+.pk-tile.fx-gone .pk-pack,.pk-tile.fx-gone .pk-floor,.pk-tile.fx-gone .pk-glow{visibility:hidden}
+
 </style>
 </head>
-<body>
+<body data-tab="cards">
+<script>(function(){var h=location.hash.slice(1).toLowerCase(),t={myteam:"team",packs:"packs",picks:"packs",club:"club",trade:"trade",trades:"trade",legacy:"events",icons:"events"}[h]||(/^events/.test(h)?"events":"");if(t)document.body.setAttribute("data-tab",t)})()</script>
 <div class="bg" aria-hidden="true"><i class="bg-a"></i><i class="bg-b"></i><i class="bg-c"></i></div>
-<div class="wrap">
-  <div class="brand">
-    <span class="brand-mark" aria-hidden="true"></span>
-    <span class="brand-name">Val<b>cards</b></span>
-    <span class="brand-tag">Fan-made VCT player cards</span>
-    <span class="brand-src"><i aria-hidden="true"></i>vlr.gg match data</span>
-    <div class="acct" id="acct"></div>
+<div class="bar at-top" id="bar"><div class="bar-in">
+  <a class="brand-home" id="brandhome" href="#cards" aria-label="Valcards, all cards"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name" aria-hidden="true">Val<b>cards</b></span></a>
+  <div class="seg yr" role="group" aria-label="Sections" id="tabs">
+    <button type="button" data-tab="cards" aria-pressed="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3H19v14l-6.3 4L6 17V5.5z"/></svg><span>Cards</span></button>
+    <button type="button" data-tab="events" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.5c0 3.2 1.4 5 4 5.3M17 6h3.5c0 3.2-1.4 5-4 5.3M12 15v4M8 20h8"/></svg><span>Events</span></button>
+    <button type="button" data-tab="packs" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6zM6 8l2 1.6L10 8l2 1.6L14 8l2 1.6L18 8"/></svg><span>Packs</span><i id="packdot" hidden></i></button>
+    <button type="button" data-tab="club" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg><span>Club</span></button>
+    <button type="button" data-tab="trade" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg><span>Trade</span><i id="tradedot" hidden></i></button>
+    <button type="button" data-tab="team" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.8-3.3 7.6-8 9-4.7-1.4-8-4.2-8-9V6z"/></svg><span><span class="w">My </span>Team</span></button>
   </div>
+  <span class="brand-src" id="nextev"><i aria-hidden="true"></i><span id="nexttxt">Data from vlr.gg</span></span>
+  <div class="acct" id="acct"></div>
+</div></div>
+<div class="wrap">
   <header class="top">
     <div class="hero">
     <div class="hero-copy">
       <p class="kicker"><i aria-hidden="true"></i>Pro Valorant, rated by the numbers</p>
       <h1><span id="h1season">VCT 2027</span><span class="l2">Player Cards</span></h1>
       <p class="sub" id="sub"></p>
+      <div class="hero-cta" id="herocta"></div>
     </div>
     <div class="hero-cards" id="herocards" role="group" aria-label="Top rated cards"></div>
-    <div class="controls">
-      <div class="seg yr" role="group" aria-label="Sections" id="tabs">
-        <button type="button" data-tab="cards" aria-pressed="true">Cards</button>
-        <button type="button" data-tab="events" aria-pressed="false">Events</button>
-        <button type="button" data-tab="packs" aria-pressed="false">Packs<i id="packdot" hidden></i></button>
-        <button type="button" data-tab="club" aria-pressed="false">Club</button>
-        <button type="button" data-tab="trade" aria-pressed="false">Trade<i id="tradedot" hidden></i></button>
-        <button type="button" data-tab="team" aria-pressed="false">My Team</button>
-      </div>
-    </div>
     </div>
     <div class="dock">
     <div class="controls" id="vrow">
@@ -2234,8 +2825,8 @@ html[data-motion="full"] #main .slot .card.fx-drop{animation:fx-drop .5s var(--f
     </div>
   </header>
 
-  <details class="how">
-    <summary>How ratings work</summary>
+  <dialog class="dlg how-dlg" id="how" aria-labelledby="howtitle"><div class="p-box">
+    <div class="p-head"><h2 id="howtitle">How ratings work</h2><button type="button" id="howclose">Close</button></div>
     <div class="how-body">
       <div>
         <h3>OVR</h3>
@@ -2338,9 +2929,9 @@ d ~ Normal(0, 2), fitted on every pick</pre>
         <p>Data: vlr.gg match pages (overview + performance).</p>
       </div>
     </div>
-  </details>
+  </div></dialog>
 
-  <p class="banner" id="banner" hidden></p>
+  <div class="asof"><p class="banner" id="banner">Rosters as of today. Ratings update nightly from vlr.gg. Rumored moves are marked.</p><button type="button" class="lnk" data-how>How ratings work</button></div>
   <nav class="jump" id="jump" aria-label="Sections and teams"><div class="j-sec" id="jsec"></div><div class="j-teams" id="jteams"></div></nav>
   <main id="main" aria-label="Player cards"></main>
 
@@ -2348,7 +2939,9 @@ d ~ Normal(0, 2), fitted on every pick</pre>
 </div>
 
 <dialog class="dlg" id="dlg" aria-label="Player stats">
-  <div class="d-bar"><span class="dlock" id="dlock" hidden>Not in your club yet: pull it from a pack</span><button type="button" id="dadd">Add to team</button><button type="button" id="dtrade" hidden>Trade</button><button type="button" id="dflip">Show front</button><button type="button" id="dclose">Close</button></div>
+  <div class="d-bar"><span class="d-pos" id="dpos"></span><span class="dlock" id="dlock" hidden>Not in your club yet: pull it from a pack</span><button type="button" id="dadd">Add to team</button><button type="button" id="dtrade" hidden>Trade</button><button type="button" id="dshare" class="d-ico" aria-label="Share this card"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.8M4.8 4.6 8 1.6l3.2 3M3 7.5v6.7h10V7.5"/></svg><span>Share</span></button><button type="button" id="dflip">Show front</button><button type="button" id="dclose">Close</button></div>
+  <button type="button" class="d-nav d-prev" id="dprev" aria-label="Previous card" hidden><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M14 4 5 15l9 11"/></svg></button>
+  <button type="button" class="d-nav d-next" id="dnext" aria-label="Next card" hidden><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M6 4l9 11-9 11"/></svg></button>
   <div class="stage"><div class="flipper" id="flipper"><div class="mf" id="mf"></div><div class="mb" id="mb"></div></div></div>
 </dialog>
 <dialog class="dlg pick" id="pick" aria-labelledby="picktitle">
@@ -2369,8 +2962,9 @@ d ~ Normal(0, 2), fitted on every pick</pre>
 <input type="file" id="logofile" accept="image/*" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script type="application/json" id="live-data">/*__LIVE__*/</script>
 <script>
-const LIVE = /*__LIVE__*/;
+const LIVE = JSON.parse(document.getElementById("live-data").textContent);
 const VOTE_URL = /*__VOTE_URL__*/;
 
 (function(){
@@ -2909,7 +3503,7 @@ function rankHTML(){
       <span class="ctl-l">Role</span>${seg("role", ["All","DUEL","FLEX","INIT","SENTI","CTRL"].map(x => [x, x]), "Role")}
       <span class="ctl-l">Region</span>${seg("region", ["All"].concat(REGIONS).map(x => [x, x]), "Region")}
     </div>
-    ${pool.length ? pg + `<div class="grid">${pool.slice(start, start + 30).map((c, i) => `<div class="rk"><div class="rk-n"><b>#${start + i + 1}</b><span>${esc(lab)} ${fmt(rankVal(c, rk.by))}</span></div>${cardHTML(c)}</div>`).join("")}</div>` + pg
+    ${pool.length ? pg + `<div class="grid">${pool.slice(start, start + 30).map((c, i) => `<div class="rk${start + i < 3 && !rk.asc ? " rk-top rk-" + (start + i + 1) : ""}"><div class="rk-n"><b>#${start + i + 1}</b><span>${esc(lab)} ${fmt(rankVal(c, rk.by))}</span></div>${cardHTML(c)}</div>`).join("")}</div>` + pg
       : `<p class="empty-note">No players match these filters.</p>`}
   </section>`;
 }
@@ -2985,7 +3579,7 @@ function cardsHTML(){
 function setSub(){
   const n = club_count(), tot = ALL.length + COACHES.length;
   const sub = {
-    cards: `${RATED.length} rated players on ${T27.length} teams and in free agency, ${PRIMES.length} PRIME cards, ${COACHES.length} coaches. Ratings start from 2026 and move with ${SEASON_NAME} stats as matches are played. Gray cards aren't in your club yet.`,
+    cards: `${RATED.length} pros on ${T27.length} teams, rated from their vlr.gg stats and their team's results. Ratings move as ${SEASON_NAME} matches are played. Gray cards aren't in your club yet.`,
     events: `${EVCARDS.length} cards from ${EVS.length} international events since 2021: every MVP, every winning roster, and the ICONs.`,
     packs: club.starter ? "Pick the better player five times a day for your daily pack. A special pack every week, an ICON pack every month." : "Open your starter pack: 10 cards, with a PRIME and a special card in it.",
     club: `You own ${n} of ${tot} cards.`,
@@ -3030,7 +3624,10 @@ function renderTabs(){
   jteams.hidden = !jt.length;
   jteams.innerHTML = jt.map(t => `<button type="button" data-team="${esc(t.tag)}" title="Go to ${esc(t.name || t.lab)}">${esc(t.lab)}</button>`).join("");
 }
-function toTop(el){ (el || $("#jump").hidden ? (el || main) : $("#jump")).scrollIntoView({behavior: "auto", block: "start"}); }
+function toTop(el){
+  const j = $("#jump"), bar = $("#bar"), pad = (bar && getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0) + (j.hidden ? 0 : j.offsetHeight);
+  window.scrollTo({top: Math.max(0, (el || main).getBoundingClientRect().top + window.scrollY - pad), behavior: "instant"});
+}
 $("#jump").addEventListener("click", e => {
   const s = e.target.closest("button[data-sec]"), t = e.target.closest("button[data-team]");
   if (s){ if (state.tab === "events") state.year = s.dataset.sec; else state.region = s.dataset.sec; state.page = 1; render(); }
@@ -3121,17 +3718,21 @@ main.addEventListener("click", e => {
 });
 let qt; $("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { state.q = norm(e.target.value.trim()); state.page = 1; render(); }, 140); });
 $("#droplab").hidden = true;
+const tabSpot = {};
 $("#tabs").addEventListener("click", e => {
-  const b = e.target.closest("button[data-tab]"); if (!b || b.dataset.tab === state.tab) return;
-  state.tab = b.dataset.tab; state.page = 1;
-  renderFilters(); render(); window.scrollTo(0, Math.min(window.scrollY, $("header.top").offsetTop));
+  const b = e.target.closest("button[data-tab]"); if (!b) return;
+  if (b.dataset.tab === state.tab){ window.scrollTo({top: 0, behavior: reduce.matches ? "auto" : "smooth"}); return; }
+  tabSpot[state.tab] = {y: window.scrollY, page: state.page};
+  const was = tabSpot[b.dataset.tab];
+  state.tab = b.dataset.tab; state.page = was ? was.page : 1;
+  renderFilters(); render(); window.scrollTo({top: was ? was.y : 0, behavior: "instant"});
 });
 (function(){
   const d = LIVE.as_of ? new Date(LIVE.as_of + "T00:00:00") : null, u = LIVE.updated ? new Date(LIVE.updated) : null;
   const fmt = x => x && !isNaN(x) ? x.toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}) : "";
   const sc = LIVE.signings_checked ? new Date(LIVE.signings_checked + "T00:00:00") : null;
   const chk = sc && !isNaN(sc) && (!d || sc > d) ? `, with free-agent signings checked ${fmt(sc)}` : "";
-  $("#banner").textContent = `${SEASON_NAME} rosters as of ${fmt(d) || LIVE.as_of || ""}${chk}. Ratings start from 2026 and update nightly from vlr.gg as ${SEASON_NAME} matches are played${u && !isNaN(u) ? ` (last update ${fmt(u)})` : ""}. Rumored moves are marked and may change.`;
+  $("#banner").textContent = `Rosters as of ${fmt(d) || LIVE.as_of || ""}${chk}. Ratings update nightly from vlr.gg. Rumored moves are marked.`;
 })();
 
 /* ---------- my team ---------- */
@@ -3169,18 +3770,18 @@ function saveSquads(){
 const squad = () => sq.list[sq.active];
 const squadCards = s => SLOTS.map(k => { const c = cardById.get(s.slots[k]) || null; return c && owns(c.id) ? c : null; });   /* cards you don't own stay in the slot, locked, and don't count */
 function pairLink(a, b){
-  const t = a.team === b.team ? 3 : 0, n = a.nat === b.nat && FLAG_CODES.has(String(a.nat).toLowerCase()) ? 2 : 0, r = a.region === b.region ? 1 : 0;
+  const t = a.team === b.team && a.team !== "FA" ? 3 : 0, n = a.nat === b.nat && FLAG_CODES.has(String(a.nat).toLowerCase()) ? 2 : 0, r = a.region === b.region ? 1 : 0;
   return {score: Math.min(3, t + n + r), type: t ? "team" : n ? "nat" : r ? "region" : "", why: t ? "same team" : n && r ? "same country and region" : n ? "same country" : r ? "same region" : ""};
 }
-function squadStats(s){
-  const cs = squadCards(s), filled = cs.filter(Boolean), links = [], per = {};
+function squadStats(s, any){          /* any: count cards that are not owned (the example squad) */
+  const cs = any ? SLOTS.map(k => cardById.get(s.slots[k]) || null) : squadCards(s), filled = cs.filter(Boolean), links = [], per = {};
   for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++){
     if (!cs[i] || !cs[j]) continue;
     const l = pairLink(cs[i], cs[j]); if (!l.score) continue;
     links.push(Object.assign(l, {a: SLOTS[i], b: SLOTS[j], an: cs[i].ign, bn: cs[j].ign}));
     per[SLOTS[i]] = (per[SLOTS[i]] || 0) + l.score; per[SLOTS[j]] = (per[SLOTS[j]] || 0) + l.score;
   }
-  const coach0 = cardById.get(s.slots.COACH) || null, coach = coach0 && owns(coach0.id) ? coach0 : null;
+  const coach0 = cardById.get(s.slots.COACH) || null, coach = coach0 && (any || owns(coach0.id)) ? coach0 : null;
   if (coach) for (let i = 0; i < 5; i++){
     if (!cs[i]) continue;
     const l = pairLink(coach, cs[i]); if (!l.score) continue;
@@ -3208,7 +3809,9 @@ function renderTeam(){
     <div class="tb-bar">
       <div class="seg" role="group" aria-label="Saved squads">${sq.list.map((x, i) => `<button type="button" data-sq="${i}" aria-pressed="${i === sq.active}">${esc(x.name)}</button>`).join("")}</div>
       <input class="search tb-name" id="sqname" value="${esc(s.name)}" maxlength="24" aria-label="Squad name">
+      <button type="button" class="tbtn" data-tb="best">Best squad</button>
       <button type="button" class="tbtn" data-tb="clear">Clear</button>
+      <button type="button" class="tbtn tb-share" data-tb="codes" aria-expanded="false">Squad code</button>
       <button type="button" class="tbtn" data-tb="copy">Copy squad code</button>
       <input class="search tb-code" id="sqcode" placeholder="Paste a squad code" aria-label="Squad code" autocomplete="off" spellcheck="false">
       <button type="button" class="tbtn" data-tb="load">Load code</button>
@@ -3233,7 +3836,7 @@ function renderTeam(){
 }
 function drawLinks(){
   const form = $("#form"), svg = $("#links"); if (!form || !svg) return;
-  const st = squadStats(squad()), fr = form.getBoundingClientRect(), pt = {};
+  const dm = signedIn() ? null : demoSquad(), st = dm ? squadStats(dm, true) : squadStats(squad()), fr = form.getBoundingClientRect(), pt = {};
   ALLSLOTS.forEach(k => { const el = $(`.slot[data-slot="${k}"] .card`, form); if (el){ const r = el.getBoundingClientRect(); pt[k] = [r.left - fr.left + r.width / 2, r.top - fr.top + r.height / 2]; } });
   svg.setAttribute("viewBox", `0 0 ${fr.width} ${fr.height}`);
   svg.innerHTML = st.links.filter(l => pt[l.a] && pt[l.b]).map(l => `<line class="l-${l.type}" x1="${pt[l.a][0].toFixed(1)}" y1="${pt[l.a][1].toFixed(1)}" x2="${pt[l.b][0].toFixed(1)}" y2="${pt[l.b][1].toFixed(1)}"/>`).join("") +
@@ -3327,6 +3930,8 @@ let opener = null, dlgCard = null;
 function syncAdd(){ if (!dlgCard) return; if (!owns(dlgCard.id)){ $("#dadd").textContent = "Not in your club"; $("#dadd").dataset.on = ""; return; } const inTeam = ALLSLOTS.some(k => squad().slots[k] === dlgCard.id); $("#dadd").textContent = inTeam ? "Remove from team" : "Add to team"; $("#dadd").dataset.on = inTeam ? "1" : ""; }
 $("#dadd").addEventListener("click", () => { if (!dlgCard) return; if ($("#dadd").dataset.on) removeFromTeam(dlgCard); else addToTeam(dlgCard); });
 function setBack(on){
+  const both = typeof wideView !== "undefined" && wideView.matches;      /* side by side: nothing to flip */
+  if (both){ flipper.classList.remove("is-back"); $("#mf").inert = false; $("#mb").inert = false; return; }
   flipper.classList.toggle("is-back", on);
   dflip.textContent = on ? "Show front" : "Show stats";
   $("#mf").inert = on; $("#mb").inert = !on;
@@ -3376,10 +3981,11 @@ function openCard(c, from){
   $("#mf").innerHTML = `<article class="card" data-id="${esc(c.id)}">${faceHTML(c, false)}</article>`;
   const mb = $("#mb"); mb.className = "mb t-" + c.tier; mb.innerHTML = backHTML(c);
   dlg.setAttribute("aria-label", c.ign + " stats");
-  flipper.style.transition = "none"; setBack(false);   /* opens on the big card front; "Show stats" or a tap flips it */
-  dlg.showModal();
+  const was = dlg.open;                                 /* stepping to the next card keeps the side you were looking at, and the focus */
+  flipper.style.transition = "none"; setBack(was && flipper.classList.contains("is-back"));   /* opens on the big card front; "Show stats" or a tap flips it */
+  if (!was) dlg.showModal();
   requestAnimationFrame(() => { flipper.style.transition = ""; });
-  $("#dclose").focus();
+  if (!was) $("#dclose").focus();
 }
 dflip.addEventListener("click", () => setBack(!flipper.classList.contains("is-back")));
 $("#dclose").addEventListener("click", () => dlg.close());
@@ -3863,7 +4469,7 @@ function goTab(tab, extra){
   $$("dialog[open]").forEach(d => { if (!d.classList.contains("pfx-dlg")) d.close(); });
   state.tab = tab; state.page = 1; Object.assign(state, extra || {});
   renderFilters(); render();
-  window.scrollTo(0, Math.min(window.scrollY, $("header.top").offsetTop));
+  window.scrollTo({top: 0, behavior: "instant"});
 }
 
 /* ---------- sign-in invitations and the claude.ai notice ---------- */
@@ -3873,7 +4479,17 @@ const PACK_META = {
   weekly: {title: "Weekly special", sub: "2 PRIME + 1 special"},
   monthly: {title: "Monthly ICON", sub: "2 ICON + 1 MVP"}
 };
-const PACK_ART = kind => `<div class="pk-art pk-${kind}" aria-hidden="true"><span class="pk-foil"></span><span class="pk-mark">Val<b>cards</b></span><span class="pk-name">${esc(PACK_META[kind].title)}</span><span class="pk-sub">${esc(PACK_META[kind].sub)}</span></div>`;
+/* the pack on the shelf uses the opening scene's own markup, so the two match and one can fly into the other */
+const PACK_N = {starter: 10, daily: 3, weekly: 3, monthly: 3};
+const PACK_ART = kind => {
+  const m = PACK_META[kind], n = PACK_N[kind];
+  return `<div class="pk-art pk-foil pk-k-${kind}" aria-hidden="true"><i class="pk-glow"></i><i class="pk-floor"></i>` +
+    `<div class="pk-pack pfx-k-${kind}" data-pack="${kind}"><div class="pfx-pk-art"><div class="pfx-pk-plate"><div class="pfx-pk-lines"></div>` +
+    `<div class="pfx-pk-kick">Val<b>cards</b></div><div class="pfx-pk-no">${n}</div>` +
+    `<div class="pfx-pk-emb"><i></i><i></i><i></i><em>${n}</em></div>` +
+    `<div class="pfx-pk-name"><b${m.title.length > 14 ? ' class="pfx-long"' : ""}>${esc(m.title)}</b><span>${esc(m.sub)}</span></div></div>` +
+    `<div class="pfx-pk-crimp pfx-t"></div><div class="pfx-pk-crimp pfx-b"></div><div class="pfx-pk-sheen"></div></div></div></div>`;
+};
 function offsiteHTML(){
   return `<div class="gate is-off"><div class="gate-art">${PACK_ART("starter")}</div><div class="gate-t"><b>Packs, your club and trading are on valcards.app</b>
     <span>They need an account, and this copy can't sign you in. Every card and rating is still here to browse.</span>
@@ -3895,7 +4511,7 @@ function acctSub(tab, dflt){
   if (!ON_SITE) return tab === "cards" ? dflt.replace(" Gray cards aren't in your club yet.", "") : tab === "events" ? dflt : where;
   if (tab === "trade") return signedIn() ? "Swap cards with other collectors. Send a direct offer, or post a swap on the public board." : "Browse the public trade board. Sign in to make a swap.";
   if (!signedIn()){
-    if (tab === "cards") return dflt.replace("Gray cards aren't in your club yet.", "Sign in to start collecting them.");
+    if (tab === "cards") return dflt.replace(" Gray cards aren't in your club yet.", "");
     if (tab === "packs") return "Sign in with Google to open packs. Picks work without an account.";
     if (tab === "club") return "Sign in to start your club.";
     if (tab === "team") return "Sign in to build a team from your cards.";
@@ -4066,23 +4682,42 @@ async function choose(i){
 }
 
 /* ---------- Packs tab ---------- */
+/* one .pk-tile per pack; data-state: ready | wait | progress | opened | locked */
+const PACK_FACT = {
+  starter: "10 cards: a PRIME, a special card, a head coach and seven more.",
+  daily: "3 cards after five picks.",
+  weekly: "2 PRIME cards and an MVP, CHAMP or WINNER.",
+  monthly: "2 ICON cards and an MVP."
+};
+const PACK_EVERY = {starter: "Free with sign-in", daily: "Every day", weekly: "Every 7 days", monthly: "Every 30 days"};
 function tileHTML(kind){
   const p = packsOf(), meta = PACK_META[kind];
-  let status, btn = "", ready = false, extra = "";
+  let st = "locked", tag = "Locked", body = `<p>${PACK_FACT[kind]}</p>`, btn = "", ready = false;
   const open = `<button type="button" class="tbtn hot" data-open-pack="${kind}">Open</button>`;
-  if (!p){ status = kind === "starter" ? "Free when you sign in: a PRIME, a special card, a head coach and seven more." : kind === "daily" ? "3 cards a day for five picks." : kind === "weekly" ? "Every 7 days: 2 PRIME cards and a special card." : "Every 30 days: 2 ICON cards and an MVP."; }
-  else if (kind === "starter"){ ready = p.starter.ready; status = ready ? "10 cards: a PRIME, a special card, a head coach and seven more." : "Opened."; if (ready) btn = open; }
-  else if (!starterDone()){ status = "Open your starter pack first."; }
-  else if (kind === "daily"){
-    const d = p.daily; ready = d.ready;
-    status = d.opened ? `Opened today. Next one in ${cdHTML(d.next)}.` : ready ? "Unlocked." : `Pick the better player ${d.need} times and it opens by itself (${Math.min(d.picks, d.need)} of ${d.need}).`;
-    btn = ready ? open : d.opened ? "" : `<button type="button" class="tbtn" data-goto-picks>Pick players</button>`;
-  } else {
-    const t = p[kind], span = kind === "weekly" ? WEEK_MS : MONTH_MS; ready = t.ready;
-    if (ready){ status = kind === "weekly" ? "2 PRIME cards of players you own, plus an MVP, CHAMP or WINNER." : "2 ICON cards and an MVP."; btn = open; }
-    else { status = `Next one in ${cdHTML(t.next)}.`; extra = cdBar(t.next, span) + `<span class="pk-when">Opens ${esc(new Date(t.next).toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"}))}, ${kind === "weekly" ? "7" : "30"} days after your last one</span>`; }
+  const day = t => esc(new Date(t).toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"}));
+  const timer = (lead, t, span, note) => `<p class="pk-next"><span>${lead} </span>${cdHTML(t)}</p>${cdBar(t, span)}<span class="pk-when">${note}</span>`;
+  if (!p){ tag = PACK_EVERY[kind]; }
+  else if (kind === "starter"){
+    ready = p.starter.ready;
+    if (ready){ st = "ready"; tag = "Ready, free"; btn = open; }
+    else { st = "opened"; tag = "Opened"; body = `<p>Opened.</p>`; }
   }
-  return `<div class="pk-tile${ready ? " ready" : ""}${p ? "" : " is-locked"}" data-tile="${kind}">${PACK_ART(kind)}<div class="pk-body"><h3>${esc(meta.title)}</h3><p>${status}</p>${extra}${btn}</div></div>`;
+  else if (!starterDone()){ tag = "After the starter"; }
+  else if (kind === "daily"){
+    const d = p.daily, n = Math.min(d.picks, d.need); ready = d.ready;
+    if (d.opened){ st = "opened"; tag = "Opened"; body = timer("Opened today. Next one in", d.next, DAY_MS, "New pack at your midnight"); }
+    else if (ready){ st = "ready"; tag = "Ready"; body = `<p>3 cards. Your five picks are in.</p>`; btn = open; }
+    else {
+      st = "progress"; tag = "In progress";
+      body = `<p class="pk-prog"><b>${n} of ${d.need}</b> picks</p><div class="pk-pips" aria-hidden="true">${Array.from({length: d.need}, (_, i) => `<i${i < n ? ' class="on"' : ""}></i>`).join("")}</div><span class="pk-when">Opens by itself after pick ${d.need}</span>`;
+      btn = `<button type="button" class="tbtn" data-goto-picks>Pick players</button>`;
+    }
+  } else {
+    const t = p[kind], week = kind === "weekly"; ready = t.ready;
+    if (ready){ st = "ready"; tag = "Ready"; body = `<p>${week ? "2 PRIME cards of players you own, plus an MVP, CHAMP or WINNER." : PACK_FACT.monthly}</p>`; btn = open; }
+    else { st = "wait"; tag = "Opened"; body = timer("Next one in", t.next, week ? WEEK_MS : MONTH_MS, `Opens ${day(t.next)}, ${week ? "7" : "30"} days after your last one`); }
+  }
+  return `<div class="pk-tile${ready ? " ready" : ""}${p ? "" : " is-locked"}" data-tile="${kind}" data-state="${st}">${PACK_ART(kind)}<div class="pk-body"><span class="pk-tag">${esc(tag)}</span><h3>${esc(meta.title)}</h3>${body}${btn}</div></div>`;
 }
 function refreshTiles(){ $$(".pk-tile[data-tile]").forEach(t => { t.outerHTML = tileHTML(t.dataset.tile); }); }
 const KIND_NAME = {starter: "Starter pack", daily: "Daily pack", weekly: "Weekly special", monthly: "Monthly ICON"};
@@ -4097,17 +4732,26 @@ function oddsHTML(){
       <p><b>Picks</b> show two players of the same role with ratings hidden. Every pick feeds a fan rating that can move a player's OVR by up to 3. Picks work without an account; only signed-in picks count toward the daily pack.</p>
     </div></details>`;
 }
-function packsHTML(){
-  if (!ON_SITE) return `<section class="sec packs"><h2>Packs<small>On valcards.app</small></h2>${offsiteHTML()}${oddsHTML()}</section>`;
+function packGateHTML(){
+  if (acct.booting) return `<div class="pk-gate"><p class="tr-wait" role="status">Loading your account…</p></div>`;
+  return `<div class="pk-gate"><span class="pk-kick">Free starter pack</span><b>Sign in to open packs</b>
+    <span class="pk-gate-t">Your first sign-in comes with a starter pack of 10 cards. Your club is saved to your Google account, so it is the same on every device.</span>
+    <button type="button" class="tbtn hot" data-signin>Sign in with Google</button></div>`;
+}
+function packShelfHTML(){
   const p = packsOf();
   const kinds = starterDone() ? ["daily", "weekly", "monthly"] : ["starter", "daily", "weekly", "monthly"];
+  return `<div class="pk-shelf pk-n${kinds.length}${p ? "" : " is-out"}${ON_SITE ? "" : " is-off"}"><div class="pk-scene">${p || !ON_SITE ? "" : packGateHTML()}<div class="pk-grid">${kinds.map(tileHTML).join("")}</div></div></div>`;
+}
+function packsHTML(){
+  if (!ON_SITE) return `<section class="sec packs"><h2>Packs<small>On valcards.app</small></h2>${offsiteHTML()}${packShelfHTML()}${oddsHTML()}</section>`;
+  const p = packsOf();
   const log = packLog().slice(0, 8).map(x => {
     const d = new Date(x.t), cs = (x.ids || []).map(byId).filter(Boolean).sort((a, b) => rrank(b) - rrank(a));
     return `<li><b>${esc(KIND_NAME[x.k] || x.k)}</b><span>${esc(d.toLocaleDateString("en-US", {month: "short", day: "numeric"}))}</span><span class="pl-cards">${cs.map(c => `<i class="r-${esc(rarityOf(c))}">${esc(c.ign)}${c.coach ? "" : " " + esc(c.ovr)}</i>`).join("")}</span></li>`;
   }).join("");
   return `<section class="sec packs"><h2>Packs<small>${!p ? "Sign in to open them" : starterDone() ? "Daily, weekly and monthly packs. Every card you pull joins your club and can go in My Team" : "Start with your free starter pack"}</small></h2>
-    ${p ? "" : gateHTML("Sign in to open packs", "Your free starter pack has 10 cards. After that: a daily pack for five picks, a special pack every 7 days and an ICON pack every 30. Your club is saved to your Google account.")}
-    <div class="pk-grid">${kinds.map(tileHTML).join("")}</div>
+    ${packShelfHTML()}
     <div id="picks-slot">${picksHTML()}</div>
     ${oddsHTML()}
     ${log ? `<div class="pk-log"><h3>Recent packs on this device</h3><ul>${log}</ul></div>` : ""}
@@ -4115,7 +4759,7 @@ function packsHTML(){
 }
 function afterPacks(){ syncPackDot(); }
 function clubHTML(){
-  if (!signedIn()) return `<section class="sec club"><h2>Your club<small>${ON_SITE ? "The cards you own" : "On valcards.app"}</small></h2>${gateHTML("Sign in to start your club", "Your club is every card you own. It's saved to your Google account, so it's the same on your phone and your computer.")}</section>`;
+  if (!signedIn()) return `<section class="sec club"><h2>Your club<small>${ON_SITE ? "The cards you own" : "On valcards.app"}</small></h2>${gateHTML("Sign in to start your club", "Your club is every card you own. It's saved to your Google account, so it's the same on your phone and your computer.")}${setsHTML()}</section>`;
   const all = ALL.concat(COACHES), own = all.filter(c => owns(c.id));
   const SETS = [["all", "All"], ["season", "Season"], ["prime", "PRIME"], ["event", "MVP/CHAMP/WINNER"], ["icon", "ICON"], ["coach", "Coaches"], ["dupes", "Duplicates"]];
   const of = (list, k) => list.filter(c => k === "all" || (k === "dupes" ? ownedN(c.id) > 1 : setOf(c) === k));
@@ -4129,7 +4773,7 @@ function clubHTML(){
     <div class="cl-meter" aria-hidden="true"><i style="width:${Math.min(100, pctOwn)}%"></i></div>
     <div class="cl-bar"><div class="seg" role="group" aria-label="Card set">${SETS.map(([k, lab]) => `<button type="button" data-club="${k}" aria-pressed="${state.club === k}">${esc(lab)}<i>${k === "dupes" ? of(own, k).length : of(own, k).length + "/" + of(all, k).length}</i></button>`).join("")}</div></div>
     ${cs.length ? pg + `<div class="grid">${page.map(c => `<div class="cl-c"${ownedN(c.id) > 1 ? ` data-n="×${ownedN(c.id)}"` : ""}>${cardHTML(c)}</div>`).join("")}</div>` + pg
-      : `<p class="empty-note">${own.length ? (state.club === "dupes" ? "No duplicates yet. Spare copies show up here, ready to trade." : "No cards in your club match.") : `Your club is empty. <a href="#packs" data-gopacks>Open your starter pack</a>.`}</p>`}
+      : `<p class="empty-note">${own.length ? (state.club === "dupes" ? "No duplicates yet. Spare copies show up here, ready to trade." : "No cards in your club match.") : `Your club is empty. <a href="#packs" data-gopacks>Open your starter pack</a>.`}</p>${own.length ? "" : setsHTML()}`}
   </section>`;
 }
 
@@ -4152,7 +4796,8 @@ function adoptTeam(m){
 }
 function teamGate(){
   if (signedIn()) return false;
-  main.innerHTML = `<section class="sec tb"><h2>My Team<small>${ON_SITE ? "Built from the cards you own" : "On valcards.app"}</small></h2>${gateHTML("Sign in to build your team", "Pick five players and a head coach from the cards in your club. Your squads are saved to your account.")}</section>`;
+  main.innerHTML = `<section class="sec tb"><h2>My Team<small>${ON_SITE ? "Built from the cards you own" : "On valcards.app"}</small></h2>${gateHTML("Sign in to build your team", "Pick five players and a head coach from the cards in your club. Your squads are saved to your account.")}${demoTeamHTML()}</section>`;
+  drawLinks();
   return true;
 }
 
@@ -4348,10 +4993,10 @@ function drawSummary(){
 }
 function summaryHTML(isOffer){
   const o = isOffer ? tr.offer : tr.listing;
+  const give = `<div class="tr-sum-s"><h4>You give</h4><div class="tr-chips" id="trsum-give"></div></div>`, get = `<div class="tr-sum-s"><h4>${isOffer ? "You get" : "You want"}</h4><div class="tr-chips" id="trsum-get"></div></div>`;
+  /* same sides as the two card pickers above it */
   return `<section class="tr-sum" id="trsum" aria-label="${isOffer ? "Your offer" : "Your listing"}">
-    <div class="tr-sum-s"><h4>You give</h4><div class="tr-chips" id="trsum-give"></div></div>
-    <span class="deal-x">${SWAP}</span>
-    <div class="tr-sum-s"><h4>${isOffer ? "You get" : "You want"}</h4><div class="tr-chips" id="trsum-get"></div></div>
+    ${isOffer ? get : give}<span class="deal-x">${SWAP}</span>${isOffer ? give : get}
     <div class="tr-sum-n"><label for="trnote">Note (optional)</label><input class="search" id="trnote" maxlength="140" value="${esc(o.note)}" placeholder="${isOffer ? "Say why it's a fair swap" : "Anything takers should know"}" autocomplete="off"></div>
     <div class="tr-sum-a"><span class="tr-help" id="trsum-help" role="status"></span><button type="button" class="tbtn hot" id="trsend" data-tr-send disabled>${isOffer ? "Send offer" : "Post listing"}</button><button type="button" class="tbtn" data-tr-back>${isOffer ? "Start over" : "Cancel"}</button></div>
   </section>`;
@@ -4475,6 +5120,7 @@ async function tradeAct(id, act, kind){
   $$(`[data-trade="${CSS.escape(id)}"] .deal-f button`).forEach(b => { b.disabled = true; });
   try {
     const d = await api(`/${act === "take" || kind === "board" ? "board" : "trades"}/${id}/${act}`, {method: "POST"});
+    if (act === "accept" || act === "take") await swapFx(id);
     if (d.me) setMe(d.me);
     toast(act === "accept" || act === "take" ? `Swap done. ${gotText(d.trade.give)} joined your club.` : act === "decline" ? "Offer declined." : d.trade.kind === "listing" ? "Listing cancelled." : "Offer cancelled.");
   } catch(e){
@@ -4651,13 +5297,326 @@ document.addEventListener("click", e => {
   const g = t.closest("[data-gopacks]"); if (!g) return;
   e.preventDefault();
   if (pick.open) pick.close();
-  state.tab = "packs"; state.page = 1; renderFilters(); render(); window.scrollTo(0, Math.min(window.scrollY, $("header.top").offsetTop));
+  state.tab = "packs"; state.page = 1; renderFilters(); render(); window.scrollTo({top: 0, behavior: "instant"});
 });
 document.addEventListener("keydown", e => {
   const m = $("#acctmenu");
   if (m && !m.hidden && (m.contains(e.target) || e.target.id === "acctbtn")) menuKeys(e, m, refocus => { acctMenu(false); if (refocus) $("#acctbtn").focus(); });
 });
 renderAcct(); syncPackDot();
+
+/* ==== UI layer (ui.js): navigation, hero call to action, next event, card viewer. Runs inside the page script, before fx.js ==== */
+const uiSafe = (name, fn) => { try { return fn(); } catch(e){ try { console.warn("ui: " + name, e); } catch(_){} } };
+
+/* ---------- the bar gets its backing once the page has moved ---------- */
+uiSafe("bar", () => {
+  const bar = $("#bar"); if (!bar) return;
+  const sync = () => bar.classList.toggle("at-top", window.scrollY < 10);
+  sync(); window.addEventListener("scroll", sync, {passive: true});
+  $("#brandhome").addEventListener("click", e => {
+    e.preventDefault();
+    const q = $("#q"); if (q) q.value = "";
+    Object.assign(state, {tab: "cards", view: "region", region: "All", tier: "all", q: "", page: 1});
+    renderFilters(); render(); window.scrollTo({top: 0, behavior: reduce.matches ? "auto" : "smooth"});
+  });
+});
+
+/* ---------- next event: dates come from the match lists on vlr.gg (schedule in the nightly data) ---------- */
+uiSafe("next event", () => {
+  const chip = $("#nextev"), txt = $("#nexttxt"); if (!chip || !txt) return;
+  const day = s => { const p = String(s).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const list = (LIVE.schedule || []).map(e => ({name: e.name, a: day(e.start), b: day(e.end)})).filter(e => !isNaN(e.a) && !isNaN(e.b));
+  const live = list.filter(e => e.a <= now && now <= e.b), next = list.filter(e => e.a > now).sort((x, y) => x.a - y.a)[0];
+  if (live.length){
+    chip.classList.add("is-live"); txt.innerHTML = "On now: <b>" + esc(live.length > 1 ? live[0].name + " +" + (live.length - 1) : live[0].name) + "</b>";
+    chip.title = live.map(e => e.name).join(", ");
+  } else if (next){
+    const n = Math.round((next.a - now) / 864e5), when = next.a.toLocaleDateString("en-US", {month: "short", day: "numeric"});
+    txt.innerHTML = esc(next.name) + " <b>" + (n === 1 ? "tomorrow" : n < 46 ? "in " + n + " days" : when) + "</b>";
+    chip.title = next.name + " starts " + when + ". Ratings start moving with its first matches.";
+  }
+});
+
+/* ---------- hero: one useful next step for whoever is looking ---------- */
+function heroCTA(){
+  const box = $("#herocta"); if (!box) return;
+  let h = "";
+  const btn = (attr, label) => `<button type="button" class="tbtn hot" ${attr}>${label}</button>`;
+  if (!ON_SITE) h = `<a class="tbtn hot" href="${SITE_URL}" target="_blank" rel="noopener">Play on valcards.app</a><span>Packs, your club and trading are there. Every card is here to browse.</span>`;
+  else if (acct.booting) h = "";
+  else if (!signedIn()) h = btn("data-signin", "Get your free starter pack") + `<span>Sign in with Google for <b>10 cards</b>, with a PRIME and a special card in them.</span>`;
+  else if (!starterDone()) h = btn("data-gopacks", "Open your starter pack") + `<span><b>10 cards</b>, with a PRIME and a special card in them.</span>`;
+  else {
+    const p = packsOf(), n = acct.me.trades ? acct.me.trades.incoming : 0;
+    if (p.monthly.ready) h = btn("data-gopacks", "Open your ICON pack") + `<span><b>2 ICON cards</b> and an MVP.</span>`;
+    else if (p.weekly.ready) h = btn("data-gopacks", "Open your weekly special") + `<span><b>2 PRIME cards</b> and an MVP, CHAMP or WINNER.</span>`;
+    else if (p.daily.ready) h = btn("data-gopacks", "Open today's pack") + `<span><b>3 cards</b>, unlocked by your picks.</span>`;
+    else if (n) h = btn('data-am="offers"', n === 1 ? "See your trade offer" : `See ${n} trade offers`) + `<span>Waiting for your answer.</span>`;
+    else if (!p.daily.opened){ const left = Math.max(1, p.daily.need - p.daily.picks); h = btn("data-gopicks", left === 1 ? "One more pick" : `Make ${left} picks`) + `<span>Then <b>today's pack</b> opens by itself.</span>`; }
+    else h = btn('data-am="club"', "See your club") + `<span><b>${club_count()}</b> of ${ALL.length + COACHES.length} cards so far.</span>`;
+  }
+  if (box.dataset.h !== h){ box.dataset.h = h; box.innerHTML = h; }
+}
+uiSafe("hero cta", () => {
+  const baseSub = setSub; setSub = function(){ baseSub.apply(this, arguments); uiSafe("cta", heroCTA); };
+  const baseAcct = renderAcct; renderAcct = function(){ baseAcct.apply(this, arguments); uiSafe("cta", heroCTA); };
+  /* data-signin, data-gopacks and data-am are handled for the whole page; this one also scrolls to the picks */
+  $("#herocta").addEventListener("click", e => {
+    if (!e.target.closest("[data-gopicks]")) return;
+    goTab("packs"); const p = $("#picks-slot"); if (p) p.scrollIntoView({block: "center", behavior: "instant"});
+  });
+});
+
+/* ---------- before signing in: a finished squad on the My Team board, and the five sets on the Club page ---------- */
+let demoSq = null;
+/* the latest event winners that fill all five roles, with that org's head coach */
+function demoSquad(){
+  if (demoSq !== null) return demoSq;
+  for (const e of EVS){
+    const s = {name: e.name, slots: {}, igl: null, ev: e};
+    e.cards.map(id => cardById.get(id)).filter(c => openable(c) && c.kind !== "icon" && c.team === e.winner).sort((a, b) => b.ovr - a.ovr)
+      .forEach(c => { if (SLOTS.includes(c.pos) && !s.slots[c.pos]){ s.slots[c.pos] = c.id; s.full = c.team_full || c.team; if (c.igl) s.igl = c.pos; } });
+    if (!SLOTS.every(k => s.slots[k])) continue;
+    const co = COACHES.find(c => c.team === e.winner); if (co) s.slots.COACH = co.id;
+    return demoSq = s;
+  }
+  return demoSq = false;
+}
+function demoTeamHTML(){
+  const s = demoSquad(); if (!s) return "";
+  const st = squadStats(s, true);
+  return `<div class="ex-h"><h3>Example squad</h3><span>${esc(s.full)}'s ${esc(s.ev.name)} roster. Five teammates link up for the most chemistry a squad can have.</span></div>
+    <div class="tb-body is-demo">
+      <div class="form" id="form"><svg class="links" id="links" aria-hidden="true"></svg>${VIEWSLOTS.filter(k => s.slots[k]).map(k => `<div class="slot s-${k}" data-slot="${k}"><div class="s-lab"><b>${k}</b><span>Chem ${st.per[k] || 0}</span></div>${cardHTML(cardById.get(s.slots[k]))}</div>`).join("")}</div>
+      <aside class="tb-sum">
+        <div class="tb-rate"><b>${st.rating.toFixed(1)}</b><span>Team rating</span></div>
+        <dl><dt>Average OVR</dt><dd>${st.avg.toFixed(1)}</dd><dt>Chemistry</dt><dd>${st.chem} of 45 <i>+${(st.chem / 5).toFixed(1)}</i></dd>${st.cap ? `<dt>Shotcaller</dt><dd>${esc(st.cap.ign)}${st.igl ? " <i>+1.0</i>" : ""}</dd>` : ""}${st.coach ? `<dt>Head coach</dt><dd>${esc(st.coach.ign)}</dd>` : ""}</dl>
+        <p class="tb-how">Each pair can link: same team +3, same country +2, same region +1, at most 3 per pair. The coach links with each player the same way. Team rating is the five players' average OVR plus chemistry divided by 5, plus 1 if your shotcaller is a real IGL. It tops out at 99.</p>
+        <ul class="tb-key"><li class="l-team">Team</li><li class="l-nat">Country</li><li class="l-region">Region</li></ul>
+      </aside>
+    </div>`;
+}
+/* ---------- My Team: fill the board with the best squad the club can field ---------- */
+/* Rating = average OVR + chemistry / 5 + 1 for a real IGL, so this weighs links as well as numbers. Starts from the highest OVRs and
+   from every team, country and region core, then swaps single players in and out while the rating still goes up. */
+function bestSquad(){
+  const one = new Map();                                                  /* one card per player: his highest */
+  PICK_POOL().filter(openable).sort((x, y) => y.ovr - x.ovr).forEach(c => { if (!one.has(c.pid)) one.set(c.pid, c); });
+  const pool = [...one.values()].slice(0, 80), P = pool.length, n = Math.min(5, P); if (!P) return null;
+  const coaches = COACH_POOL(), L = pool.map(x => pool.map(y => pairLink(x, y).score)), K = coaches.map(k => pool.map(y => pairLink(k, y).score));      /* links worked out once */
+  const coachOf = f => { let b = -1, v = -1; for (let k = 0; k < K.length; k++){ let s = 0; for (const i of f) s += K[k][i]; if (s > v){ v = s; b = k; } } return {k: b, s: Math.max(0, v)}; };
+  const score = f => {
+    let ch = coachOf(f).s, o = 0, igl = 0;
+    for (let a = 0; a < f.length; a++){ o += pool[f[a]].ovr; if (pool[f[a]].igl) igl = 1; for (let b = a + 1; b < f.length; b++) ch += L[f[a]][f[b]]; }
+    return o / f.length + ch / 5 + igl + o / 1e4;                        /* the last term: higher OVRs win a tie */
+  };
+  const all = pool.map((_, i) => i), seeds = [all.slice(0, n)];
+  const core = f => { const g = {}; all.forEach(i => { const k = f(pool[i]); if (k) (g[k] = g[k] || []).push(i); }); Object.values(g).filter(l => l.length > 1).sort((x, y) => y.length - x.length).slice(0, 10).forEach(l => seeds.push(l.concat(all.filter(i => !l.includes(i))).slice(0, n))); };
+  core(c => c.team !== "FA" && c.team); core(c => c.nat); core(c => c.region);
+  let best = seeds[0], bv = -1;
+  seeds.forEach(s => {
+    let cur = s.slice(), v = score(cur);
+    for (let guard = 0; guard < 40; guard++){
+      let at = -1, who = -1, bb = v;
+      for (let i = 0; i < n; i++){ const keep = cur[i]; for (const c of all){ if (cur.includes(c)) continue; cur[i] = c; const t = score(cur); if (t > bb + 1e-9){ bb = t; at = i; who = c; } cur[i] = keep; } }
+      if (at < 0) break;
+      cur[at] = who; v = bb;
+    }
+    if (v > bv){ bv = v; best = cur; }
+  });
+  /* own role first, then whatever is left */
+  const out = {slots: {}, igl: null}, left = best.map(i => pool[i]).sort((x, y) => y.ovr - x.ovr);
+  SLOTS.forEach(k => { const i = left.findIndex(c => c.pos === k); if (i >= 0) out.slots[k] = left.splice(i, 1)[0].id; });
+  SLOTS.forEach(k => { if (!out.slots[k] && left.length) out.slots[k] = left.shift().id; });
+  const co = coaches[coachOf(best).k]; if (co) out.slots.COACH = co.id;
+  out.igl = SLOTS.find(k => (cardById.get(out.slots[k]) || {}).igl) || null;
+  return out;
+}
+uiSafe("best squad", () => main.addEventListener("click", e => {
+  const b = e.target.closest('[data-tb="best"],[data-tb="codes"]'); if (!b) return;
+  if (b.dataset.tb === "codes"){ const bar = b.closest(".tb-bar"), on = bar.classList.toggle("show-codes"); b.setAttribute("aria-expanded", on ? "true" : "false"); return; }
+  const r = bestSquad(); if (!r){ toast("Your club has no rated players yet. Open a pack first."); return; }
+  const s = squad(), same = JSON.stringify([s.slots, s.igl]) === JSON.stringify([r.slots, r.igl]);
+  if (same){ toast("This is already the best squad in your club."); return; }
+  s.slots = r.slots; s.igl = r.igl; teamChanged(`Best squad from your club: ${squadStats(s).rating.toFixed(1)}.`);
+}));
+
+const SETS_OUT = [
+  ["season", "Season", "var(--b-diamond,#5fd0e8)", "Every pro on a roster, rated from this season's matches.", "In starter and daily packs"],
+  ["prime", "PRIME", "#c8ffe6", "Each player's best year, with the numbers to match.", "Two in every weekly special"],
+  ["event", "MVP, CHAMP, WINNER", "#ff4655", "The rosters that won an international event, 2021 to now.", "One in every starter and weekly pack"],
+  ["icon", "ICON", "#e2bd5c", "The top-rated players of past events.", "Two in every monthly pack"],
+  ["coach", "Coaches", "#9aa4b0", "Head coaches. One goes on your squad for chemistry.", "One in every starter pack"]];
+function setsHTML(){
+  const all = ALL.concat(COACHES);
+  return `<div class="ex-h"><h3>${all.length} cards to collect</h3><span>${signedIn() ? "Five sets. Your packs draw from all of them." : "Five sets. Browse them all now, own them once you sign in."}</span></div><div class="sets">` + SETS_OUT.map(([k, name, col, text, where]) => {
+    const list = all.filter(c => setOf(c) === k && !c.unrated).sort((a, b) => (b.ovr || 0) - (a.ovr || 0) || (b.year || 0) - (a.year || 0) || a.ign.localeCompare(b.ign)), seen = new Set(), top = [];
+    for (const c of list){ if (seen.has(c.pid) || (k === "event" && top.some(t => t.kind === c.kind))) continue; seen.add(c.pid); top.push(c); if (top.length === 3) break; }
+    if (top.length < 3) return "";
+    return `<article class="set" style="--sc:${col}"><div class="set-fan">${[top[1], top[2], top[0]].map(c => cardHTML(c)).join("")}</div><h3>${name}<i>${list.length}</i></h3><p>${text}</p><p class="set-in">${where}</p><button type="button" class="tbtn" data-setgo="${k}">Browse</button></article>`;
+  }).join("") + "</div>";
+}
+uiSafe("set links", () => main.addEventListener("click", e => {
+  const b = e.target.closest("[data-setgo]"); if (!b) return;
+  const k = b.dataset.setgo;
+  state.q = ""; const q = $("#q"); if (q) q.value = "";
+  if (k === "event" || k === "icon"){ if (k === "icon"){ const y = EVS.find(x => x.cards.some(id => (cardById.get(id) || {}).kind === "icon")); if (y) state.year = String(y.year); } goTab("events"); }
+  else { state.view = "region"; state.region = "All"; state.tier = k === "season" ? "all" : k; goTab("cards"); const s = $("#main .sec"); if (s) toTop(s); }
+}));
+
+/* ---------- how ratings work: a sheet, not a block that pushes the cards down ---------- */
+uiSafe("how", () => {
+  const d = $("#how"); if (!d) return;
+  document.addEventListener("click", e => { const b = e.target.closest("[data-how]"); if (b){ d.showModal(); $("#howclose").focus(); } });
+  $("#howclose").addEventListener("click", () => d.close());
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+});
+
+/* ---------- card viewer: side by side on wide screens, previous / next, swipe, a link per card ---------- */
+const wideView = window.matchMedia("(min-width:1060px) and (min-height:540px)");
+const viewer = {list: [], i: -1};
+const openable = c => !!(c && !c.coach && !c.unrated && c.attrs);
+/* the cards around the one that was pressed, in page order */
+function viewerList(from){
+  const box = from && from.closest ? from.closest("#main, #herocards") : null; if (!box) return [];
+  return $$(box.id === "herocards" ? ".hcard[data-id]" : ".card[data-id]", box).filter(el => !el.closest(".picks, .pk-tile, .mc") && openable(cardById.get(el.dataset.id)));
+}
+function viewerSync(){
+  const p = $("#dprev"), n = $("#dnext"), many = viewer.list.length > 1 && viewer.i >= 0;
+  p.hidden = n.hidden = !many;
+  p.disabled = viewer.i <= 0; n.disabled = viewer.i >= viewer.list.length - 1;
+  $("#dpos").textContent = many ? `${viewer.i + 1} of ${viewer.list.length}` : "";
+  /* the neighbours' photos, so the next card is not empty for a moment */
+  [viewer.i - 1, viewer.i + 1].forEach(k => { const im = viewer.list[k] && $(".photo img[src]", viewer.list[k]); if (im) (new Image()).src = im.src; });
+}
+/* move to a neighbour. dir: -1 / 1. Returns false at either end */
+function viewerStep(dir){
+  const k = viewer.i + dir, el = viewer.list[k]; if (!el) return false;
+  const c = cardById.get(el.dataset.id); if (!openable(c)) return false;
+  viewer.i = k;
+  const r = el.getBoundingClientRect();       /* keep the grid behind in step, so closing lands on the card you ended on */
+  if (r.top < 0 || r.bottom > window.innerHeight) el.scrollIntoView({block: "center", behavior: "instant"});
+  openCard(c, el.querySelector(".face") || el);
+  viewerSync();
+  return true;
+}
+const cardLink = c => SITE_URL + "#card-" + encodeURIComponent(c.id);
+uiSafe("viewer", () => {
+  const dlgEl = $("#dlg"), stage = $(".stage", dlgEl);
+  const base = openCard;
+  openCard = function(c, from){
+    const stepping = dlgEl.open;
+    const r = base.apply(this, arguments);
+    if (!dlgEl.open || dlgCard !== c) return r;
+    if (!stepping){ viewer.list = viewerList(from); viewer.i = viewer.list.findIndex(el => el === from || (from && el.contains(from))); viewerSync(); if (viewer.opened) viewer.opened(); }
+    try { history.replaceState(null, "", "#card-" + encodeURIComponent(c.id)); } catch(e){}
+    return r;
+  };
+  dlgEl.addEventListener("close", () => {
+    viewer.list = []; viewer.i = -1;
+    try { if (/^#card-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+    syncHash();
+  });
+  /* once a flip is over the card lies flat again (.is-rest); it goes back into 3D just before the next one */
+  const baseBack = setBack; let restT = 0;
+  setBack = function(on){
+    clearTimeout(restT);
+    if (flipper.classList.contains("is-rest")){
+      const t = flipper.style.transition; flipper.style.transition = "none"; flipper.classList.remove("is-rest"); void flipper.offsetWidth; flipper.style.transition = t;
+      if (t !== "none") void flipper.offsetWidth;
+    }
+    baseBack(on);
+    restT = setTimeout(() => flipper.classList.add("is-rest"), reduce.matches || flipper.style.transition === "none" ? 30 : 740);
+  };
+  const relayout = () => { if (dlgEl.open) setBack(flipper.classList.contains("is-back")); };
+  if (wideView.addEventListener) wideView.addEventListener("change", relayout); else if (wideView.addListener) wideView.addListener(relayout);
+  $("#dprev").addEventListener("click", () => slide(-1));
+  $("#dnext").addEventListener("click", () => slide(1));
+  dlgEl.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    if (e.altKey || e.ctrlKey || e.metaKey || /^(input|select|textarea)$/i.test(e.target.tagName)) return;
+    e.preventDefault(); slide(e.key === "ArrowLeft" ? -1 : 1);
+  });
+  /* the new card slides in from the side you are heading to */
+  let sliding = null;
+  function slide(dir, fromX){
+    if (!viewerStep(dir)) return false;
+    if (reduce.matches || !stage.animate) return true;
+    const mf = $("#mf"), mb = $("#mb"), ease = "cubic-bezier(.16,1,.3,1)";
+    if (sliding) sliding.cancel();
+    const mover = wideView.matches ? mf : stage;
+    sliding = mover.animate([{transform: `translateX(${dir * (fromX || 90)}px) rotate(${dir * 2.2}deg)`, opacity: 0}, {transform: "none", opacity: 1}], {duration: fromX ? 300 : 340, easing: ease});
+    if (wideView.matches) mb.animate([{transform: `translateX(${dir * 26}px)`, opacity: 0}, {transform: "none", opacity: 1}], {duration: 300, delay: 60, easing: ease, fill: "backwards"});
+    return true;
+  }
+  /* phones: drag the card sideways. It follows the finger, then either flies off or springs back */
+  let drag = null, justDragged = 0;
+  stage.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" || viewer.list.length < 2 || viewer.i < 0) return;
+    const sc = e.target.closest(".b-scroll"); if (sc && sc.scrollWidth > sc.clientWidth + 2) return;      /* the stats table scrolls sideways itself */
+    drag = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, on: false, t: performance.now()};
+  });
+  stage.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on){
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.2){ drag = null; return; }
+      drag.on = true; try { stage.setPointerCapture(e.pointerId); } catch(_){}
+    }
+    const end = (dx > 0 && viewer.i <= 0) || (dx < 0 && viewer.i >= viewer.list.length - 1);
+    drag.dx = end ? dx * .28 : dx;
+    if (!reduce.matches) stage.style.transform = `translateX(${drag.dx.toFixed(1)}px) rotate(${(drag.dx * .018).toFixed(2)}deg)`;
+  });
+  const drop = e => {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    const d = drag; drag = null; if (!d.on) return;
+    justDragged = performance.now();
+    const dir = d.dx < 0 ? 1 : -1, fast = Math.abs(d.dx) / Math.max(1, performance.now() - d.t) > .45;
+    const go = e && e.type === "pointerup" && viewer.list[viewer.i + dir] && (Math.abs(d.dx) > 84 || (fast && Math.abs(d.dx) > 26));
+    const from = stage.style.transform; stage.style.transform = "";
+    if (reduce.matches || !stage.animate){ if (go) viewerStep(dir); return; }
+    if (go){
+      const out = stage.animate([{transform: from, opacity: 1}, {transform: `translateX(${-dir * window.innerWidth}px) rotate(${-dir * 9}deg)`, opacity: .3}], {duration: 170, easing: "ease-in"});
+      let done = false; const next = () => { if (done) return; done = true; if (dlgEl.open) slide(dir, 150); };
+      out.finished.then(next, next); setTimeout(next, 260);
+    } else stage.animate([{transform: from}, {transform: "none"}], {duration: 320, easing: "cubic-bezier(.34,1.45,.64,1)"});
+  };
+  stage.addEventListener("pointerup", drop); stage.addEventListener("pointercancel", drop);
+  const nudge = () => {
+    if (wideView.matches || reduce.matches || viewer.list.length < 2 || !window.matchMedia("(pointer:coarse)").matches || !stage.animate) return;
+    try { if (localStorage.getItem("vctcards.swiped")) return; localStorage.setItem("vctcards.swiped", "1"); } catch(e){ return; }
+    const d = viewer.i < viewer.list.length - 1 ? -1 : 1;
+    stage.animate([{transform: "none"}, {transform: `translateX(${d * 34}px) rotate(${d * .8}deg)`, offset: .38, easing: "cubic-bezier(.5,0,.3,1)"}, {transform: "none"}], {duration: 720, delay: 620, easing: "ease-out"});
+  };
+  viewer.opened = nudge;
+  /* a drag is not a tap: do not flip the card at the end of it */
+  stage.addEventListener("click", e => { if (performance.now() - justDragged < 350){ e.stopPropagation(); e.preventDefault(); } }, true);
+
+  /* share: the phone's own sheet where there is one, else the link goes to the clipboard */
+  $("#dshare").addEventListener("click", async () => {
+    const c = dlgCard; if (!c) return;
+    const url = cardLink(c), text = `${c.ign}, ${c.ovr} ${c.pos || ""}`.trim() + " on VALCARDS";
+    if (navigator.share && window.matchMedia("(pointer:coarse)").matches){
+      try { await navigator.share({title: text, url}); return; } catch(e){ if (e && e.name === "AbortError") return; }
+    }
+    let ok = false;
+    try { await navigator.clipboard.writeText(url); ok = true; } catch(e){
+      const t = document.createElement("textarea"); t.value = url; t.style.cssText = "position:fixed;opacity:0"; dlgEl.appendChild(t); t.select();
+      try { ok = document.execCommand("copy"); } catch(_){} t.remove();
+    }
+    toast(ok ? `Link to ${c.ign}'s card copied.` : url);
+  });
+});
+/* a card link opens that card on top of the list */
+const cardWanted = (() => { try { const m = /^#card-(.+)$/.exec(location.hash); return m ? decodeURIComponent(m[1]) : ""; } catch(e){ return ""; } })();
+function openWanted(id){ const c = id && cardById.get(id); if (openable(c)) openCard(c, null); }
+if (cardWanted) setTimeout(() => uiSafe("card link", () => openWanted(cardWanted)), 0);
+window.addEventListener("hashchange", () => uiSafe("card link", () => { const m = /^#card-(.+)$/.exec(location.hash); if (m && !(dlgCard && dlgCard.id === decodeURIComponent(m[1]))) openWanted(decodeURIComponent(m[1])); }));
+
+/* an accepted swap: the cards change sides before the list reloads (the motion layer fills this in) */
+let swapFx = async () => {};
 
 /* ==== FX layer (fx.js) ==== */
 try {
@@ -4814,10 +5773,74 @@ try {
     window.addEventListener("load", () => placePlate(false));
   });
 
+  safe("tab tap", () => {
+    const tabs = $q("#tabs"); if (!tabs) return;
+    tabs.addEventListener("click", e => { if (e.target.closest("button[data-tab]")) { tabs.classList.remove("fx-tapped"); void tabs.offsetWidth; tabs.classList.add("fx-tapped"); } });
+  });
+
   /* Swaps (tab, view, filter, section, page) are not delayed or wrapped in anything: the page's own handler runs at once and
      the new content animates in (sections rise, cards are dealt, the title rolls, the tab plate slides). A cross-fade through the
      View Transitions API was tried and dropped: it holds the click until the browser has taken its snapshot, which on a slow
      or background tab can reorder quick clicks. */
+
+  /* ------------------------------------------------------------------ Packs: the one you pressed leaves the shelf and lands in the scene */
+  safe("pack flight", () => {
+    let from = null, hooked = false;                /* PackFX sits in its own script further down the page, so it is wrapped on the first press */
+    document.addEventListener("click", e => {
+      if (!hooked && window.PackFX && typeof window.PackFX.open === "function") { hooked = true; hook(window.PackFX); }
+      const b = e.target.closest("[data-open-pack]"), tile = b && b.closest(".pk-tile"), pk = tile && $q(".pk-pack", tile); from = null;
+      if (pk) { tile.classList.add("is-flying"); from = {kind: b.getAttribute("data-open-pack"), r: pk.getBoundingClientRect(), y: window.scrollY, at: performance.now()}; tile.classList.remove("is-flying"); }
+    }, true);
+    function hook(P) {
+    const base = P.open;
+    P.open = function (o) {
+      const r = base.apply(this, arguments);
+      safe("fly", () => {
+        const dlg = $q("dialog.pfx-dlg[open]"), wrap = dlg && $q(".pfx-packwrap", dlg), src = from, kind = o && o.pack && o.pack.kind; from = null;
+        if (!wrap || !wrap.animate || !full()) return;
+        const tile = $q('.pk-tile[data-tile="' + kind + '"]'), pk = tile && $q(".pk-pack", tile);
+        let a = src && src.kind === kind && performance.now() - src.at < 15000 ? src.r : pk ? pk.getBoundingClientRect() : null;     /* the daily pack opens without a press */
+        if (a && src && src.r === a) a = {left: a.left, top: a.top + src.y - window.scrollY, width: a.width, height: a.height};
+        if (!a || !a.width || a.top > window.innerHeight || a.top + a.height < 0) return;
+        const b = wrap.getBoundingClientRect(), dx = a.left + a.width / 2 - b.left - b.width / 2, dy = a.top + a.height / 2 - b.top - b.height / 2, s = a.width / b.width;
+        dlg.classList.add("fx-fly"); if (tile) tile.classList.add("fx-gone");
+        const m = wrap.animate([
+          {transform: "translate(" + dx + "px," + dy + "px) scale(" + s + ")"},
+          {transform: "translate(" + dx * .42 + "px," + (dy * .42 - 34) + "px) scale(" + (s + (1.06 - s) * .72) + ") rotate(" + (dx > 0 ? 5 : -5) + "deg)", offset: .5},
+          {transform: "none"}
+        ], {duration: 640, easing: "cubic-bezier(.3,.1,.2,1)"});
+        const land = () => { dlg.classList.remove("fx-fly"); };
+        m.finished.then(land, land); setTimeout(land, 900);
+        dlg.addEventListener("close", () => { if (tile) tile.classList.remove("fx-gone"); }, {once: true});
+      });
+      return r;
+    };
+    }
+  });
+
+  /* ------------------------------------------------------------------ An accepted trade: the two sides cross over */
+  swapFx = async function (id) {
+    if (!full()) return;
+    const art = $q('#trview [data-trade="' + CSS.escape(id) + '"]'); if (!art || !art.animate) return;
+    const sides = $qa(".deal-side", art), mark = $q(".deal-x", art); if (sides.length < 2) return;
+    const box = s => { const r = ($q(".deal-cards", s) || s).getBoundingClientRect(); return {x: r.left + r.width / 2, y: r.top + r.height / 2}; };
+    const a = box(sides[0]), b = box(sides[1]), ease = "cubic-bezier(.6,0,.2,1)", runs = [];
+    art.classList.add("fx-swap");
+    const cross = (side, to, from, up) => $qa(".mc", side).forEach((m, i) => {
+      const dx = to.x - from.x, dy = to.y - from.y, bow = up ? -58 : 46, turn = up ? 7 : -7;
+      runs.push(m.animate([
+        {transform: "none", zIndex: up ? 3 : 1},
+        {transform: "translate(0," + (up ? -14 : 8) + "px) scale(" + (up ? 1.05 : .97) + ")", offset: .2},
+        {transform: "translate(" + dx / 2 + "px," + (dy / 2 + bow) + "px) rotate(" + turn + "deg) scale(" + (up ? 1.1 : .92) + ")", offset: .55},
+        {transform: "translate(" + dx + "px," + dy + "px)", zIndex: up ? 3 : 1}
+      ], {duration: 860, delay: i * 45, easing: ease, fill: "forwards"}));
+    });
+    cross(sides[0], b, a, true); cross(sides[1], a, b, false);
+    if (mark) runs.push(mark.animate([{transform: "none"}, {transform: "rotate(180deg) scale(1.35)", offset: .6}, {transform: "rotate(360deg)"}], {duration: 900, easing: ease}));
+    await Promise.race([Promise.all(runs.map(r => r.finished.catch(() => {}))), wait(1500)]);
+    art.classList.add("fx-swapped");
+    await wait(620);
+  };
 
   /* ------------------------------------------------------------------ After every render */
   let navKey = null, lastTitle = null, lastSub = null, lastSlots = null, navTimer = 0, io = null;
@@ -4834,6 +5857,7 @@ try {
     if (!full() || !nav || !io || !told) { fresh.forEach(c => c.classList.add("fx-done")); return; }
     /* section-level rise for a moment after a navigation (not on in-place refreshes) */
     main.classList.add("fx-nav"); clearTimeout(navTimer); navTimer = setTimeout(() => main.classList.remove("fx-nav"), 900);
+    const shelf = $q(".pk-shelf", main); if (shelf) { shelf.classList.add("pk-enter"); setTimeout(() => shelf.classList.remove("pk-enter"), 900); }
     fresh.forEach(c => {
       if (c.closest("#picks")) { c.classList.add("fx-done"); return; }                          /* the pick pair has its own entrance */
       c.classList.add("fx-wait"); io.observe(c);
@@ -4929,7 +5953,9 @@ try {
   safe("card dialog", () => {
     if (typeof openCard !== "function") return;
     const dlg = $q("#dlg"), flipper = $q("#flipper"); if (!dlg || !flipper || !flipper.animate) return;
-    let src = null, closing = false, flight = null;
+    let src = null, closing = false, flight = null, sheet = null;
+    const wide = () => typeof wideView !== "undefined" && wideView.matches;
+    const mover = () => wide() ? $q("#mf") : flipper;                    /* side by side: the card moves without its stats sheet */
     const boxOf = el => {
       if (!el || !el.isConnected) return null;
       const card = (el.closest && el.closest(".card")) || $q(".card", el) || el;
@@ -4956,32 +5982,40 @@ try {
     const base = openCard;
     openCard = function (c, from) {
       const was = dlg.open, a = !was && full() ? boxOf(from) : null;
-      if (a) dlg.classList.add("fx-flip"); else dlg.classList.remove("fx-flip");
+      if (a) dlg.classList.add("fx-flip"); else if (!was) dlg.classList.remove("fx-flip");
       const r = base.apply(this, arguments);
       safe("card in", () => {
-        if (!dlg.open || was || !full()) return;
+        if (!dlg.open || !full()) return;
         countUp();
+        if (was) {                                                         /* stepped to a neighbour: that one is now the card to fly back to */
+          const to = boxOf(from);
+          if (src) src.classList.remove("fx-src");
+          src = to ? to.el : null; if (src) src.classList.add("fx-src");
+          return;
+        }
+        if (wide()) sheet = $q("#mb").animate([{transform: "translateX(-58%) scale(.94)", opacity: 0}, {opacity: 1, offset: .45}, {transform: "none", opacity: 1}], {duration: 620, delay: a ? 150 : 40, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards"});
         const card = $q("#mf .card"); if (!a || !card) return;
         const b = card.getBoundingClientRect(); if (!b.width) return;
         src = a.el; src.classList.add("fx-src");
-        flight = flipper.animate([{transform: delta(a.r, b)}, {transform: "none"}], {duration: 460, easing: "cubic-bezier(.16,1,.3,1)"});
+        flight = mover().animate([{transform: delta(a.r, b)}, {transform: "none"}], {duration: 480, easing: "cubic-bezier(.16,1,.3,1)"});
       });
       return r;
     };
     const land = () => { if (src) src.classList.remove("fx-src"); src = null; dlg.classList.remove("fx-flip", "fx-out"); closing = false; };
-    dlg.addEventListener("close", () => { safe("flight", () => { if (flight) flight.cancel(); }); flight = null; land(); });
+    dlg.addEventListener("close", () => { safe("flight", () => { if (flight) flight.cancel(); if (sheet) sheet.cancel(); }); flight = sheet = null; land(); });
     /* closing: the card flies back to where it came from, then the dialog closes */
     function leave() {
       if (closing) return true;
       if (!full() || !dlg.open) return false;
-      const card = $q("#mf .card"), back = flipper.classList.contains("is-back");
+      const card = $q("#mf .card"), back = !wide() && flipper.classList.contains("is-back");
       const a = src && !back ? boxOf(src) : null, b = card && card.getBoundingClientRect();
       closing = true; dlg.classList.add("fx-out");
       const done = () => { safe("close", () => dlg.close()); };
       try {
         flight = a && b && b.width
-          ? flipper.animate([{transform: "none"}, {transform: delta(a.r, b)}], {duration: 280, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards"})
+          ? mover().animate([{transform: "none"}, {transform: delta(a.r, b)}], {duration: 280, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards"})
           : dlg.animate([{opacity: 1}, {opacity: 0}], {duration: 170, easing: "ease-in", fill: "forwards"});
+        if (wide() && a) sheet = $q("#mb").animate([{transform: "none", opacity: 1}, {transform: "translateX(-34%) scale(.95)", opacity: 0}], {duration: 200, easing: "ease-in", fill: "forwards"});
         flight.finished.then(done, done);
       } catch (e) { done(); }
       setTimeout(() => { if (closing) done(); }, 600);
@@ -5584,27 +6618,42 @@ readHash(); renderFilters(); render();
 
     /* ---------- summary ---------- */
     var grid = null;
+    /* The best pull leads and nothing is left over on a row of its own.
+       wide screens: best card on the left, as tall as the block of the others; three cards stand as a podium
+       tall screens: best card on top, the others in full rows below it */
     function layout() {
       if (!grid) return;
-      var box = grid.parentNode, n = cards.length;
-      var cs = getComputedStyle(box);
+      var box = grid.parentNode, n = cards.length, m = n - 1, cs = getComputedStyle(box), A = grid.querySelector(".cban") ? 1.606 : 1.52;   /* card height over width, with or without the PRIME / MVP tab on top */
       var W = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       var H = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      var gap = W < 520 ? 10 : 16, bestW = 0, bestCols = 1;
-      for (var cols = 1; cols <= n; cols++) {
-        var rows = Math.ceil(n / cols);
-        var rowH = (H - gap * (rows - 1)) / rows, ban = grid.querySelector(".cban");
-        var w = Math.min((W - gap * (cols - 1)) / cols, ban ? Math.min((rowH + 10) / 1.606, (rowH - 3) / 1.52) : rowH / 1.52, 250);
-        if (w > bestW + .5) { bestW = w; bestCols = cols; }
+      var gap = W < 520 ? 10 : 18, pick = null;
+      var wide = W > H * 1.05;
+      function offer(o) { o.score = o.sw * (o.empty ? .8 : 1); if (o.sw > 0 && (!pick || o.score > pick.score)) pick = o; }
+      if (m < 1) offer({mode: "", cols: 1, rows: 1, tw: Math.min(W, H / A, 330), sw: 1, empty: 0});
+      else if (wide && m === 2) {
+        var p = Math.min((W - gap * 4) / 3.34, H / (1.34 * A), 270);
+        offer({mode: "pfx-podium", cols: 2, rows: 1, sw: p, tw: p * 1.34, empty: 0});
+      } else for (var c = 1; c <= Math.min(m, wide ? 6 : 4); c++) {
+        var r = Math.ceil(m / c), e = c * r - m, sw, tw;
+        if (wide) {
+          sw = Math.min((H - (r - 1) * gap) / (r * A), (W - gap * (c + .8) - (r - 1) * gap / A) / (r + c), 230);
+          tw = r * sw + (r - 1) * gap / A;
+          if (r === 1) { sw = Math.min(H / (1.4 * A), (W - gap * (c + .8)) / (c + 1.4), 230); tw = sw * 1.4; }
+          if (tw > 600) { sw = (600 - (r - 1) * gap / A) / r; tw = 600; }
+          offer({mode: "pfx-side", cols: c, rows: r, sw: sw, tw: tw, empty: e});
+        } else {
+          var k = c < 3 ? 1.36 : 1.65;
+          sw = Math.min((W - (c - 1) * gap) / c, (H - gap * (r + .4)) / (A * (r + k)), 230);
+          offer({mode: "pfx-tall", cols: c, rows: r, sw: sw, tw: Math.min(sw * k, W), empty: e});
+        }
       }
-      var minW = Math.min(96, (W - gap * 2) / 3);
-      if (bestW < minW) {           /* too many cards to fit: keep them readable and let the grid scroll */
-        bestW = Math.max(minW, 60);
-        bestCols = Math.max(1, Math.floor((W + gap) / (bestW + gap)));
-        bestW = (W - gap * (bestCols - 1)) / bestCols;
-      }
-      grid.style.setProperty("--pfx-cols", bestCols);
-      grid.style.setProperty("--pfx-sw", Math.floor(bestW) + "px");
+      if (!pick) return;
+      if (m >= 1 && pick.sw < 58) { pick.tw *= 58 / pick.sw; pick.sw = 58; }     /* a very small window: stay readable and scroll */
+      grid.className = "pfx-sum-grid " + pick.mode;
+      grid.style.setProperty("--pfx-cols", pick.cols);
+      grid.style.setProperty("--pfx-rows", pick.rows);
+      grid.style.setProperty("--pfx-sw", Math.floor(m < 1 ? pick.tw : pick.sw) + "px");
+      grid.style.setProperty("--pfx-tw", Math.floor(pick.tw) + "px");
       grid.style.setProperty("--pfx-gap", gap + "px");
       box.style.placeItems = grid.scrollHeight > box.clientHeight ? "start center" : "center";
     }
@@ -5620,13 +6669,16 @@ readHash(); renderFilters(); render();
       bar.hidden = true;
       var v = el("div", "pfx-view pfx-sum");
       var dupes = cards.filter(function (c) { return c.dupe; }).length;
-      var cells = cards.map(function (c, i) {
-        return '<li class="pfx-sum-cell pfx-r-' + c.rarity + '" style="--i:' + i + '" aria-label="' + esc(describe(c)) + '">' +
+      /* cards come out of the pack worst first; the summary turns that round */
+      var top = cards.slice().reverse();
+      var cells = top.map(function (c, i) {
+        return '<li class="pfx-sum-cell pfx-r-' + c.rarity + (i ? "" : " pfx-top1") + '" style="--i:' + i + '" aria-label="' + esc(describe(c)) + '">' +
           '<div class="pfx-front" aria-hidden="true" inert>' + c.html + '</div>' + (c.dupe ? '<div class="pfx-dupe" aria-hidden="true">Duplicate</div>' : "") + '</li>';
       }).join("");
       v.innerHTML = '<div class="pfx-sum-scroll" tabindex="-1">' +
         (cards.length ? '<ul class="pfx-sum-grid" aria-label="Cards in this pack">' + cells + '</ul>' : '<p class="pfx-empty">This pack was empty.</p>') + '</div>' +
         '<div class="pfx-sum-foot"><div class="pfx-sum-note"><b>' + cards.length + '</b> card' + (cards.length === 1 ? "" : "s") +
+        (cards.length > 1 ? ' · Best pull <b>' + esc(top[0].ign) + (top[0].ovr ? " " + esc(top[0].ovr) : "") + '</b>' : "") +
         (dupes ? ' · <b>' + dupes + '</b> duplicate' + (dupes === 1 ? "" : "s") : "") + '</div>' +
         '<button type="button" class="pfx-btn pfx-pri pfx-done">Done</button></div>';
       setView(v);

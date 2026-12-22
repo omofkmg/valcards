@@ -21,6 +21,14 @@ def num(s):
     try: return float(s)
     except ValueError: return None
 
+MONTHS = {m: i + 1 for i, m in enumerate("January February March April May June July August September October November December".split())}
+def match_days(h):
+    """Event matches page -> the ISO dates that have matches, in order (['2027-01-11', ...]); empty while nothing is scheduled."""
+    out = []
+    for m in re.finditer(r'<div class="wf-label mod-large"[^>]*>\s*[A-Z][a-z]{2}, ([A-Z][a-z]+) (\d{1,2}), (20\d\d)', h):
+        if m.group(1) in MONTHS: out.append(f"{m.group(3)}-{MONTHS[m.group(1)]:02d}-{int(m.group(2)):02d}")
+    return sorted(set(out))
+
 def event_links(h):
     return sorted({(int(a), b) for a, b in re.findall(r'href="/event/(\d+)/([a-z0-9-]+)"', h)})
 
