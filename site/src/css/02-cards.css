@@ -307,7 +307,7 @@
   --frame:linear-gradient(150deg,#ffffff,#a5ffd9 12%,#12b378 27%,#eafff6 42%,#3fe3a4 57%,#067a50 76%,#c9ffe9 90%,#19b97e);
   --plate:
     radial-gradient(52% 32% at 8% 12%,rgba(2,60,40,.74) 30%,transparent),
-    linear-gradient(180deg,transparent 45%,rgba(2,70,47,.64) 62%,rgba(1,40,27,.9) 100%),
+    linear-gradient(180deg,transparent 43%,rgba(2,74,50,.8) 60%,rgba(1,52,35,.93) 100%),
     radial-gradient(42% 28% at 52% 25%,rgba(246,255,251,.98),rgba(160,255,217,.55) 52%,transparent 88%),
     radial-gradient(78% 50% at 52% 27%,transparent 42%,rgba(2,60,40,.4) 100%),
     conic-gradient(from -8deg at 52% 30%,rgba(224,255,241,.6) 0 .35deg,transparent 0.4deg 26.6deg,rgba(224,255,241,.6) 26.65deg 27.35deg,transparent 27.4deg 51.6deg,rgba(224,255,241,.6) 51.65deg 52.35deg,transparent 52.4deg 79.6deg,rgba(224,255,241,.6) 79.65deg 80.35deg,transparent 80.4deg 116.6deg,rgba(224,255,241,.6) 116.65deg 117.35deg,transparent 117.4deg 155.6deg,rgba(224,255,241,.6) 155.65deg 156.35deg,transparent 156.4deg 189.6deg,rgba(224,255,241,.6) 189.65deg 190.35deg,transparent 190.4deg 228.6deg,rgba(224,255,241,.6) 228.65deg 229.35deg,transparent 229.4deg 257.6deg,rgba(224,255,241,.6) 257.65deg 258.35deg,transparent 258.4deg 289.6deg,rgba(224,255,241,.6) 289.65deg 290.35deg,transparent 290.4deg 313.6deg,rgba(224,255,241,.6) 313.65deg 314.35deg,transparent 314.4deg 339.6deg,rgba(224,255,241,.6) 339.65deg 340.35deg,transparent 340.4deg 359.6deg,rgba(224,255,241,.6) 359.65deg),
@@ -328,7 +328,7 @@
     radial-gradient(circle at 31% 11%,#fff 0,rgba(214,255,238,.8) .4cqw,transparent 1.4cqw),
     radial-gradient(circle at 8% 77%,#fff 0,rgba(214,255,238,.7) .35cqw,transparent 1.2cqw),
     radial-gradient(circle at 92% 70%,#fff 0,rgba(214,255,238,.7) .35cqw,transparent 1.2cqw),
-    linear-gradient(118deg,transparent 38%,rgba(120,255,206,.6) 44%,rgba(255,255,255,.95) 49%,rgba(140,255,214,.6) 54%,transparent 61%) var(--sx,30%) var(--sy,26%)/260% 260% no-repeat}
+    linear-gradient(118deg,transparent 38%,rgba(120,255,206,.26) 44%,rgba(255,255,255,.42) 49%,rgba(140,255,214,.26) 54%,transparent 61%) var(--sx,30%) var(--sy,26%)/260% 260% no-repeat}
 @keyframes emeraldfoil{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0% 15%}to{background-position:0 0,0 0,0 0,0 0,0 0,0 0,100% 85%}}
 /* motion: full */:where(:root[data-motion="full"]) .t-emerald .sheen{animation:emeraldfoil 8s ease-in-out infinite alternate}
 .card.is-tilting .t-emerald .sheen{animation:none}
