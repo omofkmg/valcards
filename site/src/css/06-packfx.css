@@ -36,9 +36,9 @@ dialog.pfx-dlg::backdrop{background:#05080b}
 .pfx-r-bronze{--pfx-c1:#d59a70;--pfx-c2:#8f5231;--pfx-c3:#f0c4a0}
 .pfx-r-silver{--pfx-c1:#c9d4e0;--pfx-c2:#7d8a9b;--pfx-c3:#ffffff}
 .pfx-r-gold{--pfx-c1:#edb846;--pfx-c2:#bf871b;--pfx-c3:#fff6cf}
-.pfx-r-diamond{--pfx-c1:#cf8fd6;--pfx-c2:#f0c8f3;--pfx-c3:#fff5ff}
-.pfx-r-emerald{--pfx-c1:#ffcf3d;--pfx-c2:#22c274;--pfx-c3:#fffbe8}      /* a PRIME card brings the class of its own tier */
-.pfx-r-masters{--pfx-c1:#93a4ff;--pfx-c2:#3f55dc;--pfx-c3:#e4e9ff}
+.pfx-r-diamond{--pfx-c1:#5fd3cc;--pfx-c2:#b4f5ef;--pfx-c3:#f0fffe}
+.pfx-r-emerald{--pfx-c1:#2fe385;--pfx-c2:#b4ffd3;--pfx-c3:#f6fffa}      /* a PRIME card brings the class of its own tier */
+.pfx-r-masters{--pfx-c1:#a48cff;--pfx-c2:#5b3fd6;--pfx-c3:#e6deff}
 .pfx-r-champions{--pfx-c1:#e2bd5c;--pfx-c2:#a87a22;--pfx-c3:#fff1b8}
 .pfx-r-mvp{--pfx-c1:#ff4655;--pfx-c2:#ffb38a;--pfx-c3:#ffe1d6}
 .pfx-r-icon{--pfx-c1:#f3dc98;--pfx-c2:#c9a04a;--pfx-c3:#fffdf3}
@@ -202,7 +202,7 @@ dialog.pfx-dlg::backdrop{background:#05080b}
   animation:pfxSpin 40s linear infinite}
 .pfx-ring{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;border-radius:50%;opacity:0;
   background:radial-gradient(closest-side,transparent 78%,var(--pfx-c1) 86%,var(--pfx-c3) 91%,transparent 97%)}
-.pfx-ring.pfx-prism{background:conic-gradient(from 20deg,#f0c8f3,#98589f,#ffffff,#cf8fd6,#fbe6ff,#98589f,#f0c8f3);
+.pfx-ring.pfx-prism{background:conic-gradient(from 20deg,#b4f5ef,#268a87,#ffffff,#5fd3cc,#dcfffc,#268a87,#b4f5ef);
   -webkit-mask-image:radial-gradient(closest-side,transparent 70%,#000 82%,#000 90%,transparent 98%);mask-image:radial-gradient(closest-side,transparent 70%,#000 82%,#000 90%,transparent 98%)}
 .pfx-shards{position:absolute;left:50%;top:50%;width:0;height:0}
 .pfx-shards i{position:absolute;left:0;top:0;width:var(--s,14px);height:calc(var(--s,14px) * 1.7);margin:calc(var(--s,14px) * -.85) 0 0 calc(var(--s,14px) * -.5);
@@ -249,7 +249,7 @@ dialog.pfx-dlg::backdrop{background:#05080b}
 .pfx-slot.pfx-ls{--pfx-glow-o:.5}
 /* gold and up: sweep */
 .pfx-run.pfx-l1 .pfx-sweep i,.pfx-run.pfx-l2 .pfx-sweep i,.pfx-run.pfx-l3 .pfx-sweep i,.pfx-run.pfx-lp .pfx-sweep i{animation:pfxSweep .5s ease-out calc(var(--pfx-t) * .78) both}
-/* diamond: a ring */
+/* platinum (key: diamond): a ring */
 .pfx-run.pfx-l2 .pfx-ring{animation:pfxRing .62s cubic-bezier(.2,.7,.3,1) calc(var(--pfx-t) * .55) both}
 /* 90+ (emerald): burst, rays, shards */
 .pfx-run.pfx-l3 .pfx-ring{animation:pfxRing .6s cubic-bezier(.2,.7,.3,1) calc(var(--pfx-t) * .55) both}

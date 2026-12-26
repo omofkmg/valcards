@@ -151,7 +151,7 @@ uiSafe("set links", () => main.addEventListener("click", e => {
 /* ---------- how ratings work: a sheet, not a block that pushes the cards down ---------- */
 uiSafe("how", () => {
   const d = $("#how"); if (!d) return;
-  const TIER_WORD = {emerald: "Emerald", diamond: "Diamond", gold: "Gold", silver: "Silver", bronze: "Bronze"};
+  const TIER_WORD = {emerald: "Emerald", diamond: "Platinum", gold: "Gold", silver: "Silver", bronze: "Bronze"};
   function facts(){            /* counted from the cards on the site */
     const o = RATED.map(c => c.ovr), avg = o.reduce((a, b) => a + b, 0) / o.length, share = o.filter(x => Math.abs(x - avg) <= 8).length / o.length;
     $("#howavg").innerHTML = `The average pro is a <b>${Math.round(avg)}</b>. About ${Math.round(share * 20) * 5}% of them are within 8 points of that.`;

@@ -21,8 +21,8 @@
 .cban b::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bn-fill);
   clip-path:polygon(calc(var(--bh) * 1.14 + .2cqw) .8cqw,calc(100% - 3.5cqw) .8cqw,calc(100% - .8cqw) 3.5cqw,calc(100% - .8cqw) 100%,1.1cqw 100%,1.1cqw var(--bh))}
 /* PRIME's tab is made of the same metal as its card: the colour says how good he is, the word says what the card is */
-.cb-emerald{--bn-rim:linear-gradient(100deg,#fff6d2,#e6a81c 30%,#fffbea 52%,#0a7a4a 78%,#ffd451);--bn-fill:linear-gradient(100deg,#ffdb68,#ffc933 28%,#fff4c8 46%,#ffd451 60%,#1fae6c 84%,#0f8f56);--bn-ink:#06311c}
-.cb-diamond{--bn-rim:linear-gradient(100deg,#fff3fd,#98589f 30%,#fae6ff 52%,#683271 78%,#e8baea);--bn-fill:linear-gradient(100deg,#f0c0f3,#c48acb 34%,#fdeeff 50%,#d6a0dc 64%,#a263a9);--bn-ink:#350f3e}
+.cb-emerald{--bn-rim:linear-gradient(100deg,#f6fffa,#12a457 30%,#ecfff4 52%,#04703a 78%,#8bffbe);--bn-fill:linear-gradient(100deg,#8bffbe,#2fe385 32%,#e6fff0 50%,#38e98d 64%,#12b45f);--bn-ink:#02290f}
+.cb-diamond{--bn-rim:linear-gradient(100deg,#f4fffe,#17706f 30%,#d9fffb 52%,#0d5150 78%,#7fe3dc);--bn-fill:linear-gradient(100deg,#8fe9e2,#4bbdb7 34%,#dcfffc 50%,#62cdc7 64%,#2f9995);--bn-ink:#011c1c}
 .cb-gold{--bn-rim:linear-gradient(100deg,#ffe9a6,#8f5c0c 30%,#fff2c4 52%,#6d4505 78%,#f0c152);--bn-fill:linear-gradient(100deg,#f0c152,#cf9530 34%,#ffe9a6 50%,#dba53a 64%,#b97c19);--bn-ink:#241301}
 .cb-silver{--bn-rim:linear-gradient(100deg,#ffffff,#7d8a9b 30%,#f3f7fb 52%,#5c6879 78%,#dfe6ee);--bn-fill:linear-gradient(100deg,#eef3f8,#b7c3d1 34%,#ffffff 50%,#c9d4e0 64%,#9aa8b9);--bn-ink:#111925}
 .cb-bronze{--bn-rim:linear-gradient(100deg,#ffdcbc,#7c4326 30%,#f3c7a3 52%,#5a2d17 78%,#eab48a);--bn-fill:linear-gradient(100deg,#eab48a,#c5835c 34%,#ffdcbc 50%,#cf926b 64%,#ae6a3f);--bn-ink:#1f0d05}
@@ -30,8 +30,8 @@
   --bn-fill:linear-gradient(100deg,#ff4655,#d62f40 52%,#8e1326);--bn-ink:#fff}
 .cban-champions{--bn-rim:linear-gradient(100deg,#f6e3a1,#a87a22 34%,#fff1b8 52%,#7d5812 76%,#f0d584);
   --bn-fill:linear-gradient(100deg,#e2bd5c,#f6e3a1 42%,#e2bd5c 62%,#b88d32);--bn-ink:#060606}
-.cban-masters{--bn-rim:linear-gradient(100deg,#bcc8ff,#3f55dc 34%,#e4e9ff 52%,#25349c 76%,#93a4ff);
-  --bn-fill:linear-gradient(100deg,#5f78f2,#3f55dc 48%,#25349c);--bn-ink:#f4f0ff}
+.cban-masters{--bn-rim:linear-gradient(100deg,#c4b4ff,#5b3fd6 34%,#e6deff 52%,#3a2596 76%,#a48cff);
+  --bn-fill:linear-gradient(100deg,#7a5cf0,#5b3fd6 48%,#3a2596);--bn-ink:#f4f0ff}
 .cban-icon{--bn-rim:linear-gradient(100deg,#c9a04a,#f1dc9c 30%,#a67c22 55%,#ecd592 78%,#9a7220);
   --bn-fill:linear-gradient(100deg,#fffdf3,#f7ecc9 46%,#fffdf3 62%,#ead9ab);--bn-ink:#2a1d08}
 /* gray with the card */
@@ -56,9 +56,9 @@
 .t-champions{--frame:linear-gradient(150deg,#f6e3a1,#a87a22 34%,#fff1b8 52%,#7d5812 76%,#f0d584);
   --plate:radial-gradient(90% 55% at 50% 0%,rgba(226,189,92,.26),transparent 70%),repeating-linear-gradient(62deg,rgba(226,189,92,.085) 0 1px,transparent 1px 9px),#060606;
   --c-ink:#f6e3a1;--c-sub:rgba(246,227,161,.7);--c-accent:#e2bd5c;--c-chip:rgba(226,189,92,.15);--c-rule:rgba(226,189,92,.34);--b-accent:#e2bd5c;--tro-cut:#060606;--c-halo:rgba(0,0,0,.9);--chip-ink:#060606;--vlr-bg:#060606}
-.t-masters{--frame:linear-gradient(150deg,#bcc8ff,#3f55dc 34%,#e4e9ff 52%,#25349c 76%,#93a4ff);
-  --plate:radial-gradient(90% 55% at 80% 0%,rgba(140,105,255,.42),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(120,80,255,.26),transparent 70%),repeating-linear-gradient(62deg,rgba(163,179,255,.07) 0 1px,transparent 1px 9px),linear-gradient(158deg,#24135a,#140a36 55%,#0d0626);
-  --c-ink:#edf0ff;--c-sub:rgba(237,240,255,.72);--c-accent:#a3b3ff;--c-chip:rgba(163,179,255,.16);--c-rule:rgba(163,179,255,.34);--b-accent:#93a6ff;--tro-cut:#140a36;--c-halo:rgba(0,0,0,.9);--chip-ink:#140a36;--vlr-bg:#140a36}
+.t-masters{--frame:linear-gradient(150deg,#c4b4ff,#5b3fd6 34%,#e6deff 52%,#3a2596 76%,#a48cff);
+  --plate:radial-gradient(90% 55% at 80% 0%,rgba(140,105,255,.42),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(120,80,255,.26),transparent 70%),repeating-linear-gradient(62deg,rgba(180,156,255,.07) 0 1px,transparent 1px 9px),linear-gradient(158deg,#24135a,#140a36 55%,#0d0626);
+  --c-ink:#efe9ff;--c-sub:rgba(239,233,255,.72);--c-accent:#b49cff;--c-chip:rgba(180,156,255,.16);--c-rule:rgba(180,156,255,.34);--b-accent:#a493ff;--tro-cut:#140a36;--c-halo:rgba(0,0,0,.9);--chip-ink:#140a36;--vlr-bg:#140a36}
 
 /* front */
 .photo{position:absolute;left:0;right:0;top:0;height:63%;z-index:1}
@@ -72,12 +72,12 @@
 /* NS solo trophy shots: trophy sits low, so start the fade later on these two assets only */
 .photo img:is([src="photos/refresh-ns-solo-francis-masters.webp"],[src="photos/refresh-ns-solo-rb-masters.webp"]){-webkit-mask-image:linear-gradient(#000 0 82%,transparent 100%);mask-image:linear-gradient(#000 0 82%,transparent 100%)}
 /* dark figures on light plates: the plate's own colour comes back under the rating, so it reads over any event shot */
-:is(.t-gold,.t-silver,.t-bronze) .photo.is-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 0% 0%,var(--under) 0 36%,color-mix(in srgb,var(--under) 60%,transparent) 62%,transparent 100%)}
-.t-gold{--under:#f0cb74}.t-silver{--under:#dbe2ea}.t-bronze{--under:#d6a07a}
+:is(.t-diamond,.t-gold,.t-silver,.t-bronze) .photo.is-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 0% 0%,var(--under) 0 36%,color-mix(in srgb,var(--under) 60%,transparent) 62%,transparent 100%)}
+.t-diamond{--under:#93e6e0}.t-gold{--under:#f0cb74}.t-silver{--under:#dbe2ea}.t-bronze{--under:#d6a07a}
 /* the same, much lighter, for cut-out players: only where dark hair or a dark sleeve would run into the number */
-:is(.t-gold,.t-silver,.t-bronze) .photo.is-action::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 36% 40% at 9% 22%,color-mix(in srgb,var(--under) 86%,transparent) 0 34%,color-mix(in srgb,var(--under) 50%,transparent) 66%,transparent 100%)}
+:is(.t-diamond,.t-gold,.t-silver,.t-bronze) .photo.is-action::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 36% 40% at 9% 22%,color-mix(in srgb,var(--under) 86%,transparent) 0 34%,color-mix(in srgb,var(--under) 50%,transparent) 66%,transparent 100%)}
 /* light figures on dark plates: a dark corner behind the rating, for photos with a bright sky or white jerseys there */
-:is(.t-emerald,.t-diamond,.t-mvp,.t-champions,.t-masters) .photo.is-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 58% 62% at 0% 4%,rgba(9,9,8,.78) 0 30%,rgba(9,9,8,.54) 60%,transparent 100%)}
+:is(.t-emerald,.t-mvp,.t-champions,.t-masters) .photo.is-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 58% 62% at 0% 4%,rgba(9,9,8,.78) 0 30%,rgba(9,9,8,.54) 60%,transparent 100%)}
 .photo.has-img .ph-empty{display:none}
 .ph-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:17cqw;color:var(--c-ink);text-align:center}
 .ph-empty svg{position:absolute;left:21%;width:70%;bottom:11%;height:auto;opacity:.17}
@@ -189,7 +189,7 @@
 
 
 /* gradient-text numerals: background-clip:text only paints inside the box, and line-height .82 cut the top of the digits */
-.front:is(.t-icon,.t-diamond,.t-emerald) .ovr{padding:.14em .04em .02em;margin:-.14em -.04em -.02em}
+.front:is(.t-icon,.t-emerald) .ovr{padding:.14em .04em .02em;margin:-.14em -.04em -.02em}
 /* ---------- PRIME switch on base cards ---------- */
 /* like the clip button: a clear hit box of 24px or more, and only the label in it is drawn, on its lower edge */
 .prime-sw{--h:calc(1.8cqw + max(3.4cqw,8px));position:absolute;z-index:6;right:2.6cqw;top:calc(14.5cqw + var(--h) - max(24px,var(--h)));height:max(24px,var(--h));min-width:24px;display:flex;align-items:flex-end;justify-content:flex-end;margin:0;padding:0 2cqw 0 3.4cqw;border:0;background:none;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
@@ -220,11 +220,11 @@
    50-59 bronze    brushed copper, one band of light, a plain bevel   dark ink
    60-69 silver    brushed steel, chrome rim, one fixed highlight     dark ink
    70-79 gold      polished bullion, double rim, broad sheen          dark ink
-   80-89 diamond   soft purple crystal, six facets, a pale rim        light ink
-   90-99 emerald   green lit by yellow, gold leaf rim, rays, a glow   light ink
+   80-89 platinum  cut teal metal, six facets, white edges            dark ink     (its key in the data is "diamond")
+   90-99 emerald   cut green stone, mint edges, a bright rim, a glow  light ink
    A PRIME card is one of these five too: its rating picks the colour, and only the tab on top says PRIME.
    Event cards are the other family: a dark plate, coloured metal and a tab on top. One hue each, none shared with a tier:
-   MVP red, CHAMP black and gold, WINNER indigo; ICON is ivory. */
+   MVP red, CHAMP black and gold, WINNER violet; ICON is ivory. */
 
 .t-bronze{--frame:linear-gradient(150deg,#ffdcbc,#7c4326 26%,#eab48a 50%,#5a2d17 78%,#cf9064);
   --plate:
@@ -270,78 +270,79 @@
 .t-gold .attrs{border-top:1.5px solid rgba(92,55,3,.6)}
 .t-gold .attrs b{text-shadow:0 1px 0 rgba(255,243,196,.6)}
 
-/* 80 to 89: VALORANT's Diamond, a soft purple. Six broad facets, a pale rim, no glow: quieter than what comes above it */
+/* 80 to 89: platinum, in the teal of VALORANT's Platinum rank. The last of the metals and the only one that is cut: six flat facets, white edges,
+   a dark channel in the rim, dark ink. No glow: that belongs to what comes above it */
 .t-diamond{
-  --frame:linear-gradient(150deg,#fff3fd,#dda6e0 14%,#8a4a92 31%,#f7dcfa 47%,#bf7fc6 62%,#683271 81%,#e8baea);
+  --frame:linear-gradient(150deg,#f4fffe,#7fe3dc 12%,#17706f 26%,#d9fffb 41%,#48c2bb 56%,#0d5150 76%,#b4f5ef 90%,#2f9f9b);
   --plate:
-    radial-gradient(52% 32% at 8% 12%,rgba(66,24,76,.74) 30%,transparent),
-    linear-gradient(180deg,transparent 43%,rgba(82,33,94,.8) 61%,rgba(55,20,66,.94) 100%),
-    radial-gradient(42% 28% at 52% 25%,rgba(255,247,255,.9),rgba(246,206,250,.46) 52%,transparent 88%),
-    conic-gradient(from 12deg at 52% 30%,#c48acb 0deg 58deg,#98589f 58deg 121deg,#b073b7 121deg 194deg,#8a4c93 194deg 262deg,#d49edb 262deg 317deg,#a263a9 317deg 360deg);
-  --c-ink:#fff9ff;--c-sub:rgba(246,230,255,.94);--c-accent:#e3b8f5;--c-chip:rgba(50,22,76,.5);--c-rule:rgba(232,200,248,.46);--b-accent:#e2a6e8;--tro-cut:#5a2766;--c-halo:rgba(46,14,54,.92);--chip-ink:#350f3e;--vlr-bg:#56245f}
-.t-diamond .plate{inset:1.1cqw}
+    linear-gradient(180deg,transparent 47%,rgba(84,190,184,.7) 61%,rgba(52,158,153,.9) 100%),
+    radial-gradient(44% 29% at 52% 25%,rgba(244,255,254,.98),rgba(176,242,236,.55) 50%,transparent 88%),
+    linear-gradient(116deg,transparent 22%,rgba(236,255,253,.5) 35%,transparent 46%),
+    conic-gradient(from 12deg at 52% 30%,rgba(240,255,254,.6) 0 .35deg,transparent 0.4deg 57.6deg,rgba(240,255,254,.6) 57.65deg 58.35deg,transparent 58.4deg 120.6deg,rgba(240,255,254,.6) 120.65deg 121.35deg,transparent 121.4deg 193.6deg,rgba(240,255,254,.6) 193.65deg 194.35deg,transparent 194.4deg 261.6deg,rgba(240,255,254,.6) 261.65deg 262.35deg,transparent 262.4deg 316.6deg,rgba(240,255,254,.6) 316.65deg 317.35deg,transparent 317.4deg 359.6deg,rgba(240,255,254,.6) 359.65deg),
+    conic-gradient(from 12deg at 52% 30%,#7ce0d9 0deg 58deg,#268a87 58deg 121deg,#4db8b3 121deg 194deg,#1c7674 194deg 262deg,#b4f5ef 262deg 317deg,#36a19c 317deg 360deg);
+  --c-ink:#011c1c;--c-sub:rgba(1,28,28,.9);--c-accent:#0c5a5a;--c-chip:rgba(4,44,46,.12);--c-rule:rgba(4,64,66,.42);--b-accent:#7fd8d2;--c-halo:rgba(226,255,252,.92);--chip-ink:#e6fffc;--vlr-bg:#e4fbf8}
+.t-diamond .plate{inset:1.2cqw;background:linear-gradient(150deg,#0b4746,#17706e 30%,#073736 55%,#126160 80%,#062f2e)}
 .t-diamond .plate::before,.t-diamond .plate::after{content:"";position:absolute;clip-path:var(--shape);pointer-events:none}
-.t-diamond .plate::before{inset:1.1cqw;background:linear-gradient(150deg,#fdeaff,#d298d8 26%,#fae4ff 48%,#a868b0 70%,#ecc4ee)}
-.t-diamond .plate::after{inset:1.4cqw;background:var(--plate)}
+.t-diamond .plate::before{inset:.95cqw;background:linear-gradient(150deg,#e9fffd,#62d3cc 28%,#ffffff 49%,#2fa39e 71%,#a5efe9)}
+.t-diamond .plate::after{inset:1.35cqw;background:var(--plate)}
 .t-diamond :is(.photo,.emblem-bg){z-index:1}
-.t-diamond .emblem-bg{opacity:.16;color:#ecd2fa}
-.t-diamond .sheen{display:block;mix-blend-mode:screen;opacity:.22;
-  background:linear-gradient(118deg,transparent 36%,rgba(226,176,250,.7) 43%,rgba(255,246,255,.9) 49%,rgba(226,176,250,.6) 55%,transparent 63%);
+.t-diamond .emblem-bg{opacity:.14;color:#0c5a5a}
+.t-diamond .sheen{display:block;mix-blend-mode:soft-light;opacity:.9;
+  background:linear-gradient(118deg,transparent 36%,rgba(255,255,255,.95) 46%,rgba(232,255,252,.6) 51%,transparent 61%);
   background-size:260% 260%;background-position:var(--sx,32%) var(--sy,28%);
   animation:prismfoil 9s ease-in-out infinite alternate}
 @keyframes prismfoil{from{background-position:0% 15%}to{background-position:100% 85%}}
 .card.is-tilting .t-diamond .sheen{animation:none}
 /* motion: reduced */:where(:root[data-motion="reduced"]) .t-diamond .sheen{animation:none}
-.t-diamond .ovr{background:linear-gradient(176deg,#ffffff 30%,#f6e6ff 58%,#dcb0f2 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-  text-shadow:none;filter:drop-shadow(0 .4cqw .7cqw rgba(36,14,56,.9)) drop-shadow(0 0 2.4cqw rgba(36,14,56,.7))}
-.t-diamond .pos{color:#f3e0ff;text-shadow:0 .3cqw .8cqw rgba(36,14,56,.95),0 0 2cqw rgba(36,14,56,.8)}
-.t-diamond .rate hr{border-top:1.5px solid #dcb0f2;width:13cqw}
-.t-diamond .ribbon:not(.quiet){background:linear-gradient(100deg,#e0a6e6,#fdf1ff 50%,#e0a6e6);color:#350f3e}
-.t-diamond .ribbon.quiet{box-shadow:inset 0 0 0 1px rgba(232,200,248,.6);background:rgba(50,22,76,.4)}
-.t-diamond .attrs{border-top:1.5px solid rgba(232,200,248,.56)}
+.t-diamond .ovr{text-shadow:0 .36cqw 0 rgba(255,255,255,.75),0 0 5cqw var(--c-halo)}
+.t-diamond .pos{color:#043a3a}
+.t-diamond .rate hr{border-top:1.5px solid #17706f;width:13cqw}
+.t-diamond .ribbon:not(.quiet){background:linear-gradient(100deg,#0a4c4d,#137272 50%,#0a4c4d);color:#e6fffc}
+.t-diamond .ribbon.quiet{box-shadow:inset 0 0 0 1px rgba(8,76,78,.6)}
+.t-diamond .attrs{border-top:1.5px solid rgba(8,76,78,.6)}
+.t-diamond .attrs b{text-shadow:0 1px 0 rgba(255,255,255,.6)}
 
-/* 90 and up: green and yellow. A two-tone stone: the facets where the light comes in are golden, all the others emerald. They meet at an edge
-   and never mix, because yellow over green turns to lime. Gold leaf rim, and the only card that lights up what is around it (.halo).
-   Two colours and a light source against one colour and none: nobody has to ask whether this or the purple one is better */
+/* 90 and up: emerald, and nothing but green. The only stone among metals: deep facets with mint edges, light ink, a bright rim, and the only card
+   that lights up what is around it (.halo). A dark stone that glows against a pale metal that doesn't: nobody has to ask which one is better */
 .t-emerald{
-  --frame:linear-gradient(150deg,#fffdf2,#ffdb66 11%,#c98d12 25%,#fff7d8 39%,#ffcf3d 55%,#a8700a 72%,#ffeaa6 87%,#ffc72e);
+  --frame:linear-gradient(150deg,#f6fffa,#8bffbe 11%,#12a457 25%,#ecfff4 39%,#3df294 55%,#04703a 72%,#c8ffde 87%,#1fd172);
   --plate:
-    radial-gradient(52% 32% at 8% 12%,rgba(1,56,36,.8) 30%,transparent),
-    linear-gradient(180deg,transparent 42%,rgba(2,78,49,.82) 59%,rgba(1,50,32,.95) 100%),
-    radial-gradient(40% 27% at 52% 26%,#fffdf0 0 14%,rgba(255,240,180,.8) 50%,transparent 86%),
-    conic-gradient(from -12deg at 52% 28%,rgba(255,250,224,.8) 0 .35deg,transparent 0.4deg 16.6deg,rgba(255,250,224,.8) 16.65deg 17.35deg,transparent 17.4deg 35.6deg,rgba(255,250,224,.8) 35.65deg 36.35deg,transparent 36.4deg 59.6deg,rgba(255,250,224,.8) 59.65deg 60.35deg,transparent 60.4deg 83.6deg,rgba(255,250,224,.8) 83.65deg 84.35deg,transparent 84.4deg 111.6deg,rgba(255,250,224,.8) 111.65deg 112.35deg,transparent 112.4deg 145.6deg,rgba(255,250,224,.8) 145.65deg 146.35deg,transparent 146.4deg 179.6deg,rgba(255,250,224,.8) 179.65deg 180.35deg,transparent 180.4deg 213.6deg,rgba(255,250,224,.8) 213.65deg 214.35deg,transparent 214.4deg 245.6deg,rgba(255,250,224,.8) 245.65deg 246.35deg,transparent 246.4deg 275.6deg,rgba(255,250,224,.8) 275.65deg 276.35deg,transparent 276.4deg 303.6deg,rgba(255,250,224,.8) 303.65deg 304.35deg,transparent 304.4deg 332.6deg,rgba(255,250,224,.8) 332.65deg 333.35deg,transparent 333.4deg 359.6deg,rgba(255,250,224,.8) 359.65deg),
-    conic-gradient(from -12deg at 52% 28%,#ffe27a 0deg 17deg,#ffc62f 17deg 36deg,#fff0a8 36deg 60deg,#ffd24a 60deg 84deg,#0d9c5e 84deg 112deg,#067247 112deg 146deg,#0a8a53 146deg 180deg,#045a38 180deg 214deg,#0c9559 214deg 246deg,#067247 246deg 276deg,#17b36c 276deg 304deg,#0a8a53 304deg 333deg,#1fbf76 333deg 360deg);
-  --c-ink:#fbfff4;--c-sub:rgba(236,255,238,.95);--c-accent:#ffd451;--c-chip:rgba(2,48,30,.5);--c-rule:rgba(255,222,120,.5);--b-accent:#5fe09a;--tro-cut:#065a39;--c-halo:rgba(1,34,20,.92);--chip-ink:#06311c;--vlr-bg:#06502f}
-.t-emerald .plate{inset:1.6cqw;background:linear-gradient(150deg,#06603c,#0c9159 28%,#04402a 52%,#0a7a4a 76%,#033322)}
+    radial-gradient(52% 32% at 8% 12%,rgba(1,46,24,.8) 30%,transparent),
+    linear-gradient(180deg,transparent 43%,rgba(2,72,38,.74) 60%,rgba(1,46,24,.9) 100%),
+    radial-gradient(37% 25% at 52% 26%,rgba(240,255,247,.98) 0 8%,rgba(125,255,180,.66) 46%,transparent 86%),
+    conic-gradient(from -12deg at 52% 28%,rgba(218,255,233,.62) 0 .35deg,transparent 0.4deg 16.6deg,rgba(218,255,233,.62) 16.65deg 17.35deg,transparent 17.4deg 35.6deg,rgba(218,255,233,.62) 35.65deg 36.35deg,transparent 36.4deg 59.6deg,rgba(218,255,233,.62) 59.65deg 60.35deg,transparent 60.4deg 83.6deg,rgba(218,255,233,.62) 83.65deg 84.35deg,transparent 84.4deg 111.6deg,rgba(218,255,233,.62) 111.65deg 112.35deg,transparent 112.4deg 145.6deg,rgba(218,255,233,.62) 145.65deg 146.35deg,transparent 146.4deg 179.6deg,rgba(218,255,233,.62) 179.65deg 180.35deg,transparent 180.4deg 213.6deg,rgba(218,255,233,.62) 213.65deg 214.35deg,transparent 214.4deg 245.6deg,rgba(218,255,233,.62) 245.65deg 246.35deg,transparent 246.4deg 275.6deg,rgba(218,255,233,.62) 275.65deg 276.35deg,transparent 276.4deg 303.6deg,rgba(218,255,233,.62) 303.65deg 304.35deg,transparent 304.4deg 332.6deg,rgba(218,255,233,.62) 332.65deg 333.35deg,transparent 333.4deg 359.6deg,rgba(218,255,233,.62) 359.65deg),
+    conic-gradient(from -12deg at 52% 28%,#3df294 0deg 17deg,#0c9a50 17deg 36deg,#a6ffcd 36deg 60deg,#19bf66 60deg 84deg,#07793e 84deg 112deg,#034d27 112deg 146deg,#067339 146deg 180deg,#02381b 180deg 214deg,#077a3d 214deg 246deg,#034d27 246deg 276deg,#0d934a 276deg 304deg,#056635 304deg 333deg,#1fc96f 333deg 360deg);
+  --c-ink:#f5fff9;--c-sub:rgba(222,255,235,.95);--c-accent:#6dffab;--c-chip:rgba(1,44,23,.5);--c-rule:rgba(140,255,190,.5);--b-accent:#3fe08a;--tro-cut:#04592e;--c-halo:rgba(1,30,15,.92);--chip-ink:#02290f;--vlr-bg:#044f28}
+.t-emerald .plate{inset:1.6cqw;background:linear-gradient(150deg,#045c30,#0a8a47 28%,#023d1f 52%,#077a3e 76%,#02301a)}
 .t-emerald .plate::before,.t-emerald .plate::after{content:"";position:absolute;clip-path:var(--shape);pointer-events:none}
-.t-emerald .plate::before{inset:.75cqw;background:linear-gradient(150deg,#fff6d2,#ffd451 25%,#fffbea 47%,#e6a81c 69%,#ffe796)}
+.t-emerald .plate::before{inset:.75cqw;background:linear-gradient(150deg,#eafff3,#5dfba6 25%,#ffffff 47%,#22d678 69%,#b4ffd3)}
 .t-emerald .plate::after{inset:1.3cqw;background:var(--plate)}
 .t-emerald :is(.photo,.emblem-bg){z-index:1}
-.t-emerald .emblem-bg{opacity:.18;color:#fff3a0}
+.t-emerald .emblem-bg{opacity:.18;color:#b8ffd6}
 /* a few glints and one pass of light */
 .t-emerald .sheen{display:block;mix-blend-mode:screen;opacity:.5;
   background:
-    radial-gradient(circle at 15% 41%,#fff 0,rgba(255,246,208,.8) .5cqw,transparent 1.6cqw),
-    radial-gradient(circle at 88% 24%,#fff 0,rgba(255,246,208,.8) .6cqw,transparent 2cqw),
-    radial-gradient(circle at 76% 48%,#fff 0,rgba(255,246,208,.7) .4cqw,transparent 1.3cqw),
-    radial-gradient(circle at 31% 11%,#fff 0,rgba(255,246,208,.8) .4cqw,transparent 1.4cqw),
-    radial-gradient(circle at 8% 77%,#fff 0,rgba(255,246,208,.7) .35cqw,transparent 1.2cqw),
-    radial-gradient(circle at 92% 70%,#fff 0,rgba(255,246,208,.7) .35cqw,transparent 1.2cqw),
-    linear-gradient(118deg,transparent 38%,rgba(255,228,140,.24) 44%,rgba(255,255,240,.42) 49%,rgba(255,228,140,.24) 54%,transparent 61%) var(--sx,30%) var(--sy,26%)/260% 260% no-repeat}
+    radial-gradient(circle at 15% 41%,#fff 0,rgba(206,255,226,.8) .5cqw,transparent 1.6cqw),
+    radial-gradient(circle at 88% 24%,#fff 0,rgba(206,255,226,.8) .6cqw,transparent 2cqw),
+    radial-gradient(circle at 76% 48%,#fff 0,rgba(206,255,226,.7) .4cqw,transparent 1.3cqw),
+    radial-gradient(circle at 31% 11%,#fff 0,rgba(206,255,226,.8) .4cqw,transparent 1.4cqw),
+    radial-gradient(circle at 8% 77%,#fff 0,rgba(206,255,226,.7) .35cqw,transparent 1.2cqw),
+    radial-gradient(circle at 92% 70%,#fff 0,rgba(206,255,226,.7) .35cqw,transparent 1.2cqw),
+    linear-gradient(118deg,transparent 38%,rgba(120,255,180,.24) 44%,rgba(240,255,247,.42) 49%,rgba(120,255,180,.24) 54%,transparent 61%) var(--sx,30%) var(--sy,26%)/260% 260% no-repeat}
 @keyframes emeraldfoil{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0% 15%}to{background-position:0 0,0 0,0 0,0 0,0 0,0 0,100% 85%}}
 /* motion: full */:where(:root[data-motion="full"]) .t-emerald .sheen{animation:emeraldfoil 8s ease-in-out infinite alternate}
 .card.is-tilting .t-emerald .sheen{animation:none}
-.t-emerald .ovr{background:linear-gradient(177deg,#ffffff 22%,#fff0b8 50%,#ffd043 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-  text-shadow:none;filter:drop-shadow(0 .4cqw .7cqw rgba(1,34,20,.95)) drop-shadow(0 0 2.4cqw rgba(1,34,20,.75))}
-.t-emerald .pos{color:#ffecb0;text-shadow:0 .3cqw .8cqw rgba(1,34,20,.95),0 0 2cqw rgba(1,34,20,.85)}
-.t-emerald .rate hr{border-top:1.5px solid #ffd043;width:13cqw}
-.t-emerald .ribbon:not(.quiet){background:linear-gradient(100deg,#ffc933,#fff4c8 50%,#ffc933);color:#06311c}
-.t-emerald .ribbon.quiet{box-shadow:inset 0 0 0 1px rgba(255,236,120,.6);background:rgba(2,48,30,.4)}
-.t-emerald .attrs{border-top:1.5px solid rgba(255,214,90,.75)}
-.t-emerald .attrs b{color:#fff0bd}
+.t-emerald .ovr{background:linear-gradient(177deg,#ffffff 24%,#d6ffe6 52%,#7dffb4 92%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  text-shadow:none;filter:drop-shadow(0 .4cqw .7cqw rgba(1,30,15,.95)) drop-shadow(0 0 2.4cqw rgba(1,30,15,.75))}
+.t-emerald .pos{color:#d6ffe6;text-shadow:0 .3cqw .8cqw rgba(1,30,15,.95),0 0 2cqw rgba(1,30,15,.85)}
+.t-emerald .rate hr{border-top:1.5px solid #6dffab;width:13cqw}
+.t-emerald .ribbon:not(.quiet){background:linear-gradient(100deg,#2fe385,#e0ffec 50%,#2fe385);color:#02290f}
+.t-emerald .ribbon.quiet{box-shadow:inset 0 0 0 1px rgba(140,255,190,.6);background:rgba(1,44,23,.4)}
+.t-emerald .attrs{border-top:1.5px solid rgba(120,255,176,.7)}
+.t-emerald .attrs b{color:#e6fff0}
 /* the light around a 90+ card. An element of its own under the card, because a clipped card cannot have a shadow */
 .card:has(> .halo){isolation:isolate}
-.halo{position:absolute;inset:5% 5% 9%;z-index:-2;pointer-events:none;box-shadow:0 0 8cqw 2.8cqw rgba(255,208,70,.44)}
+.halo{position:absolute;inset:5% 5% 9%;z-index:-2;pointer-events:none;box-shadow:0 0 8cqw 2.8cqw rgba(46,240,134,.46)}
 body.fx-club:not(.offsite) .card.unowned > .halo,.card.is-dropped > .halo{display:none}
 
 .vlr.hc{align-items:center;background:rgba(8,10,14,.82);color:#ece8e1;padding:1.3cqw 2.2cqw 1.2cqw 1.8cqw;gap:1.4cqw}
@@ -396,7 +397,7 @@ body.fx-club:not(.offsite) .card.unowned > .halo,.card.is-dropped > .halo{displa
 .attrs{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(3,auto);margin-top:1.4cqw;padding-top:1.3cqw;border-top:1px solid var(--c-rule);width:80%;position:relative;pointer-events:auto}
 .attrs::before{content:"";position:absolute;left:50%;top:1.8cqw;bottom:.6cqw;border-left:1px solid var(--c-rule)}
 /* white and pale team logos get a thin dark edge on the light plates */
-:is(.t-gold,.t-silver,.t-bronze,.t-icon) .tag img.lg{filter:drop-shadow(0 0 .3cqw rgba(30,14,4,.8)) drop-shadow(0 0 .5cqw rgba(30,14,4,.45))}
+:is(.t-diamond,.t-gold,.t-silver,.t-bronze,.t-icon) .tag img.lg{filter:drop-shadow(0 0 .3cqw rgba(30,14,4,.8)) drop-shadow(0 0 .5cqw rgba(30,14,4,.45))}
 .tag img.lg{display:block;height:6.4cqw;max-height:18px;width:auto;max-width:15cqw;object-fit:contain}
 .rank[data-by="FIREPOWER"] .attrs [data-k="FIREPOWER"],.rank[data-by="ENTRY"] .attrs [data-k="ENTRY"],.rank[data-by="IMPACT"] .attrs [data-k="IMPACT"],.rank[data-by="CLUTCH"] .attrs [data-k="CLUTCH"],.rank[data-by="UTILITY"] .attrs [data-k="UTILITY"],.rank[data-by="CONSIST"] .attrs [data-k="CONSIST"]{background:var(--c-ink);--c-sub:var(--vlr-bg,#fff);color:var(--vlr-bg,#fff)}
 .rank[data-by="vlr"] .vlr b{background:var(--crimson);color:#fff}
