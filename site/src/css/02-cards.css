@@ -73,7 +73,7 @@
 .photo img:is([src="photos/refresh-ns-solo-francis-masters.webp"],[src="photos/refresh-ns-solo-rb-masters.webp"]){-webkit-mask-image:linear-gradient(#000 0 82%,transparent 100%);mask-image:linear-gradient(#000 0 82%,transparent 100%)}
 /* dark figures on light plates: the plate's own colour comes back under the rating and the role, so both read over any event shot.
    Tall and narrow: it has to reach the role and stay off the face */
-:is(.t-diamond,.t-gold,.t-silver,.t-bronze) .photo.is-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 50% 66% at 0% 0%,var(--under) 0 50%,color-mix(in srgb,var(--under) 78%,transparent) 70%,transparent 100%)}
+:is(.t-diamond,.t-gold,.t-silver,.t-bronze) .photo.is-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 42% 68% at 0% 0%,var(--under) 0 54%,color-mix(in srgb,var(--under) 80%,transparent) 74%,transparent 100%)}
 .t-diamond{--under:#93e6e0}.t-gold{--under:#f0cb74}.t-silver{--under:#dbe2ea}.t-bronze{--under:#d6a07a}
 /* the same, much lighter, for cut-out players: only where dark hair or a dark sleeve would run into the number */
 :is(.t-diamond,.t-gold,.t-silver,.t-bronze) .photo.is-action::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 36% 40% at 9% 22%,color-mix(in srgb,var(--under) 86%,transparent) 0 34%,color-mix(in srgb,var(--under) 50%,transparent) 66%,transparent 100%)}
@@ -276,7 +276,7 @@
 .t-diamond{
   --frame:linear-gradient(150deg,#f4fffe,#7fe3dc 12%,#17706f 26%,#d9fffb 41%,#48c2bb 56%,#0d5150 76%,#b4f5ef 90%,#2f9f9b);
   --plate:
-    repeating-linear-gradient(116deg,rgba(255,255,255,.085) 0 1px,transparent 1px 3px,rgba(2,58,56,.05) 3px 4px,transparent 4px 6px),
+    repeating-linear-gradient(116deg,rgba(255,255,255,.055) 0 1px,transparent 1px 3px,rgba(2,58,56,.03) 3px 4px,transparent 4px 6px),
     linear-gradient(116deg,transparent 50%,rgba(244,255,254,.5) 57.5%,rgba(244,255,254,.1) 62%,transparent 68%,rgba(2,62,60,.2) 82%,transparent 95%),
     linear-gradient(180deg,transparent 47%,rgba(80,188,182,.7) 61%,rgba(48,154,149,.9) 100%),
     radial-gradient(44% 29% at 52% 25%,rgba(244,255,254,.98),rgba(176,242,236,.55) 50%,transparent 88%),

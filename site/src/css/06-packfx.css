@@ -154,6 +154,7 @@ dialog.pfx-dlg::backdrop{background:#05080b}
   background:radial-gradient(closest-side,#fff,var(--pfx-c1) 38%,transparent 100%)}
 .pfx-pk-flash{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;border-radius:50%;pointer-events:none;opacity:0;
   background:radial-gradient(closest-side,rgba(255,255,255,.95),var(--pfx-c1) 36%,transparent 72%)}
+.pfx-r-emerald .pfx-pk-flash{background:radial-gradient(closest-side,#fff,var(--pfx-c3) 44%,transparent 72%)}      /* green light on the red pack would mix to orange */
 .pfx-pk-rays{position:absolute;left:50%;top:50%;width:340%;aspect-ratio:1;margin:-170% 0 0 -170%;border-radius:50%;pointer-events:none;opacity:0;
   background:repeating-conic-gradient(from 0deg,var(--pfx-c1) 0 4deg,transparent 4deg 15deg,var(--pfx-c3) 15deg 17deg,transparent 17deg 30deg);
   -webkit-mask-image:radial-gradient(closest-side,#000 8%,transparent 78%);mask-image:radial-gradient(closest-side,#000 8%,transparent 78%)}
