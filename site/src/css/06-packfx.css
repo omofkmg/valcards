@@ -37,7 +37,7 @@ dialog.pfx-dlg::backdrop{background:#05080b}
 .pfx-r-silver{--pfx-c1:#cfd6de;--pfx-c2:#8a929d;--pfx-c3:#ffffff}
 .pfx-r-gold{--pfx-c1:#f0cf6a;--pfx-c2:#c3952c;--pfx-c3:#fff7d2}
 .pfx-r-diamond{--pfx-c1:#35e0ff;--pfx-c2:#ff7fd0;--pfx-c3:#eafcff}
-.pfx-r-emerald{--pfx-c1:#3dffa6;--pfx-c2:#0cc670;--pfx-c3:#fff8d2}
+.pfx-r-emerald{--pfx-c1:#fff27a;--pfx-c2:#e0b92e;--pfx-c3:#ffffe6}
 .pfx-r-prime{--pfx-c1:#3fd99a;--pfx-c2:#bff5dc;--pfx-c3:#ffffff}
 .pfx-r-masters{--pfx-c1:#a48cff;--pfx-c2:#5b3fd6;--pfx-c3:#e6deff}
 .pfx-r-champions{--pfx-c1:#e2bd5c;--pfx-c2:#a87a22;--pfx-c3:#fff1b8}
@@ -253,7 +253,7 @@ dialog.pfx-dlg::backdrop{background:#05080b}
 .pfx-run.pfx-l1 .pfx-sweep i,.pfx-run.pfx-l2 .pfx-sweep i,.pfx-run.pfx-l3 .pfx-sweep i,.pfx-run.pfx-lp .pfx-sweep i{animation:pfxSweep .5s ease-out calc(var(--pfx-t) * .78) both}
 /* diamond: prismatic flare */
 .pfx-run.pfx-l2 .pfx-ring{animation:pfxRing .62s cubic-bezier(.2,.7,.3,1) calc(var(--pfx-t) * .55) both}
-/* emerald: burst, rays, shards */
+/* 90+ (radiant): burst, rays, shards */
 .pfx-run.pfx-l3 .pfx-ring{animation:pfxRing .6s cubic-bezier(.2,.7,.3,1) calc(var(--pfx-t) * .55) both}
 .pfx-run.pfx-l3 .pfx-rays{animation:pfxRaysIn .5s ease-out calc(var(--pfx-t) * .5) both}
 .pfx-run.pfx-l3 .pfx-shards i,.pfx-run.pfx-ls .pfx-shards i{animation:pfxShard var(--d,.7s) cubic-bezier(.15,.7,.3,1) var(--dl,.4s) both}

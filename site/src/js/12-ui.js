@@ -137,9 +137,9 @@ uiSafe("best squad", () => main.addEventListener("click", e => {
 
 const SETS_OUT = [
   ["season", "Season", "var(--b-diamond,#5fd0e8)", "Every pro's current card. It moves as matches are played.", "In starter and daily packs"],
-  ["prime", "PRIME", "#c8ffe6", "The same player in his best VCT year.", "Two in every weekly special"],
+  ["prime", "PRIME", "#3fd99a", "The same player in his best VCT year.", "Two in every weekly special"],
   ["event", "Event", "#ff4655", "MVP, CHAMP and WINNER cards: the rosters that won an international, 2021 to now.", "One in every starter and weekly pack"],
-  ["icon", "ICON", "#e2bd5c", "Event cards: the top-rated players of past internationals.", "Two in every monthly pack"],
+  ["icon", "ICON", "#e2bd5c", "The five best-rated players of every international.", "Two in every monthly pack"],
   ["coach", "Coaches", "#9aa4b0", "One head coach goes on your squad, for chemistry.", "One in every starter pack"]];
 function setsHTML(){
   const all = COLLECT;
@@ -161,7 +161,7 @@ uiSafe("set links", () => main.addEventListener("click", e => {
 /* ---------- how ratings work: a sheet, not a block that pushes the cards down ---------- */
 uiSafe("how", () => {
   const d = $("#how"); if (!d) return;
-  const TIER_WORD = {emerald: "Emerald", diamond: "Diamond", gold: "Gold", silver: "Silver", bronze: "Bronze"};
+  const TIER_WORD = {emerald: "Radiant", diamond: "Diamond", gold: "Gold", silver: "Silver", bronze: "Bronze"};
   function facts(){            /* counted from the cards on the site */
     const o = RATED.map(c => c.ovr), avg = o.reduce((a, b) => a + b, 0) / o.length, share = o.filter(x => Math.abs(x - avg) <= 8).length / o.length;
     $("#howavg").innerHTML = `The average pro is a <b>${Math.round(avg)}</b>. About ${Math.round(share * 20) * 5}% of them are within 8 points of that.`;

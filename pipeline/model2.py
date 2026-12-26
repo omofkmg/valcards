@@ -29,11 +29,6 @@ TEAMS = {  # tag: (full name, region)
 NAME2TAG = {v[0]: k for k, v in TEAMS.items()}
 NAME2TAG.update({"LEVIATÁN": "LEV"})
 
-# Regional-league stats are discounted by how much each region's players' ratings drop at internationals
-# (intl R minus regional R, shrunk toward 0 by sample size: n/(n+15)); Americas is the reference.
-REGION_ADJ = {"Americas": 0.0, "EMEA": -0.021, "Pacific": -0.026, "China": -0.17}
-ADJ_KEYS = {"R", "ACS", "KD", "KPR", "ADR"}
-
 def place_of(ev, region, tag):
     key = f"{ev}-{'Intl' if ev in ('M1','M2','CH') else region}"
     for p, _, n in places.get(key, []):
@@ -61,10 +56,8 @@ for pid, rs in by.items():
     maps = sum(r["maps"] for r in rs); rounds = sum(r["rounds"] for r in rs)
     if maps < 5: continue   # 5+ maps; under 10 only kept if on the team's final roster (checked below)
     tw = sum(W[r["ev"]] * r["rounds"] for r in rs)
-    def m(k):
-        def adj(r):
-            return r[k]
-        v = [(W[r["ev"]] * r["rounds"], adj(r)) for r in rs if r[k] is not None]
+    def m(k):        # the line printed on the card: the plain average of the season, as on vlr.gg
+        v = [(r["rounds"], r[k]) for r in rs if r[k] is not None]
         t = sum(a for a, _ in v); return sum(a * b for a, b in v) / t if t else 0
     s = {k: m(k) for k in ["R", "ACS", "KD", "KAST", "ADR", "KPR", "APR", "FK", "FD", "HS", "CL"]}
     s["FKFD"] = s["FK"] / s["FD"] if s["FD"] else 1
@@ -94,23 +87,6 @@ for pid, rs in by.items():
     players[pid] = dict(pid=pid, ign=last["ign"], nat=last["nat"], team=tag, team_full=TEAMS[tag][0], region=region, role=role,
                         role_mix={k: round(v / tot * 100) for k, v in rc.items()}, maps=int(maps), rounds=int(rounds), s=s,
                         team_score=ev_pts / ev_w, events=events)
-
-def clip(x, lo=30, hi=99): return max(lo, min(hi, round(x)))
-def attrs(s):
-    return dict(FIRE=40 + (s["KD"] - 0.7) * 50 + (s["KPR"] - 0.5) * 60,
-                ENTRY=30 + s["FK"] * 2.5 + (s["FKFD"] - 1) * 20,
-                IMPACT=40 + (s["ADR"] - 100) * 1.0,
-                CLUTCH=40 + s["CL"] * 2.2,
-                UTIL=30 + s["APR"] * 150,
-                CONSIST=30 + (s["KAST"] - 60) * 3)
-RW = {
- "Duelist":   dict(FIRE=.30, ENTRY=.30, IMPACT=.20, CLUTCH=.05, UTIL=.03, CONSIST=.12),
- "Initiator": dict(FIRE=.15, ENTRY=.05, IMPACT=.15, CLUTCH=.10, UTIL=.35, CONSIST=.20),
- "Controller":dict(FIRE=.15, ENTRY=.03, IMPACT=.15, CLUTCH=.12, UTIL=.35, CONSIST=.20),
- "Sentinel":  dict(FIRE=.30, ENTRY=.10, IMPACT=.20, CLUTCH=.15, UTIL=.10, CONSIST=.15),
- "Flex":      dict(FIRE=.22, ENTRY=.15, IMPACT=.18, CLUTCH=.10, UTIL=.15, CONSIST=.20),
-}
-def rtg_score(r): return 70 + (r - 1.0) * 100
 
 # manual role corrections (from the user's knowledge of the teams)
 ROLE_FIX = {"lukxo": "Sentinel", "neon": "Flex", "sato": "Duelist", "spike": "Duelist", "kingg": "Controller", "erde": "Controller"}
@@ -155,13 +131,14 @@ for tag in TEAMS:
     for p in act[5:]: p["sub"] = True; p["dropped"] = True   # sixth man in the final event (fewest rounds): benched, hidden like dropped players
     for p in act[5:]: p["sub"] = True
 
-# ---- map-level model (stats3): opponent-adjusted, agent-normalised, shrunk per stat ----
+# ---- map-level model (stats3): opponents, leagues and agents taken out together, starting from a player's earlier seasons (past) ----
 import stats3
+import past
 LAYER = stats3.Layer(TEAMS)
-MODEL = stats3.Model(LAYER, players, field="_n")   # rating: agent and Operator effects removed
-FACE = stats3.Model(LAYER, players, field="_a")    # card faces: stats as played
-RW = stats3.RW; FRAG_W = stats3.FRAG_W
-rolestat = MODEL.rolestat
+PAST = past.Past(LAYER)
+MODEL = stats3.Model(LAYER, players, field="_n", past=PAST)   # the rating: opponents and agents taken out
+FACE = stats3.Model(LAYER, players, field="_a", past=PAST)    # card faces: agents left in
+RW = stats3.ROLES
 for pid, p in players.items():
     if pid not in MODEL.S:   # no map rows (should not happen for 2026 partner players)
         p["raw_attrs"] = None; p["z"] = p["zs"] = 0.0; continue
@@ -169,7 +146,6 @@ for pid, p in players.items():
     p["z"] = p["zs"] = MODEL.z[pid]          # small samples are already shrunk stat by stat
     p["provisional"] = p["rounds"] < stats3.POOL_MIN
 pool = [p for p in players.values() if p["rounds"] >= 300]
-def frag_z(v): return (v - MODEL.amu["FIREPOWER"]) / MODEL.asd["FIREPOWER"]
-json.dump(dict(players=players, rolestat=rolestat), open("model2.json", "w"), default=str)
+json.dump(dict(players=players), open("model2.json", "w"), default=str)
 if __name__ == "__main__":
-    print(rolestat, len(players), len(pool))
+    print(len(players), "players,", len(pool), "with 300+ rounds")

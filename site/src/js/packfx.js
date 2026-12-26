@@ -13,7 +13,7 @@
   "use strict";
 
   var ORDER = ["coach", "bronze", "silver", "gold", "diamond", "emerald", "prime", "masters", "champions", "mvp", "icon"];
-  var NAME = {coach: "Coach", bronze: "Bronze", silver: "Silver", gold: "Gold", diamond: "Diamond", emerald: "Emerald", prime: "Prime",
+  var NAME = {coach: "Coach", bronze: "Bronze", silver: "Silver", gold: "Gold", diamond: "Diamond", emerald: "Radiant", prime: "Prime",
               masters: "Masters", champions: "Champions", mvp: "MVP", icon: "Icon"};
   var SPECIAL = {masters: 1, champions: 1, mvp: 1, icon: 1};
   var LEVEL = {coach: "l0", bronze: "l0", silver: "l0", gold: "l1", diamond: "l2", emerald: "l3", prime: "lp"};

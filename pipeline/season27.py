@@ -1,19 +1,17 @@
 """Folds 2027 matches into the live cards. 2026 is the starting point; 2027 takes over as maps are played.
 
-For every 2027 map row (maprows27.json, from scrape27.py):
-  - opponent strength: team Elo carried on from the end of 2026 through the 2027 maps (same K, same start values),
-  - each stat divided by the 2026 opponent slope, agent averages and the agent/Operator effects taken out, exactly as
-    the 2026 model does it (stats3.Layer's fitted values, reused as they are),
-then per player:
-  S = shrink(2027 stats, toward the player's 2026 stats, with the 2026 line counting as 2 x the per-stat reliability k)
-  (first-year players shrink toward the role average with 1 x k, as in 2026), and the 2026 score formula on S.
-Team results: 2027 placements (places27.json) count by the same event weights, with the 2026 team score kept as
-3 weights' worth of prior. OVR, curve, IGL credit and face attributes are the 2026 formulas unchanged.
-A player with no 2027 maps keeps his card exactly. Writes season_update.json for build_live.py."""
+For every 2027 map row (maprows27.json, from scrape27.py) the model of 2026 (stats3) takes out:
+  - the opposition: the league faced (2026 strength) and the line-up faced, from its five players' own scores. Teams changed
+    a lot between the seasons, so last year's team effects are not used,
+  - the agent played (an agent that was not in the 2026 pool counts as average).
+Then per player:
+  S = 2027 line pulled toward the player's 2026 line, which counts as 2 x each stat's evidence (first-year players: toward
+  the league's average with 1 x), and the 2026 score on S. The scale, the curve, the leader's point and the face numbers are
+  the 2026 ones. A player with no 2027 maps keeps his card exactly. Writes season_update.json for build_live.py."""
 import json, os, re, math, collections, datetime
 import numpy as np
-import stats3
-from stats3 import per_map, STATS, AGENT_NORM, LEAGUE_ELO, ELO_K
+import stats3, evtop
+from stats3 import per_map, STATS, LEAGUE_ELO, ELO_K, INTL
 from model2 import LAYER, MODEL, FACE, players as P26, ROLE, RW, TEAMS as TEAMS26, NAME2TAG as N2T26
 import build_cards2 as b
 
@@ -21,8 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def load(f, d):
     try: return json.load(open(os.path.join(HERE, f), encoding="utf-8"))
     except (OSError, ValueError): return d
-PRIOR_MULT = 2.0           # the 2026 line counts as 2 x k rounds of evidence
-TS_PRIOR_W = 3.0           # the 2026 team score counts as 3 event weights
+PRIOR_MULT = 2.0           # the 2026 line counts as 2 x k rounds of evidence (what is left of a player's edge a year later: 0.7, stats3.CARRY)
 MIN_RATE_ROUNDS = 100      # a first-year player gets rated after 100 rounds (about 4-5 maps)
 W = {"KO": 1.0, "S1": 1.5, "S2": 2.0, "M1": 3.0, "M2": 3.5, "CH": 4.0}
 EVNAME = {"KO": "Kickoff", "S1": "Stage 1", "S2": "Stage 2", "CH": "Champions"}
@@ -60,47 +57,36 @@ for g in sorted(maps.values(), key=lambda g: (g["date"], str(g))):
     ea = 1 / (1 + 10 ** ((elo[c] - elo[a]) / 400)); sa = 1.0 if wa > wc else 0.0
     elo[a] += ELO_K * (sa - ea); elo[c] -= ELO_K * (sa - ea)
 
-# ---------- 2. per-map adjustments with the 2026 model's fitted values ----------
-opsh = lambda r: (r["opk"] / r["K"]) if (r.get("opk") is not None and r["K"]) else None
+# ---------- 2. what the opposition and the agent were worth on every map ----------
+cards27 = {str(c["pid"]): c for c in c27["cards"]}
+def edge(pid):
+    """A player's rating next to his league's average: how much harder he makes a line-up to play against."""
+    p = P26.get(pid)
+    if p and pid in MODEL.S: return MODEL.S[pid]["R"] - MODEL.target(p["natural_role"], p["region"])["R"]
+    c = cards27.get(pid) or {}; z = (c.get("model") or {}).get("role_z")
+    return 0.0 if z is None else z * MODEL.psd * MODEL.ssd["R"] - (MODEL.target(None, c.get("region"))["R"] - MODEL.smu["R"])
+side = collections.defaultdict(list)
+for r in rows: side[(r["gid"], r["team"])].append(str(r["pid"]))
+def league_of(tag, reg): return team_reg.get(tag) or (TEAMS26.get(tag) or (None, None))[1] or (reg if reg in LEAGUE_ELO else "Americas")
 for r in rows:
-    r["_m"] = per_map(r)
-    r["_oppelo"] = elo.get(r["opp"], start_elo(r["opp"]))
-    r["_d"] = (r["_oppelo"] - LAYER.eref) / 100
-    r["_a"] = {s: (None if r["_m"][s] is None else r["_m"][s] / (1 + LAYER.gamma[s] * r["_d"])) for s in STATS}
-    a = r["_a"]
-    a["kastnk"] = None if (a["kast"] is None or a["rwk"] is None) else a["kast"] / 100 - a["rwk"]
-    a["opk"] = r.get("opk")
-    for s in AGENT_NORM:
-        v = a[s]; am = LAYER.agent_mean[s]
-        a[s + "_n"] = None if v is None else v - am.get(r["agent"], am["_all"]) + am["_all"]
-    o = opsh(r); n = {}
-    for s in LAYER.FX_STATS:
-        v = a.get(s)
-        if v is None: n[s] = None; continue
-        f = LAYER.fx[s]; n[s] = v - f["agent"].get(r["agent"], 0) - f["op"] * ((o if o is not None else LAYER.op_mean) - LAYER.op_mean)
-    r["_n"] = {"R": n["R"], "kpr": n["kpr"], "dpr": n["dpr"], "adr": n["adr"], "kast": n["kast"], "mk": n["mk"], "clp": n["clp"],
-               "apr_n": n["apr"], "fkpr_n": n["fkpr"], "fdpr_n": n["fdpr"], "plde_n": n["plde"], "kastnk_n": n["kastnk"], "opk": r.get("opk")}
+    r["_m"] = per_map(r); r["_oppelo"] = elo.get(r["opp"], start_elo(r["opp"])); r["_lg"], r["_olg"] = league_of(r["team"], r["region"]), league_of(r["opp"], r["region"])
+    r["_w"] = r["rounds"] * (INTL if r["ev"] in ("M1", "M2", "CH") else 1.0)
+    five = side[(r["gid"], r["opp"])]; e = sum(edge(q) for q in five) / len(five) if five else 0.0
+    LAYER.adjust(r, {s: LAYER.faced(s, r["_olg"]) + LAYER.lineup[s] * e for s in STATS})
 
-# ---------- 3. team results ----------
+# ---------- 3. team results: shown on the cards, not part of a rating ----------
 NAME2TAG = dict(N2T26)
 for t in c27["teams"]: NAME2TAG[t["name"]] = t["tag"]
-def place_pts(p, intl):
-    if p is None: return 1.0 if intl else 0.5
-    m = re.match(r"\d+", p); n = int(m.group(0)) if m else 99
-    return {1: 10, 2: 7, 3: 5, 4: 4}.get(n, 3 if n <= 6 else 2 if n <= 8 else 1 if n <= 12 else 0.5)
 team_ev = collections.defaultdict(dict)      # tag -> {ev code: placement}
 for key, lst in places.items():
     ev, reg = key.split("-", 1)
     for p, tid, name in lst:
         tag = NAME2TAG.get(name)
         if tag: team_ev[tag][ev] = p
-played = collections.defaultdict(set)
-for r in rows: played[r["team"]].add(r["ev"])
 
 # ---------- 4. players ----------
 by = collections.defaultdict(list)
 for r in rows: by[str(r["pid"])].append(r)
-cards27 = {str(c["pid"]): c for c in c27["cards"]}
 def role_from(rs):
     rc = collections.Counter()
     for r in rs:
@@ -128,19 +114,11 @@ for pid, rs in by.items():
     else:
         if rounds < MIN_RATE_ROUNDS and (base is None or base.get("unrated")):
             continue                                   # too few 2027 rounds to rate a newcomer yet
-        S = MODEL.shrink(stN, nN, MODEL.role_mean[role]); SF = FACE.shrink(stA, nA, FACE.role_mean[role])
-    A = MODEL.attrs(S, role); z = MODEL.zscore(S, A, role); AF = FACE.attrs(SF, role)
+        lg = rs[-1]["_lg"]; S = MODEL.shrink(stN, nN, MODEL.target(role, lg)); SF = FACE.shrink(stA, nA, FACE.target(role, lg))
+    z = MODEL.zscore(S); AF = FACE.attrs(SF, role)
     tag = rs[-1]["team"]                                 # the team he played for most recently
-    # team score: 2027 placements by event weight, the 2026 score as prior
-    ts26 = p["team_score"] if p else b._tmu
-    num = den = 0.0
-    for ev in played.get(tag, ()):
-        pl = team_ev.get(tag, {}).get(ev); intl = ev in ("M1", "M2", "CH")
-        if pl is None and not any(k.startswith(ev + "-") for k in places): continue   # event still running
-        num += W[ev] * place_pts(pl, intl); den += W[ev]
-    ts = (num + TS_PRIOR_W * ts26) / (den + TS_PRIOR_W)
-    igl = b.igl_bonus(p) if p else (0.05 if base and base.get("igl") else 0)
-    ovr = round(b.soft(b.ovr_from(z + igl, ts)))
+    leader = b.IGL_OVR if (p and b.is_igl(p)) or (base and base.get("igl")) else 0
+    ovr = round(b.soft(b.ovr_from(z, leader)))
     attrs = b.face(role, AF, ovr)
     evs = []
     for ev in sorted({r["ev"] for r in rs}, key=lambda e: list(W).index(e)):
@@ -161,7 +139,7 @@ for pid, rs in by.items():
                provisional=(rounds + (p["rounds"] if p else 0)) < stats3.POOL_MIN,
                season27=dict(R=round(R27, 2), maps=len({r["gid"] for r in rs}), rounds=int(rounds)),
                events=evs + [e for e in ((base or {}).get("events") or []) if "'27" not in str(e.get("event"))][-4:],
-               model=dict((base or {}).get("model") or {}, role_z=round(z, 2), team_score=round(ts, 2), base_ovr=ovr, rounds27=int(rounds)))
+               model=dict((base or {}).get("model") or {}, role_z=round(z, 2), base_ovr=ovr, why=None, was=(base or {}).get("ovr"), rounds27=int(rounds)))
     if base:
         if tag != base.get("team") and tag in {t["tag"] for t in c27["teams"]}:
             t = next(t for t in c27["teams"] if t["tag"] == tag)
@@ -186,7 +164,7 @@ def player_S(pid, rs, role):
     stN, nN = LAYER.agg(rs, "_n"); stA, nA = LAYER.agg(rs, "_a")
     if pid in MODEL.S:
         return MODEL.shrink(stN, {k: v / PRIOR_MULT for k, v in nN.items()}, MODEL.S[pid]), FACE.shrink(stA, {k: v / PRIOR_MULT for k, v in nA.items()}, FACE.S[pid])
-    return MODEL.shrink(stN, nN, MODEL.role_mean[role]), FACE.shrink(stA, nA, FACE.role_mean[role])
+    lg = rs[-1]["_lg"]; return MODEL.shrink(stN, nN, MODEL.target(role, lg)), FACE.shrink(stA, nA, FACE.target(role, lg))
 def run_perf(ev):
     agg = collections.defaultdict(lambda: [0, 0, []]); seen = set()
     for r in rows:
@@ -207,7 +185,7 @@ for e in sorted(scr.get("events", {}).values(), key=lambda e: e["eid"]):
     name = e["name"] if e["name"].endswith("2027") else e["name"] + " 2027"
     perf = run_perf(e["ev"]); vals = list(perf.values())
     mu = sum(vals) / len(vals); sd = (sum((v - mu) ** 2 for v in vals) / len(vals)) ** .5 or 1
-    dom = 8 * b.TEAM_W * ((perf.get(tag, mu) - mu) / sd) / b._csd
+    dom = b.DOM_OVR * (perf.get(tag, mu) - mu) / sd
     roster = []
     for pid, rs in by.items():
         er = [r for r in rs if r["ev"] == e["ev"] and r["team"] == tag]
@@ -216,14 +194,14 @@ for e in sorted(scr.get("events", {}).values(), key=lambda e: e["eid"]):
         role = (p or {}).get("natural_role") or base.get("role") or role_from(rs)
         if role not in RW: role = role_from(rs)
         S, SF = player_S(pid, rs, role)
-        z_s = MODEL.zscore(S, MODEL.attrs(S, role), role)
+        z_s = MODEL.zscore(S)
         stN, nN = LAYER.agg(er, "_n"); stA, nA = LAYER.agg(er, "_a")
-        tot = sum(r["rounds"] for r in er); scale = b.WIN_ROUNDS / tot
+        scale = b.WIN_ROUNDS / (nN["R"] or 1)
         SE = MODEL.shrink(stN, {k: v * scale for k, v in nN.items()}, S); SEF = FACE.shrink(stA, {k: v * scale for k, v in nA.items()}, SF)
-        z_e = MODEL.zscore(SE, MODEL.attrs(SE, role), role)
-        so = (out_cards.get(pid) or {}).get("ovr") or base.get("ovr") or round(b.soft(b.ovr_from(z_s, b._tmu)))
-        lift = 8 * (1 - b.TEAM_W) * (z_e - z_s) / b._csd
-        roster.append(dict(pid=pid, rs=er, role=role, z_e=z_e, wov=so + (5 if champ else 3) + 0.75 * lift + dom,
+        z_e = MODEL.zscore(SE)
+        so = (out_cards.get(pid) or {}).get("ovr") or base.get("ovr") or round(b.soft(b.ovr_from(z_s)))
+        boost, lift = 5 if champ else 3, b.LIFT_W * 8 * (z_e - z_s)
+        roster.append(dict(pid=pid, rs=er, role=role, z_e=z_e, wov=so + boost + lift + dom, why=[so, boost, round(lift, 1), round(dom, 1)],
                            raw={k: 0.75 * v + 0.25 * x for (k, v), x in zip(FACE.attrs(SEF, role).items(), FACE.attrs(SF, role).values())},
                            base=base, ign=er[-1]["ign"], nat=er[-1].get("nat")))
     if not roster: continue
@@ -235,7 +213,8 @@ for e in sorted(scr.get("events", {}).values(), key=lambda e: e["eid"]):
     for x in roster:
         is_mvp = x is mv
         kind = "mvp" if is_mvp else "champions" if champ else "masters"
-        ovr = round(ease99(x["wov"] + b.MVP_BONUS)) if is_mvp else max(90, round(ease99(x["wov"])))
+        ovr = 99 if is_mvp else max(90, round(ease99(x["wov"])))
+        why = x["why"] + [max(b.MVP_BONUS, round(99 - x["wov"])) if is_mvp else 0]
         er = x["rs"]; rr = sum(r["rounds"] for r in er); bs = x["base"]
         line = dict(R=round(wavg(er, lambda r: r["R"]), 2), ACS=round(wavg(er, lambda r: r["ACS"]) or 0), KD=round(sum(r["K"] for r in er) / max(1, sum(r["D"] for r in er)), 2),
                     KAST=round(wavg(er, lambda r: r["KAST"]) or 0), ADR=round(wavg(er, lambda r: r["ADR"]) or 0, 1), KPR=round(sum(r["K"] for r in er) / rr, 2),
@@ -250,11 +229,30 @@ for e in sorted(scr.get("events", {}).values(), key=lambda e: e["eid"]):
                              events=[dict(code=e["ev"], event=name, team=tag, placement="1st", maps=line["maps"], rounds=line["rounds"], R=line["R"], ACS=line["ACS"],
                                           KD=line["KD"], KAST=line["KAST"], ADR=line["ADR"], KPR=line["KPR"], APR=line["APR"], FK=line["FK"], FD=line["FD"], HS=None, CL=None,
                                           clw=None, cla=None, agents=[])],
-                             model=dict(role_z=round(x["z_e"], 2), team_score=None, base_ovr=None,
+                             model=dict(role_z=round(x["z_e"], 2), base_ovr=None, why=why,
                                         mvp_basis=("official" if named else "formula") if is_mvp else None,
                                         mvp_note=("" if named else "Formula pick until the official MVP is entered") if is_mvp else None),
                              pk=[f"ev-{slug}-{x['pid']}", x["pid"]]))
-    print(f"{name}: {t['name']} won, {len(roster)} cards, MVP {mv['ign']} ({'official' if named else 'formula pick'})")
+    # ICON cards: the event's five best VLR ratings, weighted by rounds played (evtop.py); the MVP has his own card
+    field = []
+    for pid, rs in by.items():
+        er = [r for r in rs if r["ev"] == e["ev"] and r["R"] is not None]; rr = sum(r["rounds"] for r in er)
+        if rr >= 50: field.append(dict(pid=pid, er=er, rounds=rr, maps=len({r["gid"] for r in er}), R=wavg(er, lambda r: r["R"])))
+    elig, med = evtop.ranked(field) if field else ([], 0)
+    for i, x in enumerate(elig[:evtop.TOP_N], 1):
+        if mv and x["pid"] == mv["pid"]: continue
+        er, bs = x["er"], cards27.get(x["pid"]) or {}; role = (P26.get(x["pid"]) or {}).get("natural_role") or bs.get("role") or role_from(er); rr = x["rounds"]; tg = er[-1]["team"]
+        if role not in RW: role = role_from(er)
+        tn = next((q["name"] for q in c27["teams"] if q["tag"] == tg), tg); o = evtop.ovr(evtop.raw(x, "champions" if champ else "masters"))
+        line = dict(R=round(x["R"], 2), ACS=round(wavg(er, lambda r: r["ACS"]) or 0), KD=round(sum(r["K"] for r in er) / max(1, sum(r["D"] for r in er)), 2), KAST=round(wavg(er, lambda r: r["KAST"]) or 0), ADR=round(wavg(er, lambda r: r["ADR"]) or 0, 1),
+                    KPR=round(sum(r["K"] for r in er) / rr, 2), APR=round(sum(r["A"] or 0 for r in er) / rr, 2), FK=round(sum(r["FK"] or 0 for r in er) / rr * 100, 1), FD=round(sum(r["FD"] or 0 for r in er) / rr * 100, 1), CL=None, maps=x["maps"], rounds=int(rr))
+        S, SF = player_S(x["pid"], by[x["pid"]], role); stA, nA = LAYER.agg(er, "_a"); SEF = FACE.shrink(stA, nA, SF)
+        specials.append(dict(id=f"icon-{slug}-{x['pid']}", pid=x["pid"], ign=er[-1]["ign"], team=tg, team_full=tn, region="", nat=bs.get("nat") or er[-1].get("nat"), role=role, pos=POS[role], igl=False, rookie=False, provisional=False,
+                             titles=[], dropped=False, sub=False, ovr=o, tier="icon", icon=True, icon_kind="top", kind="icon", year=2027, event=slug, won=tg == tag, ev_rank=i, label=f"TOP 5 · {'Champions' if champ else city} '27",
+                             trophy="champions" if champ else "masters", featured_event=name, vlr=line["R"], vlr_scope="event", attrs=b.face(role, FACE.attrs(SEF, role), o, boost=6), season=line,
+                             events=[dict(code=slug, event=name, team=tg, placement="1st" if tg == tag else "–", HS=None, clw=None, cla=None, agents=[[a, round(100 * n / len(er))] for a, n in collections.Counter(r["agent"] for r in er).most_common(3)], **line)],
+                             model=dict(role_z=round(x["zR"], 2), base_ovr=None, mvp_basis="top", mvp_note=evtop.note(i, x, len(elig), med)), pk=[f"icon-{slug}-{x['pid']}", f"ev-{slug}-{x['pid']}", f"pr-{x['pid']}", x["pid"]]))
+    print(f"{name}: {t['name']} won, {len(roster)} cards, MVP {mv['ign']} ({'official' if named else 'formula pick'}), {sum(1 for c in specials if c['event'] == slug and c['kind'] == 'icon')} ICONs")
 events27 = sorted({c["event"] for c in specials})
 ev_out = [dict(slug=sl, name=next(c["featured_event"] for c in specials if c["event"] == sl), year=2027,
                kind="champions" if any(c["kind"] == "champions" or (c["kind"] == "mvp" and c["trophy"] == "champions") for c in specials if c["event"] == sl) else "masters",

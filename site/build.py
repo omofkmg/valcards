@@ -25,7 +25,7 @@ VOTE_URL = setting("VALCARDS_VOTE_URL", "vote_url.txt"); GOOGLE_CLIENT_ID = sett
 # ---------------------------------------------------------------- details.json: rows in a fixed order, the names once
 EV = ["code", "event", "team", "placement", "maps", "rounds", "R", "ACS", "KD", "KAST", "ADR", "KPR", "APR", "FK", "FD", "HS", "CL", "clw", "cla", "agents", "R_est"]
 SE = ["R", "ACS", "KD", "KAST", "ADR", "KPR", "APR", "FK", "FD", "CL", "maps", "rounds"]
-MODEL = ("role_z", "team_score", "igl_bonus", "scout_adj", "base_ovr", "year_z", "comm", "mvp_basis", "mvp_note", "r_estimated")       # the ones the sheet prints
+MODEL = ("role_z", "base_ovr", "why", "was", "comm", "mvp_basis", "mvp_note", "r_estimated")       # the ones the sheet prints
 SHORT = "https://www.youtube.com/shorts/"
 def row(o, keys):
     extra = set(o or {}) - set(keys); assert not extra, "a stat the page does not know: %s" % extra
@@ -53,6 +53,22 @@ def short(v):
     m = re.fullmatch(r"photos/([^/]+)\.webp", v)
     return m.group(1) + ("+" if m.group(1) + ".webp" in small else "") if m else v
 missing = sorted({v for v in man.values() if not v.startswith("http") and not os.path.exists(os.path.join(ROOT, v))}); assert not missing, "photos in the manifest but not in the folder: %s" % missing[:5]
+# which photo a card may ask for, best first: the same order as pkeys() in site/src/js/02-photos.js. The rest of the manifest is for players who left.
+special = {}
+for c in data["cards"]:
+    if c.get("kind") in ("mvp", "champions", "masters", "icon"): special.setdefault(c["pid"], []).append(c)
+def asks(c):
+    if c.get("pk"): return [str(k) for k in c["pk"]]
+    if c.get("kind") != "prime": return [str(c["id"] if c.get("kind") != "season" else c["pid"])]
+    own = sorted(special.get(c["pid"], []), key=lambda e: (-(e.get("year") == c.get("prime_year")), -(e.get("year") or 0)))
+    return [c["id"]] + [(e.get("pk") or [e["id"]])[0] for e in own] + [str(c["pid"])]
+wanted = {k for c in data["cards"] for k in asks(c)} | {str(k) for c in data.get("coaches", []) for k in (c.get("pk") or [c.get("pid"), c.get("id")]) if k}
+man = {k: v for k, v in man.items() if k in wanted}
+most = int(os.environ.get("VALCARDS_PHOTOS") or 0)      # a copy that may only hold so many files: the lowest-rated PRIME cards fall back to the player's portrait
+if most and len(set(man.values())) > most:
+    for c in sorted((c for c in data["cards"] if c.get("kind") == "prime" and c["id"] in man and str(c["pid"]) in man), key=lambda c: c.get("ovr") or 0):
+        if len(set(man.values())) <= most: break
+        man.pop(c["id"])
 page = {k: v for k, v in data.items() if k not in ("cards", "icon_rule")}
 coaches = [{k: v for k, v in c.items() if k != "note" and v not in (None, False, "", [])} for c in data.get("coaches", [])]      # note: where the signing was read, for the pipeline only
 page.update(cards=cards, coaches=coaches, photos={k: short(v) for k, v in man.items()}, logos={k: v for k, v in load(ROOT, "logos", "manifest.json").items() if isinstance(v, str) and v})

@@ -11,7 +11,7 @@ window.__motionMQ={get matches(){return d.getAttribute("data-motion")==="reduced
 /* fx-hold keeps the intro on its first frame until the display fonts are in (a small script further down lifts it; this timer is the safety net) */
 if(d.getAttribute("data-motion")==="full"){d.className+=" fx-hold";setTimeout(function(){d.classList.remove("fx-hold")},1500)}})();</script>
 <title>VALCARDS · VCT 2027 Player Cards</title>
-<meta name="description" content="FIFA-style cards for every VCT pro, rated from vlr.gg match stats and team results. Open packs, build a team, trade cards.">
+<meta name="description" content="FIFA-style cards for every VCT pro, rated from vlr.gg match stats and who they played against. Open packs, build a team, trade cards.">
 <meta name="theme-color" content="#080b10">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
@@ -19,7 +19,7 @@ if(d.getAttribute("data-motion")==="full"){d.className+=" fx-hold";setTimeout(fu
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VALCARDS">
 <meta property="og:title" content="VCT 2027 Player Cards">
-<meta property="og:description" content="FIFA-style cards for every VCT pro, rated from vlr.gg match stats and team results. Open packs, build a team, trade cards.">
+<meta property="og:description" content="FIFA-style cards for every VCT pro, rated from vlr.gg match stats and who they played against. Open packs, build a team, trade cards.">
 <meta property="og:url" content="https://valcards.app/">
 <meta property="og:image" content="https://valcards.app/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -93,12 +93,14 @@ setTimeout(go,700)})();</script>
     <div class="how-body">
       <section class="hw">
         <h3>What an OVR is made of</h3>
-        <div class="hw-bar" role="img" aria-label="About 64% VLR rating, 21% role stats, 15% team results"><i style="flex:64"><b>64%</b>VLR rating</i><i style="flex:21"><b>21%</b>Role stats</i><i style="flex:15"><b>15%</b>Team results</i></div>
+        <div class="hw-bar" role="img" aria-label="70% VLR rating, 30% deaths, damage and KAST"><i style="flex:7"><b>70%</b>VLR rating</i><i style="flex:3"><b>30%</b>Deaths, damage, KAST</i></div>
         <ul class="hw-l">
-          <li><b>VLR rating</b>from every VCT map, adjusted for the opponent, the agent and Operator use. Masters and Champions count two to three times as much as league matches.</li>
-          <li><b>Role stats</b>the six numbers on the card, weighed by role: opening duels for duelists, utility for controllers and initiators.</li>
-          <li><b>Team results</b>where his team finished at each event.</li>
+          <li><b>Opposition</b>The league and the team he faced are taken out of every map. Chinese teams won 12 of their 55 maps against other leagues in 2026, so a 1.10 there counts as 1.03. In the Americas it counts as 1.15.</li>
+          <li><b>Agents</b>The same players rate 0.06 lower on Neon than on their other agents, and 0.06 higher on Brimstone. That is taken out too.</li>
+          <li><b>Past years</b>A season starts from the player's last two years, so one hot month doesn't make a 97.</li>
+          <li><b>Not in it</b>Team results. Titles have their own cards. In-game leaders get +1 for the calling.</li>
         </ul>
+        <p>Open any card to see how its number adds up.</p>
         <p id="howavg"></p>
       </section>
       <section class="hw">
@@ -109,14 +111,14 @@ setTimeout(go,700)})();</script>
           <li><i class="k-mvp">MVP</i>MVP of Champions, a Masters or LOCK//IN. Always 99.</li>
           <li><i class="k-champ">CHAMP</i>Won Champions. 90 to 99.</li>
           <li><i class="k-winner">WINNER</i>Won a Masters or LOCK//IN. 90 to 99.</li>
-          <li><i class="k-icon">ICON</i>One of an event's five best-rated players. One per player, 95 to 99.</li>
+          <li><i class="k-icon">ICON</i>One of an event's five best VLR ratings. 95 to 99.</li>
           <li><i class="k-coach">Coach</i>No rating. Adds chemistry to a squad.</li>
         </ul>
       </section>
       <section class="hw">
         <h3>The six numbers</h3>
         <dl class="hw-d"><dt>FIREPOWER</dt><dd>Kills and K:D</dd><dt>ENTRY</dt><dd>Winning the first duel of the round</dd><dt>IMPACT</dt><dd>Damage and multi-kill rounds</dd><dt>CLUTCH</dt><dd>1vX rounds won, harder ones count more</dd><dt>UTILITY</dt><dd>Assists, plants and defuses</dd><dt>CONSIST</dt><dd>Rounds with a kill, assist, trade or survival</dd></dl>
-        <p>Around 70 is average for a player's role. 99 is the top.</p>
+        <p>71 is the average pro. 99 is the top.</p>
         <h3>Season card colors</h3>
         <ul class="hw-t" id="howtiers"></ul>
         <p>Fans move ratings a little too: the daily "Who's better?" picks can shift a card by up to 3.</p>
@@ -125,24 +127,30 @@ setTimeout(go,700)})();</script>
     <details class="hw-math"><summary>The full math</summary>
     <div class="how-full">
       <section><h3>OVR</h3><div>
-<pre class="f">Perf   = 0.25·Σ(role weight × attr z) + 0.75·z(R)
-Z      = ½·(Perf − role avg) ÷ role SD
-       + ½·(Perf − all avg) ÷ all SD
-Player = Z + 0.10·z(FIREPOWER) + IGL
-C      = 0.85·Player + 0.15·TeamZ
-OVR    = 77 + 8·(C − avg) ÷ SD</pre>
-        <p>Curve: straight 60–92. Above 92: 92 + 5.45·tanh((x − 92) ÷ 5.45), max <b>97</b>. Below 60: 60 + 4.45·tanh((x − 60) ÷ 4.45).</p>
+<pre class="f">Score = 0.7·z(rating) − 0.1·z(deaths) + 0.1·z(ADR) + 0.1·z(KAST)
+OVR   = 77 + 8·Score   (+1 for in-game leaders)</pre>
+        <p>z: standard deviations among the 276 pros with 300+ rounds in 2026. Straight from 50 to 92. Above that 92 + 5.45·tanh((x − 92) ÷ 5.45), max <b>97</b>. Below 50 bends the same way.</p>
       </div></section>
-      <section><h3>Role weights</h3><div>
-<div class="ft-x" tabindex="0" role="group" aria-label="Table"><table class="ft">
-        <tr><td></td><th>FIRE&shy;POWER</th><th>ENTRY</th><th>IMPACT</th><th>CLUTCH</th><th>UTILITY</th><th>CONSIST</th></tr>
-        <tr><td>DUEL</td><td>.30</td><td>.30</td><td>.20</td><td>.05</td><td>.03</td><td>.12</td></tr>
-        <tr><td>INIT</td><td>.15</td><td>.05</td><td>.175</td><td>.05</td><td>.35</td><td>.225</td></tr>
-        <tr><td>CTRL</td><td>.15</td><td>.03</td><td>.185</td><td>.05</td><td>.35</td><td>.235</td></tr>
-        <tr><td>SENTI</td><td>.30</td><td>.10</td><td>.25</td><td>.05</td><td>.10</td><td>.20</td></tr>
-        <tr><td>FLEX</td><td>.22</td><td>.15</td><td>.205</td><td>.05</td><td>.15</td><td>.225</td></tr>
+      <section><h3>The model</h3><div>
+<pre class="f">stat on a map = average + player's league + player
+              + league faced + team faced + agent</pre>
+        <p>One ridge regression per stat, over all 1,588 VCT maps of 2026 at once. Every effect starts at zero and is half believed after a number of rounds: 1,500 for a league, 800 for a team, 1,500 for an agent, and for a player's own line:</p>
+        <div class="ft-x" tabindex="0" role="group" aria-label="Table"><table class="ft">
+          <tr><th>Rounds</th><td>Rating 220</td><td>Deaths 175</td><td>ADR 175</td><td>KAST 340</td><td>Kills 170</td></tr>
+          <tr><td></td><td>Assists 110</td><td>FK 115</td><td>FD 225</td><td>Multi-kills 170</td><td>Clutches 1,630</td></tr>
         </table></div>
-        <p>CLUTCH capped at .05 (noisiest stat). IGL = 0.05 + 0.10 × team overperformance × maps ÷ (maps + 40), clamped 0.05–0.25. Matched by team + name; mid-season changes credit both.</p>
+        <p>Those come from comparing each player's odd and even maps. Masters and Champions maps count 1.5 times. A map counts half after 240 days. A line starts from the league's average, moved toward the player's own 2025 (and 2024 at half weight) by 0.7 × how much he played then.</p>
+      </div></section>
+      <section><h3>Does it work?</h3><div>
+        <p>Ratings built only from maps before an event, checked on that event, for the five events after Kickoff 2026:</p>
+        <div class="ft-x" tabindex="0" role="group" aria-label="Table"><table class="ft">
+          <tr><td></td><th>This formula</th><th>Before Dec 2026</th><th>VLR rating</th><th>Ceiling</th></tr>
+          <tr><td>Better of two opponents</td><td>56.6%</td><td>55.2%</td><td>54.6%</td><td>57.1%</td></tr>
+          <tr><td>Same, map score taken out</td><td>55.1%</td><td>54.0%</td><td>54.5%</td><td>55.8%</td></tr>
+          <tr><td>Better of two teammates</td><td>54.8%</td><td>53.8%</td><td>54.2%</td><td>56.3%</td></tr>
+          <tr><td>Map winner</td><td>58.2%</td><td>56.4%</td><td>55.6%</td><td>58.9%</td></tr>
+        </table></div>
+        <p>50% is a coin flip. Ceiling: the same model with every other map of the year, later ones included. Tried and left out because they predicted nothing: assists, first kills, clutches, multi-kills, team placements, teammates' ratings.</p>
       </div></section>
       <section><h3>Roles</h3><div>
 <p>≥ 60% agent usage in one role → that role, else FLEX. Viper = SENTI. Chamber = ½ DUEL, ½ SENTI. Five roles are set by hand: Neon FLEX · Sato, spike DUEL · kiNgg, erde CTRL.</p>
@@ -150,77 +158,51 @@ OVR    = 77 + 8·(C − avg) ÷ SD</pre>
       <section><h3>Attributes</h3><div>
 <div class="ft-x" tabindex="0" role="group" aria-label="Table"><table class="ft">
           <tr><td>FIREPOWER</td><td>50·(KD − 0.7) + 60·(KPR − 0.5)</td></tr>
-          <tr><td>ENTRY</td><td>250·(FK − FD) + 100·(FK − role FK); FK, FD per round vs agent avg, Operator effect removed</td></tr>
+          <tr><td>ENTRY</td><td>250·(FK − FD) + 100·(FK − role FK), per round, the Operator's free picks taken out</td></tr>
           <tr><td>IMPACT</td><td>½ z(ADRa) + ½ z(multi-kills ÷ rounds)</td></tr>
           <tr><td>CLUTCH</td><td>(1v1 + 2·1v2 + 3.5·1v3 + 5·1v4 + 7·1v5) ÷ rounds</td></tr>
-          <tr><td>UTILITY</td><td>½ z(APR) + ¼ z(KAST − kill-round %) + ¼ z(plants + defuses, SENTI/CTRL only), each vs agent avg</td></tr>
+          <tr><td>UTILITY</td><td>½ z(APR) + ¼ z(KAST − kill-round %) + ¼ z(plants + defuses, SENTI/CTRL only)</td></tr>
           <tr><td>CONSIST</td><td>KAST</td></tr>
         </table></div>
-        <pre class="f">ADRa = ADR − 165·KPR + 22·OP share
+        <pre class="f">ADRa = ADR − 162·KPR + 21·OP share
 MK   = 2K + 2·3K + 3·4K + 4·5K
 Face = 71 + 13·z + boost</pre>
-        <p>Above 93: 93 + 7·tanh((x − 93) ÷ 7), max <b>99</b>. Below 50 bends to min <b>40</b>. Winner raw = 0.75·event + 0.25·season. Boost: Masters +3, Champions +4, MVP +6. China-hosted maps lack multi-kill/clutch data → role average.</p>
-      </div></section>
-      <section><h3>Stats (per map, 1,588 maps)</h3><div>
-<pre class="f">Stat  = Σ(w·rounds·stat′) ÷ Σ(w·rounds)
-stat′ = stat ÷ (1 + γ·(Opp Elo − 1419) ÷ 100)
-Shrunk = (n·stat + k·role avg) ÷ (n + k)
-n      = rounds × (Intl 1.5 · league 1 · China league 0.5)</pre>
-        <ul class="weights"><li>Kickoff<b>1</b></li><li>Stage 1<b>1.2</b></li><li>Stage 2<b>1.4</b></li><li>Masters<b>2.5</b></li><li>Champions<b>3</b></li></ul>
-        <p>Opp Elo: every 2026 map, K = 24, starting from Riot GPR league ratings (AMER 1523 · EMEA 1430 · PAC 1428 · CN 1219). γ(R) = −0.038 per 100 Elo. Replaces the region discount.</p>
-        <p>Rating only: each agent's and the Operator's effect is removed (fitted on players who switch: e.g. Brimstone +0.08 R, Chamber +0.04, Neon −0.03, Harbor −0.05; Operator +0.16 R per 100% OP kills). Card faces show stats as played.</p>
-        <div class="ft-x" tabindex="0" role="group" aria-label="Table"><table class="ft">
-          <tr><th>k (rounds)</th><td>FK 70</td><td>FD 80</td><td>DPR 160</td><td>ADR 180</td><td>KPR 220</td><td>MK 250</td></tr>
-          <tr><td></td><td>R 310</td><td>KAST 390</td><td>APR 590</td><td>Clutch 2260</td><td colspan="2">from odd/even map splits</td></tr>
-        </table></div>
-      </div></section>
-      <section><h3>Team results</h3><div>
-<pre class="f">Team = Σ(w·pts) ÷ Σ w</pre>
-        <ul class="weights"><li>Kickoff<b>1</b></li><li>Stage 1<b>1.5</b></li><li>Stage 2<b>2</b></li><li>Santiago<b>3</b></li><li>London<b>3.5</b></li><li>Shanghai<b>4</b></li></ul>
-        <div class="ft-x" tabindex="0" role="group" aria-label="Table"><table class="ft">
-          <tr><th>Place</th><td>1st</td><td>2nd</td><td>3rd</td><td>4th</td><td>5–6</td><td>7–8</td><td>9–12</td><td>else</td></tr>
-          <tr><th>Pts</th><td>10</td><td>7</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0.5</td></tr>
-        </table></div>
-        <p>Missed Masters/Champions: adds 0.5·w to Σ w.</p>
+        <p>Opposition taken out, agents left in. Above 93: 93 + 7·tanh((x − 93) ÷ 7), max <b>99</b>. Below 50 bends to min <b>40</b>. Winner raw = 0.75·event + 0.25·season. Boost: Masters +3, Champions +4, MVP +6. China-hosted maps lack multi-kill/clutch data → role average.</p>
       </div></section>
       <section><h3>Special cards</h3><div>
-<pre class="f">Special = Season OVR + boost
-        + 0.75·Lift + Dom + (MVP 6)
-Lift = 6.8·(event z − season z) ÷ SD
-Dom  = 1.2·run dominance z ÷ SD
-Run  = avg opp Elo + 400·log10(rds won ÷ lost)
+<pre class="f">Special = Season OVR + title + form + run + (MVP 6)
+Form = 6·(event score − season score)
+Run  = 1.2·z(avg opp Elo + 400·log10(rds won ÷ lost))
 MVP    = international MVP: 99
 CHAMP  = Champions winners: 90–99
 WINNER = Masters winners: 90–99
 PRIME  = best VCT year, same card upgraded
-           year OVR, floored at season + 2, eased:
-           max 94 (97 if season card is 90+)
-ICON   = an event's top 5, best event: 95–99
+         year OVR, floored at season + 2, eased:
+         max 94 (97 if season card is 90+)
+ICON   = an event's top 5: 95–99
 Normal = 50–97</pre>
-        <ul class="weights"><li>CHAMP<b>+5</b></li><li>WINNER<b>+3</b></li><li>MVP<b>+6</b></li><li>PRIME<b>+3</b></li></ul>
-        <p>PRIME: every player's best VCT year (2023 on, 300+ rounds; else his most-played year with 100+). Year score = the same steps on that year's event stats (opponent league strength, agent averages out, shrunk by k) with a neutral team part; best year = highest score. His card with upgraded numbers, always at least +1, each attribute the better of season and year. The PRIME switch flips between them. First-year players get one after a season.</p>
-        <p>Event z uses event stats shrunk to his own season; every winning run counts as 355 rounds, so a sweep isn't marked down. Dominance z is vs every team at that year's internationals (NS Santiago 1586, LOUD Shanghai 1574, LEV London 1520).</p>
+        <ul class="weights"><li>CHAMP<b>+5</b></li><li>WINNER<b>+3</b></li><li>MVP<b>+6</b></li></ul>
+        <p>PRIME: every player's best VCT year (2023 on, 300+ rounds; else his most-played year with 100+). Each year goes through the same steps, with that year's league strengths. In the choice of year only, an international title or MVP adds 0.25, long international runs up to 0.15, and a near-tie goes to the year with more rounds. Always at least +1, each attribute the better of season and year. First-year players get one after a season.</p>
+        <p>The event score is his line at the event, pulled toward his own season. Every winning run counts as 355 rounds, so a sweep isn't marked down. Runs are measured against every team at that year's internationals (NS Santiago 1586, LOUD Shanghai 1574, LEV London 1520).</p>
       </div></section>
       <section><h3>Events since 2021</h3><div>
-<p>Every Masters (LOCK//IN counts as one) and Champions has an MVP card (99) and CHAMP or WINNER cards for the whole winning roster (50+ rounds). 2021–2025 winners: 85 + 5·event z + boost (Champions 5, Masters 3), eased into 99, min 90. 2026 on: the special-card formula above. A 2027 MVP is a formula pick until the official MVP is entered.</p>
+<p>Every Masters (LOCK//IN counts as one) and Champions has an MVP card (99) and CHAMP or WINNER cards for the whole winning roster (50+ rounds). 2021–2025 winners: 85 + 5·event score + boost (Champions 5, Masters 3), eased into 99, min 90. 2026 on: the special-card formula above. A 2027 MVP is a formula pick until the official MVP is entered.</p>
       </div></section>
       <section><h3>ICON</h3><div>
-<pre class="f">z     = role score within that one event (≥ 50 rounds)
-Score = 85 + 5·z + boost   (Champions 5, Masters/LOCK//IN 3)
-MVP   = 99
-TOP 5 = 97 + 1.5·(Score − TOP 5 avg) ÷ TOP 5 SD, kept to 95–99
-Attr  = 71 + 13·event z + 6</pre>
-        <p>MVP cards: Riot's official MVP (Champions 2024 on), else the VLR.gg MVP Award (2023), else the media/community pick. LOCK//IN: MVP only. TOP 5 cards: strictly the event's top 5 map-weighted VLR ratings, any team, min(median rounds, 100), one ICON per player; Score uses rating z.</p>
+<pre class="f">Rating* = (rounds·R + 300·event avg) ÷ (rounds + 300)
+Score   = 85 + 5·z(Rating*) + 5 (Champions) or 3 (Masters)
+OVR     = 97 + 1.5·(Score − ICON avg) ÷ SD, kept to 95–99
+Attr    = 71 + 13·event z + 6</pre>
+        <p>Strictly the event's five best, any team, among players with the median number of rounds (100 at most). When the MVP is one of the five he has the MVP card, so that event shows four. A player who did it at three events has three. MVP cards: Riot's official MVP (Champions 2024 on), else the VLR.gg MVP Award (2023), else the media/community pick.</p>
       </div></section>
       <section><h3>2027 season</h3><div>
-<pre class="f">S = (n27·stat27 + 2k·stat26) ÷ (n27 + 2k)
-Team = (Σ w·pts27 + 3·team26) ÷ (Σ w + 3)</pre>
-        <p>Updated nightly from vlr.gg. Every 2027 map goes through the 2026 model unchanged (Elo carried on, same opponent slopes and agent effects); a player's 2026 line counts as 2k rounds, so 2027 takes over as he plays. A player's team follows his latest matches. No 2027 maps: card unchanged. Returning players with no 2026 maps: older seasons, z′ = prior + r·(z − prior), r = 0.69 (2025), 0.65 (2024).</p>
+<pre class="f">Line = (n27·line27 + 2k·line26) ÷ (n27 + 2k)</pre>
+        <p>Updated nightly from vlr.gg. The league faced, the five players faced (by their own ratings) and the agent are taken out of every 2027 map. A player's 2026 line counts as 2k rounds, so 2027 takes over as he plays. His team follows his latest matches. No 2027 maps: card unchanged. Returning players with no 2026 maps: older seasons, pulled in by how well they carry over (r = 0.73 for 2025, 0.72 for 2024).</p>
       </div></section>
       <section><h3>Newcomers</h3><div>
-<pre class="f">stat_VCT = stat below VCT × factor
-z′ = prior + r·(z − prior)</pre>
-        <p>No VCT games yet: rated from the record below VCT since 2024 (Challengers leagues, Ascension, China Evolution Series; qualifiers and third-party cups only when a player has under 100 rounds anywhere else). Factor = what the 209 players who made the same jump in 2025 or 2026 did in VCT ÷ what they did the year before: rating ×0.89, kills ×0.89, deaths ×1.04, assists ×0.92, first kills ×0.85, damage ×0.90, KAST ×0.96. r = 0.63 for Challengers, 0.52 for cups and qualifiers, times the season r above for older years; prior = the average first-year player (OVR 75). Tested on the 2026 arrivals with factors fitted on 2025 only: average miss 5 OVR, against 5.4 for a flat −12%. Events vlr.gg lists without a rating (most of China's tier 2): rating, ADR and KAST estimated from K:D, kills, assists and ACS, rating shown with ~. A player with no recorded match stays unrated until he has 100 VCT rounds.</p>
+<pre class="f">stat in VCT = stat below VCT × factor
+Score = prior + r·(score − prior) + league</pre>
+        <p>No VCT games yet: rated from the record below VCT since 2024 (Challengers leagues, Ascension, China Evolution Series; qualifiers and third-party cups only when a player has under 100 rounds anywhere else). Factor = what the 209 players who made the same jump in 2025 or 2026 did in VCT ÷ what they did the year before: rating ×0.89, kills ×0.89, deaths ×1.04, assists ×0.92, first kills ×0.86, damage ×0.91, KAST ×0.96. r = 0.57 for Challengers, 0.55 for cups and qualifiers, times the season r above for older years; prior = the average first-year player (OVR 76). League = what arrivals did beyond that by the league they joined: Americas +3 OVR, China −3, others 0. Tested on the 2026 arrivals with everything fitted on 2025: average miss 5 OVR. Events vlr.gg lists without a rating (most of China's tier 2): rating, ADR and KAST estimated from K:D, kills, assists and ACS, rating shown with ~. A player with no recorded match stays unrated until he has 100 VCT rounds.</p>
       </div></section>
       <section><h3>Fan picks</h3><div>
 <pre class="f">P(A beats B) = σ(0.2·((OVR_A + d_A) − (OVR_B + d_B)))
@@ -228,7 +210,7 @@ d ~ Normal(0, 2), fitted on every pick</pre>
         <p>Daily picks show two players of the same role with ratings hidden. Each device counts once per pair. A player's d reaches his card once he has 10+ picks, rounded, within ±3 OVR.</p>
       </div></section>
       <section><h3>Tags · Tiers · Coaches</h3><div>
-<p>Rookie: no VCT maps 2024–25. PROV: under 300 rounds. Dropped: replaced mid-season (hidden by default). Tiers: 90–99 emerald · 80–89 diamond · 70–79 gold · 60–69 silver · 50–59 bronze. Coaches: record only, unrated.</p>
+<p>Rookie: no VCT maps 2024–25. PROV: under 300 rounds. Dropped: replaced mid-season (hidden by default). Tiers: 90–99 radiant · 80–89 diamond · 70–79 gold · 60–69 silver · 50–59 bronze. Coaches: record only, unrated.</p>
         <p>Data: vlr.gg match pages (overview + performance).</p>
       </div></section>
     </div>

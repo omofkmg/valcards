@@ -70,7 +70,7 @@ h1 .l2::after{content:"";position:absolute;left:-.36em;top:50%;width:.22em;heigh
 #filters button::before{content:"";flex:none;width:7px;height:7px;margin:-1px 8px 0 0;transform:rotate(45deg);background:var(--dot)}
 #filters [aria-pressed="true"]::before{filter:brightness(.6) saturate(1.4)}      /* light dots stay visible on the light chip */
 #filters [data-tier="all"]::before,#filters [data-tier="coach"]::before{display:none}
-#filters [data-tier="prime"]{--dot:#c8ffe6}#filters [data-tier="emerald"]{--dot:#3fd99a}#filters [data-tier="diamond"]{--dot:#62e6ff}#filters [data-tier="gold"]{--dot:#dcb558}#filters [data-tier="silver"]{--dot:#c6ccd4}#filters [data-tier="bronze"]{--dot:#bf9069}
+#filters [data-tier="prime"]{--dot:#3fd99a}#filters [data-tier="emerald"]{--dot:#fff27a}#filters [data-tier="diamond"]{--dot:#62e6ff}#filters [data-tier="gold"]{--dot:#dcb558}#filters [data-tier="silver"]{--dot:#c6ccd4}#filters [data-tier="bronze"]{--dot:#bf9069}
 body[data-list="top"] #frow,body[data-list="rank"] #frow,body[data-list="search"] #frow{display:none}      /* tiers filter the region lists, nothing else */
 .asof{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:11px 2px 0;color:var(--mid);font:500 15px/1.4 var(--cond)}
 .asof p{margin:0}

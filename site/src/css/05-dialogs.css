@@ -132,6 +132,9 @@ dialog.acd{width:min(460px,calc(100vw - 20px))}
 .season div{padding:6px 0 5px;background:var(--sheet);line-height:1;text-align:center}
 .season b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 .season span{display:block;margin-top:3px;color:var(--mid);font-size:14px}
+.season.why{grid-template-columns:repeat(var(--n),1fr)}
+.season.why .base{background:color-mix(in srgb,var(--b-accent) 15%,var(--sheet))}
+.season.why .base b{color:var(--b-accent)}
 .b-scroll{flex:none;overflow:auto hidden;scrollbar-width:thin;scrollbar-color:rgba(236,232,225,.3) transparent}
 table.ev{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1;font-variant-numeric:tabular-nums}
 table.ev :is(th,td){padding:4.5px 2px 3.5px;font-weight:500;text-align:center;white-space:nowrap}
@@ -258,7 +261,7 @@ table.ev-c{height:auto}
   table.ev:not(.ev-c) thead th{padding-inline:1px;font-size:13px}
   table.ev:not(.ev-c) col.e{width:56px}
   table.ev tr.pl td{font-size:13px}
-  table.ev td.ag small{display:block;margin:3px 0 0}
+  table.ev.many td.ag small{display:block;margin:3px 0 0}
   .p-row{grid-template-columns:34px 22px minmax(0,1fr) 46px 44px}
   .p-row:has(.p-k:not(.p-min)){row-gap:1px}
   .p-row:has(.p-k:not(.p-min)) > :is(.p-ovr,.flag){grid-row:1/span 2}

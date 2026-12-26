@@ -75,7 +75,7 @@ function eventsHTML(){
   const head = q ? "Event cards" : state.year;
   /* phones: the strip has room for the years only, so the year's events are listed under the title */
   const go = q || evs.length < 2 ? "" : `<div class="seg ev-go" role="group" aria-label="Go to an event">${evs.map(e => `<button type="button" data-goev="ev-${esc(e.slug)}" aria-label="Go to ${esc(e.name)}">${esc(evShort(e).replace(/^Masters /, ""))}</button>`).join("")}</div>`;
-  return `<section class="sec"><h2>${esc(head)}<small>${q ? `Every event since 2021. <button type="button" class="lnk" data-clearq>Clear search</button>` : "The MVP, the whole winning roster (CHAMP for Champions, WINNER for a Masters) and ICONs for past events' top-rated players"}</small></h2>${go}${blocks || '<div class="none"><b>No event cards match “${esc($("#q").value.trim())}”</b><span>Try a player, a team or an event city.</span><button type="button" class="tbtn" data-clearq>Clear search</button></div>'}</section>`;
+  return `<section class="sec"><h2>${esc(head)}<small>${q ? `Every event since 2021. <button type="button" class="lnk" data-clearq>Clear search</button>` : "The MVP, the whole winning roster (CHAMP for Champions, WINNER for a Masters) and ICONs for the event's best-rated players"}</small></h2>${go}${blocks || '<div class="none"><b>No event cards match “${esc($("#q").value.trim())}”</b><span>Try a player, a team or an event city.</span><button type="button" class="tbtn" data-clearq>Clear search</button></div>'}</section>`;
 }
 /* one long list, a page at a time */
 function listHTML(title, note, cards, draw){
@@ -124,7 +124,7 @@ function cardsHTML(){
 }
 
 function setSub(){          /* the hero is on the Cards tab only */
-  $("#sub").textContent = `${RATED.length} VCT pros, rated from their vlr.gg stats and their team's results. Ratings move as ${SEASON_NAME} matches are played.`;
+  $("#sub").textContent = `${RATED.length} VCT pros, rated from their vlr.gg stats and who they played against. Ratings move as ${SEASON_NAME} matches are played.`;
   $("#h1season").textContent = "VCT " + SEASON_NAME; $("#h1page").textContent = `Valcards: VCT ${SEASON_NAME} player cards`;
 }
 /* rows that run sideways fade at the right edge for as long as there is more */

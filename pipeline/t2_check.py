@@ -12,7 +12,7 @@ import numpy as np
 with contextlib.redirect_stdout(io.StringIO()):
     import hist as H
 b = H.b
-ovr = lambda z: H.b.soft(H.b.ovr_from(z, H.b._tmu))
+ovr = lambda z: H.b.soft(H.b.ovr_from(z))
 
 def run(tier):
     train = H.movers(tier, years=(2025,)); test = H.movers(tier, years=(2026,))
@@ -54,7 +54,7 @@ if __name__ == "__main__":
     rng = np.random.default_rng(7)
     for tier in ("T2", "T3"):
         ps = H.movers(tier); keep = dict(H.TF[tier]); H.TF[tier] = {}
-        L = [(H.fallback(Tr)[0], H.fallback(V)[0], w) for pid, t, Tr, V, w in ps]
+        L = [(H.line(Tr)[0], H.line(V)[0], w) for pid, t, Tr, V, w in ps]
         H.TF[tier] = keep
         out = {}
         for k in ("R", "kpr", "dpr", "apr_n", "fkpr_n", "fdpr_n", "adr", "kast"):

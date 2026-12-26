@@ -205,68 +205,66 @@
 /* never on blind picks, pick tiles, pack openings, pack results, the hero stack or any inert card */
 .pfx-root .clip-btn,.pfx-dlg .clip-btn,.pkd .clip-btn,.card[inert] .clip-btn,.card.blind .clip-btn,.picks .clip-btn,.pk-tile .clip-btn,.hcard .clip-btn{display:none !important}
 
-/* ---------- 90-99: Emerald ---------- */
-/* ---------- 90-99 tier: "Emerald Crown" — the top regular card ----------
-   Saturated brilliant-cut emerald plate: a lit gem core behind the player, radiating facet rays, crystal shards
-   in the corners and a dark emerald floor under the text. Glowing bright-emerald / white-gold frame with a
-   white-gold keyline, white-to-emerald glowing numerals, white-gold ribbon. One animation layer (the .sheen). */
+/* ---------- 90-99 tier: "Radiant" — the top regular card (its key in the data is still "emerald") ----------
+   The colours of VALORANT's top rank, #ffffaa on #ffedaa: a white-hot core behind the player, pale lemon rays out to
+   the corners and a dark warm floor under the text. White and lemon frame with a keyline, white-to-lemon numerals.
+   Keep it lemon: tan gold is the 70-79 card, gold on black is CHAMP, ivory is ICON. One animation layer (the .sheen). */
 .t-emerald{
-  --frame:linear-gradient(150deg,#f4fff8,#3dffa6 10%,#0cc670 22%,#fff8d2 34%,#22f593 46%,#058a4c 58%,#fffbe2 70%,#3dffa6 82%,#0a9c58 92%,#eafff3);
+  --frame:linear-gradient(150deg,#ffffff,#ffffaa 10%,#ffdf5e 22%,#ffffff 34%,#fff98f 46%,#d3a628 58%,#ffffe6 70%,#ffffaa 82%,#e8bf45 92%,#fffff4);
   --plate:
-    linear-gradient(180deg,transparent 40%,rgba(1,24,14,.62) 56%,rgba(1,20,12,.93) 70%),
-    radial-gradient(82% 58% at 50% 30%,transparent 52%,rgba(1,34,19,.62) 100%),
-    radial-gradient(90% 20% at 50% 104%,rgba(40,255,150,.42),transparent 72%),
-    radial-gradient(46% 28% at 50% 30%,rgba(215,255,232,.60),rgba(70,255,165,.34) 46%,transparent 76%),
-    conic-gradient(from 196deg at 104% 14%,rgba(190,255,222,.30) 0 16deg,rgba(0,58,33,.34) 16deg 34deg,rgba(110,255,185,.22) 34deg 52deg,transparent 52deg 66deg,rgba(215,255,235,.16) 66deg 78deg,transparent 78deg),
-    conic-gradient(from 58deg at -4% 12%,rgba(200,255,228,.26) 0 15deg,rgba(0,58,33,.32) 15deg 32deg,rgba(100,255,180,.20) 32deg 50deg,transparent 50deg 62deg,rgba(215,255,235,.14) 62deg 74deg,transparent 74deg),
-    conic-gradient(from 316deg at 50% 66%,transparent 0 12deg,rgba(150,255,205,.16) 12deg 30deg,rgba(0,52,30,.30) 30deg 44deg,rgba(190,255,222,.18) 44deg 58deg,rgba(0,52,30,.30) 58deg 76deg,transparent 76deg),
-    repeating-conic-gradient(from 7.5deg at 50% 30%,rgba(200,255,228,.15) 0 7deg,transparent 7deg 15deg,rgba(0,64,36,.20) 15deg 23deg,transparent 23deg 30deg),
-    radial-gradient(115% 78% at 50% 30%,#12c070,#089253 30%,#055f38 56%,#023420 100%);
-  --c-ink:#f4fff8;--c-sub:rgba(226,250,238,.84);--c-accent:#3dffa6;--c-chip:rgba(61,255,166,.17);--c-rule:rgba(170,255,214,.42);
-  --b-accent:#fff0b8;--tro-cut:#04301e;--c-halo:rgba(1,16,10,.92);--chip-ink:#03241a;--vlr-bg:#04301e}
+    linear-gradient(180deg,transparent 40%,rgba(28,23,2,.60) 56%,rgba(18,14,1,.95) 70%),
+    radial-gradient(36% 24% at 16% 14%,rgba(74,56,0,.58),transparent 76%),
+    radial-gradient(80% 58% at 50% 30%,transparent 46%,rgba(88,70,0,.60) 100%),
+    radial-gradient(90% 20% at 50% 104%,rgba(255,250,150,.50),transparent 72%),
+    radial-gradient(46% 30% at 50% 30%,#fff,rgba(255,255,190,.88) 46%,transparent 84%),
+    conic-gradient(from 196deg at 104% 14%,rgba(255,255,235,.50) 0 16deg,rgba(112,88,0,.28) 16deg 34deg,rgba(255,255,190,.36) 34deg 52deg,transparent 52deg 66deg,rgba(255,255,245,.30) 66deg 78deg,transparent 78deg),
+    conic-gradient(from 58deg at -4% 12%,rgba(255,255,235,.40) 0 15deg,rgba(112,88,0,.28) 15deg 32deg,rgba(255,255,190,.30) 32deg 50deg,transparent 50deg 62deg,rgba(255,255,245,.24) 62deg 74deg,transparent 74deg),
+    repeating-conic-gradient(from 4deg at 50% 30%,rgba(255,255,232,.55) 0 5deg,transparent 5deg 12deg,rgba(140,110,0,.24) 12deg 18deg,transparent 18deg 24deg),
+    radial-gradient(115% 78% at 50% 30%,#ffffa0,#ffee58 26%,#d9b91f 50%,#7d6608 76%,#241d02 100%);
+  --c-ink:#fffff4;--c-sub:rgba(255,255,226,.84);--c-accent:#ffff9c;--c-chip:rgba(24,18,0,.62);--c-rule:rgba(255,255,190,.42);
+  --b-accent:#ffffaa;--tro-cut:#2b2205;--c-halo:rgba(20,15,0,.92);--chip-ink:#2a2003;--vlr-bg:#2b2205}
 
-/* thicker glowing frame + white-gold keyline following the badge outline */
+/* thicker frame + a white and lemon keyline following the badge outline */
 .t-emerald .plate{inset:1.5cqw}
 .t-emerald .plate::before,.t-emerald .plate::after{content:"";position:absolute;clip-path:var(--shape);pointer-events:none}
 .t-emerald .plate::before{inset:1.1cqw;
-  background:linear-gradient(150deg,#fffdf0,#ffe9a6 18%,#ffffff 34%,#8dffca 48%,#fff3c4 62%,#ffffff 78%,#f5d98a)}
+  background:linear-gradient(150deg,#fffffb,#ffedaa 18%,#ffffff 34%,#ffff9c 48%,#fff6cf 62%,#ffffff 78%,#f7dc7e)}
 .t-emerald .plate::after{inset:1.5cqw;background:var(--plate)}
 .t-emerald .photo,.t-emerald .emblem-bg{z-index:1}
 
 /* watermark emblem as an etched facet */
-.t-emerald .emblem-bg{opacity:.20;color:#c9ffe4}
+.t-emerald .emblem-bg{opacity:.22;color:#ffffc8}
 
-/* gem shimmer: star glints (static) + one light sweep; static by default (follows tilt via --sx/--sy), slow drift only when motion is allowed */
+/* star glints (static) + one light sweep; static by default (follows tilt via --sx/--sy), slow drift only when motion is allowed */
 .t-emerald .sheen{display:block;mix-blend-mode:screen;opacity:.34;
   background:
-    radial-gradient(circle at 16% 40%,#fff 0,rgba(180,255,220,.7) .5cqw,transparent 1.5cqw),
-    radial-gradient(circle at 87% 23%,#fff 0,rgba(180,255,220,.7) .6cqw,transparent 1.9cqw),
-    radial-gradient(circle at 73% 47%,#fff 0,rgba(180,255,220,.6) .4cqw,transparent 1.2cqw),
-    radial-gradient(circle at 30% 12%,#fff 0,rgba(255,244,196,.7) .4cqw,transparent 1.3cqw),
-    radial-gradient(circle at 9% 78%,#fff 0,rgba(180,255,220,.6) .35cqw,transparent 1.1cqw),
-    radial-gradient(circle at 92% 71%,#fff 0,rgba(255,244,196,.6) .35cqw,transparent 1.1cqw),
-    linear-gradient(118deg,transparent 40%,rgba(61,255,166,.6) 45%,rgba(255,255,255,.95) 48.5%,rgba(255,240,180,.7) 51.5%,rgba(120,255,195,.45) 55%,transparent 60%) var(--sx,30%) var(--sy,26%)/260% 260% no-repeat}
-@keyframes emeraldfoil{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0% 15%}to{background-position:0 0,0 0,0 0,0 0,0 0,0 0,100% 85%}}
-/* motion: full */:where(:root[data-motion="full"]) .t-emerald .sheen{animation:emeraldfoil 8s ease-in-out infinite alternate}
+    radial-gradient(circle at 16% 40%,#fff 0,rgba(255,255,190,.75) .5cqw,transparent 1.5cqw),
+    radial-gradient(circle at 87% 23%,#fff 0,rgba(255,255,190,.75) .6cqw,transparent 1.9cqw),
+    radial-gradient(circle at 73% 47%,#fff 0,rgba(255,255,190,.65) .4cqw,transparent 1.2cqw),
+    radial-gradient(circle at 30% 12%,#fff 0,rgba(255,244,196,.75) .4cqw,transparent 1.3cqw),
+    radial-gradient(circle at 9% 78%,#fff 0,rgba(255,255,190,.65) .35cqw,transparent 1.1cqw),
+    radial-gradient(circle at 92% 71%,#fff 0,rgba(255,244,196,.65) .35cqw,transparent 1.1cqw),
+    linear-gradient(118deg,transparent 40%,rgba(255,240,120,.6) 45%,rgba(255,255,255,.95) 48.5%,rgba(255,255,200,.75) 51.5%,rgba(255,236,150,.45) 55%,transparent 60%) var(--sx,30%) var(--sy,26%)/260% 260% no-repeat}
+@keyframes radiantfoil{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0% 15%}to{background-position:0 0,0 0,0 0,0 0,0 0,0 0,100% 85%}}
+/* motion: full */:where(:root[data-motion="full"]) .t-emerald .sheen{animation:radiantfoil 8s ease-in-out infinite alternate}
 .card.is-tilting .t-emerald .sheen{animation:none}
 
-/* rating: white numerals falling into bright emerald, lit from behind (padding keeps background-clip:text from cutting digit tops) */
-.t-emerald .ovr{background:linear-gradient(177deg,#ffffff 22%,#eafff3 44%,#7dffc0 68%,#22f593 88%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-  text-shadow:none;filter:drop-shadow(0 .4cqw .5cqw rgba(1,22,13,.95)) drop-shadow(0 0 2.2cqw rgba(1,30,17,.8)) drop-shadow(0 0 3.4cqw rgba(61,255,166,.55));
+/* rating: white numerals falling into lemon, dark behind them so they hold on the bright plate (padding keeps background-clip:text from cutting digit tops) */
+.t-emerald .ovr{background:linear-gradient(177deg,#ffffff 24%,#ffffe6 46%,#ffffaa 66%,#ffe566 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  text-shadow:none;filter:drop-shadow(0 .4cqw .5cqw rgba(24,18,0,.95)) drop-shadow(0 0 2.2cqw rgba(30,22,0,.8)) drop-shadow(0 0 3.4cqw rgba(255,255,150,.5));
   padding:.14em .04em .02em;margin:-.14em -.04em -.02em}
-.t-emerald .pos{color:#fff3c4;text-shadow:0 .3cqw .8cqw rgba(1,22,13,.95),0 0 2cqw rgba(1,22,13,.8)}
-.t-emerald .rate hr{border-top:2px solid #ffe9a6;width:14cqw}
-.t-emerald .ign{text-shadow:0 .4cqw 1cqw rgba(1,16,10,.9),0 0 3.6cqw rgba(61,255,166,.5)}
+.t-emerald .pos{color:#ffffd2;text-shadow:0 .3cqw .8cqw rgba(24,18,0,.95),0 0 2cqw rgba(24,18,0,.8)}
+.t-emerald .rate hr{border-top:2px solid #ffffaa;width:14cqw}
+.t-emerald .ign{text-shadow:0 .4cqw 1cqw rgba(20,15,0,.9),0 0 3.6cqw rgba(255,255,150,.5)}
 
-/* ribbon: white-gold bar, dark-green ink */
-.t-emerald .ribbon:not(.quiet){background:linear-gradient(100deg,#f1d27c,#fff8d8 24%,#ffe9a6 48%,#ffffff 70%,#eccb72);color:#03241a;
-  box-shadow:inset 0 -1px 0 rgba(3,36,26,.3)}
-.t-emerald .ribbon.quiet{box-shadow:inset 0 0 0 1px rgba(255,233,166,.7);background:rgba(1,24,14,.45)}
-.t-emerald .attrs{border-top:1.5px solid rgba(255,233,166,.7)}
-.t-emerald .attrs b{color:#fff;text-shadow:0 0 2cqw rgba(61,255,166,.45)}
-/* accents that would be mint-on-mint move to white-gold */
-.t-emerald .chips .igl{background:linear-gradient(100deg,#ffe9a6,#fffbe6);color:#03241a}
-.t-emerald .prime-sw:not(.on) b{color:#03241a;background:linear-gradient(135deg,#fffdf0,#ffe9a6 55%,#e9c768);box-shadow:0 0 0 1px rgba(3,36,26,.55),0 .4cqw 1.2cqw rgba(0,0,0,.4)}
+/* ribbon: white and lemon bar, dark ink */
+.t-emerald .ribbon:not(.quiet){background:linear-gradient(100deg,#ffe27a,#ffffdc 24%,#ffffaa 48%,#ffffff 70%,#ffe27a);color:#2a2003;
+  box-shadow:inset 0 -1px 0 rgba(42,32,3,.3)}
+.t-emerald .ribbon.quiet{box-shadow:inset 0 0 0 1px rgba(255,255,170,.7);background:rgba(24,18,0,.45)}
+.t-emerald .attrs{border-top:1.5px solid rgba(255,255,170,.7)}
+.t-emerald .attrs b{color:#fff;text-shadow:0 0 2cqw rgba(255,255,150,.45)}
+.t-emerald .chips .igl{background:linear-gradient(100deg,#ffedaa,#fffff0);color:#2a2003}
+.t-emerald .prime-sw:not(.on) b{color:#2a2003;background:linear-gradient(135deg,#fffff4,#ffffaa 55%,#f0d260);box-shadow:0 0 0 1px rgba(42,32,3,.55),0 .4cqw 1.2cqw rgba(0,0,0,.4)}
 
 /* ---------- 80-89 tier: "Prism" — black-opal plate, holographic frame, ice-white ink ----------
    Drop-in replacement for the existing .t-diamond{...} and .t-diamond .sheen{...} rules. */

@@ -1,5 +1,6 @@
 {
 "100T": "logos/100T.webp",
+"ACE": "logos/ACE.webp",
 "AG": "logos/AG.webp",
 "AUR": "logos/AUR.webp",
 "BBL": "logos/BBL.webp",
@@ -22,6 +23,8 @@
 "GAM": "logos/GAM.webp",
 "GE": "logos/GE.webp",
 "GEN": "logos/GEN.webp",
+"GLD": "logos/GLD.webp",
+"GMB": "logos/GMB.webp",
 "GX": "logos/GX.webp",
 "JDG": "logos/JDG.webp",
 "KC": "logos/KC.webp",
@@ -35,6 +38,8 @@
 "NOVA": "logos/NOVA.webp",
 "NRG": "logos/NRG.webp",
 "NS": "logos/NS.webp",
+"NU": "logos/NU.webp",
+"OPTC": "logos/OPTC.webp",
 "PCF": "logos/PCF.webp",
 "PRX": "logos/PRX.webp",
 "RRQ": "logos/RRQ.webp",
@@ -47,9 +52,11 @@
 "TS": "logos/TS.webp",
 "TYL": "logos/TYL.webp",
 "VIT": "logos/VIT.webp",
+"VKS": "logos/VKS.webp",
 "VL": "logos/VL.webp",
 "WBG": "logos/WBG.webp",
 "WOL": "logos/WOL.webp",
 "XLG": "logos/XLG.webp",
+"XSET": "logos/XSET.webp",
 "ZETA": "logos/ZETA.webp"
 }

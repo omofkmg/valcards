@@ -5,7 +5,7 @@
 - PRIME: the player's best VCT year (primes.py), same card with upgraded numbers. First-year players get one once
   they have a season of data.
 - Event cards: MVP, CHAMP (Champions winners) and WINNER (Masters winners, LOCK//IN counts as a Masters) for every
-  international since 2021, plus the ICON cards (each event's top 5 by rating, one per player).
+  international since 2021, plus the ICON cards (each event's top 5 by rating).
 - Head coaches (unrated).
 
 Ids are stable and keyed by player id, so cards people pull and squads they build survive nightly rebuilds.
@@ -112,13 +112,16 @@ for e in upd.get("events", []):
                                       winner=e["winner"], cards=[], mvp=None))
 for c in upd.get("special_cards", []):
     add_event_card(c, c["event"], c["kind"], c.get("pk") or [c["id"], str(c["pid"])])
-# 2021-2025 MVPs (were ICON cards) and ICON top-5 cards keep their ids and their own event photos
+# 2021-2025 MVPs and every event's ICON cards
 for c in ic["cards"]:
     slug = slugify(c["featured_event"])
     if c["icon_kind"] == "mvp":
         add_event_card(dict(c, tier="mvp", icon=False), slug, "mvp", [c["id"]])
-    else:
-        add_event_card(c, slug, "icon", [c["id"]])
+    else:        # his own photo from the event, else the one on his winner's card from it, his PRIME of that year, or his nearest event photo
+        near = sorted((x for x in ic["cards"] + ic["winners"] if x["pid"] == c["pid"] and x["id"] != c["id"]), key=lambda x: (abs(x["year"] - c["year"]), x["id"]))
+        v = primes.get(str(c["pid"])) or {}
+        won26 = [x["id"] for x in c26["cards"] if c["year"] == 2026 and x["tier"] in ("mvp", "champions", "masters") and str(x["pid"]) == str(c["pid"]) and slugify(EV26[x["featured_code"]][0]) == slug]
+        add_event_card(c, slug, "icon", [c["id"], f"ev-{slug}-{c['pid']}"] + won26 + ([f"pr-{c['pid']}"] if v.get("prime_year") == c["year"] else []) + [x["id"] for x in near] + [str(c["pid"])])
 # 2021-2025 winners: their own photo if one is added, else the player's portrait
 for c in ic["winners"]:
     add_event_card(c, slugify(c["featured_event"]), c["tier"], [c["id"], str(c["pid"])])

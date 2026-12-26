@@ -10,8 +10,8 @@ only used when a player has fewer than MIN_T2 rounds anywhere else.
 """
 import collections, json, re
 import build_cards2 as b
-from model2 import RW, ROLE, TEAMS, MODEL, FACE, LAYER, players as P26
-import stats3, numpy as np, statistics as st, vlr
+from model2 import ROLE, TEAMS, MODEL, FACE, PAST, players as P26
+import stats3, past, yearz, numpy as np, statistics as st, vlr
 from t2_pull import MIN_T2, FIRST_YEAR, MOVER_ROUNDS
 
 o = json.load(open("old_rows.json")); meta = o["meta"]
@@ -60,9 +60,10 @@ for r in o["rows"]:
 # 2026 VCT rows, including teams outside the card set (play-in / qualifier teams)
 EV26 = {"KO": "Kickoff", "S1": "Stage 1", "S2": "Stage 2", "M1": "Masters Santiago", "M2": "Masters London", "CH": "Champions 2026"}
 _r26 = json.load(open("rows.json")); vlr.check_fk(_r26, vlr.FK_UNIT["rows.json"], "rows.json")
+_r26_code = {}
 for r in _r26:
     if r["rounds"]:
-        eid = "9" + str(r["eid"])
+        eid = "9" + str(r["eid"]); _r26_code[eid] = r["ev"]
         meta[eid] = ("VCT 2026: " + (r["region"] + " " if r["region"] != "Intl" else "") + EV26[r["ev"]])
         by[r["pid"]].append(prep(r, vlr.FK_UNIT["rows.json"], eid=eid, playin=r["team"] not in TEAMS))
 # below VCT, 2024-2026: tier 2 (Challengers leagues, Ascension, China Evolution Series / Threshold) and tier 3
@@ -76,83 +77,44 @@ for eid, rows in T["rows"].items():
         r = dict(zip(T["cols"], a))
         if r["rounds"]: byT[r["pid"]].append(prep(r, vlr.FK_UNIT["t2_rows.json"], eid=key, tier=e["tier"], tier2=True))
 
-# vlr.gg has only the scoreboard basics (K:D, kills and assists per round, usually ACS) for most events played in China:
-# all of its tier 2, and VCT China before mid-2025. Rating, ADR and KAST of those rows are estimated from the columns they
-# do have, by least squares on every row that has them all (round-weighted). First kills stay unknown (role average).
-_all = [r for rs in list(by.values()) + list(byT.values()) for r in rs]
-def _x(r, acs):
-    if None in (r.get("KPR"), r.get("KD"), r.get("APR")) or not r["KD"] or (acs and not r.get("ACS")): return None
-    return [1.0, r["KPR"], r["KPR"] / r["KD"], r["APR"]] + ([r["ACS"] / 100] if acs else [])
-def impute(target, digits):
-    fits = {}
-    for acs in (True, False):
-        have = [(x, r) for r in _all if r.get(target) is not None and r["rounds"] >= 60 for x in [_x(r, acs)] if x]
-        X = np.array([x for x, _ in have]); y = np.array([r[target] for _, r in have]); sw = np.sqrt(np.array([r["rounds"] for _, r in have]))
-        beta = np.linalg.lstsq(X * sw[:, None], y * sw, rcond=None)[0]
-        fits[acs] = (beta, float(np.sqrt(np.average((X @ beta - y) ** 2, weights=sw ** 2))), len(have))
-    n = 0
-    for r in [r for r in _all if r.get(target) is None]:
-        acs = bool(r.get("ACS")); x = _x(r, acs)
-        if x: r[target] = round(float(np.dot(fits[acs][0], x)), digits); r.setdefault("est", []).append(target); n += 1
-    print(f"{target} estimated for {n} rows without one (fit on {fits[True][2]} rows; typical error {fits[True][1]:.3g} with ACS, {fits[False][1]:.3g} without)")
-for _t, _d in (("ADR", 1), ("KAST", 1), ("R", 2)): impute(_t, _d)
+for _n in past.impute([r for rs in list(by.values()) + list(byT.values()) for r in rs]): print(_n)
 for d in (by, byT):
     for pid in list(d): d[pid] = [r for r in d[pid] if r["R"] is not None]
 
-SWT = {"KO": 1.0, "S1": 1.2, "S2": 1.4, "M": 1.5, "CH": 1.75, "T2": 1.0, "T3": 1.0}
-G = LAYER.gamma
 TF = {}                                   # tier -> {stat: factor}; filled by the fit below
 def yr_of(r): return info(meta[r["eid"]])[0]
 def rounds_of(rs): return sum(r["rounds"] for r in rs)
-def row_factor(r, k):
-    """Brings a row to one scale. VCT rows: domestic rows face their league's average (Riot GPR), internationals the global
-    average. Rows below VCT: the fitted translation to VCT level."""
-    if r.get("tier"): return TF.get(r["tier"], {}).get(k, 1.0)
-    yr, code, _, reg = info(meta[r["eid"]])
-    d = (stats3.LEAGUE_ELO[reg] - LAYER.eref) / 100 if reg else 0.0
-    return 1 / (1 + G[k] * d)
-def agent_norm(r, v, k):
-    tot = sum(p for _, p in r["agents"]) or 1
-    m = sum(p * LAYER.agent_mean[k].get(a, LAYER.agent_mean[k]["_all"]) for a, p in r["agents"]) / tot
-    return v - m + LAYER.agent_mean[k]["_all"]
-def fallback(rs, relf=None):
-    """Season-style stats from event totals (no map data): missing pieces fall back to the role mean via shrinkage."""
-    acc = collections.defaultdict(lambda: [0.0, 0.0, 0.0])
+for rs in list(by.values()) + list(byT.values()):
     for r in rs:
-        yr, code, _, _ = info(meta[r["eid"]]); n = r["rounds"]; w = SWT[code] * n * (relf(r) if relf else 1)
-        kpr = r["KPR"]; kd = r["KD"] or 1; vals = dict(R=r["R"], kpr=kpr, dpr=kpr / kd if kd else None, apr_n=agent_norm(r, r["APR"] or 0, "apr"),
-            fkpr_n=None if r["fkpr"] is None else agent_norm(r, r["fkpr"], "fkpr"), fdpr_n=None if r["fdpr"] is None else agent_norm(r, r["fdpr"], "fdpr"),
-            adr=r["ADR"], kast=r["KAST"])
-        for k, v in vals.items():
-            if v is None: continue
-            base = k[:-2] if k.endswith("_n") else k
-            v = v * row_factor(r, base) if base in G else v
-            acc[k][0] += w * v; acc[k][1] += w; acc[k][2] += n
-    S = {k: a / b for k, (a, b, _) in acc.items() if b}; n = {k: c for k, (_, _, c) in acc.items()}
+        kpr = r["KPR"]; t = meta[r["eid"]]; r["_v"] = dict(R=r["R"], kpr=kpr, dpr=kpr / (r["KD"] or 1), apr=r["APR"] or 0.0, fkpr=r["fkpr"], fdpr=r["fdpr"], adr=r["ADR"], kast=r["KAST"])
+        if r.get("tier"): r["_yr"] = yr_of(r); continue
+        yr, code, _, reg = info(t); r["_yr"], r["_reg"] = yr, reg; r["_title"] = t if yr < 2026 or reg else past.EV26[_r26_code[r["eid"]]]
+def value(r, s, agents=True):
+    """One stat of one row on the VCT scale of 2026. VCT rows: the league faced and the agents taken out (past.py). Rows
+    below VCT: the fitted translation to VCT level, agents taken out."""
+    if not r.get("tier"): return PAST.value(r, s, agents)
+    v = r["_v"][s]
+    return None if v is None else v * TF.get(r["tier"], {}).get(s, 1.0) - (PAST._agents(r, s) if agents else 0.0)
+def line(rs, agents=True, relf=None):
+    S, n = {}, {}
+    for s in past.BASE:
+        v = [(value(r, s, agents), r["rounds"] * (stats3.INTL if not r.get("tier") and not r["_reg"] else 1.0) * (relf(r) if relf else 1.0)) for r in rs]; v = [x for x in v if x[0] is not None and x[1]]
+        t = sum(w for _, w in v)
+        if t: S[s] = sum(a * w for a, w in v) / t; n[s] = t
     return S, n
 def role_of(rs, w):
     rc = collections.Counter()
     for r in rs:
         for a, p in r["agents"]:
             if a == "chamber": rc["Duelist"] += w(r) * p * .5; rc["Sentinel"] += w(r) * p * .5
-            elif a in ROLE and ROLE[a] in RW: rc[ROLE[a]] += w(r) * p
+            elif a in ROLE: rc[ROLE[a]] += w(r) * p
     if not rc: return "Flex"
     tot = sum(rc.values()) or 1; top, share = rc.most_common(1)[0]
     return top if share / tot >= 0.6 else "Flex"
-FXMAP = {"R": "R", "kpr": "kpr", "dpr": "dpr", "adr": "adr", "kast": "kast", "apr_n": "apr", "fkpr_n": "fkpr", "fdpr_n": "fdpr"}
 def z_of(rs, role, relf=None):
-    S, n = fallback(rs, relf)
-    SF = FACE.shrink(S, n, FACE.role_mean[role]); AF = FACE.attrs(SF, role)          # card face: as played
-    # rating: remove agent effects using the agent mix (no map-level Operator data for these rows)
-    mix = collections.Counter()
-    for r in rs:
-        for a, p in r["agents"]: mix[a] += r["rounds"] * p
-    t = sum(mix.values()) or 1
-    SR = dict(S)
-    for k, base in FXMAP.items():
-        if k in SR: SR[k] = SR[k] - sum(v / t * LAYER.fx[base]["agent"].get(a, 0) for a, v in mix.items())
-    SR = MODEL.shrink(SR, n, MODEL.role_mean[role]); AR = MODEL.attrs(SR, role)
-    return MODEL.zscore(SR, AR, role), SF, AF
+    """(score, face stats, face numbers) of a set of rows, pulled toward the average VCT line by each stat's evidence."""
+    S = MODEL.shrink(*line(rs, True, relf), MODEL.target(role)); F = FACE.shrink(*line(rs, False, relf), FACE.target(role))
+    return MODEL.zscore(S), F, FACE.attrs(F, role)
 
 # ---------------------------------------------------------------------------------------------------- fits
 # reliability of older VCT seasons: correlation of a player's 2025 (2024) score with his 2026 score
@@ -185,10 +147,10 @@ def fit_factors(pairs):
     """{stat: VCT value / value the year before}, round-weighted over the movers."""
     num = collections.defaultdict(float); den = collections.defaultdict(float)
     for pid, t, Tr, V, w in pairs:
-        ST, _ = fallback(Tr); SV, _ = fallback(V)
+        ST, _ = line(Tr); SV, _ = line(V)
         for k in ST:
             if k in SV: num[k] += w * SV[k]; den[k] += w * ST[k]
-    return {(k[:-2] if k.endswith("_n") else k): num[k] / den[k] for k in num}
+    return {k: num[k] / den[k] for k in num}
 def vct_z(pid, t, V):
     """A mover's VCT score in his arrival year: the 2026 model's own score when he has one, else the event-row score."""
     q = P26.get(pid)
@@ -213,6 +175,21 @@ for tier in ("T2", "T3"):
     relT[tier] = min(1.0, corrT[tier] / rel[2025]) if rel[2025] else 0.0
     print(f"{tier} -> VCT from {len(ps)} movers:", {k: round(v, 3) for k, v in f.items()}, "| next-season correlation", round(corrT[tier], 2), "from", n, "-> tier reliability", round(relT[tier], 2))
 
+# The leagues below VCT differ in strength just as the VCT leagues do, and players nearly always move up in their own region:
+# what arrivals did beyond (or short of) their translated line, by the league they joined, pulled to zero by 10 players.
+# Tested on the 2026 arrivals with everything fitted on 2025: correlation 0.47 -> 0.56, average miss 5.6 -> 5.2 OVR.
+def joined(V):
+    c = collections.Counter()
+    for r in V:
+        if r["_reg"]: c[r["_reg"]] += r["rounds"]
+    return c.most_common(1)[0][0] if c else None
+def league_shift(pairs, k, prior):
+    e = collections.defaultdict(list)
+    for pid, t, Tr, V, w in pairs:
+        zv, role = vct_z(pid, t, V); e[joined(V)].append(zv - (prior + k * (z_of(Tr, role)[0] - prior)))
+    return {l: sum(v) / (len(v) + 10) for l, v in e.items() if l}
+SHIFT = league_shift(movers("T2"), corrT["T2"], PRIOR); print("arrivals by league joined, beyond their translated line (z):", {l: round(v, 2) for l, v in SHIFT.items()})
+
 def rel_of(r):
     """How much a row says about next season: the season's own reliability, times the tier's for rows below VCT."""
     return rel[yr_of(r)] * (relT[r["tier"]] if r.get("tier") else 1.0)
@@ -221,15 +198,16 @@ def rows_for(pid):
     """A player's rows since FIRST_YEAR. Tier 3 only when there are fewer than MIN_T2 rounds anywhere else."""
     V = by.get(pid, []); t2 = [r for r in byT.get(pid, []) if r["tier"] == "T2"]; t3 = [r for r in byT.get(pid, []) if r["tier"] == "T3"]
     return V + t2 + (t3 if rounds_of(V) + rounds_of(t2) < MIN_T2 else [])
-def rate(rs):
-    """(z, role, face stats, face attrs, reliability) for a set of rows."""
-    w = lambda r: SWT[info(meta[r["eid"]])[1]] * rel_of(r) * r["rounds"]
+def rate(rs, league=None):
+    """(z, role, face stats, face attrs, reliability) for a set of rows. league: where he plays now, for rows below VCT."""
+    w = lambda r: (stats3.INTL if not r.get("tier") and not r["_reg"] else 1.0) * rel_of(r) * r["rounds"]
     role = role_of(rs, w)
     z_all, S, a = z_of(rs, role, rel_of)
     # reliability of the pooled line: the average over what went into it (same weights). A 100-round cameo in VCT does not
     # make 2,000 Challengers rounds count in full, and it is not thrown away either.
     k = sum(w(r) * rel_of(r) for r in rs) / sum(w(r) for r in rs)
-    return PRIOR + k * (z_all - PRIOR), role, S, a, k      # carry the score, not the raw stats, toward a first-year prior
+    low = sum(w(r) for r in rs if r.get("tier")) / sum(w(r) for r in rs)
+    return PRIOR + k * (z_all - PRIOR) + low * SHIFT.get(league, 0.0), role, S, a, k      # carry the score, not the raw stats, toward a first-year prior
 
 if __name__ == "__main__":
     c27 = json.load(open("cards2027.json"))
@@ -237,8 +215,8 @@ if __name__ == "__main__":
         if not c["unrated"]: continue
         rs = sorted(rows_for(str(c["pid"])), key=lambda r: (yr_of(r), int(r["eid"])))
         if not rs: continue
-        z, role, S, a, k = rate(rs)
-        ovr = round(b.soft(b.ovr_from(z, b._tmu)))   # neutral team-results score
+        z, role, S, a, k = rate(rs, c.get("region"))
+        ovr = round(b.soft(b.ovr_from(z)))
         rounds = rounds_of(rs)
         shown = lambda r, key: None if key in r.get("est", ()) and key != "R" else r.get(key)       # estimated ADR / KAST feed the rating but are not printed as if recorded
         def wavg(key, f=shown):
@@ -265,7 +243,7 @@ if __name__ == "__main__":
                  rookie=below, attrs=b.face(role, a, ovr), provisional=rounds < stats3.POOL_MIN, vlr=round(s["R"], 2), vlr_est=r_est, vlr_scope="career", events=ev,
                  season=dict(R=round(s["R"], 2), ACS=rd(s["ACS"]), KD=rd(s["KD"], 2), KAST=rd(s["KAST"]), ADR=rd(s["ADR"], 1), KPR=rd(s["KPR"], 2),
                              APR=rd(s["APR"], 2), FK=rd(s["FK"], 1), FD=rd(s["FD"], 1), CL=rd(s["CL"], 1), maps=int(sum(r["maps"] or 0 for r in rs)), rounds=int(rounds)),
-                 model=dict(role_z=round(float(z), 2), team_score=round(b._tmu, 2), base_ovr=ovr, igl_bonus=0, scout_adj=0, reliability=round(float(k), 2)),
+                 model=dict(role_z=round(float(z), 2), base_ovr=ovr, reliability=round(float(k), 2)),
                  label=f"{span} {kind} stats" if below else f"{span} stats")
         print(c["ign"], c["team"], role, ovr, years, round(s["R"], 2), int(rounds), "below VCT" if below else "")
     left = [(c["ign"], c["team"]) for c in c27["cards"] if c["unrated"]]

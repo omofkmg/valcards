@@ -83,7 +83,7 @@ function faceHTML(c, interactive){
     ${interactive && (c.prime ? BASE_OF.has(c.pid) : !c._sp && PRIME_OF.has(c.pid)) ? `<button type="button" class="prime-sw${c.prime ? " on" : ""}" data-pid="${esc(c.pid)}" title="${c.prime ? "Back to his season card" : "Show his PRIME card: his best year, " + esc(PRIME_OF.get(c.pid).featured_event)}"><b>${c.prime ? "SEASON" : "PRIME"}</b></button>` : ""}
     ${clipBtnHTML(c)}
     <div class="lower"${quiet(interactive)}>
-      ${ribbon((c.historical ? "" : c.label) || winnerLabel(c), !c.label || c.historical)}
+      ${ribbon((c.historical && !c.prime ? "" : c.label) || winnerLabel(c), !c.label || (c.historical && !c.prime))}
       <div class="ign${c.ign.length > 9 ? " long" : ""}">${esc(c.ign)}</div>
       <div class="meta">${tagHTML(c)}${flag(c.nat)}<span>${esc(c.role)}</span></div>
       <div class="attrs">${ATTRS.map(([k, tip], i) => i < 3 ? `<div data-k="${k}" title="${tip}"><span>${k}</span><b>${esc(a[k])}</b></div>` : `<div data-k="${k}" title="${tip}"><b>${esc(a[k])}</b><span>${k}</span></div>`).join("")}</div>
@@ -126,6 +126,25 @@ function coachBackHTML(c){
     ${five.length ? `<div class="b-cap"><span>${esc(c.team_full || c.team)} in 2027</span><i>Season cards</i></div><div class="b-five">${five.map(p => `<button type="button" class="p-row t-${esc(p.tier || "unrated")}" data-tocard="${esc(p.id)}"><b class="p-ovr">${p.attrs && !p.unrated ? esc(p.ovr) : "?"}</b>${flag(p.nat)}<span class="p-n">${esc(p.ign)}</span><span class="p-p">${esc(p.role || "New to VCT")}</span></button>`).join("")}</div>` : ""}
     <div class="b-foot"><span>Coaches have no rating. On your squad, a head coach adds chemistry.</span>${ownPhoto(c)}</div></div>`;
 }
+/* how a number comes about, in whole points that add up to it */
+function whyHTML(c, m){
+  let p; const w = m.why, fixed = new Set(["Average pro", "Season card", "Leader", "MVP"]);
+  if (c.kind === "season" && w) p = [["Average pro", 77], ["His stats", w[0]], ["Opposition", w[1]], ["Agents", w[2]], [w[5] ? "Past years" : "First year", w[3]], ["Leader", w[4]]];
+  else if (c.kind === "season" && m.was != null) p = [["2026 card", m.was], ["2027 so far", m.base_ovr - m.was]];
+  else if (c.kind === "prime" && m.base_ovr != null) p = [["Season card", m.base_ovr], ["His " + esc(c.prime_year) + " season", c.ovr - m.base_ovr]];
+  else if (c._sp && w) p = [["Season card", w[0]], ["Title", w[1]], ["Event form", w[2]], ["Team's run", w[3]], ["MVP", w[4]]];
+  else return "";
+  if (m.comm && m.comm.ovr) p.push(["Fan picks", m.comm.ovr]);
+  p = p.filter(([k, v]) => fixed.has(k) ? v : Math.abs(v) >= .05);
+  const left = c.ovr - p.reduce((a, x) => a + x[1], 0);
+  if (Math.abs(left) >= .95) p.push([left < 0 ? "Top of scale" : "Card minimum", left]);
+  const r = p.map(x => Math.round(x[1])); let gap = c.ovr - r.reduce((a, x) => a + x, 0);
+  const order = p.map((x, i) => i).filter(i => !fixed.has(p[i][0])).sort((a, b) => (p[b][1] - r[b] - p[a][1] + r[a]) * Math.sign(gap || 1));
+  for (let i = 0; gap && order.length; i = (i + 1) % order.length){ r[order[i]] += Math.sign(gap); gap -= Math.sign(gap); }
+  const first = i => i === 0;
+  return `<div class="b-cap"><span>Why ${esc(c.ovr)}</span><i>${c.kind === "season" ? (w ? "Points on top of the average pro's 77" : "Since the first 2027 match") : "Points on top of his season card"}</i></div>
+    <div class="season why" style="--n:${p.length}">${p.map((x, i) => `<div${first(i) ? ' class="base"' : ""}><b>${first(i) ? r[i] : r[i] > 0 ? "+" + r[i] : r[i] < 0 ? "−" + -r[i] : "0"}</b><span>${x[0]}</span></div>`).join("")}</div>`;
+}
 function backHTML(c, failed){
   if (c.coach) return coachBackHTML(c);
   if (c.unrated || !c.attrs) return `<div class="mb-in t-unrated">${backHead(c)}<p class="b-note">No matches on vlr.gg yet, so there is nothing to rate. The card gets a rating once he has played.</p><div class="b-foot">${ownPhoto(c)}</div></div>`;
@@ -148,13 +167,14 @@ function backHTML(c, failed){
       <div><b>${c.vlr_est ? "~" : ""}${f2(s.R)}</b><span>Rating</span></div><div><b>${f0(s.ACS)}</b><span>ACS</span></div><div><b>${f2(s.KD)}</b><span>K:D</span></div><div><b>${pct(s.KAST)}</b><span>KAST</span></div><div><b>${f1(s.ADR)}</b><span>ADR</span></div>
       <div><b>${f2(s.KPR)}</b><span>KPR</span></div><div><b>${f2(s.APR)}</b><span>APR</span></div><div><b>${s.FK == null ? "–" : f1(s.FK) + "%"}</b><span>FK%</span></div><div><b>${s.FD == null ? "–" : f1(s.FD) + "%"}</b><span>FD%</span></div><div><b>${s.CL == null ? "–" : f1(s.CL) + "%"}</b><span>CL%</span></div>
     </div>
+    ${whyHTML(c, m)}
     <div class="b-cap"><span>By event</span><i>${c._sp ? "Card is from " + esc(c.featured_event) : c.kind === "prime" ? "Card uses the whole year" : c.historical ? "Card uses all of these" : "Card uses the whole season"}</i></div>
     <div class="b-scroll" tabindex="0" role="group" aria-label="Stats by event">
-      <table class="ev">
+      <table class="ev${ev.length > 3 ? " many" : ""}">
         <colgroup><col>${ev.map(() => '<col class="e">').join("")}</colgroup>
         <thead><tr><th scope="col"><span style="position:absolute;clip:rect(0 0 0 0)">Stat</span></th>${ev.map(e => `<th scope="col"${isF(e) ? ' class="feat"' : ""}>${esc(evName(e))}</th>`).join("")}</tr></thead>
         <tbody>
-          ${row("Place", e => c.historical && e.placement == null ? "–" : esc(placeTxt(e.placement)), "pl")}
+          ${row("Place", e => (c.historical || c.kind === "prime") && e.placement == null ? "–" : esc(placeTxt(e.placement)), "pl")}
           ${multi ? row("Team", e => esc(e.team)) : ""}
           ${row("Maps", e => esc(e.maps), "sep")}
           ${row("Rating", e => (e.R_est ? "~" : "") + f2(e.R))}
@@ -167,14 +187,13 @@ function backHTML(c, failed){
           ${row("FK%", e => pct(e.FK))}
           ${row("FD%", e => pct(e.FD))}
           ${row("HS%", e => pct(e.HS))}
-          ${row("CL%", e => pct(e.CL))}
-          ${row("Clutches", e => e.cla == null ? "–" : esc(e.clw) + "/" + esc(e.cla))}
+          ${row("Clutches", e => e.CL == null ? "–" : pct(e.CL) + (e.cla == null ? "" : `<small>${esc(e.clw)}/${esc(e.cla)}</small>`), "", "ag")}
           ${row("Top agent", agent, "", "ag")}
         </tbody>
       </table>
     </div>
-    ${c.icon || (c._sp && c.year && c.year < 2026) ? `<div class="b-foot"><span>Event role score <b>${sign(m.role_z)}</b></span><span>Event rank <b>#${esc(c.ev_rank)}</b></span>${m.mvp_basis ? `<span>${c.kind === "mvp" ? "MVP" : "Pick"} <b>${esc({official: "Official award", vlr: "VLR.gg award", community: "Media/community", credited: "Credited", top: "Top 5 rating"}[m.mvp_basis] || m.mvp_basis)}</b></span>` : `<span>Card <b>${esc(TIER_NAME[c.tier] || "")}</b></span>`}<span style="flex-basis:100%">${esc(m.mvp_note || "")}${m.r_estimated ? ". vlr.gg has no rating for this event; Rating here is estimated from ACS" : ""}</span>${ownPhoto(c)}</div>` :
-    `<div class="b-foot"><span>Role score <b>${sign(m.role_z)}</b></span><span>Team results <b>${f2(m.team_score)}</b></span>${c.igl && m.igl_bonus ? `<span>IGL bonus <b>+${f1(m.igl_bonus)}</b></span>` : ""}${m.scout_adj ? `<span>Scout adj <b>${m.scout_adj > 0 ? "+" : ""}${esc(m.scout_adj)}</b></span>` : ""}<span>Base OVR <b>${f0(m.base_ovr)}</b></span>${c.kind === "prime" && m.year_z != null ? `<span>Best-year score <b>${sign(m.year_z)}</b></span>` : ""}${m.comm ? `<span>Fan picks <b>${esc(m.comm.wins)}-${esc(m.comm.losses)}</b>, ${m.comm.ovr > 0 ? "+" : ""}${f1(m.comm.ovr)} OVR</span>` : ""}${ownPhoto(c)}</div>`}
+    ${c.icon || (c._sp && c.year && c.year < 2026) ? `<div class="b-foot"><span>Event score <b>${sign(m.role_z)}</b></span><span>Event rank <b>#${esc(c.ev_rank)}</b></span>${m.mvp_basis ? `<span>${c.kind === "mvp" ? "MVP" : "Pick"} <b>${esc({official: "Official award", vlr: "VLR.gg award", community: "Media/community", credited: "Credited", top: "Top 5 rating"}[m.mvp_basis] || m.mvp_basis)}</b></span>` : `<span>Card <b>${esc(TIER_NAME[c.tier] || "")}</b></span>`}<span style="flex-basis:100%">${esc(m.mvp_note || "")}${m.r_estimated ? ". vlr.gg has no rating for this event; Rating here is estimated from ACS" : ""}</span>${ownPhoto(c)}</div>` :
+    `<div class="b-foot">${c.historical && c.kind !== "prime" ? `<span>Score <b>${sign(m.role_z)}</b></span>` : ""}${m.comm ? `<span>Fan picks <b>${esc(m.comm.wins)}-${esc(m.comm.losses)}</b></span>` : ""}${ownPhoto(c)}</div>`}
   </div>`;
 }
 

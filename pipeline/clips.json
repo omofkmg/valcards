@@ -1,2158 +1,1213 @@
 {
  "events": {},
  "cards": {
-  "ev-masterssantiago2026-488": {
-   "yt": "okpHGb_Mmco",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/okpHGb_Mmco",
-   "what": "Uses Orbital Strike and rifle spray to finish a chaotic 4K.",
-   "agent": "Brimstone"
-  },
-  "ev-masterssantiago2026-31827": {
-   "yt": "MQqibDLSpYQ",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/MQqibDLSpYQ",
-   "what": "Gets a Judge kill then chains two Overdrive kills.",
-   "agent": "Neon"
-  },
-  "ev-masterssantiago2026-42772": {
-   "yt": "MAzoMCA53TE",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/MAzoMCA53TE",
-   "what": "Mows down three pushing enemies with Vandal for a 4K.",
-   "agent": "Sova"
-  },
-  "ev-masterssantiago2026-31829": {
-   "yt": "uedu9vSR9zo",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/uedu9vSR9zo",
-   "what": "Swings around cover to kill f0rsakeN and complete the Ace",
-   "agent": "Viper"
-  },
-  "ev-masterssantiago2026-31828": {
-   "yt": "Z3spRBj2LQo",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/Z3spRBj2LQo",
-   "what": "Flanks behind NRG for a rapid 4K to win the round",
-   "agent": "Yoru"
-  },
-  "ev-masterslondon2026-29243": {
-   "yt": "Si5bSHAe_Sg",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/Si5bSHAe_Sg",
-   "what": "Neon swings A site for the final kill of his 3K",
-   "agent": "Jett"
-  },
-  "ev-masterslondon2026-8549": {
-   "yt": "46abOrROeBU",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/46abOrROeBU",
-   "what": "kiNgg sprays down three attackers around his orb to tie Split",
-   "agent": "Viper"
-  },
-  "ev-masterslondon2026-21251": {
-   "yt": "wr8akgP1-q4",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/wr8akgP1-q4",
-   "what": "Blowz fires three Hunter's Fury blasts, tagging multiple EDG players",
-   "agent": "Sova"
-  },
-  "ev-masterslondon2026-21659": {
-   "yt": "CaNsc6cCDvA",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/CaNsc6cCDvA",
-   "what": "Sato clears smoke for two kills, ending with a flick",
-   "agent": "Phoenix"
-  },
-  "ev-champions2026-28716": {
-   "yt": "RSh9bhCdkVU",
-   "start": 23,
-   "end": 28,
-   "url": "https://www.youtube.com/shorts/RSh9bhCdkVU",
-   "what": "Chamber secures the final two kills to seal his overtime ace",
-   "agent": "Chamber"
-  },
-  "ev-champions2026-29242": {
-   "yt": "xvUgo3ZwmaA",
-   "start": 33,
-   "end": 38,
-   "url": "https://www.youtube.com/shorts/xvUgo3ZwmaA",
-   "what": "Sage wins the final duel to seal the 1v4 clutch",
-   "agent": "Sage"
-  },
-  "ev-champions2026-41224": {
-   "yt": "KXoQAIOTs5M",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/KXoQAIOTs5M",
-   "what": "Neon pops Overdrive and zaps the final enemies for an ace",
-   "agent": "Neon"
-  },
-  "icon-champions2021-562": {
-   "yt": "lDhmSjSmY-4",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/lDhmSjSmY-4",
-   "what": "KAY/O hits two quick headshots at 10 HP to spark clutch",
-   "agent": "KAY/O"
-  },
-  "icon-champions2022-8480": {
-   "yt": "SKDkEKsV1MQ",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/SKDkEKsV1MQ",
-   "what": "Gets headshot kill through smoke then finishes enemy with Showstopper rocket",
-   "agent": "Raze"
-  },
-  "icon-champions2022-683": {
-   "yt": "NNsC8_Brcfo",
-   "start": 17,
-   "end": 22,
-   "url": "https://www.youtube.com/shorts/NNsC8_Brcfo",
-   "what": "Shoulder peeks from wine to headshot defusing enemy for 1v1 clutch",
-   "agent": "Omen"
-  },
-  "icon-champions2023-26171": {
-   "yt": "2qAwqNwYqso",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/2qAwqNwYqso",
-   "what": "Hits three consecutive Ghost headshots to clutch pistol round against LOUD",
-   "agent": "Astra"
-  },
-  "icon-mastersmadrid2024-36245": {
-   "yt": "n0mgF-yVStI",
-   "start": 17,
-   "end": 22,
-   "url": "https://www.youtube.com/shorts/n0mgF-yVStI",
-   "what": "Holds rubble angle and hits final Vandal headshot to win clutch",
-   "agent": "Fade"
-  },
-  "icon-mastersshanghai2024-9196": {
-   "yt": "KwkI8iiGk1I",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/KwkI8iiGk1I",
-   "what": "Hits Operator kill then lands blind quick-scope flick and dashes out",
-   "agent": "Jett"
-  },
-  "icon-mastersshanghai2024-21328": {
-   "yt": "KFx7sTy_0vw",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/KFx7sTy_0vw",
-   "what": "Lands fourth and fifth Blade Storm knife kills for Icebox Ace",
-   "agent": "Jett"
-  },
-  "icon-champions2024-3520": {
-   "yt": "odNPh3JPkho",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/odNPh3JPkho",
-   "what": "Chains final three Vandal kills on Sunset to complete an Ace",
-   "agent": "Neon"
-  },
-  "icon-champions2024-15559": {
-   "yt": "DTqnvDY6MAQ",
-   "start": 13,
-   "end": 18,
-   "url": "https://www.youtube.com/shorts/DTqnvDY6MAQ",
-   "what": "Pulls defusers with Gravity Well then wallbangs both for 1v2 clutch",
-   "agent": "Astra"
-  },
-  "icon-champions2024-4742": {
-   "yt": "dEP71uISU0g",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/dEP71uISU0g",
-   "what": "Hits back-to-back Sheriff headshots to finish a 4K round win",
-   "agent": "Clove"
-  },
-  "icon-mastersbangkok2025-29833": {
-   "yt": "8pGw9V1Kt2U",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/8pGw9V1Kt2U",
-   "what": "Hits one-tap then snaps an instant Vandal spray transfer for 3K",
-   "agent": "Cypher"
-  },
-  "icon-champions2025-17086": {
-   "yt": "t1escThsgDw",
-   "start": 16,
-   "end": 21,
-   "url": "https://www.youtube.com/shorts/t1escThsgDw",
-   "what": "something gets final two kills to complete Champions Paris first Ace",
-   "agent": "Yoru"
-  },
-  "ev-masterscopenhagen2022-2858": {
-   "yt": "rBLwN5SWfVs",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/rBLwN5SWfVs",
-   "what": "SUYGETSU hits four rapid headshots to win Masters Copenhagen",
-   "agent": "Viper"
-  },
-  "ev-champions2022-683": {
-   "yt": "NNsC8_Brcfo",
-   "start": 17,
-   "end": 22,
-   "url": "https://www.youtube.com/shorts/NNsC8_Brcfo",
-   "what": "Shoulder peeks from wine to headshot defusing enemy for 1v1 clutch",
-   "agent": "Omen"
-  },
-  "ev-masterstokyo2023-1380": {
-   "yt": "9NdvQXtk7e8",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/9NdvQXtk7e8",
-   "what": "Leo clutches round 24 through smoke (shown from Ethan's POV)",
-   "agent": "Fade"
-  },
-  "ev-masterstokyo2023-5022": {
-   "yt": "vYXVoW944H4",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/vYXVoW944H4",
-   "what": "Derke gets third kill then double-satchels with Showstopper for flawless 4K",
-   "agent": "Raze"
-  },
-  "ev-champions2023-619": {
-   "yt": "8SDkMBij47Y",
-   "start": 26,
-   "end": 31,
-   "url": "https://www.youtube.com/shorts/8SDkMBij47Y",
-   "what": "C0M survives at 5 HP and knifes BuZz for round win",
-   "agent": "Sova"
-  },
-  "ev-champions2023-604": {
-   "yt": "Ui8_speeaL8",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/Ui8_speeaL8",
-   "what": "Boostio sprays down four enemies around the corner to complete Ace",
-   "agent": "Killjoy"
-  },
-  "ev-mastersmadrid2024-9": {
-   "yt": "wdK20E6yfyA",
+  "ev-champions2021-3672": {
+   "yt": "DbQrwAljqQY",
    "start": 12,
    "end": 17,
-   "url": "https://www.youtube.com/shorts/wdK20E6yfyA",
-   "what": "TenZ kills t3xture then denies Lakia's defuse with molly for clutch",
-   "agent": "KAY/O"
+   "url": "https://www.youtube.com/shorts/DbQrwAljqQY",
+   "what": "Two headshots two seconds apart in the Sheriff 4K vs Gambit."
   },
-  "ev-mastersmadrid2024-729": {
-   "yt": "maCOJsOOop0",
-   "start": 20,
-   "end": 25,
-   "url": "https://www.youtube.com/shorts/maCOJsOOop0",
-   "what": "Zellsis sprays through smoke with Odin for fourth kill and flawless",
-   "agent": "Killjoy"
+  "ev-champions2021-573": {
+   "yt": "Uxz__IXdJjY",
+   "start": 9,
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/Uxz__IXdJjY",
+   "what": "Two quick Operator kills in a four-kill round against Vivo Keyd.",
+   "agent": "Jett"
   },
-  "ev-mastersshanghai2024-34974": {
-   "yt": "gnYregtnJuU",
-   "start": 39,
-   "end": 44,
-   "url": "https://www.youtube.com/shorts/gnYregtnJuU",
-   "what": "Karon lands a Sheriff headshot while stunned to complete his Ace",
+  "ev-champions2022-659": {
+   "yt": "PBrX7teEBkg",
+   "start": 10,
+   "end": 15,
+   "url": "https://www.youtube.com/shorts/PBrX7teEBkg",
+   "what": "The kill that wins the overtime 1v1 vs OpTic.",
    "agent": "Omen"
   },
-  "ev-mastersshanghai2024-13039": {
-   "yt": "RfebV6yQcag",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/RfebV6yQcag",
-   "what": "Meteor snaps onto four enemies surviving on 2 HP for 4K",
-   "agent": "Killjoy"
-  },
-  "ev-mastersshanghai2024-2489": {
-   "yt": "Rva1suPV3Nw",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/Rva1suPV3Nw",
-   "what": "Munchkin lands three clean Guardian headshots to complete his Ace",
-   "agent": "Viper"
-  },
-  "ev-champions2024-15559": {
-   "yt": "DTqnvDY6MAQ",
+  "ev-champions2022-683": {
+   "yt": "ow9Ai1lWtDw",
    "start": 13,
    "end": 18,
-   "url": "https://www.youtube.com/shorts/DTqnvDY6MAQ",
-   "what": "Pulls defusers with Gravity Well then wallbangs both for 1v2 clutch",
-   "agent": "Astra"
+   "url": "https://www.youtube.com/shorts/ow9Ai1lWtDw",
+   "what": "Winning kill of the 1v2 on 10 HP vs OpTic."
   },
-  "ev-champions2024-4742": {
-   "yt": "dEP71uISU0g",
+  "ev-champions2022-727": {
+   "yt": "slRWIwSS1BQ",
    "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/dEP71uISU0g",
-   "what": "Hits back-to-back Sheriff headshots to finish a 4K round win",
-   "agent": "Clove"
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/slRWIwSS1BQ",
+   "what": "Two kills three seconds apart in the 4K vs OpTic on Breeze."
+  },
+  "ev-champions2022-8447": {
+   "yt": "FmpoaM6AdG4",
+   "start": 7,
+   "end": 12,
+   "url": "https://www.youtube.com/shorts/FmpoaM6AdG4",
+   "what": "Last two kills of the ace through smoke vs OpTic on Haven."
+  },
+  "ev-champions2023-11225": {
+   "yt": "sWgmRQjyiLU",
+   "start": 4,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/sWgmRQjyiLU",
+   "what": "Three Spectre kills in the 2v4 against Paper Rex."
+  },
+  "ev-champions2023-604": {
+   "yt": "x7olQDQuZC8",
+   "start": 3,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/x7olQDQuZC8",
+   "what": "Three kills in two seconds during the ace on Paper Rex."
+  },
+  "ev-champions2023-619": {
+   "yt": "2aPZ8DspSXo",
+   "start": 33,
+   "end": 37,
+   "url": "https://www.youtube.com/shorts/2aPZ8DspSXo",
+   "what": "Two quick kills after a flank to win the 1v2."
   },
   "ev-champions2024-13768": {
-   "yt": "AqpIqusfZjg",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/AqpIqusfZjg",
-   "what": "S1Mon kills Trent, sprays Valyn, then finishes JonahP with Shorty",
-   "agent": "Gekko"
-  },
-  "ev-mastersbangkok2025-29833": {
-   "yt": "8pGw9V1Kt2U",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/8pGw9V1Kt2U",
-   "what": "Hits one-tap then snaps an instant Vandal spray transfer for 3K",
-   "agent": "Cypher"
-  },
-  "ev-mastersbangkok2025-4056": {
-   "yt": "Tu5LHbOGbtU",
-   "start": 30,
-   "end": 35,
-   "url": "https://www.youtube.com/shorts/Tu5LHbOGbtU",
-   "what": "Sylvan dodges stun and snaps onto two enemies for Ace clutch",
-   "agent": "Omen"
-  },
-  "ev-mastersbangkok2025-485": {
-   "yt": "_3kiGS_0qxs",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/_3kiGS_0qxs",
-   "what": "stax flashes over wall and kills Less defusing for 1v3 clutch",
-   "agent": "Breach"
-  },
-  "ev-masterstoronto2025-13744": {
-   "yt": "74U-axsVGws",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/74U-axsVGws",
-   "what": "PatMen reswings leaf, sends Prowler, and kills trent for 1v3 clutch",
-   "agent": "Fade"
-  },
-  "ev-masterstoronto2025-9803": {
-   "yt": "hTuYMWVMB2o",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/hTuYMWVMB2o",
-   "what": "Reyna sprays down three Fnatic players rapidly to win the round",
-   "agent": "Reyna"
-  },
-  "ev-masterstoronto2025-17086": {
-   "yt": "Vmd9Bf77kC0",
-   "start": 11,
+   "yt": "0jMSHNFkGNk",
+   "start": 12,
    "end": 16,
-   "url": "https://www.youtube.com/shorts/Vmd9Bf77kC0",
-   "what": "something peeks site and snaps onto Chronicle and Boaster for 4K",
-   "agent": "Yoru"
+   "url": "https://www.youtube.com/shorts/0jMSHNFkGNk",
+   "what": "Two quick kills on MiniBoo and benjyfishy before Lockdown pulses."
+  },
+  "ev-champions2024-15559": {
+   "yt": "U-6zcA64nY8",
+   "start": 3,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/U-6zcA64nY8",
+   "what": "Three kills in three seconds during the ace against Heretics."
+  },
+  "ev-champions2024-3017": {
+   "yt": "VgPluNeylW8",
+   "start": 9,
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/VgPluNeylW8",
+   "what": "Three Ghost kills in the second pistol against Heretics."
+  },
+  "ev-champions2024-4742": {
+   "yt": "InYafgFava8",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/InYafgFava8",
+   "what": "Three Ghost kills in four seconds to clutch the pistol."
   },
   "ev-champions2025-11118": {
    "yt": "tg9BrPSMdTA",
    "start": 6,
    "end": 11,
    "url": "https://www.youtube.com/shorts/tg9BrPSMdTA",
-   "what": "skuba holds trigger discipline then sprays down three Fnatic players",
-   "agent": "Viper"
+   "what": "Three kills in three seconds after letting FNATIC walk past."
   },
   "ev-champions2025-4164": {
-   "yt": "gEVlQoRM-mc",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/gEVlQoRM-mc",
-   "what": "s0m drops Viper wall and taps four enemies with Guardian",
-   "agent": "Viper"
+   "yt": "R4q3ncicAA4",
+   "start": 12,
+   "end": 18,
+   "url": "https://www.youtube.com/shorts/R4q3ncicAA4",
+   "what": "Three Judge kills to win the 1v4 against FNATIC."
   },
   "ev-champions2025-5132": {
-   "yt": "BgKLKS6OwlE",
-   "start": 7,
-   "end": 12,
-   "url": "https://www.youtube.com/shorts/BgKLKS6OwlE",
-   "what": "mada chains kills three through five on site to complete Ace",
-   "agent": "Waylay"
-  },
-  "pr-11494": {
-   "yt": "C8OJW-3N9nk",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/C8OJW-3N9nk",
-   "what": "Gets fourth and fifth kills to complete round-24 ace",
-   "agent": "Raze"
-  },
-  "pr-18796": {
-   "yt": "0J-6BT9XmOA",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/0J-6BT9XmOA",
-   "what": "Sprays down three enemies contacting through double doors",
-   "agent": "Neon"
-  },
-  "pr-2172": {
-   "yt": "-qmOESAbe6U",
-   "start": 11,
-   "end": 16,
-   "url": "https://www.youtube.com/shorts/-qmOESAbe6U",
-   "what": "Mows down multiple enemies with Odin in highlight clip",
-   "agent": "Sova"
-  },
-  "icon-champions2025-2172": {
-   "yt": "-qmOESAbe6U",
-   "start": 11,
-   "end": 16,
-   "url": "https://www.youtube.com/shorts/-qmOESAbe6U",
-   "what": "Mows down multiple enemies with Odin in highlight clip",
-   "agent": "Sova"
-  },
-  "pr-1265": {
-   "yt": "n9L3EDoEvfM",
-   "start": 30,
-   "end": 35,
-   "url": "https://www.youtube.com/shorts/n9L3EDoEvfM",
-   "what": "Lurks in smoke and kills final enemies for clutch",
-   "agent": "Cypher"
-  },
-  "pr-11225": {
-   "yt": "ZkiCNvA4ICU",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/ZkiCNvA4ICU",
-   "what": "Self-flashes and secures final two kills for 4K win",
-   "agent": "Skye"
-  },
-  "pr-5132": {
-   "yt": "3F8KMcXu2pM",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/3F8KMcXu2pM",
-   "what": "Dodges zekken's shots with movement and secures round-winning kill",
-   "agent": "Neon"
-  },
-  "pr-8549": {
-   "yt": "sWXhZin_z7Y",
-   "start": 7,
-   "end": 12,
-   "url": "https://www.youtube.com/shorts/sWXhZin_z7Y",
-   "what": "Flanks behind FURIA and sprays down four players",
-   "agent": "Viper"
-  },
-  "pr-15500": {
-   "yt": "cCqO7X2tOXo",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/cCqO7X2tOXo",
-   "what": "Denies defuse with salvo and kills Boostio for 1v3 clutch",
-   "agent": "Tejo"
-  },
-  "pr-7873": {
-   "yt": "9He1gPW3COw",
-   "start": 12,
-   "end": 17,
-   "url": "https://www.youtube.com/shorts/9He1gPW3COw",
-   "what": "Gets three Outlaw kills against Sentinels on Abyss",
-   "agent": "Chamber"
-  },
-  "pr-21659": {
-   "yt": "HOqJBAYAO_E",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/HOqJBAYAO_E",
-   "what": "Racks up final four Phantom kills to complete Icebox ace",
-   "agent": "Jett"
-  },
-  "pr-28400": {
-   "yt": "9agM1TK9xnU",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/9agM1TK9xnU",
-   "what": "Hits final three Phantom kills to complete Bind ace",
-   "agent": "Waylay"
-  },
-  "pr-20140": {
-   "yt": "X5Hge3QO9zM",
+   "yt": "Oh26F4yE2IE",
    "start": 1,
    "end": 6,
-   "url": "https://www.youtube.com/shorts/X5Hge3QO9zM",
-   "what": "Wins 1v2 clutch with three bullets and 180 flick",
-   "agent": "Fade"
-  },
-  "pr-601": {
-   "yt": "1-IyEUcG5sI",
-   "start": 13,
-   "end": 18,
-   "url": "https://www.youtube.com/shorts/1-IyEUcG5sI",
-   "what": "Gets Classic kill then Phantom kill for 1v3 clutch",
+   "url": "https://www.youtube.com/shorts/Oh26F4yE2IE",
+   "what": "Three quick kills on the way to an ace against DRX.",
    "agent": "Waylay"
   },
-  "pr-3880": {
-   "yt": "AmvL8_QEaI0",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/AmvL8_QEaI0",
-   "what": "Spray-transfer double kill on Sunset, taking down spike carrier",
-   "agent": "Omen"
-  },
-  "pr-29893": {
-   "yt": "TKfdQyRbRY0",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/TKfdQyRbRY0",
-   "what": "Plants with 0.16s left, then clutches with Neon ult",
-   "agent": "Neon"
-  },
-  "pr-29243": {
-   "yt": "Wc52p0uci0o",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/Wc52p0uci0o",
-   "what": "Teleports through wall as Omen, kills valyn at 30 HP",
-   "agent": "Omen"
-  },
-  "pr-28716": {
-   "yt": "asfL4dYXuEc",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/asfL4dYXuEc",
-   "what": "Gets two Vandal kills then Tour De Force snipe",
-   "agent": "Chamber"
-  },
-  "pr-5957": {
-   "yt": "Qp6sChhpn_w",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/Qp6sChhpn_w",
-   "what": "Dodges fire with Ghost to finish pistol round 4k",
-   "agent": "Omen"
-  },
-  "pr-10885": {
-   "yt": "K5Wlvm4gQxE",
-   "start": 11,
-   "end": 16,
-   "url": "https://www.youtube.com/shorts/K5Wlvm4gQxE",
-   "what": "Drones defuser and stalls 1v1 post-plant clutch for time",
-   "agent": "Sova"
+  "ev-champions2026-10557": {
+   "yt": "9-ulSuZW_-g",
+   "start": 7,
+   "end": 12,
+   "url": "https://www.youtube.com/shorts/9-ulSuZW_-g",
+   "what": "Two Sheriff kills during a four-kill round in the grand final."
   },
   "ev-champions2026-10885": {
-   "yt": "K5Wlvm4gQxE",
-   "start": 11,
-   "end": 16,
-   "url": "https://www.youtube.com/shorts/K5Wlvm4gQxE",
-   "what": "Drones defuser and stalls 1v1 post-plant clutch for time",
-   "agent": "Sova"
-  },
-  "pr-5395": {
-   "yt": "aSFITqicRiI",
-   "start": 36,
-   "end": 41,
-   "url": "https://www.youtube.com/shorts/aSFITqicRiI",
-   "what": "Wins 1v3 clutch on B site with three Vandal kills",
-   "agent": "Killjoy"
-  },
-  "pr-41224": {
-   "yt": "lcHL46NA7Qs",
-   "start": 28,
-   "end": 33,
-   "url": "https://www.youtube.com/shorts/lcHL46NA7Qs",
-   "what": "Finishes ace with Vandal kill and two Overdrive beam kills",
-   "agent": "Neon"
-  },
-  "pr-12872": {
-   "yt": "8bVNPlpT2Y8",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/8bVNPlpT2Y8",
-   "what": "Gets three kills in pistol 4k (enemy POV, FNS cam)",
-   "agent": "Killjoy"
-  },
-  "pr-7603": {
-   "yt": "RQ2gGVvSb6Q",
-   "start": 16,
+   "yt": "hZ6Cnaa8Fpg",
+   "start": 17,
    "end": 21,
-   "url": "https://www.youtube.com/shorts/RQ2gGVvSb6Q",
-   "what": "Gets three Ghost kills through smoke for a 4k",
-   "agent": "KAY/O"
+   "url": "https://www.youtube.com/shorts/hZ6Cnaa8Fpg",
+   "what": "One Sheriff shot to win the 1v1 against Paper Rex."
   },
-  "pr-10557": {
-   "yt": "KwrU2YD5aio",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/KwrU2YD5aio",
-   "what": "Gets 3k from above A-main smoke in TenZ's spot",
-   "agent": "Omen"
-  },
-  "pr-8873": {
-   "yt": "6ewo1_PokFw",
+  "ev-champions2026-28716": {
+   "yt": "RSh9bhCdkVU",
    "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/6ewo1_PokFw",
-   "what": "Gets last three Overdrive beam kills for thrifty ace",
-   "agent": "Neon"
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/RSh9bhCdkVU",
+   "what": "Two quick kills during his overtime ace against Vitality."
   },
-  "pr-8447": {
-   "yt": "AiqdnbNeHEg",
+  "ev-champions2026-29242": {
+   "yt": "yHU4jXgpuok",
+   "start": 0,
+   "end": 4,
+   "url": "https://www.youtube.com/shorts/yHU4jXgpuok",
+   "what": "Three kills in two seconds during a clutch."
+  },
+  "ev-champions2026-41224": {
+   "yt": "CVpe7frXArI",
+   "start": 1,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/CVpe7frXArI",
+   "what": "Four kills in three seconds."
+  },
+  "ev-lockinsaopaulo2023-438": {
+   "yt": "mLhgZNLtQNQ",
    "start": 0,
    "end": 5,
-   "url": "https://www.youtube.com/shorts/AiqdnbNeHEg",
-   "what": "Hits consecutive Sheriff headshot kills holding Split B main",
-   "agent": "Killjoy"
+   "url": "https://www.youtube.com/shorts/mLhgZNLtQNQ",
+   "what": "Three close-range Judge kills in three seconds against FURIA."
   },
-  "pr-8286": {
-   "yt": "orxJKRa2ZRY",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/orxJKRa2ZRY",
-   "what": "Sprays down three enemies pushing into Bind showers",
-   "agent": "Viper"
+  "ev-lockinsaopaulo2023-458": {
+   "yt": "6yVSoxPibdI",
+   "start": 2,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/6yVSoxPibdI",
+   "what": "Three Phantom kills around the A-site smoke against Sentinels."
   },
-  "pr-10053": {
-   "yt": "oHeGwy_kikc",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/oHeGwy_kikc",
-   "what": "Gets three rapid kills for a 4K on Bind",
-   "agent": "Viper"
-  },
-  "pr-48025": {
-   "yt": "669fWcpH2uk",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/669fWcpH2uk",
-   "what": "Gets flashed kill then Neon ult zap for Pearl ace",
-   "agent": "Neon"
-  },
-  "pr-1533": {
-   "yt": "oZhA0JLdGUI",
-   "start": 16,
-   "end": 21,
-   "url": "https://www.youtube.com/shorts/oZhA0JLdGUI",
-   "what": "Wins 1v1 on Sunset A for a 4K clutch",
-   "agent": "Fade"
-  },
-  "pr-41798": {
-   "yt": "dV-I-fRZjxQ",
-   "start": 16,
-   "end": 21,
-   "url": "https://www.youtube.com/shorts/dV-I-fRZjxQ",
-   "what": "Wins low-HP 1v1 on Breeze to finish debut ace",
-   "agent": "Yoru"
-  },
-  "pr-9780": {
-   "yt": "kxX3jCvSUtM",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/kxX3jCvSUtM",
-   "what": "Jamppi finishes an anti-eco ace on Fracture",
-   "agent": "Neon"
-  },
-  "pr-458": {
-   "yt": "RCmVcdzTas8",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/RCmVcdzTas8",
-   "what": "Chronicle clutches 1v3 while double blinded",
-   "agent": "Viper"
-  },
-  "pr-5654": {
-   "yt": "3_X5X5Wm_H4",
-   "start": 14,
-   "end": 19,
-   "url": "https://www.youtube.com/shorts/3_X5X5Wm_H4",
-   "what": "Avez gets final kill to clutch ace",
-   "agent": "Raze"
-  },
-  "pr-33902": {
-   "yt": "JUGQ5PpgXK8",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/JUGQ5PpgXK8",
-   "what": "Sayonara cancels plant for instant headshot kill",
-   "agent": "Waylay"
-  },
-  "pr-16215": {
-   "yt": "Z8VnPvc2yms",
-   "start": 15,
-   "end": 20,
-   "url": "https://www.youtube.com/shorts/Z8VnPvc2yms",
-   "what": "dos9 kills BayN and free1ng to clutch",
-   "agent": "Omen"
-  },
-  "pr-20144": {
-   "yt": "2qhrdBTDTlc",
-   "start": 15,
-   "end": 20,
-   "url": "https://www.youtube.com/shorts/2qhrdBTDTlc",
-   "what": "Slides through Viper wall for final two kills of 4K",
-   "agent": "Neon"
-  },
-  "pr-36245": {
-   "yt": "n0mgF-yVStI",
-   "start": 16,
-   "end": 21,
-   "url": "https://www.youtube.com/shorts/n0mgF-yVStI",
-   "what": "Tracks down final enemy to win 1v3 clutch on Lotus",
-   "agent": "Fade"
-  },
-  "pr-2858": {
-   "yt": "r3EoA2BTFdE",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/r3EoA2BTFdE",
-   "what": "Hits four rapid Vandal headshots for insane 1v4 clutch",
-   "agent": "Vyse"
-  },
-  "pr-8369": {
-   "yt": "KP20h5DwBdU",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/KP20h5DwBdU",
-   "what": "Gets two kills including a blind flick on Lotus",
-   "agent": "Cypher"
-  },
-  "pr-55694": {
-   "yt": "wrfaUbwdr-8",
-   "start": 26,
-   "end": 31,
-   "url": "https://www.youtube.com/shorts/wrfaUbwdr-8",
-   "what": "Hits three crisp Classic kills during pistol round 4K",
-   "agent": "Omen"
-  },
-  "pr-8480": {
-   "yt": "rJA3hYRDkB0",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/rJA3hYRDkB0",
-   "what": "Dodges Cryo's spray with wild movement and kills him",
-   "agent": "Raze"
-  },
-  "pr-18615": {
-   "yt": "Wnmfc1gw5Bk",
+  "ev-lockinsaopaulo2023-5022": {
+   "yt": "SaKoP37c4HY",
    "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/Wnmfc1gw5Bk",
-   "what": "Hits three rapid Sheriff headshots during pistol round ace",
+   "end": 3,
+   "url": "https://www.youtube.com/shorts/SaKoP37c4HY",
+   "what": "One Operator shot kills two LOUD players in overtime.",
    "agent": "Chamber"
   },
-  "pr-21328": {
-   "yt": "8k9xnG4fNWk",
-   "start": 34,
-   "end": 39,
-   "url": "https://www.youtube.com/shorts/8k9xnG4fNWk",
-   "what": "Sprays down three RRQ players with Vandal on Icebox",
-   "agent": "KAY/O"
-  },
-  "pr-5568": {
-   "yt": "JS0j8F6i-zE",
-   "start": 11,
-   "end": 16,
-   "url": "https://www.youtube.com/shorts/JS0j8F6i-zE",
-   "what": "Hits two clutch Operator shots to win 1v2 round",
-   "agent": "Chamber"
-  },
-  "pr-41720": {
-   "yt": "gMwZYRCne6w",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/gMwZYRCne6w",
-   "what": "Lands four rapid Sheriff headshots to complete pistol ace",
-   "agent": "Waylay"
-  },
-  "pr-57336": {
-   "yt": "i6MQR6od4ds",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/i6MQR6od4ds",
-   "what": "Hits four crisp Sheriff kills in the pistol round",
-   "agent": "Jett"
-  },
-  "pr-10971": {
-   "yt": "cDTEt2lIXLc",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/cDTEt2lIXLc",
-   "what": "Scores a rapid Ghost ace holding Bind A site",
-   "agent": "Sova"
-  },
-  "pr-39357": {
-   "yt": "_87HgSmdTvo",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/_87HgSmdTvo",
-   "what": "Dashes in and gets rapid Blade Storm triple kill",
-   "agent": "Jett"
-  },
-  "pr-29873": {
-   "yt": "3LkG86LN4zI",
-   "start": 11,
-   "end": 16,
-   "url": "https://www.youtube.com/shorts/3LkG86LN4zI",
-   "what": "Wins 1v2 clutch at 7 HP with crisp headshot",
-   "agent": "Killjoy"
-  },
-  "pr-29867": {
-   "yt": "9A00FI7uRWg",
-   "start": 38,
-   "end": 43,
-   "url": "https://www.youtube.com/shorts/9A00FI7uRWg",
-   "what": "Gets two final 11-HP kills after ult to clutch",
-   "agent": "Cypher"
-  },
-  "pr-15639": {
-   "yt": "pMQM8aQ0i3I",
-   "start": 12,
-   "end": 17,
-   "url": "https://www.youtube.com/shorts/pMQM8aQ0i3I",
-   "what": "Kills benjyfishy to seal 1v5 debut ace clutch",
-   "agent": "Sova"
-  },
-  "pr-5565": {
-   "yt": "sj5DGTN5mZU",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/sj5DGTN5mZU",
-   "what": "Kills defuser and fires Hunter's Fury to stall clutch",
-   "agent": "Sova"
-  },
-  "pr-24344": {
-   "yt": "Us8o8kumzUY",
-   "start": 15,
-   "end": 20,
-   "url": "https://www.youtube.com/shorts/Us8o8kumzUY",
-   "what": "Gets final three kills of 1v4, ending on overhead flick",
-   "agent": "Omen"
-  },
-  "pr-14681": {
-   "yt": "gB3WaxWtYhM",
-   "start": 13,
-   "end": 18,
-   "url": "https://www.youtube.com/shorts/gB3WaxWtYhM",
-   "what": "Showstopper ult kill plus fourth Vandal kill in ace",
-   "agent": "Raze"
-  },
-  "pr-50813": {
-   "yt": "ABhYg1P16nw",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/ABhYg1P16nw",
-   "what": "Trapped without TP, switches to Classic for survival kill",
-   "agent": "Yoru"
-  },
-  "pr-457": {
-   "yt": "NTqrZ1hOx_Q",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/NTqrZ1hOx_Q",
-   "what": "Drops off box, hits wild running Vandal shot (freeze-frame)",
-   "agent": "Viper"
-  },
-  "pr-58496": {
-   "yt": "IHtf_vYXBi0",
-   "start": 12,
-   "end": 17,
-   "url": "https://www.youtube.com/shorts/IHtf_vYXBi0",
-   "what": "Sprays down three Team Heretics players on Ascent B",
-   "agent": "Neon"
-  },
-  "pr-10307": {
-   "yt": "QAHwIYY6kvU",
-   "start": 47,
-   "end": 52,
-   "url": "https://www.youtube.com/shorts/QAHwIYY6kvU",
-   "what": "Dodges flash and kills nAts to finish Bind 1v3 clutch",
-   "agent": "Yoru"
-  },
-  "pr-9554": {
-   "yt": "D62Z9IqkozI",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/D62Z9IqkozI",
-   "what": "Hits rapid Ghost 4K on Lotus pistol round against NAVI",
-   "agent": "Raze"
-  },
-  "pr-4181": {
-   "yt": "1heUWK9WdaM",
-   "start": 44,
-   "end": 49,
-   "url": "https://www.youtube.com/shorts/1heUWK9WdaM",
-   "what": "Gets three clean Phantom headshot kills defending Haven C site",
-   "agent": "Skye"
-  },
-  "pr-18677": {
-   "yt": "mu1e_ARLeAk",
-   "start": 11,
-   "end": 16,
-   "url": "https://www.youtube.com/shorts/mu1e_ARLeAk",
-   "what": "Gets final two kills on Haven to seal match-winning ace",
-   "agent": "Omen"
-  },
-  "pr-55681": {
-   "yt": "jBCU0mw5Xv4",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/jBCU0mw5Xv4",
-   "what": "Hits Operator tracking kill on sliding Neon, then flicks",
-   "agent": "Jett"
-  },
-  "pr-2173": {
-   "yt": "Fdcd-qWaS2w",
-   "start": 18,
-   "end": 23,
-   "url": "https://www.youtube.com/shorts/Fdcd-qWaS2w",
-   "what": "Sticks defuse in smoke, clutches, kills final enemy",
-   "agent": "Clove"
-  },
-  "pr-1144": {
-   "yt": "g5v5SmybOlg",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/g5v5SmybOlg",
-   "what": "Sticks defuse at 1 HP to clutch 1v2 round",
-   "agent": "Omen"
-  },
-  "pr-5022": {
-   "yt": "fPoDw0jKye8",
-   "start": 31,
-   "end": 36,
-   "url": "https://www.youtube.com/shorts/fPoDw0jKye8",
-   "what": "Pushes Cosmic Divide, gets final two kills for ace",
-   "agent": "Jett"
-  },
-  "pr-4559": {
-   "yt": "03dk8QgGyvI",
-   "start": 24,
-   "end": 29,
-   "url": "https://www.youtube.com/shorts/03dk8QgGyvI",
-   "what": "Gets Vandal kill through smoke on Haven defense",
-   "agent": "Breach"
-  },
-  "pr-2168": {
-   "yt": "l-sJ2mGXKBE",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/l-sJ2mGXKBE",
-   "what": "Gets three rapid kills during 1v5 clutch ace",
-   "agent": "Sova"
-  },
-  "pr-48577": {
-   "yt": "KyVO0KAVVe8",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/KyVO0KAVVe8",
-   "what": "Gets final two kills of triple kill, wins round",
-   "agent": "Omen"
-  },
-  "pr-27254": {
-   "yt": "GWjxuj_HMv0",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/GWjxuj_HMv0",
-   "what": "Sprays down three enemies rushing through door on Pearl",
-   "agent": "Omen"
-  },
-  "pr-13788": {
-   "yt": "fyomvDxKg6o",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/fyomvDxKg6o",
-   "what": "Taps spike and swings out for 1v2 clutch vs T1",
-   "agent": "Viper"
-  },
-  "pr-13784": {
-   "yt": "X5OXnI7kyBQ",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/X5OXnI7kyBQ",
-   "what": "Hits insane four-kill Phantom spray transfer during Ascent ace",
-   "agent": "Fade"
-  },
-  "pr-60576": {
-   "yt": "tGzvS050WOU",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/tGzvS050WOU",
-   "what": "Sprays three with Spectre in smoke then gets fourth kill",
-   "agent": "Omen"
-  },
-  "pr-11332": {
-   "yt": "E1y1HOeFLqY",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/E1y1HOeFLqY",
-   "what": "Stuns and kills final two PRX players for 1v4 clutch",
-   "agent": "Neon"
-  },
-  "pr-34974": {
-   "yt": "qr-Tu1excVU",
-   "start": 13,
-   "end": 18,
-   "url": "https://www.youtube.com/shorts/qr-Tu1excVU",
-   "what": "Wins Ascent pistol clutch with two Ghost kills vs LOUD",
-   "agent": "Omen"
-  },
-  "pr-31827": {
-   "yt": "MQqibDLSpYQ",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/MQqibDLSpYQ",
-   "what": "Gets Judge kill then two rapid Neon Overdrive kills",
-   "agent": "Neon"
-  },
-  "pr-4462": {
-   "yt": "3wyZQiaSUBE",
-   "start": 14,
-   "end": 19,
-   "url": "https://www.youtube.com/shorts/3wyZQiaSUBE",
-   "what": "Kills both enemies inside smoke to win 1v2 clutch",
-   "agent": "Omen"
-  },
-  "pr-51238": {
-   "yt": "NUofhwB7tVI",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/NUofhwB7tVI",
-   "what": "Flanks with picked-up Vandal for 1v3 clutch triple kill",
-   "agent": "Clove"
-  },
-  "pr-42772": {
-   "yt": "ev9KpEwl7mA",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/ev9KpEwl7mA",
-   "what": "Finishes Sunset ace with final two A-site Vandal kills",
-   "agent": "Fade"
-  },
-  "pr-4428": {
-   "yt": "KrOBguOUfUk",
-   "start": 16,
-   "end": 21,
-   "url": "https://www.youtube.com/shorts/KrOBguOUfUk",
-   "what": "Nades spike to stop defuse, then drops in to clutch",
-   "agent": "Raze"
-  },
-  "pr-31829": {
-   "yt": "GlUEiS7oVpg",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/GlUEiS7oVpg",
-   "what": "Holds site with Vandal triple kill to stop retake",
-   "agent": "Viper"
-  },
-  "pr-31828": {
-   "yt": "GLby3S2fFRI",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/GLby3S2fFRI",
-   "what": "Wins Operator duel vs Shiro (starts on enemy POV)",
-   "agent": "KAY/O"
-  },
-  "pr-25255": {
-   "yt": "5PZocJyyo6c",
-   "start": 7,
-   "end": 12,
-   "url": "https://www.youtube.com/shorts/5PZocJyyo6c",
-   "what": "Gets smoke flicks and finishes Vandal 4K at arch",
-   "agent": "Yoru"
-  },
-  "pr-17086": {
-   "yt": "qOHxdPVoiw8",
-   "start": 13,
-   "end": 18,
-   "url": "https://www.youtube.com/shorts/qOHxdPVoiw8",
-   "what": "Gets third and fourth kills during his Reyna ace",
-   "agent": "Reyna"
-  },
-  "pr-13744": {
-   "yt": "_9xokPL1R5M",
-   "start": 14,
-   "end": 19,
-   "url": "https://www.youtube.com/shorts/_9xokPL1R5M",
-   "what": "Peeks corner for Bulldog kill to finish Astra ace",
-   "agent": "Astra"
-  },
-  "pr-8497": {
-   "yt": "FBStqHJUHIs",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/FBStqHJUHIs",
-   "what": "Lands rapid Ghost kills to finish pistol round 4K",
-   "agent": "Astra"
-  },
-  "pr-9": {
-   "yt": "XjfSnRiXMag",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/XjfSnRiXMag",
-   "what": "Smokes teammate revive, then peeks mid for Vandal 2K",
-   "agent": "Omen"
-  },
-  "pr-804": {
-   "yt": "Q1yXF_7I6ao",
-   "start": 15,
-   "end": 20,
-   "url": "https://www.youtube.com/shorts/Q1yXF_7I6ao",
-   "what": "Swings wide to win Ascent A 1v3 clutch",
-   "agent": "Yoru"
-  },
-  "pr-29833": {
-   "yt": "8lXmKb-iWo8",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/8lXmKb-iWo8",
-   "what": "Sprays down three RRQ players in overtime 2v5 clutch",
-   "agent": "Yoru"
-  },
-  "pr-48925": {
-   "yt": "6-Vtrt4z-BE",
-   "start": 15,
-   "end": 20,
-   "url": "https://www.youtube.com/shorts/6-Vtrt4z-BE",
-   "what": "Wide-swings box for crisp headshot to win 1v1 clutch",
-   "agent": "Sage"
-  },
-  "pr-4": {
-   "yt": "slrA8uNhX40",
-   "start": 16,
-   "end": 21,
-   "url": "https://www.youtube.com/shorts/slrA8uNhX40",
-   "what": "Wins 1v2 thrifty clutch on Ascent A at 4 HP",
-   "agent": "Skye"
-  },
-  "pr-42733": {
-   "yt": "McyYELJShaI",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/McyYELJShaI",
-   "what": "Gets kill then throws Saturate to win Split 1v2 clutch",
-   "agent": "Waylay"
-  },
-  "pr-25017": {
-   "yt": "g8y4baxmFLk",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/g8y4baxmFLk",
-   "what": "Sprays down four MIBR players holding Haven A site",
-   "agent": "Sova"
-  },
-  "pr-11600": {
-   "yt": "hOw_ambG5lE",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/hOw_ambG5lE",
-   "what": "Hits instant three-bullet triple headshot on Sunset mid",
-   "agent": "Chamber"
-  },
-  "pr-4052": {
-   "yt": "7hQFaXp-y7M",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/7hQFaXp-y7M",
-   "what": "Gets three rapid Phantom kills during Lotus C ace",
-   "agent": "Killjoy"
-  },
-  "pr-34776": {
-   "yt": "6YdpNAeh9uQ",
-   "start": 15,
-   "end": 20,
-   "url": "https://www.youtube.com/shorts/6YdpNAeh9uQ",
-   "what": "Gets final two Phantom kills on Haven to complete 4K",
-   "agent": "Waylay"
-  },
-  "pr-12990": {
-   "yt": "iSTvQoOa2h4",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/iSTvQoOa2h4",
-   "what": "Hits two quick Sunset kills to win 1v3 clutch",
-   "agent": "Cypher"
-  },
-  "pr-1960": {
-   "yt": "9s8x6WflozQ",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/9s8x6WflozQ",
-   "what": "Replay of eKo shooting airborne basic out of midair",
-   "agent": ""
-  },
-  "pr-29843": {
-   "yt": "jYheJm7JG1I",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/jYheJm7JG1I",
-   "what": "Kills final two T1 players to win 1v3 clutch",
-   "agent": "Viper"
-  },
-  "pr-6672": {
-   "yt": "df6giBVp3YA",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/df6giBVp3YA",
-   "what": "Chains Operator and Shorty kills with smooth Waylay movement",
-   "agent": "Waylay"
-  },
-  "pr-2615": {
-   "yt": "6mqOPuNrCJ0",
-   "start": 12,
-   "end": 17,
-   "url": "https://www.youtube.com/shorts/6mqOPuNrCJ0",
-   "what": "Reads defuse fake and kills Jremy for 1v1 clutch",
-   "agent": "Breach"
-  },
-  "pr-6668": {
-   "yt": "fUoK3pmaA0U",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/fUoK3pmaA0U",
-   "what": "Hides in Haven smoke and sprays two Fnatic players",
-   "agent": "Astra"
-  },
-  "pr-1430": {
-   "yt": "zlS-x-fYFtw",
-   "start": 34,
-   "end": 39,
-   "url": "https://www.youtube.com/shorts/zlS-x-fYFtw",
-   "what": "Wins 1v2 clutch on Haven through Cypher ult reveal",
-   "agent": "Omen"
-  },
-  "pr-14125": {
-   "yt": "Xi97_h7kAdQ",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/Xi97_h7kAdQ",
-   "what": "Spams through smoke for crisp wallbang kill to win round",
-   "agent": "Omen"
-  },
-  "pr-21216": {
-   "yt": "ubS9cG8ZqAs",
-   "start": 14,
-   "end": 19,
-   "url": "https://www.youtube.com/shorts/ubS9cG8ZqAs",
-   "what": "Finishes double kill then wins smoke duel for 1v3 clutch",
-   "agent": "Clove"
-  },
-  "pr-4885": {
-   "yt": "qlFgKIvmt6g",
-   "start": 33,
-   "end": 38,
-   "url": "https://www.youtube.com/shorts/qlFgKIvmt6g",
-   "what": "Pushes smoke with Operator for insane Lotus B double kill",
-   "agent": "Neon"
-  },
-  "pr-10698": {
-   "yt": "iEP4kqtxzIg",
-   "start": 7,
-   "end": 12,
-   "url": "https://www.youtube.com/shorts/iEP4kqtxzIg",
-   "what": "Fakes defuse, kills two in smoke for 1v2 clutch",
-   "agent": "Omen"
-  },
-  "pr-4742": {
-   "yt": "cq7XxNrhoJU",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/cq7XxNrhoJU",
-   "what": "Leaps off Abyss ledge for double Blade Storm kill",
-   "agent": "Jett"
-  },
-  "pr-16924": {
-   "yt": "qH1WYNY2l0w",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/qH1WYNY2l0w",
-   "what": "Dashes across Abyss void to land an Operator kill",
-   "agent": "Jett"
-  },
-  "pr-1129": {
-   "yt": "yrd15D9mcXE",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/yrd15D9mcXE",
-   "what": "Kills defuser and final enemy to seal Viper clutch",
-   "agent": "Viper"
-  },
-  "pr-3028": {
-   "yt": "dB4AL4rV7QI",
-   "start": 23,
-   "end": 28,
-   "url": "https://www.youtube.com/shorts/dB4AL4rV7QI",
-   "what": "Gets final three kills of Bind ace to win",
-   "agent": "Deadlock"
-  },
-  "pr-19530": {
-   "yt": "blCGXA-6oeI",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/blCGXA-6oeI",
-   "what": "Hits two crisp Guardian headshots on Abyss B during ace",
-   "agent": "Fade"
-  },
-  "pr-19677": {
-   "yt": "rOSpdlMGC7g",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/rOSpdlMGC7g",
-   "what": "Sprays down four Team Heretics players on Sunset for 4K",
-   "agent": "Fade"
-  },
-  "pr-31753": {
-   "yt": "9l2QEOhFImw",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/9l2QEOhFImw",
-   "what": "Hits one-shot Operator triple collateral on Sunset and dashes away",
-   "agent": "Jett"
-  },
-  "pr-11218": {
-   "yt": "BfdUYtIdIXY",
-   "start": 15,
-   "end": 20,
-   "url": "https://www.youtube.com/shorts/BfdUYtIdIXY",
-   "what": "Wins 1v2 clutch from Split A Heaven against FUT",
-   "agent": "Raze"
-  },
-  "pr-49476": {
-   "yt": "9fiYug2EnrU",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/9fiYug2EnrU",
-   "what": "Snaps around on Split to kill flanking FUT xeus",
-   "agent": "Omen"
-  },
-  "pr-39697": {
-   "yt": "DUp-qV0NxS0",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/DUp-qV0NxS0",
-   "what": "Baits M8 as fake Yoru clone then kills Marteen",
-   "agent": "Yoru"
-  },
-  "pr-45492": {
-   "yt": "WTjR-7cwhog",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/WTjR-7cwhog",
-   "what": "Hits three rapid Vandal kills around wall then dashes in",
-   "agent": "Waylay"
-  },
-  "pr-15559": {
-   "yt": "dLDgRFFX2Ug",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/dLDgRFFX2Ug",
-   "what": "Sprays down four Heretics players in Tree during Ascent ace",
-   "agent": "Cypher"
-  },
-  "pr-3017": {
-   "yt": "S2ZBD_bptAY",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/S2ZBD_bptAY",
-   "what": "Hits four-kill Phantom spraydown against Giants in one clip",
-   "agent": "Skye"
-  },
-  "pr-36685": {
-   "yt": "iCCPEOsr_-w",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/iCCPEOsr_-w",
-   "what": "Hits triple kill in Lotus A Rubble against G2",
-   "agent": ""
-  },
-  "pr-3520": {
-   "yt": "WjlcofeOaTI",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/WjlcofeOaTI",
-   "what": "Wins 1v2 Ascent clutch to complete his ace",
-   "agent": "Jett"
-  },
-  "pr-24308": {
-   "yt": "f6nmnCpn5js",
-   "start": 21,
-   "end": 26,
-   "url": "https://www.youtube.com/shorts/f6nmnCpn5js",
-   "what": "Gets final two Ghost kills for Ascent pistol ace",
-   "agent": "Sova"
-  },
-  "pr-37927": {
-   "yt": "ciITE_2nb98",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/ciITE_2nb98",
-   "what": "Dodges flash and lands Vandal double kill holding Split main",
-   "agent": "Cypher"
-  },
-  "pr-37489": {
-   "yt": "MWv_uegMlqs",
-   "start": 13,
-   "end": 18,
-   "url": "https://www.youtube.com/shorts/MWv_uegMlqs",
-   "what": "Sticks 5-HP clutch spike defuse right around the corner",
-   "agent": "Omen"
-  },
-  "pr-55085": {
-   "yt": "1INQX9CgiXY",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/1INQX9CgiXY",
-   "what": "Hits five rapid Sheriff headshots in Haven eco ace",
-   "agent": "Waylay"
-  },
-  "pr-3722": {
-   "yt": "WgAqmVn1qCU",
-   "start": 14,
-   "end": 19,
-   "url": "https://www.youtube.com/shorts/WgAqmVn1qCU",
-   "what": "Hits Operator kill, Refracts, then lands blind Operator shot",
-   "agent": "Waylay"
-  },
-  "pr-21668": {
-   "yt": "3rS4CE9si1g",
-   "start": 15,
-   "end": 20,
-   "url": "https://www.youtube.com/shorts/3rS4CE9si1g",
-   "what": "Wallbangs defusers with Odin from spawn in 1v2 (replay)",
-   "agent": "Sova"
-  },
-  "pr-826": {
-   "yt": "Cenx2GC5rdg",
-   "start": 15,
-   "end": 20,
-   "url": "https://www.youtube.com/shorts/Cenx2GC5rdg",
-   "what": "Hits Operator kill from elevated off-angle overlooking spawn",
-   "agent": "Omen"
-  },
-  "pr-2462": {
-   "yt": "qr17amZ9Jxw",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/qr17amZ9Jxw",
-   "what": "Sprays down three enemies at Lotus rubble to win",
-   "agent": "Raze"
-  },
-  "pr-7716": {
-   "yt": "HA-Lev7BvQA",
-   "start": 7,
-   "end": 12,
-   "url": "https://www.youtube.com/shorts/HA-Lev7BvQA",
-   "what": "Lands 3k spray transfer at Icebox Gen, dashes out",
-   "agent": "Jett"
-  },
-  "pr-754": {
-   "yt": "JetU7saBDMU",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/JetU7saBDMU",
-   "what": "Kills f0rsakeN, grabs spike, plants for 1v2 clutch",
-   "agent": "Viper"
-  },
-  "pr-619": {
-   "yt": "u7o2Wg9sR2E",
-   "start": 7,
-   "end": 12,
-   "url": "https://www.youtube.com/shorts/u7o2Wg9sR2E",
-   "what": "Patiently triggers double-kill spray transfer for Ascent 1v2 clutch",
-   "agent": "Sova"
-  },
-  "pr-35302": {
-   "yt": "XOJdS7_7mW4",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/XOJdS7_7mW4",
-   "what": "Sprays down final three enemies to complete 1v5 clutch ace",
-   "agent": "Yoru"
-  },
-  "pr-1818": {
-   "yt": "ZbRUOCJO6zc",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/ZbRUOCJO6zc",
-   "what": "Taps final three Guardian headshots on Ascent to complete ace",
-   "agent": "Cypher"
-  },
-  "pr-3983": {
-   "yt": "keECVDErXfw",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/keECVDErXfw",
-   "what": "Sprays down four enemies in two seconds for 1v4 clutch",
-   "agent": "Reyna"
-  },
-  "pr-6193": {
-   "yt": "jZO8BduRS2E",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/jZO8BduRS2E",
-   "what": "Sprays through smoke for rapid 4K against DRX on Lotus",
-   "agent": "Skye"
-  },
-  "pr-1916": {
-   "yt": "uoCVOJ5auek",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/uoCVOJ5auek",
-   "what": "gets three kills out of smoke on B site",
-   "agent": "Tejo"
-  },
-  "pr-7754": {
-   "yt": "X1vpiVF3UCc",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/X1vpiVF3UCc",
-   "what": "hits smoke transfer then switches to classic",
-   "agent": "Waylay"
-  },
-  "pr-37532": {
-   "yt": "Kp5U3ZUCJFk",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/Kp5U3ZUCJFk",
-   "what": "gets one kill out of smoke and escapes",
-   "agent": "Waylay"
-  },
-  "pr-4426": {
-   "yt": "zetAO3gNA4Q",
-   "start": 43,
-   "end": 48,
-   "url": "https://www.youtube.com/shorts/zetAO3gNA4Q",
-   "what": "gets final two kills to complete the ace",
-   "agent": "Omen"
-  },
-  "pr-4678": {
-   "yt": "ytK50_SCNrA",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/ytK50_SCNrA",
-   "what": "wins 1v4 clutch against NRG with Vandal",
-   "agent": "Fade"
-  },
-  "pr-4866": {
-   "yt": "qVwZGa__wz8",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/qVwZGa__wz8",
-   "what": "gets two quick kills from high ground",
-   "agent": "Tejo"
-  },
-  "pr-4874": {
-   "yt": "KX7DES3pEcA",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/KX7DES3pEcA",
-   "what": "Locks down lane with three Marshall kills",
-   "agent": "Breach"
-  },
-  "pr-51099": {
-   "yt": "56wIRoQNMQQ",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/56wIRoQNMQQ",
-   "what": "Hits insane instant headshot flick on Breeze",
-   "agent": "Sova"
-  },
-  "pr-21438": {
-   "yt": "_6IVPwDKI4E",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/_6IVPwDKI4E",
-   "what": "Picks up Vandal and gets two kills",
-   "agent": "Omen"
-  },
-  "pr-25221": {
-   "yt": "q-T8iKFQnW0",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/q-T8iKFQnW0",
-   "what": "Wins 1v3 clutch to take round",
-   "agent": "Viper"
-  },
-  "pr-17049": {
-   "yt": "WKTcQjwmnbo",
-   "start": 28,
-   "end": 33,
-   "url": "https://www.youtube.com/shorts/WKTcQjwmnbo",
-   "what": "Holds site anti-flash for quick multi-kill",
-   "agent": "Cypher"
-  },
-  "pr-29841": {
-   "yt": "2hbpZAsnpgU",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/2hbpZAsnpgU",
-   "what": "Mows down four players through the smoke",
-   "agent": "Vyse"
-  },
-  "pr-34926": {
-   "yt": "77yxW75EzWs",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/77yxW75EzWs",
-   "what": "Secures 1v3 clutch and ace around spike",
-   "agent": "Sova"
-  },
-  "pr-42901": {
-   "yt": "njnW1QB7ihU",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/njnW1QB7ihU",
-   "what": "Tracks flying Raze mid-air for headshot kill",
-   "agent": "Fade"
-  },
-  "pr-8376": {
-   "yt": "8sJhag1M2j8",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/8sJhag1M2j8",
-   "what": "Wins 1v4 clutch with four rapid kills",
-   "agent": "KAY/O"
-  },
-  "pr-12928": {
-   "yt": "0t83vI1Jw9E",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/0t83vI1Jw9E",
-   "what": "Secures triple kill through purple smoke wall",
-   "agent": "Viper"
-  },
-  "pr-40935": {
-   "yt": "XN3BgYtcQko",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/XN3BgYtcQko",
-   "what": "Hits jumping mid-air shot to close round",
-   "agent": "Neon"
-  },
-  "pr-18350": {
-   "yt": "1rf0B0L1UaA",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/1rf0B0L1UaA",
-   "what": "Hits collateral Operator double kill then pops ult",
-   "agent": "Neon"
-  },
-  "pr-5292": {
-   "yt": "Z2uORKwtL24",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/Z2uORKwtL24",
-   "what": "Gets two rapid kills holding green poison wall",
-   "agent": "Viper"
-  },
-  "pr-24628": {
-   "yt": "iYKsMeGLsaU",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/iYKsMeGLsaU",
-   "what": "Turns for two kills to win 1v4 clutch",
-   "agent": "Brimstone"
-  },
-  "pr-11134": {
-   "yt": "qTS4wVaoLWg",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/qTS4wVaoLWg",
-   "what": "Hits sick flick headshot during pistol round",
-   "agent": "Omen"
-  },
-  "pr-6959": {
-   "yt": "zjj9V08EU68",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/zjj9V08EU68",
-   "what": "Survives on 3 HP and gets a kill",
-   "agent": "KAY/O"
-  },
-  "pr-12793": {
-   "yt": "a_dLlTpKlvI",
-   "start": 21,
-   "end": 26,
-   "url": "https://www.youtube.com/shorts/a_dLlTpKlvI",
-   "what": "xeus secures the final kill to complete an ace",
-   "agent": "Jett"
-  },
-  "pr-1885": {
-   "yt": "wU95gnGckMU",
-   "start": 5,
-   "end": 10,
-   "url": "https://www.youtube.com/shorts/wU95gnGckMU",
-   "what": "Purp0 gets two fast kills with Vandal",
-   "agent": "Neon"
-  },
-  "pr-34684": {
-   "yt": "dFDKpiPexpc",
-   "start": 8,
-   "end": 13,
-   "url": "https://www.youtube.com/shorts/dFDKpiPexpc",
-   "what": "Westside kills two enemies to win 1v3 clutch",
-   "agent": "Cypher"
-  },
-  "pr-1428": {
-   "yt": "6Bln7joybNw",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/6Bln7joybNw",
-   "what": "Sheydos swings at 5 HP to clutch 1v3",
-   "agent": "Omen"
-  },
-  "pr-4544": {
-   "yt": "VQ_s6CYd3qI",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/VQ_s6CYd3qI",
-   "what": "Hits fast 1v2 Operator clutch with teleport",
-   "agent": "Chamber"
-  },
-  "pr-12795": {
-   "yt": "TqNIjtES0sw",
+  "ev-lockinsaopaulo2023-9810": {
+   "yt": "Cgjlal_SekI",
    "start": 19,
-   "end": 24,
-   "url": "https://www.youtube.com/shorts/TqNIjtES0sw",
-   "what": "Wins 1v3 clutch on Lotus with final kill",
-   "agent": "Viper"
-  },
-  "pr-384": {
-   "yt": "b4VaFdSaJ-s",
-   "start": 7,
-   "end": 12,
-   "url": "https://www.youtube.com/shorts/b4VaFdSaJ-s",
-   "what": "Sticks fight through smoke for 1v2 clutch",
-   "agent": "Fade"
-  },
-  "pr-573": {
-   "yt": "rF_3rIhMwT4",
-   "start": 7,
-   "end": 12,
-   "url": "https://www.youtube.com/shorts/rF_3rIhMwT4",
-   "what": "Hits two close Operator shots while defusing",
-   "agent": "Sage"
-  },
-  "pr-22047": {
-   "yt": "NUJolBJBcCo",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/NUJolBJBcCo",
-   "what": "Closes out quick Haven ace with final kills",
-   "agent": "Neon"
-  },
-  "pr-4720": {
-   "yt": "zVFGg9gvEeE",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/zVFGg9gvEeE",
-   "what": "Sprays down three enemies lined up in smoke",
-   "agent": "Viper"
-  },
-  "pr-36415": {
-   "yt": "ZDZSw6et0Ko",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/ZDZSw6et0Ko",
-   "what": "Viva hits four Guardian shots for 1v4 clutch",
-   "agent": ""
-  },
-  "pr-55038": {
-   "yt": "Dx995Ne6W4Y",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/Dx995Ne6W4Y",
-   "what": "Au1 hits clean Bandit headshots for 4K",
-   "agent": ""
-  },
-  "pr-939": {
-   "yt": "atI5kAn_eoU",
-   "start": 24,
-   "end": 29,
-   "url": "https://www.youtube.com/shorts/atI5kAn_eoU",
-   "what": "mwzera hits Sheriff kills to finish ace",
-   "agent": ""
-  },
-  "pr-14048": {
-   "yt": "WspJj7EBqEs",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/WspJj7EBqEs",
-   "what": "zerona gets four kills to win round",
-   "agent": ""
-  },
-  "pr-44842": {
-   "yt": "-TVMJOd0uaE",
-   "start": 20,
-   "end": 25,
-   "url": "https://www.youtube.com/shorts/-TVMJOd0uaE",
-   "what": "Jackk wins post-plant clutch during interview overlay",
-   "agent": ""
-  },
-  "pr-41135": {
-   "yt": "8PL9WacIH1o",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/8PL9WacIH1o",
-   "what": "3K Sheriff flick on Bind to win round",
-   "agent": "Raze"
-  },
-  "pr-34057": {
-   "yt": "yKzFgOrAAvo",
-   "start": 22,
-   "end": 27,
-   "url": "https://www.youtube.com/shorts/yKzFgOrAAvo",
-   "what": "3K Vandal clutch on Lotus A site",
-   "agent": "Waylay"
-  },
-  "pr-40843": {
-   "yt": "3YByBsgTSQ4",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/3YByBsgTSQ4",
-   "what": "Omen TP out of smoke for 4K clutch",
-   "agent": "Omen"
-  },
-  "pr-23365": {
-   "yt": "LzVZr1ft4Mc",
-   "start": 18,
    "end": 23,
-   "url": "https://www.youtube.com/shorts/LzVZr1ft4Mc",
-   "what": "Jett Ace on Ascent shown in roster video",
-   "agent": "Jett"
+   "url": "https://www.youtube.com/shorts/Cgjlal_SekI",
+   "what": "Sprays down two LOUD players together on Icebox."
   },
-  "pr-12670": {
-   "yt": "jMTSTHSDjR8",
+  "ev-mastersbangkok2025-29833": {
+   "yt": "btsEgv5mnmA",
    "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/jMTSTHSDjR8",
-   "what": "Insane Phantom flick to win 1v2 clutch",
-   "agent": "Tejo"
+   "end": 3,
+   "url": "https://www.youtube.com/shorts/btsEgv5mnmA",
+   "what": "Two instant kills to end the round."
   },
-  "pr-52101": {
-   "yt": "cOmjz7to7jo",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/cOmjz7to7jo",
-   "what": "Unbelievable shot and multikill before meme cut",
-   "agent": "Yoru"
+  "ev-mastersbangkok2025-4056": {
+   "yt": "Tu5LHbOGbtU",
+   "start": 30,
+   "end": 34,
+   "url": "https://www.youtube.com/shorts/Tu5LHbOGbtU",
+   "what": "Two quick kills to complete the 1v5 on map point against EDG.",
+   "agent": "Omen"
   },
-  "pr-8673": {
-   "yt": "kdaIhcPtRV8",
-   "start": 41,
-   "end": 46,
-   "url": "https://www.youtube.com/shorts/kdaIhcPtRV8",
-   "what": "heat gets final ace kill to clutch round",
-   "agent": "Reyna"
-  },
-  "pr-45494": {
-   "yt": "y-yxPqTUF4U",
-   "start": 26,
-   "end": 31,
-   "url": "https://www.youtube.com/shorts/y-yxPqTUF4U",
-   "what": "Proxh gets two kills during post-plant clutch",
-   "agent": "Fade"
-  },
-  "pr-41718": {
-   "yt": "5I3BFXHCavo",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/5I3BFXHCavo",
-   "what": "Spear peeks out of wall for three kills",
-   "agent": "Neon"
-  },
-  "pr-11917": {
-   "yt": "pyz__3bcBLo",
-   "start": 12,
-   "end": 17,
-   "url": "https://www.youtube.com/shorts/pyz__3bcBLo",
-   "what": "ExiT finishes ace to win the round",
-   "agent": "Clove"
-  },
-  "pr-985": {
-   "yt": "3exOBvXLVJw",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/3exOBvXLVJw",
-   "what": "Efina lands shock dart clutch on defuser",
-   "agent": "Sova"
-  },
-  "pr-64029": {
-   "yt": "Fc-WxOfgbkI",
-   "start": 5,
+  "ev-mastersbangkok2025-485": {
+   "yt": "XNgcfHE2ciQ",
+   "start": 6,
    "end": 10,
-   "url": "https://www.youtube.com/shorts/Fc-WxOfgbkI",
-   "what": "FT gets final 4K kills to win round",
-   "agent": "Omen"
+   "url": "https://www.youtube.com/shorts/XNgcfHE2ciQ",
+   "what": "Kills the last enemy to win the 1v3 on Bind.",
+   "agent": "KAY/O"
   },
-  "icon-mastersreykjavik2021-9": {
-   "yt": "saCYFBqKhGY",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/saCYFBqKhGY",
-   "what": "TenZ hits Marshall shot on defusing Doma",
-   "agent": "Jett"
-  },
-  "icon-mastersreykjavik2021-92": {
-   "yt": "EUNsYNGuCXI",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/EUNsYNGuCXI",
-   "what": "ScreaM gets two kills inside smoke defending B site",
-   "agent": "Sage"
-  },
-  "icon-mastersreykjavik2021-773": {
-   "yt": "AoTpCIM-fwg",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/AoTpCIM-fwg",
-   "what": "Lakia wins 1v2 clutch around generator on Ascent A",
-   "agent": "Sova"
-  },
-  "icon-mastersberlin2021-458": {
-   "yt": "jsVU7VZ4xOM",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/jsVU7VZ4xOM",
-   "what": "Chronicle kills two enemies rushing through his Viper smoke",
-   "agent": "Viper"
-  },
-  "icon-champions2021-573": {
-   "yt": "M6N5bKsF7uY",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/M6N5bKsF7uY",
-   "what": "cNed gets knife kill and two Operator kills",
-   "agent": "Jett"
-  },
-  "ev-champions2021-573": {
-   "yt": "M6N5bKsF7uY",
-   "start": 2,
-   "end": 7,
-   "url": "https://www.youtube.com/shorts/M6N5bKsF7uY",
-   "what": "cNed gets knife kill and two Operator kills",
-   "agent": "Jett"
-  },
-  "icon-mastersreykjavik2022-881": {
-   "yt": "2ZHQeF2zvBM",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/2ZHQeF2zvBM",
-   "what": "yay hits two quick headshots holding Bind site",
-   "agent": "Chamber"
-  },
-  "icon-mastersreykjavik2022-6668": {
-   "yt": "Met2-qPVxzs",
-   "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/Met2-qPVxzs",
-   "what": "SugarZ3ro gets three quick kills on Split A site",
-   "agent": "Astra"
-  },
-  "icon-mastersreykjavik2022-263": {
-   "yt": "3dBSRL_zwV4",
-   "start": 19,
-   "end": 24,
-   "url": "https://www.youtube.com/shorts/3dBSRL_zwV4",
-   "what": "Marved finishes his ace with final two kills",
-   "agent": "Omen"
-  },
-  "icon-masterscopenhagen2022-384": {
-   "yt": "o1mJkh-oQxY",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/o1mJkh-oQxY",
-   "what": "Gets three headshot kills holding A main",
-   "agent": "Fade"
-  },
-  "icon-masterscopenhagen2022-98": {
-   "yt": "tnm_UdnTEv4",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/tnm_UdnTEv4",
-   "what": "Wins clutch with two kills on low HP",
-   "agent": "Chamber"
-  },
-  "ev-masterscopenhagen2022-98": {
-   "yt": "tnm_UdnTEv4",
-   "start": 6,
-   "end": 11,
-   "url": "https://www.youtube.com/shorts/tnm_UdnTEv4",
-   "what": "Wins clutch with two kills on low HP",
-   "agent": "Chamber"
-  },
-  "icon-masterscopenhagen2022-312": {
-   "yt": "uZt0ylG0A-M",
-   "start": 3,
-   "end": 8,
-   "url": "https://www.youtube.com/shorts/uZt0ylG0A-M",
-   "what": "Hits triple kill spray transfer near hookah",
-   "agent": "Skye"
-  },
-  "icon-masterstokyo2023-9810": {
-   "yt": "X8S9LUCBh04",
-   "start": 13,
-   "end": 18,
-   "url": "https://www.youtube.com/shorts/X8S9LUCBh04",
-   "what": "Gets two kills bringing 1v3 down to 1v1",
-   "agent": "Cypher"
-  },
-  "icon-mastersshanghai2024-3028": {
-   "yt": "Ti0-TL_CsKE",
-   "start": 11,
-   "end": 16,
-   "url": "https://www.youtube.com/shorts/Ti0-TL_CsKE",
-   "what": "Lands 2k spray transfer to win round 22",
-   "agent": "Raze"
-  },
-  "icon-mastersmadrid2024-1265": {
-   "yt": "hd0fiMdXS6M",
-   "start": 12,
-   "end": 17,
-   "url": "https://www.youtube.com/shorts/hd0fiMdXS6M",
-   "what": "Holds Icebox A site for two kills",
-   "agent": "Viper"
-  },
-  "ev-mastersmadrid2024-1265": {
-   "yt": "hd0fiMdXS6M",
-   "start": 12,
-   "end": 17,
-   "url": "https://www.youtube.com/shorts/hd0fiMdXS6M",
-   "what": "Holds Icebox A site for two kills",
-   "agent": "Viper"
-  },
-  "icon-champions2024-10971": {
-   "yt": "00nQ4QeWjw8",
-   "start": 1,
-   "end": 6,
-   "url": "https://www.youtube.com/shorts/00nQ4QeWjw8",
-   "what": "RieNs gets 3K off A Heaven ropes with Ghost",
-   "agent": "Sova"
-  },
-  "icon-mastersbangkok2025-13039": {
-   "yt": "5vezzO-MBqY",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/5vezzO-MBqY",
-   "what": "Meteor gets two kills pushing out of Dimension Drift",
-   "agent": "Vyse"
-  },
-  "icon-mastersbangkok2025-15500": {
-   "yt": "ElOmfmrGK8w",
-   "start": 12,
-   "end": 17,
-   "url": "https://www.youtube.com/shorts/ElOmfmrGK8w",
-   "what": "trent clears A Heaven and wins 1v1 clutch",
-   "agent": "Tejo"
-  },
-  "ev-mastersreykjavik2021-454": {
-   "yt": "HQYunwgdHuY",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/HQYunwgdHuY",
-   "what": "dapr gets double kill to close out A site",
-   "agent": "Cypher"
+  "ev-mastersbangkok2025-804": {
+   "yt": "xEbWZBOgTUM",
+   "start": 17,
+   "end": 23,
+   "url": "https://www.youtube.com/shorts/xEbWZBOgTUM",
+   "what": "Three kills to finish the ace and win the duel against EDG.",
+   "agent": "Yoru"
   },
   "ev-mastersberlin2021-252": {
    "yt": "8p3XerTPhL8",
-   "start": 1,
-   "end": 6,
+   "start": 3,
+   "end": 7,
    "url": "https://www.youtube.com/shorts/8p3XerTPhL8",
-   "what": "d3ffo hits two Operator kills on Icebox A site",
+   "what": "Two Operator kills two seconds apart vs 100T in Berlin.",
    "agent": "Jett"
   },
-  "ev-champions2021-3672": {
-   "yt": "DbQrwAljqQY",
-   "start": 10,
-   "end": 15,
-   "url": "https://www.youtube.com/shorts/DbQrwAljqQY",
-   "what": "Three Sheriff headshot kills defending Ascent B site",
-   "agent": "Sova"
-  },
-  "ev-masterscopenhagen2022-217": {
-   "yt": "flW1YZHzq9o",
-   "start": 9,
-   "end": 14,
-   "url": "https://www.youtube.com/shorts/flW1YZHzq9o",
-   "what": "Quadra kill holding Bind A site through smoke",
-   "agent": "Viper"
+  "ev-mastersberlin2021-457": {
+   "yt": "zhs_WKw0QDc",
+   "start": 2,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/zhs_WKw0QDc",
+   "what": "Two quick kills while clutching alone against G2."
   },
   "ev-masterscopenhagen2022-11": {
    "yt": "WYTrcTJIJE8",
    "start": 23,
-   "end": 28,
+   "end": 29,
    "url": "https://www.youtube.com/shorts/WYTrcTJIJE8",
-   "what": "Two headshot kills to win Haven C retake",
-   "agent": "Raze"
+   "what": "Two kills four seconds apart in the round vs XERXIA on Haven."
   },
-  "ev-masterscopenhagen2022-109": {
-   "yt": "6UBkCL7MARM",
-   "start": 4,
-   "end": 9,
-   "url": "https://www.youtube.com/shorts/6UBkCL7MARM",
-   "what": "Two kills playing inside his own Omen smoke",
-   "agent": "Omen"
-  },
-  "ev-champions2022-8447": {
-   "yt": "_u09XMw4mw4",
-   "start": 17,
-   "end": 22,
-   "url": "https://www.youtube.com/shorts/_u09XMw4mw4",
-   "what": "Three headshot kills through smoke to clinch ace",
-   "agent": "Killjoy"
-  },
-  "ev-champions2022-727": {
-   "yt": "uKksGFFpBvQ",
-   "start": 9,
+  "ev-masterscopenhagen2022-217": {
+   "yt": "flW1YZHzq9o",
+   "start": 8,
    "end": 14,
-   "url": "https://www.youtube.com/shorts/uKksGFFpBvQ",
-   "what": "Two headshot kills defending site through utility",
-   "agent": "Viper"
+   "url": "https://www.youtube.com/shorts/flW1YZHzq9o",
+   "what": "Three headshots in about four seconds in the round vs XERXIA on Bind."
   },
-  "ev-lockinsaopaulo2023-5022": {
-   "yt": "YMKIaLh5LAE",
-   "start": 11,
-   "end": 16,
-   "url": "https://www.youtube.com/shorts/YMKIaLh5LAE",
-   "what": "Triple kill dropping onto Icebox A site",
-   "agent": "Jett"
+  "ev-masterscopenhagen2022-2858": {
+   "yt": "rBLwN5SWfVs",
+   "start": 3,
+   "end": 9,
+   "url": "https://www.youtube.com/shorts/rBLwN5SWfVs",
+   "what": "Three headshots in four seconds in the 4K that won Masters Copenhagen."
   },
-  "ev-lockinsaopaulo2023-9810": {
-   "yt": "HBvd6oDFzwg",
+  "ev-masterscopenhagen2022-98": {
+   "yt": "rAgXPq2y4-c",
    "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/HBvd6oDFzwg",
-   "what": "Alfajer gets a 3k defense on Haven against NAVI",
-   "agent": "Astra"
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/rAgXPq2y4-c",
+   "what": "Two kills three seconds apart from the Fracture round vs FNATIC."
   },
-  "ev-lockinsaopaulo2023-438": {
-   "yt": "AhAG4sNA-Og",
+  "ev-masterslondon2026-21251": {
+   "yt": "wr8akgP1-q4",
    "start": 6,
    "end": 11,
-   "url": "https://www.youtube.com/shorts/AhAG4sNA-Og",
-   "what": "Boaster gets a 4k clutch on Lotus against NAVI",
-   "agent": "Astra"
+   "url": "https://www.youtube.com/shorts/wr8akgP1-q4",
+   "what": "Fires Hunter's Fury through cover and gets the kill against EDG.",
+   "agent": "Sova"
   },
-  "ev-masterstokyo2023-458": {
-   "yt": "ZsxmZcB23UQ",
+  "ev-masterslondon2026-21659": {
+   "yt": "o8KC3K8y8Eg",
+   "start": 4,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/o8KC3K8y8Eg",
+   "what": "Three kills, the last two back to back, to finish the ace.",
+   "agent": "Phoenix"
+  },
+  "ev-masterslondon2026-21661": {
+   "yt": "9SaxNXNm1X4",
+   "start": 13,
+   "end": 17,
+   "url": "https://www.youtube.com/shorts/9SaxNXNm1X4",
+   "what": "Three kills in two seconds."
+  },
+  "ev-masterslondon2026-29243": {
+   "yt": "AH1m0B1ubTM",
+   "start": 6,
+   "end": 9,
+   "url": "https://www.youtube.com/shorts/AH1m0B1ubTM",
+   "what": "Two quick kills in one second."
+  },
+  "ev-masterslondon2026-8549": {
+   "yt": "M_TCJFjgZ_k",
    "start": 0,
-   "end": 5,
-   "url": "https://www.youtube.com/shorts/ZsxmZcB23UQ",
-   "what": "Chronicle kills an EG player through smoke on Bind",
-   "agent": "Viper"
+   "end": 3,
+   "url": "https://www.youtube.com/shorts/M_TCJFjgZ_k",
+   "what": "Three kills in two seconds."
+  },
+  "ev-mastersmadrid2024-1265": {
+   "yt": "XbKQV5uUtwI",
+   "start": 5,
+   "end": 9,
+   "url": "https://www.youtube.com/shorts/XbKQV5uUtwI",
+   "what": "Two quick Vandal kills in a four-kill round against LOUD."
   },
   "ev-mastersmadrid2024-659": {
    "yt": "WSUmHSBjjFc",
-   "start": 12,
-   "end": 17,
+   "start": 15,
+   "end": 18,
    "url": "https://www.youtube.com/shorts/WSUmHSBjjFc",
-   "what": "Sacy wins a 5 HP 1v2 clutch vs LOUD",
+   "what": "Two kills, the last winning the 1v4 against LOUD."
+  },
+  "ev-mastersmadrid2024-729": {
+   "yt": "I5ioZlVhM4k",
+   "start": 19,
+   "end": 22,
+   "url": "https://www.youtube.com/shorts/I5ioZlVhM4k",
+   "what": "Lands the last Phantom kill to win the 1v4 against PRX."
+  },
+  "ev-mastersmadrid2024-9": {
+   "yt": "M6XHtk9IT0w",
+   "start": 19,
+   "end": 22,
+   "url": "https://www.youtube.com/shorts/M6XHtk9IT0w",
+   "what": "Two quick Classic kills to finish the ace against Heretics."
+  },
+  "ev-mastersreykjavik2021-46": {
+   "yt": "BZW2aRQFWS0",
+   "start": 22,
+   "end": 27,
+   "url": "https://www.youtube.com/shorts/BZW2aRQFWS0",
+   "what": "Two Jett knife kills on FNATIC before the defuse.",
+   "agent": "Jett"
+  },
+  "ev-masterssantiago2026-31827": {
+   "yt": "uEDOVCSLKRA",
+   "start": 7,
+   "end": 11,
+   "url": "https://www.youtube.com/shorts/uEDOVCSLKRA",
+   "what": "Three quick kills in a row."
+  },
+  "ev-masterssantiago2026-31828": {
+   "yt": "ji7o3M_MJLE",
+   "start": 0,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/ji7o3M_MJLE",
+   "what": "Four kills in five seconds to close the round against NRG."
+  },
+  "ev-masterssantiago2026-31829": {
+   "yt": "2PUDNCRtwW0",
+   "start": 3,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/2PUDNCRtwW0",
+   "what": "Three kills in two seconds."
+  },
+  "ev-masterssantiago2026-42772": {
+   "yt": "XpOC7P-HnPE",
+   "start": 4,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/XpOC7P-HnPE",
+   "what": "Four kills in three seconds."
+  },
+  "ev-masterssantiago2026-488": {
+   "yt": "okpHGb_Mmco",
+   "start": 7,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/okpHGb_Mmco",
+   "what": "Two quick kills in his four-kill round against NRG.",
+   "agent": "Brimstone"
+  },
+  "ev-mastersshanghai2024-13039": {
+   "yt": "eBr0aO6E8D4",
+   "start": 4,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/eBr0aO6E8D4",
+   "what": "Three kills in five seconds to tie Lotus against Heretics."
+  },
+  "ev-mastersshanghai2024-2489": {
+   "yt": "Wc5ex9lp0x0",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/Wc5ex9lp0x0",
+   "what": "Two kills on low health against Heretics on Lotus."
+  },
+  "ev-mastersshanghai2024-34974": {
+   "yt": "fHgBNC25OqQ",
+   "start": 6,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/fHgBNC25OqQ",
+   "what": "Teleports behind Heretics and kills two up close.",
+   "agent": "Omen"
+  },
+  "ev-masterstokyo2023-438": {
+   "yt": "LrJhzP3tXKU",
+   "start": 5,
+   "end": 11,
+   "url": "https://www.youtube.com/shorts/LrJhzP3tXKU",
+   "what": "Three Vandal kills against Evil Geniuses on Fracture."
+  },
+  "ev-masterstokyo2023-458": {
+   "yt": "jxOfympQ1ZA",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/jxOfympQ1ZA",
+   "what": "Two Ghost kills to open the second half against PRX."
+  },
+  "ev-masterstokyo2023-5022": {
+   "yt": "NgyGazcNVH8",
+   "start": 52,
+   "end": 57,
+   "url": "https://www.youtube.com/shorts/NgyGazcNVH8",
+   "what": "Kills two, finishing Demon1 with the Showstopper.",
+   "agent": "Raze"
+  },
+  "ev-masterstoronto2025-13744": {
+   "yt": "kMxJ3BrAaL0",
+   "start": 7,
+   "end": 12,
+   "url": "https://www.youtube.com/shorts/kMxJ3BrAaL0",
+   "what": "Two kills to finish the 1v3 clutch against G2.",
    "agent": "Fade"
   },
-  "ev-mastersbangkok2025-804": {
-   "yt": "xEbWZBOgTUM",
-   "start": 18,
-   "end": 23,
-   "url": "https://www.youtube.com/shorts/xEbWZBOgTUM",
-   "what": "BuZz finishes his ace against EDG",
+  "ev-masterstoronto2025-17086": {
+   "yt": "Vmd9Bf77kC0",
+   "start": 12,
+   "end": 16,
+   "url": "https://www.youtube.com/shorts/Vmd9Bf77kC0",
+   "what": "Two quick kills to win the 1v2 before halftime.",
    "agent": "Yoru"
+  },
+  "ev-masterstoronto2025-7378": {
+   "yt": "aR24hcwCJVE",
+   "start": 2,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/aR24hcwCJVE",
+   "what": "Three Raze kills in three seconds against Sentinels.",
+   "agent": "Raze"
+  },
+  "ev-masterstoronto2025-9803": {
+   "yt": "qo2TcpwLfv8",
+   "start": 7,
+   "end": 12,
+   "url": "https://www.youtube.com/shorts/qo2TcpwLfv8",
+   "what": "Three or more quick kills to finish the ace against Wolves."
+  },
+  "icon-champions2021-5022": {
+   "yt": "TSNXkdhBkgc",
+   "start": 9,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/TSNXkdhBkgc",
+   "what": "Three Vandal headshot kills against Vision Strikers."
+  },
+  "icon-champions2021-562": {
+   "yt": "T1OHEMIX1LQ",
+   "start": 23,
+   "end": 28,
+   "url": "https://www.youtube.com/shorts/T1OHEMIX1LQ",
+   "what": "Finishes the defuse with 0.22 seconds left against Gambit.",
+   "agent": "Sage"
+  },
+  "icon-champions2021-573": {
+   "yt": "Uxz__IXdJjY",
+   "start": 9,
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/Uxz__IXdJjY",
+   "what": "Two quick Operator kills in a four-kill round against Vivo Keyd.",
+   "agent": "Jett"
+  },
+  "icon-champions2021-7873": {
+   "yt": "AoRM4UZTTqQ",
+   "start": 4,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/AoRM4UZTTqQ",
+   "what": "Two quick pistol kills during the ace against Team Liquid."
+  },
+  "icon-champions2022-683": {
+   "yt": "ow9Ai1lWtDw",
+   "start": 13,
+   "end": 18,
+   "url": "https://www.youtube.com/shorts/ow9Ai1lWtDw",
+   "what": "Winning kill of the 1v2 on 10 HP vs OpTic."
+  },
+  "icon-champions2022-8480": {
+   "yt": "wHACV5o4K1c",
+   "start": 4,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/wHACV5o4K1c",
+   "what": "Two headshots in under two seconds in the 1v3 4K vs OpTic on Bind."
+  },
+  "icon-champions2022-8549": {
+   "yt": "fit6nVppnvY",
+   "start": 6,
+   "end": 11,
+   "url": "https://www.youtube.com/shorts/fit6nVppnvY",
+   "what": "Last two kills two seconds apart win the round vs FPX on Ascent."
+  },
+  "icon-champions2023-26171": {
+   "yt": "zteMjPxybyQ",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/zteMjPxybyQ",
+   "what": "Instant double and a third kill on the way to an ace."
+  },
+  "icon-champions2023-8447": {
+   "yt": "AjX2iq8WkIs",
+   "start": 20,
+   "end": 23,
+   "url": "https://www.youtube.com/shorts/AjX2iq8WkIs",
+   "what": "Two kills, the last winning the 1v4 against DRX."
+  },
+  "icon-champions2024-10971": {
+   "yt": "00nQ4QeWjw8",
+   "start": 2,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/00nQ4QeWjw8",
+   "what": "Two quick Ghost kills using the rope against FNATIC."
+  },
+  "icon-champions2024-15559": {
+   "yt": "U-6zcA64nY8",
+   "start": 3,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/U-6zcA64nY8",
+   "what": "Three kills in three seconds during the ace against Heretics."
+  },
+  "icon-champions2024-3520": {
+   "yt": "4H74JKUd-2g",
+   "start": 1,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/4H74JKUd-2g",
+   "what": "Two quick kills on the way to reaching championship point."
+  },
+  "icon-champions2024-4742": {
+   "yt": "InYafgFava8",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/InYafgFava8",
+   "what": "Three Ghost kills in four seconds to clutch the pistol."
+  },
+  "icon-champions2025-17086": {
+   "yt": "wtGLDlL5spA",
+   "start": 16,
+   "end": 20,
+   "url": "https://www.youtube.com/shorts/wtGLDlL5spA",
+   "what": "Kills the last enemy to win the 1v3 against G2."
+  },
+  "icon-champions2025-9554": {
+   "yt": "f6TRmbI9LsA",
+   "start": 6,
+   "end": 12,
+   "url": "https://www.youtube.com/shorts/f6TRmbI9LsA",
+   "what": "Two kills in five seconds during the Outlaw 4K against NRG."
+  },
+  "icon-champions2026-28716": {
+   "yt": "RSh9bhCdkVU",
+   "start": 10,
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/RSh9bhCdkVU",
+   "what": "Two quick kills during his overtime ace against Vitality."
+  },
+  "icon-lockinsaopaulo2023-1380": {
+   "yt": "09A5XNQCyKY",
+   "start": 2,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/09A5XNQCyKY",
+   "what": "Two kills in one second to swing the 2v4 against LOUD."
+  },
+  "icon-mastersbangkok2025-13039": {
+   "yt": "YtJkklZTs7Y",
+   "start": 22,
+   "end": 26,
+   "url": "https://www.youtube.com/shorts/YtJkklZTs7Y",
+   "what": "Two quick kills to finish the 1v3 and the ace.",
+   "agent": "Viper"
+  },
+  "icon-mastersbangkok2025-15500": {
+   "yt": "RZk5mNj8G3s",
+   "start": 6,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/RZk5mNj8G3s",
+   "what": "Two kills in one second during the 1v3 against T1.",
+   "agent": "Tejo"
+  },
+  "icon-mastersbangkok2025-29833": {
+   "yt": "btsEgv5mnmA",
+   "start": 0,
+   "end": 3,
+   "url": "https://www.youtube.com/shorts/btsEgv5mnmA",
+   "what": "Two instant kills to end the round."
+  },
+  "icon-mastersberlin2021-457": {
+   "yt": "zhs_WKw0QDc",
+   "start": 2,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/zhs_WKw0QDc",
+   "what": "Two quick kills while clutching alone against G2."
+  },
+  "icon-mastersberlin2021-458": {
+   "yt": "jsVU7VZ4xOM",
+   "start": 4,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/jsVU7VZ4xOM",
+   "what": "Three quick kills to reach championship point against Envy."
+  },
+  "icon-masterscopenhagen2022-312": {
+   "yt": "EVAut_6Mkyk",
+   "start": 1,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/EVAut_6Mkyk",
+   "what": "Two headshots in two seconds opening the ace vs KRU.",
+   "agent": "Chamber"
+  },
+  "icon-masterscopenhagen2022-384": {
+   "yt": "KMlS7jU5S8M",
+   "start": 48,
+   "end": 53,
+   "url": "https://www.youtube.com/shorts/KMlS7jU5S8M",
+   "what": "Headshots that close the 1v2 four-kill clutch vs DRX on Haven.",
+   "agent": "Chamber"
+  },
+  "icon-masterscopenhagen2022-98": {
+   "yt": "rAgXPq2y4-c",
+   "start": 0,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/rAgXPq2y4-c",
+   "what": "Two kills three seconds apart from the Fracture round vs FNATIC."
+  },
+  "icon-masterslondon2026-21661": {
+   "yt": "9SaxNXNm1X4",
+   "start": 13,
+   "end": 17,
+   "url": "https://www.youtube.com/shorts/9SaxNXNm1X4",
+   "what": "Three kills in two seconds."
+  },
+  "icon-mastersmadrid2024-1265": {
+   "yt": "XbKQV5uUtwI",
+   "start": 5,
+   "end": 9,
+   "url": "https://www.youtube.com/shorts/XbKQV5uUtwI",
+   "what": "Two quick Vandal kills in a four-kill round against LOUD."
+  },
+  "icon-mastersmadrid2024-2408": {
+   "yt": "YtK5tz495f8",
+   "start": 21,
+   "end": 24,
+   "url": "https://www.youtube.com/shorts/YtK5tz495f8",
+   "what": "Two quick kills to win the 1v2 against EDG."
+  },
+  "icon-mastersmadrid2024-36245": {
+   "yt": "3xxfL40lUqk",
+   "start": 12,
+   "end": 17,
+   "url": "https://www.youtube.com/shorts/3xxfL40lUqk",
+   "what": "Two kills three seconds apart to finish a four-kill round."
+  },
+  "icon-mastersmadrid2024-4004": {
+   "yt": "r0HQKyDKwMY",
+   "start": 12,
+   "end": 18,
+   "url": "https://www.youtube.com/shorts/r0HQKyDKwMY",
+   "what": "Four Phantom kills to wipe Gen.G.",
+   "agent": "Raze"
+  },
+  "icon-mastersreykjavik2021-46": {
+   "yt": "BZW2aRQFWS0",
+   "start": 22,
+   "end": 27,
+   "url": "https://www.youtube.com/shorts/BZW2aRQFWS0",
+   "what": "Two Jett knife kills on FNATIC before the defuse.",
+   "agent": "Jett"
+  },
+  "icon-mastersreykjavik2021-773": {
+   "yt": "AoTpCIM-fwg",
+   "start": 6,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/AoTpCIM-fwg",
+   "what": "Two quick kills to save the retake against Version1."
+  },
+  "icon-mastersreykjavik2021-92": {
+   "yt": "RfITbKWi5CQ",
+   "start": 25,
+   "end": 29,
+   "url": "https://www.youtube.com/shorts/RfITbKWi5CQ",
+   "what": "Two quick kills in a four-kill round against Vikings.",
+   "agent": "Sage"
+  },
+  "icon-mastersreykjavik2022-6668": {
+   "yt": "GbXhEfH5-0M",
+   "start": 1,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/GbXhEfH5-0M",
+   "what": "Early kills of the G2 ace on Split, three in six seconds.",
+   "agent": "Raze"
+  },
+  "icon-masterssantiago2026-42772": {
+   "yt": "XpOC7P-HnPE",
+   "start": 4,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/XpOC7P-HnPE",
+   "what": "Four kills in three seconds."
+  },
+  "icon-mastersshanghai2024-13039": {
+   "yt": "eBr0aO6E8D4",
+   "start": 4,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/eBr0aO6E8D4",
+   "what": "Three kills in five seconds to tie Lotus against Heretics."
+  },
+  "icon-mastersshanghai2024-21328": {
+   "yt": "Zh2bcW5dph8",
+   "start": 4,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/Zh2bcW5dph8",
+   "what": "Two quick kills to start the ace against G2."
+  },
+  "icon-mastersshanghai2024-34974": {
+   "yt": "fHgBNC25OqQ",
+   "start": 6,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/fHgBNC25OqQ",
+   "what": "Teleports behind Heretics and kills two up close.",
+   "agent": "Omen"
+  },
+  "icon-masterstokyo2023-4164": {
+   "yt": "p4y5wmNrYis",
+   "start": 22,
+   "end": 25,
+   "url": "https://www.youtube.com/shorts/p4y5wmNrYis",
+   "what": "Two kills in one second to win the 1v2 against NAVI."
+  },
+  "icon-masterstokyo2023-458": {
+   "yt": "jxOfympQ1ZA",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/jxOfympQ1ZA",
+   "what": "Two Ghost kills to open the second half against PRX."
+  },
+  "icon-masterstokyo2023-9810": {
+   "yt": "4skahrDO1IU",
+   "start": 32,
+   "end": 36,
+   "url": "https://www.youtube.com/shorts/4skahrDO1IU",
+   "what": "Lands the last kill to win the 1v2 against NRG."
+  },
+  "icon-masterstoronto2025-9801": {
+   "yt": "G0A9wL2Nwx4",
+   "start": 5,
+   "end": 9,
+   "url": "https://www.youtube.com/shorts/G0A9wL2Nwx4",
+   "what": "Spins while sticking the defuse to end the series against Sentinels."
+  },
+  "pr-10307": {
+   "yt": "YJa-AsUffLA",
+   "start": 8,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/YJa-AsUffLA",
+   "what": "Three kills in five seconds to complete a 1v4 ace."
+  },
+  "pr-10885": {
+   "yt": "YfjHdpWZa-A",
+   "start": 4,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/YfjHdpWZa-A",
+   "what": "Four kills in four seconds during an ace against SEN."
+  },
+  "pr-10971": {
+   "yt": "8rOZ6dz6G2Q",
+   "start": 11,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/8rOZ6dz6G2Q",
+   "what": "2 quick kills in a 4K spray against PRX."
+  },
+  "pr-11118": {
+   "yt": "YyxJzXfodFg",
+   "start": 8,
+   "end": 11,
+   "url": "https://www.youtube.com/shorts/YyxJzXfodFg",
+   "what": "2 quick kills during a 1v4 ace attempt against EDG."
+  },
+  "pr-11225": {
+   "yt": "lnJpgmew8jQ",
+   "start": 4,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/lnJpgmew8jQ",
+   "what": "2 kills during a 4K round."
+  },
+  "pr-11494": {
+   "yt": "qyWaAcO5Rlg",
+   "start": 8,
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/qyWaAcO5Rlg",
+   "what": "2 kills closing out an ace against PRX."
+  },
+  "pr-11600": {
+   "yt": "iNpvO4lIQBs",
+   "start": 6,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/iNpvO4lIQBs",
+   "what": "2 kills, including a flick shot, in three seconds."
+  },
+  "pr-13744": {
+   "yt": "PLVbCiuCRWQ",
+   "start": 1,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/PLVbCiuCRWQ",
+   "what": "2 rapid kills in a 1v3 4K clutch against VIT."
+  },
+  "pr-14681": {
+   "yt": "QfMjFz8s3pg",
+   "start": 7,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/QfMjFz8s3pg",
+   "what": "2 quick kills opening a 4K."
+  },
+  "pr-15500": {
+   "yt": "V__zSep4_oU",
+   "start": 5,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/V__zSep4_oU",
+   "what": "2 rapid kills on the way to stealing the round from 100T."
+  },
+  "pr-15559": {
+   "yt": "Pl8DIaCRvYU",
+   "start": 10,
+   "end": 15,
+   "url": "https://www.youtube.com/shorts/Pl8DIaCRvYU",
+   "what": "Three kills on the way to an ace."
+  },
+  "pr-17433": {
+   "yt": "okLaKV_G17E",
+   "start": 2,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/okLaKV_G17E",
+   "what": "2 quick kills during an ace against FURIA."
+  },
+  "pr-18677": {
+   "yt": "AdK5oMYxBUI",
+   "start": 2,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/AdK5oMYxBUI",
+   "what": "Three kills finishing an ace round."
+  },
+  "pr-18796": {
+   "yt": "lC-KdhTRoo4",
+   "start": 8,
+   "end": 12,
+   "url": "https://www.youtube.com/shorts/lC-KdhTRoo4",
+   "what": "Three kills in under three seconds during an ace."
+  },
+  "pr-20140": {
+   "yt": "X5Hge3QO9zM",
+   "start": 3,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/X5Hge3QO9zM",
+   "what": "2 fast kills to win a 1v2 clutch against NRG."
+  },
+  "pr-20144": {
+   "yt": "xkTXDl4lERk",
+   "start": 0,
+   "end": 4,
+   "url": "https://www.youtube.com/shorts/xkTXDl4lERk",
+   "what": "Three quick kills in a 4K against NRG."
+  },
+  "pr-21251": {
+   "yt": "y7fYxAO76Nc",
+   "start": 29,
+   "end": 33,
+   "url": "https://www.youtube.com/shorts/y7fYxAO76Nc",
+   "what": "2 kills during a 4K clutch against G2."
+  },
+  "pr-21661": {
+   "yt": "atUQuG1f1mY",
+   "start": 1,
+   "end": 4,
+   "url": "https://www.youtube.com/shorts/atUQuG1f1mY",
+   "what": "2 instant kills to start an eco-round 4K."
+  },
+  "pr-2168": {
+   "yt": "b0djCUt-23s",
+   "start": 1,
+   "end": 4,
+   "url": "https://www.youtube.com/shorts/b0djCUt-23s",
+   "what": "2 quick kills opening an ace clutch."
+  },
+  "pr-2170": {
+   "yt": "Kl1DBQRpLWQ",
+   "start": 8,
+   "end": 12,
+   "url": "https://www.youtube.com/shorts/Kl1DBQRpLWQ",
+   "what": "2 quick kills to finish a 4K against 100T."
+  },
+  "pr-2172": {
+   "yt": "f4oxt6EXKm4",
+   "start": 11,
+   "end": 17,
+   "url": "https://www.youtube.com/shorts/f4oxt6EXKm4",
+   "what": "Three kills in four seconds during one round."
+  },
+  "pr-2462": {
+   "yt": "o3Mc82b0i_M",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/o3Mc82b0i_M",
+   "what": "2 kills to win a 1v2 clutch."
+  },
+  "pr-24895": {
+   "yt": "gh0T_BDaXd4",
+   "start": 3,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/gh0T_BDaXd4",
+   "what": "2 kills during an overtime ace against Nongshim."
+  },
+  "pr-25255": {
+   "yt": "98-ZlIdI6Mk",
+   "start": 0,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/98-ZlIdI6Mk",
+   "what": "Four quick kills during a 1v4 ace clutch against ZETA."
+  },
+  "pr-26171": {
+   "yt": "NNytaj3O_r8",
+   "start": 10,
+   "end": 16,
+   "url": "https://www.youtube.com/shorts/NNytaj3O_r8",
+   "what": "2 kills finishing a Jett ace against FURIA.",
+   "agent": "Jett"
+  },
+  "pr-2858": {
+   "yt": "Sb67tJH1G64",
+   "start": 1,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/Sb67tJH1G64",
+   "what": "2 kills during an ace against BLG."
+  },
+  "pr-29242": {
+   "yt": "yHU4jXgpuok",
+   "start": 0,
+   "end": 4,
+   "url": "https://www.youtube.com/shorts/yHU4jXgpuok",
+   "what": "2 quick kills during a 1v3 clutch against VIT."
+  },
+  "pr-29243": {
+   "yt": "KuY6PqjzJag",
+   "start": 6,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/KuY6PqjzJag",
+   "what": "2 Operator kills in two seconds on Lotus against TH."
+  },
+  "pr-29833": {
+   "yt": "-ztXjw96vi4",
+   "start": 1,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/-ztXjw96vi4",
+   "what": "2 rapid kills to open an ace."
+  },
+  "pr-29867": {
+   "yt": "nr69Fx98EOM",
+   "start": 4,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/nr69Fx98EOM",
+   "what": "Three kills in two seconds during a 1v5 ace."
+  },
+  "pr-29893": {
+   "yt": "Jd6xTHPRZq4",
+   "start": 9,
+   "end": 12,
+   "url": "https://www.youtube.com/shorts/Jd6xTHPRZq4",
+   "what": "1 last kill to win a 1v2 clutch against NS."
+  },
+  "pr-31827": {
+   "yt": "uEDOVCSLKRA",
+   "start": 7,
+   "end": 11,
+   "url": "https://www.youtube.com/shorts/uEDOVCSLKRA",
+   "what": "2 kills in two seconds during a Neon 4K.",
+   "agent": "Neon"
+  },
+  "pr-33902": {
+   "yt": "mCw0035-qyc",
+   "start": 10,
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/mCw0035-qyc",
+   "what": "2 quick kills in a 4K to stay alive against LOUD."
+  },
+  "pr-34974": {
+   "yt": "zaUFS4MsLfo",
+   "start": 2,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/zaUFS4MsLfo",
+   "what": "Three kills in three seconds during a 4K against PRX."
+  },
+  "pr-3520": {
+   "yt": "bZHFk4DC7u0",
+   "start": 0,
+   "end": 4,
+   "url": "https://www.youtube.com/shorts/bZHFk4DC7u0",
+   "what": "2 rapid kills in a 4K against Gen.G."
+  },
+  "pr-36245": {
+   "yt": "eB9enGsVGAI",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/eB9enGsVGAI",
+   "what": "Four kills in three seconds during an ace against FUT."
+  },
+  "pr-37354": {
+   "yt": "K_0vBt2wok0",
+   "start": 1,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/K_0vBt2wok0",
+   "what": "2 kills early in a 4K round."
+  },
+  "pr-3741": {
+   "yt": "xQAJaN3Ue3U",
+   "start": 5,
+   "end": 9,
+   "url": "https://www.youtube.com/shorts/xQAJaN3Ue3U",
+   "what": "2 kills to win a 1v2 clutch against JDG."
+  },
+  "pr-384": {
+   "yt": "O2OVqEdqN1g",
+   "start": 0,
+   "end": 4,
+   "url": "https://www.youtube.com/shorts/O2OVqEdqN1g",
+   "what": "2 kills in two seconds during a clutch against DRX."
+  },
+  "pr-3880": {
+   "yt": "G07ukeEu7yQ",
+   "start": 17,
+   "end": 20,
+   "url": "https://www.youtube.com/shorts/G07ukeEu7yQ",
+   "what": "1 final kill to win a 1v3 clutch against SEN."
+  },
+  "pr-4004": {
+   "yt": "jq1ZmGrFlxs",
+   "start": 5,
+   "end": 9,
+   "url": "https://www.youtube.com/shorts/jq1ZmGrFlxs",
+   "what": "2 Sheriff kills in two seconds during an ace."
+  },
+  "pr-41224": {
+   "yt": "CVpe7frXArI",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/CVpe7frXArI",
+   "what": "Three kills closing out a quick ace against EDG."
+  },
+  "pr-4147": {
+   "yt": "4xmrxVXUTNs",
+   "start": 0,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/4xmrxVXUTNs",
+   "what": "Three fast kills to start an Operator ace."
+  },
+  "pr-42772": {
+   "yt": "FxlALfZ9abA",
+   "start": 0,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/FxlALfZ9abA",
+   "what": "Three fast kills in a 4K against VIT."
+  },
+  "pr-4462": {
+   "yt": "REkBBwGqBa0",
+   "start": 13,
+   "end": 19,
+   "url": "https://www.youtube.com/shorts/REkBBwGqBa0",
+   "what": "Three kills in one defensive round."
+  },
+  "pr-457": {
+   "yt": "U9Rn_-oHeME",
+   "start": 6,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/U9Rn_-oHeME",
+   "what": "Three kills in three seconds during a 4K."
+  },
+  "pr-458": {
+   "yt": "T0r8rrFHdiE",
+   "start": 5,
+   "end": 11,
+   "url": "https://www.youtube.com/shorts/T0r8rrFHdiE",
+   "what": "Four kills in three seconds to finish an ace."
+  },
+  "pr-5022": {
+   "yt": "DN0JZPSRvWo",
+   "start": 1,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/DN0JZPSRvWo",
+   "what": "Three kills in one thrifty round."
+  },
+  "pr-55681": {
+   "yt": "nnIT6PCOUoA",
+   "start": 11,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/nnIT6PCOUoA",
+   "what": "2 instant kills during a first VCT ace."
+  },
+  "pr-58496": {
+   "yt": "XBusqvyHlqc",
+   "start": 0,
+   "end": 4,
+   "url": "https://www.youtube.com/shorts/XBusqvyHlqc",
+   "what": "2 quick kills in an ace against VIT."
+  },
+  "pr-601": {
+   "yt": "Z7gH_vY47Yg",
+   "start": 1,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/Z7gH_vY47Yg",
+   "what": "Three kills in under two seconds in a 1v3."
+  },
+  "pr-62291": {
+   "yt": "Ywuk8NqhcWY",
+   "start": 3,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/Ywuk8NqhcWY",
+   "what": "2 kills within one second during a fight."
+  },
+  "pr-6672": {
+   "yt": "UcJy0k99QIE",
+   "start": 3,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/UcJy0k99QIE",
+   "what": "2 quick kills during an ace round."
+  },
+  "pr-7378": {
+   "yt": "qweJ0ZB1JvY",
+   "start": 10,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/qweJ0ZB1JvY",
+   "what": "2 kills to win a 1v3 clutch against DRX."
+  },
+  "pr-7873": {
+   "yt": "fjrDkO0SjME",
+   "start": 0,
+   "end": 4,
+   "url": "https://www.youtube.com/shorts/fjrDkO0SjME",
+   "what": "2 quick kills opening an ace clutch."
+  },
+  "pr-796": {
+   "yt": "cexPvqmJR6k",
+   "start": 10,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/cexPvqmJR6k",
+   "what": "2 kills to win a 1v3 clutch against SEN."
+  },
+  "pr-8447": {
+   "yt": "zIhHSldiOZM",
+   "start": 14,
+   "end": 19,
+   "url": "https://www.youtube.com/shorts/zIhHSldiOZM",
+   "what": "Three kills closing out an ace round against 100T."
+  },
+  "pr-8480": {
+   "yt": "Gi1NTCU-jlo",
+   "start": 16,
+   "end": 21,
+   "url": "https://www.youtube.com/shorts/Gi1NTCU-jlo",
+   "what": "2 kills to finish an ace against C9.",
+   "agent": "Jett"
+  },
+  "pr-8497": {
+   "yt": "sByVbcc-304",
+   "start": 15,
+   "end": 21,
+   "url": "https://www.youtube.com/shorts/sByVbcc-304",
+   "what": "Three kills in four seconds during an ace."
+  },
+  "pr-8873": {
+   "yt": "J7YrnMSv620",
+   "start": 6,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/J7YrnMSv620",
+   "what": "2 quick kills in one round."
+  },
+  "pr-9": {
+   "yt": "z2V_hpYAiJM",
+   "start": 4,
+   "end": 9,
+   "url": "https://www.youtube.com/shorts/z2V_hpYAiJM",
+   "what": "Three kills during a 1v5 ace."
+  },
+  "pr-9196": {
+   "yt": "3KoeV6Vooxc",
+   "start": 3,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/3KoeV6Vooxc",
+   "what": "2 kills in one second opening an ace against SEN."
+  },
+  "pr-9554": {
+   "yt": "KO3yuxM2dec",
+   "start": 1,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/KO3yuxM2dec",
+   "what": "Four Sheriff kills in three seconds during an ace."
+  },
+  "pr-9801": {
+   "yt": "ELVfcl-p4gY",
+   "start": 5,
+   "end": 9,
+   "url": "https://www.youtube.com/shorts/ELVfcl-p4gY",
+   "what": "Four kills in under three seconds against XLG."
+  },
+  "pr-9803": {
+   "yt": "NKG3WNhbI6k",
+   "start": 17,
+   "end": 20,
+   "url": "https://www.youtube.com/shorts/NKG3WNhbI6k",
+   "what": "2 kills on the way to an ace."
+  },
+  "pr-9810": {
+   "yt": "ko8OaGXOx5Q",
+   "start": 38,
+   "end": 41,
+   "url": "https://www.youtube.com/shorts/ko8OaGXOx5Q",
+   "what": "2 quick kills during an ace against NAVI."
   }
  },
- "notes": "Each special and PRIME card plays a ~5 s window of that player's own highlight (special cards: from that tournament; PRIME: from his PRIME year), from YouTube Shorts on any channel. Windows picked and checked by Gemini 4 Neon watching each Short. Cards without such a Short get no clip."
+ "notes": "Every window was looked at frame by frame (Dec 25, 2026): two or more quick kills, or the kill that wins a clutch, 3 to 6 seconds, from the event on the card or the PRIME card's year. No good Short, no clip."
 }

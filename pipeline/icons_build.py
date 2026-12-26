@@ -1,12 +1,15 @@
-import unicodedata
-import json, math, statistics as st, collections, re
-D = json.load(open("icons/icon_rows.json"))
-import vlr as _v; _v.check_fk(D["rows"], _v.FK_UNIT["icons/icon_rows.json"], "icons/icon_rows.json")
-src = open("model2.py").read()
-ROLE = {}
-exec("\n".join(l for l in src.split("\n")[6:11]))
-import stats3, vlr
-RW = stats3.RW
+"""MVP and ICON cards of every international since 2021, and the CHAMP / WINNER cards of 2021-2025 (2026's come from
+build_cards2.py). MVP: official award where there is one, else what outlets credited. ICON: every event's five best VLR
+ratings weighted by rounds played (evtop.py); a five that includes the MVP shows four ICONs, because he has the MVP card."""
+import unicodedata, json, math, statistics as st, collections, re
+import stats3, vlr, past, evtop
+from model2 import ROLE, PAST, TEAMS
+RW = stats3.ROLES
+D = json.load(open("icons/icon_rows.json")); vlr.check_fk(D["rows"], vlr.FK_UNIT["icons/icon_rows.json"], "icons/icon_rows.json")
+EV26 = [("M1", "Masters Santiago 2026", "masters", "NS"), ("M2", "Masters London 2026", "masters", "LEV"), ("CH", "Champions 2026", "champions", "LOUD")]
+_r26 = json.load(open("rows.json"))
+for code, name, kind, win in EV26:       # the same columns, both files store FK and FD as a share of rounds
+    R_ = [r for r in _r26 if r["ev"] == code]; eid = R_[0]["eid"]; D["events"].append(dict(name=name, kind=kind, year=2026, eid=eid, winner=win)); D["rows"] += [dict(r, event=name, kind=kind, year=2026) for r in R_]
 AM = json.load(open("icons/agent_apr.json"))       # agent assist means from the 2026 map data
 MIN_R = 50
 def role_of(agents):
@@ -22,12 +25,17 @@ def apr_n(r):
     m = sum(p * AM.get(a, AM["_all"]) for a, p in r["agents"]) / tot
     return (r["APR"] or 0) - m + AM["_all"]
 def zs(vals): mu = st.mean(vals); sd = st.pstdev(vals) or 1; return lambda v: (v - mu) / sd
-# Masters Shanghai 2024 has no VLR rating on vlr.gg (China-hosted): estimate R from ACS, fitted on the other events
-_xy = [(r["ACS"], r["R"]) for r in D["rows"] if r["R"] is not None and r["ACS"] and (r["rounds"] or 0) >= MIN_R]
-_mx = st.mean(x for x, _ in _xy); _my = st.mean(y for _, y in _xy)
-_b = sum((x - _mx) * (y - _my) for x, y in _xy) / sum((x - _mx) ** 2 for x, _ in _xy); _a = _my - _b * _mx
-for r in D["rows"]:
-    if r["R"] is None and r["ACS"]: r["R"] = round(_a + _b * r["ACS"], 2); r["R_est"] = True
+# Masters Shanghai 2024 has no VLR rating on vlr.gg (China-hosted): estimated from kills, deaths, assists and ACS
+past.impute(D["rows"])
+def event_score(P):
+    """Each player's event on the season formula: VLR rating, deaths, damage and KAST with his agents taken out, pulled toward
+    the event's average by each stat's evidence, in standard deviations among the event's players."""
+    val = {"R": lambda r: r["R"], "dpr": lambda r: r["KPR"] / (r["KD"] or 1), "adr": lambda r: r["ADR"], "kast": lambda r: r["KAST"]}; perf = [0.0] * len(P)
+    for s, c in stats3.SCORE.items():
+        v = [val[s](r) - PAST._agents(r, s) for r in P]; m = sum(x * r["rounds"] for x, r in zip(v, P)) / sum(r["rounds"] for r in P); k = stats3.EVIDENCE[s]
+        v = [(r["rounds"] * x + k * m) / (r["rounds"] + k) for x, r in zip(v, P)]; z = zs(v); perf = [p + c * z(x) for p, x in zip(perf, v)]
+    z = zs(perf)
+    for r, p in zip(P, perf): r["z"] = z(p)
 out = {}
 for ev in D["events"]:
     P = [r for r in D["rows"] if r["eid"] == ev["eid"] and (r["rounds"] or 0) >= MIN_R and r["R"] is not None]
@@ -35,6 +43,7 @@ for ev in D["events"]:
         r["role"] = role_of(r["agents"]); n = r["rounds"]
         r["fkpr"], r["fdpr"] = vlr.fk_rates(dict(r, FK=r["FK"] or 0), vlr.FK_UNIT["icons/icon_rows.json"])   # this file stores FK% / FD%, not counts
         r["kd"] = r["KD"] or 1; r["kpr"] = r["KPR"] or 0
+    event_score(P)
     fkrole = {ro: st.mean([r["fkpr"] for r in P if r["role"] == ro] or [st.mean(r["fkpr"] for r in P)]) for ro in RW}
     # damage beyond kills: ADR - b*KPR, b fitted on this event
     xs = [r["kpr"] for r in P]; ys = [r["ADR"] or 0 for r in P]; mx, my = st.mean(xs), st.mean(ys)
@@ -44,15 +53,8 @@ for ev in D["events"]:
         r["raw"] = dict(FIREPOWER=50 * (r["kd"] - 0.7) + 60 * (r["kpr"] - 0.5),
                         ENTRY=250 * (r["fkpr"] - r["fdpr"]) + 100 * (r["fkpr"] - fkrole[r["role"]]),
                         IMPACT=(r["ADR"] or 0) - b * r["kpr"], CLUTCH=100 * cl, UTILITY=apr_n(r), CONSIST=r["KAST"] or 0)
-    Z = {a: zs([r["raw"][a] for r in P]) for a in stats3.ATTRS}; ZR = zs([r["R"] for r in P])
-    for r in P:
-        r["az"] = {a: Z[a](r["raw"][a]) for a in stats3.ATTRS}
-        r["perf"] = 0.6 * sum(RW[r["role"]][a] * r["az"][a] for a in stats3.ATTRS) + 0.4 * ZR(r["R"])
-    allp = [r["perf"] for r in P]; gm, gs = st.mean(allp), st.pstdev(allp)
-    for r in P:
-        rp = [x["perf"] for x in P if x["role"] == r["role"]]
-        mu, sd = (st.mean(rp), st.pstdev(rp)) if len(rp) >= 5 else (gm, gs)
-        r["z"] = (r["perf"] - mu) / (sd or 1) + 0.10 * r["az"]["FIREPOWER"]
+    Z = {a: zs([r["raw"][a] for r in P]) for a in stats3.ATTRS}
+    for r in P: r["az"] = {a: Z[a](r["raw"][a]) for a in stats3.ATTRS}
     out[ev["eid"]] = (ev, P)
 json.dump({str(k): dict(ev=v[0], players=[{k2: r[k2] for k2 in ("pid","ign","team","nat","role","rounds","maps","R","z","az","raw","agents","ACS","KD","KAST","ADR","KPR","APR","FK","FD","HS","CL","clw","cla")} for r in v[1]]) for k, v in out.items()},
           open("icons/icon_model.json", "w"), ensure_ascii=False)
@@ -61,10 +63,6 @@ for eid, (ev, P) in out.items():
     print(f"{ev['name']:26} winner {ev['winner']:5} formula top: " + ", ".join(f"{r['ign']} {r['z']:.2f}" for r in win[:3]))
 
 # ---------------- ICON cards ----------------
-# MVP rule: official award where one exists; otherwise the player outlets credited; where outlets disagree,
-# the formula picks between the names they credited.
-# MVP cards: every player credited as MVP (official award from 2024; before that, each name outlets credited).
-# MVP cards only where Riot gave an official MVP award (from Champions 2024 on). Earlier events get TOP 3 cards only.
 # MVP cards: Riot's official award (Champions 2024 on), the VLR.gg MVP Award (2023), and the media/community pick before that.
 MVP = {
  353: (["TenZ"], "community", "media/community pick; no official award"),
@@ -83,11 +81,9 @@ MVP = {
  2282: (["f0rsakeN"], "official", "official Masters MVP, panel vote"),
  2283: (["brawk"], "official", "official Champions MVP"),
 }
-ONLY_MVP = {1188}   # LOCK//IN gets a single ICON: its MVP
-K_EVENT = 300   # rounds (~13 maps) of event-average rating added before ranking TOP 3 picks
-TOP_N = 5   # best players of the event: top 3 role scores, any team, at least the event's median rounds
+MVP26 = {"Masters Santiago 2026": "Dambi", "Masters London 2026": "Neon", "Champions 2026": "erde"}      # their cards are made in build_cards2.py
 POS = {"Duelist": "DUEL", "Initiator": "INIT", "Controller": "CTRL", "Sentinel": "SENTI", "Flex": "FLEX"}
-BOOST = {"champions": 5, "masters": 3, "lockin": 3}
+BOOST = evtop.BOOST
 def ease(x, top=99, knee=92):
     R = top + 0.45 - knee
     return knee + R * math.tanh((x - knee) / R) if x > knee else x
@@ -98,11 +94,12 @@ def asoft(x):
 TEAM_NAME = {"SEN":"Sentinels","GMB":"Gambit Esports","ACE":"Acend","OPTC":"OpTic Gaming","FPX":"FunPlus Phoenix","LOUD":"LOUD","FNC":"FNATIC","EG":"Evil Geniuses",
  "GEN":"Gen.G","EDG":"EDward Gaming","T1":"T1","PRX":"Paper Rex","NRG":"NRG",
  "100T":"100 Thieves","C9":"Cloud9","G2":"G2 Esports","KRX":"DRX","LEV":"Leviatán","MIBR":"MIBR","NAVI":"Natus Vincere","TH":"Team Heretics","TL":"Team Liquid","VIT":"Team Vitality","WOL":"Wolves Esports",
- "FUT":"FUT Esports","KC":"Karmine Corp","KRÜ":"KRÜ Esports","TGRD":"The Guard","VKS":"Vivo Keyd","VS":"Vision Strikers","X10":"X10 Esports","XIA":"XERXIA","XSET":"XSET","BLG":"Bilibili Gaming","ZETA":"ZETA DIVISION","GIA":"GIANTX","GLD":"Guild Esports"}
+ "FUT":"FUT Esports","KC":"Karmine Corp","KRÜ":"KRÜ Esports","TGRD":"The Guard","VKS":"Team Vikings","NU":"NUTURN Gaming","VS":"Vision Strikers","X10":"X10 Esports","XIA":"XERXIA","XSET":"XSET","BLG":"Bilibili Gaming","ZETA":"ZETA DIVISION","GIA":"GIANTX","GLD":"Guild Esports"}
+TEAM_NAME.update({k: v[0] for k, v in TEAMS.items() if k not in TEAM_NAME and k != "ENVY"}); TEAM_NAME["ENVY"] = "Team Envy"
 cards = []
 def short(name): return re.sub(r"^(Masters |LOCK//IN )", lambda m: "LOCK//IN " if "LOCK" in m.group(1) else "", re.sub(r" São Paulo", "", name)).replace(" 20", " '")
 def make(ev, r, kind, note, rank):
-    raw = 85 + 5 * (r["zR"] if kind == "top" else r["z"]) + BOOST[ev["kind"]]
+    raw = evtop.raw(r, ev["kind"]) if kind == "top" else 85 + 5 * r["z"] + BOOST[ev["kind"]]
     attrs = {a: max(40, min(99, round(asoft(71 + 13 * r["az"][a] + 6)))) for a in stats3.ATTRS}
     slug = re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", ev["name"]).encode("ascii", "ignore").decode().lower())
     won = r["team"] == ev["winner"]
@@ -114,46 +111,24 @@ def make(ev, r, kind, note, rank):
                 ovr=None, tier="icon", icon=True, icon_kind=kind, year=ev["year"], kind=ev["kind"], won=won, ev_rank=rank,
                 label=("MVP · " if kind == "mvp" else "TOP 5 · ") + short(ev["name"]), trophy="champions" if ev["kind"] == "champions" else "masters", featured_event=ev["name"],
                 vlr=r["R"], vlr_scope="event", attrs=attrs, season=season, events=[evrow],
-                model=dict(role_z=round(r["z"], 2), team_score=None, base_ovr=None, raw=round(raw, 2), mvp_basis=kind if kind != "mvp" else MVP[ev["eid"]][1], mvp_note=note, r_estimated=bool(r.get("R_est"))))
-# One ICON per player. MVP cards first: a player credited at several events keeps the one with his best event score.
-# TOP 3 slots: each event keeps as many as before (3 minus its MVPs already in its top 3), filled best-score-first
-# across all events from players without an ICON yet.
-mvp_c, slots, pool = [], {}, []
+                model=dict(role_z=round(r["z"], 2), team_score=None, base_ovr=None, raw=round(raw, 2), mvp_basis=kind if kind != "mvp" else MVP[ev["eid"]][1], mvp_note=note, r_estimated="R" in r.get("est", ())))
+# An MVP who won it twice, and a player who made the top five of several events, has a card for each.
 for eid, (ev, P) in out.items():
-    names, basis, src = MVP.get(eid, ([], None, ""))
-    ranked = sorted(P, key=lambda r: -r["z"]); rank = {id(r): i + 1 for i, r in enumerate(ranked)}
+    names, basis, src = MVP.get(eid, ([], None, "")); by_z = {id(r): i + 1 for i, r in enumerate(sorted(P, key=lambda r: -r["z"]))}
     mv = [next(x for x in P if x["ign"].lower() == n.lower()) for n in names]
     for r in mv:
         others = [n for n in names if n != r["ign"]]
-        note = f"MVP: {src}" + (f"; also credited: {', '.join(others)}" if others else "") + f". #{rank[id(r)]} role score at the event"
-        mvp_c.append((85 + 5 * r["z"] + BOOST[ev["kind"]], ev, r, note, rank[id(r)]))
-    med = min(st.median(r["rounds"] for r in P), 100)   # at least the median rounds, capped at 100 (~4 maps) for knockout events
-    # TOP 3 picks go by VLR rating at the event (players with enough rounds), not role score
-    # rating shrunk toward the event average by sample size: 5 good maps shouldn't beat a full deep run
-    _all = [r for r in P if r["rounds"] >= med]
-    _m0 = sum(r["R"] * r["rounds"] for r in _all) / sum(r["rounds"] for r in _all)
-    for r in _all: r["Rs"] = (r["rounds"] * r["R"] + K_EVENT * _m0) / (r["rounds"] + K_EVENT)
-    elig = sorted(_all, key=lambda r: -r["Rs"])
-    _mu = st.mean(r["Rs"] for r in elig); _sd = st.pstdev(r["Rs"] for r in elig) or 1
-    for r in elig: r["zR"] = (r["Rs"] - _mu) / _sd
-    rrank = {id(r): i + 1 for i, r in enumerate(elig)}
-    slots[eid] = TOP_N - sum(1 for r in elig[:TOP_N] if r in mv)
-    if eid in ONLY_MVP: slots[eid] = 0
-    for r in elig:
-        if r not in mv and rrank[id(r)] <= 5:   # strictly the event's top 5 by rating
-            pool.append((85 + 5 * r["zR"] + BOOST[ev["kind"]], ev, r, f"#{rrank[id(r)]} at the event by sample-weighted rating ({r['R']:.2f} over {r['maps']:.0f} maps) among the {len(elig)} players with {med:.0f}+ rounds; top 5", rrank[id(r)]))
-used = set()
-for raw, ev, r, note, rk in sorted(mvp_c, key=lambda t: -t[0]):
-    if r["pid"] in used: continue
-    used.add(r["pid"]); cards.append(make(ev, r, "mvp", note, rk))
-for raw, ev, r, note, rk in sorted(pool, key=lambda t: -t[0]):
-    if r["pid"] in used or slots[ev["eid"]] <= 0: continue
-    used.add(r["pid"]); slots[ev["eid"]] -= 1; cards.append(make(ev, r, "top", note, rk))
+        cards.append(make(ev, r, "mvp", f"MVP: {src}" + (f"; also credited: {', '.join(others)}" if others else "") + f". #{by_z[id(r)]} event score", by_z[id(r)]))
+    skip = {r["pid"] for r in mv} | {r["pid"] for r in P if r["ign"] == MVP26.get(ev["name"])}
+    elig, med = evtop.ranked(P)
+    for i, r in enumerate(elig[:evtop.TOP_N], 1):
+        if r["pid"] not in skip: cards.append(make(ev, r, "top", evtop.note(i, r, len(elig), med), i))
 _tops = [c for c in cards if c["icon_kind"] == "top"]
 _m = st.mean(c["model"]["raw"] for c in _tops); _sd = st.pstdev(c["model"]["raw"] for c in _tops)
 for c in cards:
     c["model"]["icon_z"] = round((c["model"]["raw"] - _m) / _sd, 2)
-    c["ovr"] = 99 if c["icon_kind"] == "mvp" else int(min(99, max(95, 97 + 1.5 * c["model"]["icon_z"])) + 0.5)
+    c["ovr"] = 99 if c["icon_kind"] == "mvp" else evtop.ovr(c["model"]["raw"], _m, _sd)
+print(f"ICON raw scores: mean {_m:.2f}, sd {_sd:.2f} (evtop.py has {evtop.MEAN}, {evtop.SD})")
 # ---------------- WINNER / CHAMP cards, 2021-2025 (LOCK//IN counts as a Masters) ----------------
 # Every player on the winning roster with 50+ rounds at the event, except the event's MVP (he has the MVP card).
 # OVR = 85 + 5 x event role score + boost (Champions 5, Masters/LOCK//IN 3), eased into 99 from 92, never below 90.
@@ -166,12 +141,13 @@ def short_ev(name):
     return re.sub(r" 20\d\d$", "", name) + " " + yy
 winners = []
 for eid, (ev, P) in out.items():
+    if ev["year"] >= 2026: continue
     mvps = {n.lower() for n in MVP.get(eid, ([], None, ""))[0]}
     ranked = sorted(P, key=lambda r: -r["z"]); rank = {id(r): i + 1 for i, r in enumerate(ranked)}
     for r in sorted([r for r in P if r["team"] == ev["winner"]], key=lambda r: -r["z"]):
         if r["ign"].lower() in mvps: continue
         raw = 85 + 5 * r["z"] + BOOST[ev["kind"]]
-        c = make(ev, r, "winner", f"#{rank[id(r)]} role score at the event among {len(P)} players with {MIN_R}+ rounds", rank[id(r)])
+        c = make(ev, r, "winner", f"#{rank[id(r)]} event score among {len(P)} players with {MIN_R}+ rounds", rank[id(r)])
         champ = ev["kind"] == "champions"
         c.update(id=c["id"].replace("icon-", "ev-", 1), tier="champions" if champ else "masters", icon=False, icon_kind=None,
                  ovr=max(90, round(ease(raw))), label=short_ev(ev["name"]) + " Winner",
@@ -180,6 +156,6 @@ for eid, (ev, P) in out.items():
         winners.append(c)
 _eo = [e["name"] for e in D["events"]]
 cards.sort(key=lambda c: (_eo.index(c["featured_event"]), c["icon_kind"] != "mvp", -c["model"]["raw"]))
-json.dump(dict(cards=cards, winners=winners, events=D["events"], mvp={str(k): v[0] for k, v in MVP.items()}, rule="score = 85 + 5 x event role score + event boost (Champions 5, Masters/LOCK//IN 3); MVP cards are always 99; TOP 3 = 97 + 1.5 x (score - TOP 3 average) / TOP 3 SD, kept to 95-99. one ICON per player. MVP cards for Riot's official MVP (Champions 2024 on), the VLR.gg MVP Award (2023) or the media/community pick before that; LOCK//IN has only its MVP; TOP 3 cards to each event's best VLR ratings (top 5 only), any team, among players without another ICON"), open("icons.json", "w"), ensure_ascii=False)
+json.dump(dict(cards=cards, winners=winners, events=D["events"], mvp={str(k): v[0] for k, v in MVP.items()}, rule="ICON: an event's five best VLR ratings weighted by rounds played; 97 + 1.5 x (score - average) / SD, kept to 95-99. MVP cards are always 99."), open("icons.json", "w"), ensure_ascii=False)
 for c in cards: print(f"{c['featured_event']:26} {c['icon_kind']:4} {c['ign']:10} {c['team']:5} {c['pos']:5} #{c['ev_rank']:<3} raw {c['model']['raw']:6.2f} OVR {c['ovr']}")
 print(len(cards), 'cards; tags without names:', sorted({c['team'] for c in cards} - set(TEAM_NAME)))

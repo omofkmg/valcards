@@ -1,52 +1,21 @@
-import math
-import json, os
-from model2 import players, RW, rolestat, FRAG_W, frag_z, TEAMS, EVNAME, ORDER, place_of, MODEL, FACE, LAYER
-C = (76.982, 7.6033, 0.84696)
-POS = {"Duelist": "DUEL", "Initiator": "INIT", "Sentinel": "SENTI", "Controller": "CTRL", "Flex": "FLEX"}
-ROLE_OVERRIDE = {}
-igl = json.load(open("igl.json")) if os.path.exists("igl.json") else {}
-from model2 import NAME2TAG as _N2T
-# IGLs are matched by team AND name, so a namesake on another team never picks up the credit
-IGL_PAIRS = {(_N2T.get(k, k), n.lower()) for k, v in igl.items() if not k.startswith("_") and v for n in v}
-IGLS = {n for _, n in IGL_PAIRS}
-def is_igl(p): return (p["team"], p["ign"].lower()) in IGL_PAIRS
+"""The 2026 cards: OVR, the six numbers and the 2026 MVP, CHAMP and WINNER cards.
 
-OVERPERF = json.load(open("team_overperf.json"))
-import collections as _co
-TEAM_MAPS = _co.Counter()
+OVR = 77 + 8 x the player's score (stats3: this season's line with opponents, leagues and agents taken out, starting from
+his own last two years; 1.0 = one standard deviation among the 276 pros with 300+ rounds), +1 for in-game leaders, eased
+into 97. Team results are not in it: placements predict who wins a map, not who plays better on it, and trophies have
+their own cards."""
+import json, math, os, collections as _co, statistics as _st
+from model2 import players, TEAMS, EVNAME, ORDER, place_of, MODEL, FACE, LAYER, PAST, NAME2TAG as _N2T
 import stats3 as _s3
-for _g in {(r["gid"], r["team"]) for r in _s3.rows}: TEAM_MAPS[_g[1]] += 1
-IGL_K = 40   # maps; a few events of over/underperformance is partly luck
-def igl_bonus(p):
-    # base credit for shotcalling, plus credit for how far the team beat what its players' stats predicted,
-    # shrunk by the number of maps the team played
-    if not is_igl(p): return 0
-    m = TEAM_MAPS.get(p["team"], 0)
-    return max(0.05, min(0.25, 0.05 + 0.10 * OVERPERF.get(p["team"], 0) * m / (m + IGL_K)))
-SCOUT = {}  # hand-set adjustments from the user's read of the scene
-# ---- fixed scale, no calibration to particular players ----
-# composite = 85% player (role-relative z, + IGL credit) + 15% team results (standardized),
-# then the whole pool is centred at 77 with 8 OVR per standard deviation.
-import statistics as _st
-_pool = [q for q in players.values() if q["rounds"] >= 300]
-_tmu = _st.mean(q["team_score"] for q in _pool); _tsd = _st.pstdev(q["team_score"] for q in _pool)
-TEAM_W = 0.15   # team results share (0.25 tried 2026-12-02: lifted sub-1.0 carries like tkzin to 90, so kept at 0.15)
-def _comp(zp, team_pts): return (1 - TEAM_W) * zp + TEAM_W * (team_pts - _tmu) / _tsd
-_csd = _st.pstdev(_comp(q["zs"], q["team_score"]) for q in _pool)
-_cmu = _st.mean(_comp(q["zs"], q["team_score"]) for q in _pool)
-def ovr_from(zp, team_pts): return 77 + 8 * (_comp(zp, team_pts) - _cmu) / _csd
-# Grand finals: how each player did in the three international grand finals (vlr match rating vs 1.00),
-# 10 OVR per 1.00 of rating, capped at +-3 per final; the IGL also takes +1 for a win, -1 for a loss.
-GF = json.load(open("gf.json")); GF_WIN = {"M1": "NS", "M2": "LEV", "CH": "LOUD"}
-def gf_adj(p):
-    t = 0.0
-    for ev, rows in GF.items():
-        for pid, ign, team, r in rows:
-            if pid == p["pid"]:
-                t += max(-3, min(3, (r - 1.0) * 10))
-                if is_igl(p): t += 1 if team == GF_WIN[ev] else -1
-    return round(t, 1)
-ROLE_SHIFT = {}
+POS = {"Duelist": "DUEL", "Initiator": "INIT", "Sentinel": "SENTI", "Controller": "CTRL", "Flex": "FLEX"}
+igl = json.load(open("igl.json")) if os.path.exists("igl.json") else {}
+# leaders are matched by team AND name, so a namesake on another team never picks up the credit
+IGL_PAIRS = {(_N2T.get(k, k), n.lower()) for k, v in igl.items() if not k.startswith("_") and v for n in v}
+def is_igl(p): return (p["team"], p["ign"].lower()) in IGL_PAIRS
+IGL_OVR = 1              # calling a game costs a leader some of his own numbers. Flat: how far a team beat its players' numbers earlier says nothing about later
+def igl_bonus(p): return IGL_OVR if p and is_igl(p) else 0
+def ovr_from(z, leader=0): return 77 + 8 * z + leader
+
 # Soft ceiling (and floor) for regular cards: unchanged from 60 to 94, then each extra point counts for less,
 # heading toward 98.45. Nobody can round past 98, and the gaps between top players shrink
 # but don't disappear. Special cards (MVP, winners) still go to 99.
@@ -57,26 +26,29 @@ def soft(x):
     if x < _FLOOR_KNEE: return _FLOOR_KNEE + 4.45 * math.tanh((x - _FLOOR_KNEE) / 4.45)
     return x
 
-def base_ovr(p):
-    z = p["zs"] + igl_bonus(p) + ROLE_SHIFT.get(p["natural_role"], 0)  # IGL work does not show in stats
-    return round(soft(ovr_from(z, p["team_score"]) + SCOUT.get(p["ign"].lower(), 0)))
+def base_ovr(p): return round(soft(ovr_from(p["zs"], igl_bonus(p))))
+_LINES = {f: {p: LAYER.agg(LAYER.by[p], f)[0] for p in MODEL.S} for f in ("_m", "_a", "_n")}
+_AVG = {f: {k: _st.mean(_LINES[f][p][k] for p in MODEL.pool if _LINES[f][p][k] is not None) for k in _s3.SCORE} for f in _LINES}
+def why(pid, leader=0):
+    """How a season number comes about, in OVR points around the average pro's 77: what the season's stats alone would give,
+    then what the opposition, the agents and his earlier seasons change (each step measured against the average pro's), then
+    the leader's point; last, whether he had earlier seasons. The curve near the top and the rounding are left out; the page settles them."""
+    if any(_LINES[f][pid][k] is None for f in _LINES for k in _s3.SCORE): return None
+    at = [ovr_from(MODEL.zscore({k: _LINES[f][pid][k] - _AVG[f][k] + MODEL.smu[k] for k in _s3.SCORE})) for f in ("_m", "_a", "_n")] + [ovr_from(MODEL.z[pid])]
+    return [round(x, 1) for x in (at[0] - 77, at[1] - at[0], at[2] - at[1], at[3] - at[2], leader)] + [1 if PAST.start(pid) else 0]
 def tier_for(o): return "emerald" if o >= 90 else "diamond" if o >= 80 else "gold" if o >= 70 else "silver" if o >= 60 else "bronze"
 
-# Face attributes are absolute: each one is the player's percentile among all VCT players
-# (300+ rounds), mapped to 40-99. They no longer bend toward the OVR, so a 72 ENTRY means
-# the same thing on every card. Special cards add a small boost on top.
 # Face attributes: 71 = pool average, 13 points per standard deviation, then an S-curve
 # (straight from 50 to 93, easing into 99 at the top and 40 at the bottom).
 def _asoft(x):
     if x > 93: return 93 + 7 * math.tanh((x - 93) / 7)
     if x < 50: return 50 + 10 * math.tanh((x - 50) / 10)
     return x
-def face(role, raw, ovr, igl_bonus=False, boost=0):
+def face(role, raw, ovr, boost=0):
     return {k: max(40, min(99, round(_asoft(71 + 13 * (v - FACE.amu[k]) / FACE.asd[k] + boost)))) for k, v in raw.items()}
 
 def r2(x, n=2): return None if x is None else round(x, n)
 
-PLACE_PTS = {"1st": 10, "2nd": 7, "3rd": 5, "4th": 4}
 # ---- winner-card context: equal pull for every winning run, plus how dominant the run was ----
 WINNERS = [("M1", "NS"), ("M2", "LEV"), ("CH", "LOUD")]
 def _run_perf():
@@ -93,15 +65,7 @@ RUN_PERF = _run_perf(); _PMU = _st.mean(RUN_PERF.values()); _PSD = _st.pstdev(RU
 WIN_ROUNDS = _st.mean(sum(r["rounds"] for r in LAYER.by[p["pid"]] if r["ev"] == ev)
                       for ev, tag in WINNERS for p in players.values() if any(e["code"] == ev and e["team"] == tag for e in p["events"]))
 def dominance_z(tag, ev): return (RUN_PERF[(tag, ev)] - _PMU) / _PSD
-
-def event_ovr(p, ev):
-    """Same OVR formula on this event's stats (shrunk toward his own season level) and team result.
-    Winner cards: every winning run is treated as the same length, and the team part adds run dominance."""
-    e = [x for x in p["events"] if x["code"] == ev][0]
-    won = (e["placement"] or "").startswith("1st")
-    _, _, z, _ = MODEL.event(p["pid"], ev, WIN_ROUNDS if won else None)
-    pts = PLACE_PTS.get(e["placement"] or "", 2) + (dominance_z(e["team"], ev) * _tsd if won else 0)
-    return ovr_from(z + igl_bonus(p) + ROLE_SHIFT.get(p["natural_role"], 0), pts)
+DOM_OVR, LIFT_W = 1.2, 0.75      # winner cards: points per SD of run dominance; how much of the gap between event and season form counts
 
 KIND = {"KO": "kickoff", "S1": "stage", "S2": "stage", "M1": "masters", "M2": "masters", "CH": "champions"}
 def titles_of(p):
@@ -115,7 +79,7 @@ def titles_of(p):
     return out
 
 def card(p, kind="base", ev=None, ovr=None, label=None, trophy=None):
-    role = ROLE_OVERRIDE.get(p["ign"], p["role"])
+    role = p["role"]
     b = base_ovr(p)
     if ovr is None: ovr = b
     raw = p["raw_attrs"]; vlr = round(p["s"]["R"], 2); scope = "season"
@@ -133,35 +97,33 @@ def card(p, kind="base", ev=None, ovr=None, label=None, trophy=None):
         season=dict(R=r2(s["R"]), ACS=round(s["ACS"]), KD=r2(s["KD"]), KAST=round(s["KAST"]), ADR=r2(s["ADR"], 1), KPR=r2(s["KPR"]),
                     APR=r2(s["APR"]), FK=r2(s["FK"], 1), FD=r2(s["FD"], 1), CL=r2(s["CL"], 1), maps=p["maps"], rounds=p["rounds"]),
         events=[{k: v for k, v in e.items() if k != "agents"} | {"agents": e["agents"][:3]} for e in p["events"]],
-        model=dict(role_z=round(p["zs"], 2), igl_bonus=round(ovr_from(p["zs"] + igl_bonus(p), p["team_score"]) - ovr_from(p["zs"], p["team_score"]), 1), scout_adj=SCOUT.get(p["ign"].lower(), 0), gf_adj=0, team_score=round(p["team_score"], 2), base_ovr=b),
+        model=dict(role_z=round(p["zs"], 2), base_ovr=b, why=why(p["pid"], igl_bonus(p)) if p["pid"] in MODEL.S else None),
     )
 
-MVP_BONUS = 6
-EVENT_W = 0.75   # a winner card is mostly about that event; at 0.75 every MVP earns 99 without a fixed number
+MVP_BONUS = 6            # an MVP card is always 99; what the MVP adds to the winner formula is at least this
 P = {p["ign"].lower(): p for p in players.values()}
 cards = []
 SPECIAL = [("M1", "NS", "dambi", "Santiago", "masters"), ("M2", "LEV", "neon", "London", "masters"), ("CH", "LOUD", "erde", "Shanghai", "champions")]
 for ev, tag, mvp, city, troph in SPECIAL:
     roster = [p for p in players.values() if any(e["code"] == ev and e["team"] == tag for e in p["events"])]
     for p in roster:
-        boost = 5 if ev == "CH" else 3   # winning the event is the point of the card; placement is already inside event_ovr
+        boost = 5 if ev == "CH" else 3   # winning the event is the point of the card
         # special card = his regular card + event prestige + how much better he played at the event than over the
         # season (in OVR, at 0.75 weight) + how dominant the team's run was; then eases into the card type's cap
         _, _, z_ev, _ = MODEL.event(p["pid"], ev, WIN_ROUNDS)
-        lift = 8 * (1 - TEAM_W) * (z_ev - MODEL.z[p["pid"]]) / _csd
-        dom = 8 * TEAM_W * dominance_z(tag, ev) / _csd
-        wov = base_ovr(p) + boost + 0.75 * lift + dom
+        lift, dom = LIFT_W * 8 * (z_ev - MODEL.z[p["pid"]]), DOM_OVR * dominance_z(tag, ev)
+        wov = base_ovr(p) + boost + lift + dom
         top = 99   # MVP 99; CHAMP and WINNER cards run 90-99
         R_ = top + 0.45 - 92
         ease = lambda x: 92 + R_ * math.tanh((x - 92) / R_) if x > 92 else x   # eases into the cap from 92 instead of cutting
         if p["ign"].lower() == mvp:
-            # MVP = the same winner formula plus an MVP bonus, so the number is earned, not fixed at 99
-            c = card(p, "mvp", ev, round(ease(wov + MVP_BONUS)), f"MVP · {'Champions' if ev == 'CH' else 'Masters'} {city}", troph)
+            c = card(p, "mvp", ev, 99, f"MVP · {'Champions' if ev == 'CH' else 'Masters'} {city}", troph)
             if mvp == "erde": c["attrs"]["CLUTCH"] = 99
         else:
             wov = max(90, round(ease(wov)))
             c = card(p, "champions" if ev == "CH" else "masters", ev, wov,
                      "Champions 2026 Winner" if ev == "CH" else f"Masters {city} Winner", troph)
+        c["model"]["why"] = [base_ovr(p), boost, round(lift, 1), round(dom, 1), max(MVP_BONUS, round(99 - wov)) if p["ign"].lower() == mvp else 0]      # his season card, the title, his form at the event, the team's run, the MVP
         cards.append(c)
 # PRIME (made in primes.py): the player's best VCT year, shown as his card with upgraded numbers. The year score is
 # eased hard into a cap of 94 (97 if the season card is 90+, 98 for a 97), floored at season + 2 before easing and

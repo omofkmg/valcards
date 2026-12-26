@@ -35,7 +35,7 @@ Event shots (file names with `icon-`, `event-`, `-mvp`, `-champions` or `-master
 
 **The copy on claude.ai** may hold 512 files, so it goes without the small photos: `VALCARDS_SMALL=0 VALCARDS_OUT=/somewhere/index.html python3 site/build.py`, then publish that folder's `index.html` and `details.json` there, and any new photo.
 
-**Ratings:** nothing by hand. GitHub Actions runs `pipeline/nightly.py` every day at 09:41 UTC and commits what changed.
+**Ratings:** nothing by hand. GitHub Actions runs `pipeline/nightly.py` every day at 09:41 UTC and commits what changed. The formula lives in `pipeline/stats3.py` (this season) and `pipeline/past.py` (earlier ones). Before changing it, run `python3 pipeline/bench.py`: it rates players from the maps before an event and checks the ratings on the event.
 
 ## One look
 

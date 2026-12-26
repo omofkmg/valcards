@@ -143,7 +143,7 @@
 .pl-cards{display:flex;flex-wrap:wrap;gap:5px}
 /* a card named in a line of text, coloured by its kind */
 .pl-cards i,.tr-chip{--k:var(--line-2);display:inline-flex;align-items:center;gap:8px;padding:3px 9px 2px;border:1px solid var(--k);background:var(--well);color:var(--soft);font:700 15px/1.25 var(--cond)}
-.r-emerald{--k:#33d69a}.r-diamond{--k:#9fc3ff}.r-prime{--k:#8ff0c5}.r-masters{--k:#8a6ff0}.r-champions{--k:#e2bd5c}.r-mvp{--k:var(--crimson)}.r-icon{--k:#e9d9a6}
+.r-emerald{--k:#fff27a}.r-diamond{--k:#9fc3ff}.r-prime{--k:#8ff0c5}.r-masters{--k:#8a6ff0}.r-champions{--k:#e2bd5c}.r-mvp{--k:var(--crimson)}.r-icon{--k:#e9d9a6}
 .pl-cards i:is(.r-prime,.r-masters,.r-champions,.r-mvp,.r-icon),.tr-chip:is(.r-prime,.r-masters,.r-champions,.r-mvp,.r-icon){color:var(--bone)}
 /* if the opening scene cannot run, the cards simply appear in a box */
 dialog.pkd{width:min(1100px,calc(100vw - 20px));max-width:none;margin:auto;padding:0;border:0;background:none}
