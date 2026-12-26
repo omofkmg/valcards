@@ -221,7 +221,7 @@
    50-59 bronze    brushed copper, one band of light, a plain bevel   dark ink
    60-69 silver    brushed steel, chrome rim, one fixed highlight     dark ink
    70-79 gold      polished bullion, double rim, broad sheen          dark ink
-   80-89 platinum  cut teal metal, six facets, white edges            dark ink     (its key in the data is "diamond")
+   80-89 platinum  cut and brushed teal metal, six facets             dark ink     (its key in the data is "diamond")
    90-99 emerald   cut green stone, mint edges, a bright rim, a glow  light ink
    A PRIME card is one of these five too: its rating picks the colour, and only the tab on top says PRIME.
    Event cards are the other family: a dark plate, coloured metal and a tab on top. One hue each, none shared with a tier:
@@ -272,11 +272,13 @@
 .t-gold .attrs b{text-shadow:0 1px 0 rgba(255,243,196,.6)}
 
 /* 80 to 89: platinum, in the teal of VALORANT's Platinum rank. The last of the metals and the only one that is cut: six flat facets, white edges,
-   a dark channel in the rim, dark ink. No glow: that belongs to what comes above it */
+   a brushed face with one hard reflection, a dark channel in the rim, dark ink. No glow: that belongs to what comes above it */
 .t-diamond{
   --frame:linear-gradient(150deg,#f4fffe,#7fe3dc 12%,#17706f 26%,#d9fffb 41%,#48c2bb 56%,#0d5150 76%,#b4f5ef 90%,#2f9f9b);
   --plate:
-    linear-gradient(180deg,transparent 47%,rgba(84,190,184,.7) 61%,rgba(52,158,153,.9) 100%),
+    repeating-linear-gradient(116deg,rgba(255,255,255,.085) 0 1px,transparent 1px 3px,rgba(2,58,56,.05) 3px 4px,transparent 4px 6px),
+    linear-gradient(116deg,transparent 50%,rgba(244,255,254,.5) 57.5%,rgba(244,255,254,.1) 62%,transparent 68%,rgba(2,62,60,.2) 82%,transparent 95%),
+    linear-gradient(180deg,transparent 47%,rgba(80,188,182,.7) 61%,rgba(48,154,149,.9) 100%),
     radial-gradient(44% 29% at 52% 25%,rgba(244,255,254,.98),rgba(176,242,236,.55) 50%,transparent 88%),
     linear-gradient(116deg,transparent 22%,rgba(236,255,253,.5) 35%,transparent 46%),
     conic-gradient(from 12deg at 52% 30%,rgba(240,255,254,.6) 0 .35deg,transparent 0.4deg 57.6deg,rgba(240,255,254,.6) 57.65deg 58.35deg,transparent 58.4deg 120.6deg,rgba(240,255,254,.6) 120.65deg 121.35deg,transparent 121.4deg 193.6deg,rgba(240,255,254,.6) 193.65deg 194.35deg,transparent 194.4deg 261.6deg,rgba(240,255,254,.6) 261.65deg 262.35deg,transparent 262.4deg 316.6deg,rgba(240,255,254,.6) 316.65deg 317.35deg,transparent 317.4deg 359.6deg,rgba(240,255,254,.6) 359.65deg),
