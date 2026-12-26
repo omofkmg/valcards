@@ -2,7 +2,7 @@
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "");
 const FA_TAB = "Free agents", TABS27 = FA27.length ? REGION_TABS.concat(FA_TAB) : REGION_TABS;
 const EV_YEARS = [...new Set(EVS.map(e => String(e.year)))];
-const state = {tab: "cards", view: "region", region: "All", year: EV_YEARS[0] || "", page: 1, tier: "all", pyear: "All", q: "", dropped: false, club: "all"};
+const state = {tab: "cards", view: "region", region: "All", year: EV_YEARS[0] || "", page: 1, tier: "all", pyear: "All", q: "", dropped: false, club: "all", at: ""};
 const main = $("#main");
 const PER_TEAMS = 4, PER_CARDS = 24;
 const RATED = SEASON.filter(c => !c.unrated && c.attrs);
@@ -152,16 +152,16 @@ function render(){
   setSub();
   secTeams = [];
   if (state.tab === "team"){ renderTabs(); renderTeam(); syncHash(); return; }
+  placing = null;
   let html = "";
   if (state.tab === "packs") html = packsHTML();
-  else if (state.tab === "club") html = clubHTML();
   else if (state.tab === "trade") html = tradeHTML();
   else if (state.tab === "events") html = eventsHTML();
   else html = cardsHTML();
   main.innerHTML = html || `<div class="none"><b>No cards match${state.q ? ` “${esc($("#q").value.trim())}”` : ""}</b><span>Try part of a player's name, a team, or a tag like SEN.</span><button type="button" class="tbtn" data-clearq>Clear search</button></div>`;
   if (state.tab === "packs") afterPacks();
   if (state.tab === "trade") afterTrade();
-  if (state.tab === "club" ? state.club !== "all" : state.tier !== "all") requestAnimationFrame(() => keepChip($(state.tab === "club" ? ".cl-bar" : "#frow")));
+  if (state.tier !== "all") requestAnimationFrame(() => keepChip($("#frow")));
   if (pageLoaded) setTimeout(wakePhotos, 60);
   renderTabs(); syncHash();
 }
@@ -205,22 +205,21 @@ main.addEventListener("click", e => {
   const cur = cardById.get(art.dataset.id), next = cur && cur.prime ? BASE_OF.get(cur.pid) : PRIME_OF.get(sw.dataset.pid);
   if (!next) return;
   const y0 = art.getBoundingClientRect().top, hold = el => { const d = el ? el.getBoundingClientRect().top - y0 : 0; if (Math.abs(d) > .5) window.scrollBy({top: d, behavior: "instant"}); };
-  const sl = art.closest(".slot");
-  if (sl && state.tab === "team"){ const sk = squad(); if (sk.slots[sl.dataset.slot] === cur.id && fits(next, sl.dataset.slot)){ sk.slots[sl.dataset.slot] = next.id; teamChanged(); const nb = main.querySelector(`.slot.s-${sl.dataset.slot} .prime-sw`); if (nb){ nb.focus(); hold(nb.closest(".card")); } return; } }
   art.dataset.id = next.id; art.innerHTML = faceHTML(next, true);
   const nb = art.querySelector(".prime-sw"); if (nb) nb.focus();
   hold(art);
 }, true);
 main.addEventListener("click", e => {
   const b = e.target.closest(".pager button[data-page]"); if (!b || b.disabled) return;
-  state.page = +b.dataset.page; render(); toTop();
+  state.page = +b.dataset.page;
+  if (state.tab === "team"){ drawMyCards(); toTop($("#mycards")); return; }
+  render(); toTop();
 });
 
-/* ---------- plain #name hash: #cards, #emea-2, #top30, #rankings, #events-2024, #packs, #club, #myteam ---------- */
+/* ---------- plain #name hash: #cards, #emea-2, #top30, #rankings, #events-2024, #packs, #myteam, #mycards ---------- */
 function hashName(){
   if (state.tab === "team") return "myteam";
   if (state.tab === "packs") return "packs";
-  if (state.tab === "club") return "club";
   if (state.tab === "trade") return "trade";
   if (state.tab === "events") return "events-" + state.year;
   if (state.view === "rank") return "rankings" + (state.page > 1 ? "-" + state.page : "");
@@ -237,7 +236,7 @@ function readHash(){
   const go = (tab, extra) => { state.tab = tab; state.page = 1; Object.assign(state, extra || {}); return true; };
   if (h === "myteam") return go("team");
   if (h === "packs" || h === "picks") return go("packs");
-  if (h === "club") return go("club");
+  if (h === "mycards" || h === "club") return go("team", {at: "cards"});      /* the cards under the line-up; #club is the old address */
   if (h === "trade" || h === "trades") return go("trade");
   if (h === "legacy" || h === "icons" || h === "events") return go("events", {year: h === "events" ? EV_YEARS[0] : EV_YEARS.find(y => y < "2026") || EV_YEARS[0]});
   const me = /^events-(\d{4})$/.exec(h);

@@ -18,6 +18,14 @@ dialog.pick{width:min(620px,calc(100vw - 20px))}
 .p-row:hover,.p-row:focus-visible{background:var(--sheet-3);color:#fff}
 .p-row .p-ovr{color:var(--b-accent);font:900 22px/1 var(--display)}
 .p-row .p-n{color:#fff;font-weight:800}
+/* who has the spot now, and the captions between the groups */
+.p-now{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:7px 8px 7px 12px;border-left:3px solid var(--b-accent);background:color-mix(in srgb,var(--b-accent) 12%,var(--sheet));font:500 16px/1.15 var(--cond)}
+.p-now .p-ovr{color:var(--b-accent);font:900 26px/1 var(--display)}
+.p-now .p-n{color:#fff;font-weight:800;font-size:18px}
+.p-now .p-k{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim);font-size:14px}
+.p-now .tbtn{min-height:34px;padding:1px 11px 0;font-size:14px}
+.p-cap{margin:10px 0 4px;color:var(--mid);font:800 13px/1.2 var(--cond);letter-spacing:.12em;text-transform:uppercase}
+.p-cap:first-child{margin-top:0}
 .p-row :is(.p-n,.p-k){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .p-row .p-k{color:var(--dim);font-size:14px;text-align:right}
 .p-row .p-t img.lg{height:16px;max-width:40px}
@@ -44,7 +52,7 @@ dialog.how-dlg{width:min(1180px,calc(100vw - 20px))}
 .hw-k{display:grid;gap:7px}
 .hw-k li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;align-items:start}
 .hw-k i{padding:5px 0 3px;clip-path:var(--cut);text-align:center;font:800 14px/1.1 var(--cond);letter-spacing:.05em}
-.k-season{background:#dcb558;color:#231603}.k-prime{background:#8ff0c5;color:#062016}.k-mvp{background:var(--red);color:#fff}.k-champ{background:#f6e3a1;color:#060606}.k-winner{background:#5b3fd6;color:#fff}.k-icon{background:#fffdf3;color:#2a1d08}.k-coach{background:#3d444e;color:#fff}
+.k-season{background:#dcb558;color:#231603}.k-prime{background:#5cf0b8;color:#062016}.k-mvp{background:var(--red);color:#fff}.k-champ{background:#f6e3a1;color:#060606}.k-winner{background:#5b3fd6;color:#fff}.k-icon{background:#fffdf3;color:#2a1d08}.k-coach{background:#3d444e;color:#fff}
 .hw-d{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:0}
 .hw-d dt{color:var(--bone);font:800 15px/1.45 var(--cond);letter-spacing:.03em}
 .hw-d dd{margin:0}

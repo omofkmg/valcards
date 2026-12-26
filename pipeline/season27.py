@@ -206,15 +206,18 @@ for e in sorted(scr.get("events", {}).values(), key=lambda e: e["eid"]):
     end = max((day(r) for r in rows if r["ev"] == e["ev"]), default=None)
     if end is None: continue                                   # placed on vlr.gg, but no match read yet
     perf = run_perf(e["ev"]); mu = sum(perf.values()) / len(perf); boost = 5 if champ else 3
+    def numbers(er, rs, role, SF, won):
+        """The six numbers of his event, the same on every card he has from it. A winner's run counts as the average winning run, like his OVR."""
+        st, n = LAYER.agg(er, "_a"); n = {k: v * b.WIN_ROUNDS / (n["R"] or 1) for k, v in n.items()} if won else n
+        return b.face(role, b.event_raw(FACE.attrs(FACE.shrink(st, n, SF), role), FACE.attrs(SF, role)), None, b.EVENT_BOOST)
     def played(pid):       # his maps at the event, and his season up to its last day
         rs = timed([r for r in by[pid] if day(r) <= end], end); return [r for r in rs if r["ev"] == e["ev"]], rs
     def entry(pid, er, rs):
         role = role_for(pid, rs); S, SF, z_s, lead, so = rating(pid, rs, role); base = cards27.get(pid) or {}
-        stN, nN = LAYER.agg(er, "_n"); stA, nA = LAYER.agg(er, "_a"); scale = b.WIN_ROUNDS / (nN["R"] or 1)
-        SE = MODEL.shrink(stN, {k: v * scale for k, v in nN.items()}, S); SEF = FACE.shrink(stA, {k: v * scale for k, v in nA.items()}, SF)
+        stN, nN = LAYER.agg(er, "_n"); scale = b.WIN_ROUNDS / (nN["R"] or 1); SE = MODEL.shrink(stN, {k: v * scale for k, v in nN.items()}, S)
         z_e = MODEL.zscore(SE); lift = b.LIFT_W * 8 * (z_e - z_s); t = er[-1]["team"]; dom = b.DOM_OVR * (perf.get(t, mu) - mu) / b._PSD
         return dict(pid=pid, rs=er, role=role, z_e=z_e, wov=so + boost + lift + dom, why=[so, boost, round(float(lift), 1), round(float(dom), 1)],
-                    raw={k: 0.75 * v + 0.25 * x for (k, v), x in zip(FACE.attrs(SEF, role).items(), FACE.attrs(SF, role).values())},
+                    attrs=numbers(er, rs, role, SF, er[-1]["team"] == tag),
                     base=base, ign=er[-1]["ign"], nat=er[-1].get("nat"), team=t)
     field_ = {pid: played(pid) for pid in by if any(r["ev"] == e["ev"] for r in by[pid])}
     roster = [entry(pid, er, rs) for pid, (er, rs) in field_.items() if er[-1]["team"] == tag and len({r["gid"] for r in er}) >= 3]
@@ -240,13 +243,14 @@ for e in sorted(scr.get("events", {}).values(), key=lambda e: e["eid"]):
                              titles=[], dropped=False, sub=False, ovr=ovr, tier=kind, prime=False, kind=kind, year=2027, event=slug,
                              label=f"MVP · {short}" if is_mvp else f"{'' if champ else 'Masters '}{short} Winner",
                              trophy="champions" if champ else "masters", featured_event=name, featured_code=e["ev"], vlr=ln["R"], vlr_est=ln["R_est"], vlr_scope="event",
-                             attrs=b.face(x["role"], x["raw"], ovr, boost={"mvp": 6, "champions": 4, "masters": 3}[kind]), season=season_line(x["rs"]),
+                             attrs=x["attrs"], season=season_line(x["rs"]),
                              events=[dict(ln, code=e["ev"], event=name, team=x["team"], placement="1st" if x["team"] == tag else "–")],
                              model=dict(role_z=round(x["z_e"], 2), base_ovr=None, why=why,
                                         mvp_basis=("official" if named else "formula") if is_mvp else None,
                                         mvp_note=("" if named else "Formula pick until the official MVP is entered") if is_mvp else None),
                              pk=[f"ev-{slug}-{x['pid']}", x["pid"]]))
-    # ICON cards: the event's five best VLR ratings, weighted by rounds played (evtop.py); the MVP has his own card
+    # ICON cards: the event's five best VLR ratings, weighted by rounds played (evtop.py); the MVP has his own card. A winner who
+    # is one of the five has both cards, with the same numbers on them (his OVR: build_live.py)
     field = []
     for pid, (er, rs) in field_.items():
         rr = sum(r["rounds"] for r in er); R = wavg(er, lambda r: r["_m"]["R"])
@@ -255,10 +259,10 @@ for e in sorted(scr.get("events", {}).values(), key=lambda e: e["eid"]):
     for i, x in enumerate(elig[:evtop.TOP_N], 1):
         if x["pid"] == mv["pid"]: continue
         er, bs, role = x["er"], cards27.get(x["pid"]) or {}, role_for(x["pid"], x["up"]); tg = er[-1]["team"]; ln = line(er)
-        o = evtop.ovr(evtop.raw(x, "champions" if champ else "masters")); SF = rating(x["pid"], x["up"], role)[1]; stA, nA = LAYER.agg(er, "_a"); SEF = FACE.shrink(stA, nA, SF)
+        o = evtop.ovr(evtop.raw(x, "champions" if champ else "masters")); a = numbers(er, x["up"], role, rating(x["pid"], x["up"], role)[1], tg == tag)
         specials.append(dict(id=f"icon-{slug}-{x['pid']}", pid=x["pid"], ign=er[-1]["ign"], team=tg, team_full=tname(tg)["name"], region="", nat=bs.get("nat") or er[-1].get("nat"), role=role, pos=POS[role], igl=False, rookie=False, provisional=False,
                              titles=[], dropped=False, sub=False, ovr=o, tier="icon", icon=True, icon_kind="top", kind="icon", year=2027, event=slug, won=tg == tag, ev_rank=i, label=f"TOP 5 · {short}",
-                             trophy="champions" if champ else "masters", featured_event=name, vlr=ln["R"], vlr_est=ln["R_est"], vlr_scope="event", attrs=b.face(role, FACE.attrs(SEF, role), o, boost=6), season=season_line(er),
+                             trophy="champions" if champ else "masters", featured_event=name, vlr=ln["R"], vlr_est=ln["R_est"], vlr_scope="event", attrs=a, season=season_line(er),
                              events=[dict(ln, code=slug, event=name, team=tg, placement="1st" if tg == tag else "–")],
                              model=dict(role_z=round(x["zR"], 2), base_ovr=None, mvp_basis="top", mvp_note=evtop.note(i, x, len(elig), med)), pk=[f"icon-{slug}-{x['pid']}", f"ev-{slug}-{x['pid']}", f"pr-{x['pid']}", x["pid"]]))
     print(f"{name}: {tname(tag)['name']} won, {sum(1 for x in roster if x['team'] == tag)} cards, MVP {mv['ign']} ({'official' if named else 'formula pick'}), {sum(1 for c in specials if c['event'] == slug and c['kind'] == 'icon')} ICONs")

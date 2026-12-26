@@ -1,7 +1,7 @@
 /* ---------- dialog: the card flips to a wide stats back ---------- */
 const flipper = $("#flipper"), dflip = $("#dflip");
 let opener = null, dlgCard = null;
-function syncAdd(){ if (!dlgCard) return; if (!owns(dlgCard.id)){ $("#dadd").textContent = "Not in your club"; $("#dadd").dataset.on = ""; return; } const inTeam = ALLSLOTS.some(k => squad().slots[k] === dlgCard.id); $("#dadd").textContent = inTeam ? "Remove from team" : "Add to team"; $("#dadd").dataset.on = inTeam ? "1" : ""; }
+function syncAdd(){ if (!dlgCard) return; if (!owns(dlgCard.id)){ $("#dadd").textContent = "Not yours yet"; $("#dadd").dataset.on = ""; return; } const inTeam = ALLSLOTS.some(k => squad().slots[k] === dlgCard.id); $("#dadd").textContent = inTeam ? "Remove from team" : "Add to team"; $("#dadd").dataset.on = inTeam ? "1" : ""; }
 $("#dadd").addEventListener("click", () => { if (!dlgCard) return; if ($("#dadd").dataset.on) removeFromTeam(dlgCard); else addToTeam(dlgCard); });
 function setBack(on){
   const both = typeof wideView !== "undefined" && wideView.matches;      /* side by side: nothing to flip */
@@ -13,7 +13,7 @@ function setBack(on){
 /* fills the sheet; the numbers may still be on their way (see details.json in 03-cards.js) */
 function showBack(c){
   const mb = $("#mb"), draw = failed => { if (dlgCard === c && dlg.open){ mb.innerHTML = backHTML(c, failed); edge($(".b-scroll", mb)); } };
-  mb.className = "mb t-" + (c.coach ? "staff" : c.unrated || !c.attrs ? "unrated" : c.tier); mb.innerHTML = backHTML(c);
+  mb.className = "mb t-" + (c.coach ? "staff" : c.unrated || !c.attrs ? "unrated" : skinOf(c)); mb.innerHTML = backHTML(c);
   if (!c.coach && !c.unrated && c.attrs && !c.season) loadDetails().then(() => draw(!fill(c)), () => draw(true));
 }
 $("#mb").addEventListener("click", e => {

@@ -14,6 +14,7 @@ Fan-made VCT player cards, live at https://valcards.app. Ratings come from vlr.g
 | `site/flags.json`, `flags/` | Country flags: one picture with the flags in use, single files for the rest |
 | `photos/`, `photos/manifest.json`, `photos/s/` | Card photos, which card uses which, and 400 px copies for the lists |
 | `logos/` | Team logos and their list |
+| `og.jpg` | The picture a link to the site shows. `site/src/og.py` draws it from the page's own cards |
 | `pipeline/` | Scrapes vlr.gg and rates every card. `nightly.py` runs all of it |
 | `worker/` | Accounts, packs and trading (Cloudflare Worker with D1) |
 | `site/src/tests/` | Browser checks (Playwright) against a local copy of the page and the Worker |
@@ -25,6 +26,8 @@ Fan-made VCT player cards, live at https://valcards.app. Ratings come from vlr.g
 
     python3 site/src/make.py      # needs esbuild (ESBUILD=/path/to/esbuild); without it the page works but is bigger
     python3 site/build.py
+
+After a change to the card looks, draw `og.jpg` again with `site/src/og.py` (the command is at the top of the file) and raise the `?v=` behind it in `page.html`, or chats keep showing the old picture.
 
 **A photo:** put it in `photos/`, point the card's id at it in `photos/manifest.json`, then
 

@@ -297,6 +297,8 @@ try {
     const base = render;
     render = function () { const r = base.apply(this, arguments); afterRender(); return r; };   /* render is a global function declaration: every caller gets this one */
     if (typeof renderTeam === "function") { const bt = renderTeam; renderTeam = function () { const r = bt.apply(this, arguments); afterRender(); return r; }; }
+    if (typeof drawTeam === "function") { const bt = drawTeam; drawTeam = function () { const r = bt.apply(this, arguments); afterRender(); return r; }; }
+    if (typeof drawMyCards === "function") { const bm = drawMyCards; drawMyCards = function () { const r = bm.apply(this, arguments); afterRender(); return r; }; }
     if (typeof renderAcct === "function") { const ba = renderAcct; renderAcct = function () { const r = ba.apply(this, arguments); syncClub(); return r; }; }
     syncClub();   /* the page's first render() comes right after this script and goes through the wrapper */
   });

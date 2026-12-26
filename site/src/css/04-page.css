@@ -70,7 +70,7 @@ h1 .l2::after{content:"";position:absolute;left:-.36em;top:50%;width:.22em;heigh
 #filters button::before{content:"";flex:none;width:7px;height:7px;margin:-1px 8px 0 0;transform:rotate(45deg);background:var(--dot)}
 #filters [aria-pressed="true"]::before{filter:brightness(.6) saturate(1.4)}      /* light dots stay visible on the light chip */
 #filters [data-tier="all"]::before,#filters [data-tier="coach"]::before{display:none}
-#filters [data-tier="prime"]{--dot:#3fd99a}#filters [data-tier="emerald"]{--dot:#fff27a}#filters [data-tier="diamond"]{--dot:#62e6ff}#filters [data-tier="gold"]{--dot:#dcb558}#filters [data-tier="silver"]{--dot:#c6ccd4}#filters [data-tier="bronze"]{--dot:#bf9069}
+#filters [data-tier="prime"]{--dot:#36dba0}#filters [data-tier="emerald"]{--dot:#ffe95e}#filters [data-tier="diamond"]{--dot:#4aa0f7}#filters [data-tier="gold"]{--dot:#e0a83c}#filters [data-tier="silver"]{--dot:#c3ceda}#filters [data-tier="bronze"]{--dot:#cd8f66}
 body[data-list="top"] #frow,body[data-list="rank"] #frow,body[data-list="search"] #frow{display:none}      /* tiers filter the region lists, nothing else */
 .asof{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:11px 2px 0;color:var(--mid);font:500 15px/1.4 var(--cond)}
 .asof p{margin:0}
@@ -81,12 +81,10 @@ body:not([data-tab="cards"]) .asof{display:none}
 /* which tab has which controls */
 body:not([data-tab="cards"]) #views,body:not([data-tab="cards"]) #frow{display:none}
 body:is([data-tab="packs"],[data-tab="trade"],[data-tab="team"]) :is(.dock,#jump){display:none}
-body[data-tab="club"]:is(:not(.signed-in),.no-cards) .dock{display:none}        /* nothing to search before there is a club */
-body:is([data-tab="events"],[data-tab="club"]) .dock{padding:0;border:0;background:none}
-body:is([data-tab="events"],[data-tab="club"]) .dock::before{display:none}
-@media (min-width:861px){      /* Events and Club: search sits on the title row */
-  body:is([data-tab="events"],[data-tab="club"]) .dock{position:absolute;right:var(--pad);top:7px;z-index:11;width:min(340px,30vw)}
-  body[data-tab="club"] .dock{top:18px}
+body[data-tab="events"] .dock{padding:0;border:0;background:none}
+body[data-tab="events"] .dock::before{display:none}
+@media (min-width:861px){      /* Events: search sits on the title row */
+  body[data-tab="events"] .dock{position:absolute;right:var(--pad);top:7px;z-index:11;width:min(340px,30vw)}
   body[data-tab="events"] .jump{margin-top:0}
   body[data-tab="events"] .j-teams{margin-right:calc(min(340px,30vw) + 16px)}      /* room for the search beside it */
 }
@@ -214,13 +212,12 @@ footer.note::before{content:"";position:absolute;left:0;top:-1px;width:96px;heig
   .bar::before{display:none}
   .bar-in{height:auto;justify-content:space-between;padding-top:calc(9px + env(safe-area-inset-top));padding-bottom:9px;border-bottom:1px solid var(--line)}
   .brand-name{font-size:26px}
-  .acct-name{max-width:11ch}
+  .acct-name{max-width:min(11ch,24vw)}
   .wrap{overflow-x:clip;padding-bottom:calc(var(--tabh) + 46px + env(safe-area-inset-bottom))}      /* clip: a card flying in from the side must not widen the page */
-  #tabs{position:fixed;left:0;right:0;bottom:0;z-index:19;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:5px max(5px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));background:#0a0e14;box-shadow:inset 0 1px 0 var(--line-2),0 -14px 30px rgba(0,0,0,.55)}
+  #tabs{position:fixed;left:0;right:0;bottom:0;z-index:19;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px max(5px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));background:#0a0e14;box-shadow:inset 0 1px 0 var(--line-2),0 -14px 30px rgba(0,0,0,.55)}
   #tabs button{position:relative;flex-direction:column;justify-content:center;gap:4px;min-height:52px;margin:0;padding:6px 0 4px;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);color:var(--mid);font-size:13px;font-weight:800;letter-spacing:.05em}
   #tabs button:hover{background:none}
   #tabs .ti{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:miter;stroke-linecap:square}
-  #tabs .w{display:none}
   #tabs #packdot,#tabs #tradedot{position:absolute;top:6px;left:calc(50% + 11px);margin:0}
 
   .hero{grid-template-columns:1fr;row-gap:2px;padding-bottom:8px}
@@ -247,7 +244,7 @@ footer.note::before{content:"";position:absolute;left:0;top:-1px;width:96px;heig
   .cl-bar{margin-top:16px}
   #frow,.cl-bar{margin-inline:-12px;padding:0 12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px calc(100% - 34px),transparent)}
   #filters,.cl-bar .seg{flex-wrap:nowrap;width:max-content;padding-right:26px}
-  body:is([data-tab="events"],[data-tab="club"]) .dock{margin-bottom:14px}
+  body[data-tab="events"] .dock{margin-bottom:14px}
   .jump{background:#0a0e14;-webkit-backdrop-filter:none;backdrop-filter:none;gap:0 10px;margin-top:10px;padding-top:4px;padding-bottom:4px}
   .j-sec{overflow:visible}
   .j-sec button,.j-teams button{min-height:var(--ctl)}

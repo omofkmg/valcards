@@ -202,8 +202,9 @@ class Model:
         self.amu = {a: st.mean(self.A[i][a] for i in pool) for a in ATTRS}; self.asd = {a: st.pstdev(self.A[i][a] for i in pool) for a in ATTRS}
 
     def target(self, role=None, league=None):
+        """The average line of a league (and role). Its share of bad maps is left open: shrink() works that out from the KAST."""
         m = self.league_mean.get(league) or self.all_mean; d = self.role_shift.get(role) or {}
-        return {s: v + d.get(s, 0.0) for s, v in m.items()}
+        return dict({s: v + d.get(s, 0.0) for s, v in m.items()}, bad=None)
     def _begin(self, pid):
         """Where a player's season line starts: his league's average, moved toward his own last two years. The more he played
         then, the further it moves and the more rounds of this season it takes to move away from it again."""
@@ -212,9 +213,12 @@ class Model:
             for s, v in h[0].items(): e = h[1][s] / (h[1][s] + self.k[s]); t[s] += CARRY * e * (v - t[s]); k[s] = self.k[s] / (1 - CARRY ** 2 * e)
         return t, k
     def shrink(self, stats, n, target, k=None):
-        k = k or self.k
-        S = {s: t if stats.get(s) is None else (n.get(s, 0) * stats[s] + k[s] * t) / (n.get(s, 0) + k[s]) for s, t in target.items()}
-        if self.bad_fit: t = self.bad_fit[0] + self.bad_fit[1] * S["kast"]; S["bad"] = t if stats.get("bad") is None else (n["bad"] * stats["bad"] + k["bad"] * t) / (n["bad"] + k["bad"])
+        """A line pulled toward a target: an average, or the player's own line so far (his season, for one event of it)."""
+        k = k or self.k; b0, b1 = self.bad_fit
+        S = {s: t if stats.get(s) is None else (n.get(s, 0) * stats[s] + k[s] * t) / (n.get(s, 0) + k[s]) for s, t in target.items() if s != "bad"}
+        t = b0 + b1 * S["kast"] if target["bad"] is None else target["bad"] + b1 * (S["kast"] - target["kast"])      # his own share, moved by as much as his KAST moved
+        t = min(1.0, max(0.0, t))      # a share of maps
+        S["bad"] = t if stats.get("bad") is None else (n["bad"] * stats["bad"] + k["bad"] * t) / (n["bad"] + k["bad"])
         return S
 
     # ---- the rating score

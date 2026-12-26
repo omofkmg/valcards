@@ -5,7 +5,8 @@
 - PRIME: the player's best VCT year (primes.py), same card with upgraded numbers. First-year players get one once
   they have a season of data.
 - Event cards: MVP, CHAMP (Champions winners) and WINNER (Masters winners, LOCK//IN counts as a Masters) for every
-  international since 2021, plus the ICON cards (each event's top 5 by rating).
+  international since 2021, plus the ICON cards (each event's top 5 by rating). Two cards of one player from
+  one event show the same numbers.
 - Head coaches (unrated).
 
 Ids are stable and keyed by player id, so cards people pull and squads they build survive nightly rebuilds.
@@ -125,6 +126,22 @@ for c in ic["cards"]:
 # 2021-2025 winners: their own photo if one is added, else the player's portrait
 for c in ic["winners"]:
     add_event_card(c, slugify(c["featured_event"]), c["tier"], [c["id"], str(c["pid"])])
+
+# ---------------- one event, one set of numbers ----------------
+# A winner who is also one of the event's five best has two cards from it, an ICON and a CHAMP or WINNER. Both show the ICON's OVR,
+# because the five are ranked by it. The six numbers come out the same (event_face in build_cards2.py, icons_build.py, season27.py); if one
+# of those files was built from older data than the other, the ICON's go on both and the build says so.
+_pairs = {}
+for c in cards:
+    if c["kind"] in ("icon", "mvp", "champions", "masters"): _pairs.setdefault((str(c["pid"]), c["event"]), []).append(c)
+for g in _pairs.values():
+    i = next((c for c in g if c["kind"] == "icon"), g[0])
+    for c in g:
+        if c is i: continue
+        if i["kind"] == "icon" and c["kind"] != "mvp":
+            if c["model"].get("why"): c["model"] = dict(c["model"], why=c["model"]["why"] + [i["ovr"] - c["ovr"]])
+            c["ovr"] = i["ovr"]
+        if c["attrs"] != i["attrs"]: print("WARNING two sets of numbers for one event, one set is used:", c["id"], c["attrs"], i["attrs"]); c["attrs"] = dict(i["attrs"])
 
 # ---------------- coaches ----------------
 coaches = []

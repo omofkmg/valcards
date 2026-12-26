@@ -19,7 +19,7 @@ with sync_playwright() as p:
     b = getattr(p, ENG).launch()
     # ------------------------------------------------ navigation
     pg = mk(b); go(pg)
-    ok("six tabs, one active", pg.locator("#tabs button").count() == 6 and pg.locator("#tabs [aria-pressed=true]").count() == 1)
+    ok("five tabs, one active", pg.locator("#tabs button").count() == 5 and pg.locator("#tabs [aria-pressed=true]").count() == 1)
     ok("bar sticks to the top", (pg.evaluate("window.scrollTo({top:1500,behavior:'instant'})"), pg.wait_for_timeout(300), pg.evaluate("Math.round(document.querySelector('#bar').getBoundingClientRect().top)"))[-1] == 0)
     y0 = pg.evaluate(Y); tab(pg, "events"); ok("a new tab starts at its top", pg.evaluate(Y) == 0, pg.evaluate(Y))
     ok("hero only on Cards", not pg.locator(".hero").is_visible())
@@ -81,14 +81,14 @@ with sync_playwright() as p:
     ok("flat stats text is not mirrored", n.evaluate("getComputedStyle(document.querySelector('#mb')).transform") == "none" and n.evaluate("getComputedStyle(document.querySelector('#flipper')).transform") == "none")
     n.keyboard.press("ArrowRight"); n.wait_for_timeout(900); ok("stepping keeps the stats side", vis() == "hidden,visible", vis()); n.click("#dflip"); n.wait_for_timeout(1600); ok("flips back", vis() == "visible,hidden", vis())
     # ------------------------------------------------ before signing in
-    tab(pg, "club", 1200); ok("club: five sets", pg.locator(".set").count() == 5 and pg.locator(".set-fan .card").count() == 15)
+    tab(pg, "team", 1200); ok("before signing in: five sets", pg.locator(".set").count() == 5 and pg.locator(".set-fan .card").count() == 15)
     want = {"season": ("cards", "all"), "prime": ("cards", "prime"), "event": ("events", None), "icon": ("events", None), "coach": ("cards", "coach")}
     for key, (tb, tier) in want.items():
-        tab(pg, "club", 700); pg.click(f"[data-setgo={key}]"); pg.wait_for_timeout(700)
+        tab(pg, "team", 700); pg.click(f"[data-setgo={key}]"); pg.wait_for_timeout(700)
         good = pg.evaluate("document.body.dataset.tab") == tb and (tier is None or pg.locator(f"#filters [data-tier='{tier}'][aria-pressed=true]").count() == 1)
         if key == "icon": good = good and pg.locator("#main .t-icon").count() > 0
         ok(f"browse {key}", good and pg.locator("#main .card").count() > 0)
-    tab(pg, "team", 1200); ok("team: example squad with its links", pg.locator(".is-demo .slot .card").count() == 6 and pg.locator("#links line").count() == 15 and pg.inner_text(".is-demo .tb-rate b") == "99.0", f"{pg.locator('#links line').count()} links, rating {pg.inner_text('.is-demo .tb-rate b')}")
+    tab(pg, "team", 1200); ok("team: example team with its links", pg.locator(".is-demo .slot .card").count() == 6 and pg.locator("#links line").count() == 15 and pg.inner_text(".is-demo .tb-rate b") == "99.0", f"{pg.locator('#links line').count()} links, rating {pg.inner_text('.is-demo .tb-rate b')}")
     demo_ids = pg.evaluate("[...document.querySelectorAll('.is-demo .slot .card')].map(c => c.dataset.id)"); demo_shown = float(pg.inner_text(".is-demo .tb-rate b"))
     # ------------------------------------------------ next event
     L = json.loads(re.search(r'<script type="application/json" id="live-data">(.*?)</script>', open(PAGE, encoding="utf-8").read(), re.S).group(1)); sc = L["schedule"]; first = sc[0]["start"]
@@ -105,20 +105,58 @@ with sync_playwright() as p:
     cells = s.evaluate("[...document.querySelectorAll('.pfx-sum-cell')].map(c => c.getAttribute('aria-label'))"); ok("summary: ten cards, best one leads", len(cells) == 10 and s.locator(".pfx-sum-cell.pfx-top1").count() == 1 and re.search(r"MVP|WINNER|CHAMP|Winner|Champ|winner", cells[0]), cells[0])
     r = s.evaluate("(() => { const a = [...document.querySelectorAll('.pfx-sum-cell')].map(c => c.getBoundingClientRect()); return [Math.min(...a.map(r => r.left)), Math.min(...a.map(r => r.top)), Math.max(...a.map(r => r.right)), Math.max(...a.map(r => r.bottom))].map(Math.round) })()"); ok("summary fits the screen", r[0] >= 0 and r[1] >= 0 and r[2] <= 1366 and r[3] <= 768, r)
     s.click(".pfx-done"); s.wait_for_timeout(900); ok("shelf restored", s.locator(".fx-gone").count() == 0); tab(s, "team", 900); s.click("[data-tb=best]"); s.wait_for_timeout(900)
-    got = float(s.inner_text(".tb-rate b")); own = s.evaluate("[...document.querySelectorAll('.slot .card')].length"); ok("best squad fills five players and the coach", own == 6, own)
-    s2 = s; tab(s2, "club", 900); shown = s2.evaluate("[...document.querySelectorAll('.cl-c .card')].map(c => [c.dataset.id, (c.querySelector('.ovr') || {}).textContent || ''])"); ids = [i for i, _ in shown]
+    got = float(s.inner_text(".tb-rate b")); own = s.evaluate("[...document.querySelectorAll('.slot .card')].length"); ok("best team fills five players and the coach", own == 6, own)
+    s2 = s; shown = s2.evaluate("[...document.querySelectorAll('.cl-c .card')].map(c => [c.dataset.id, (c.querySelector('.ovr') || {}).textContent || ''])"); ids = [i for i, _ in shown]
     by = {c["id"]: dict(c) for c in L["cards"] + L["coaches"]}; [by[i].update(ovr=int(o)) for i, o in shown if o.strip().isdigit()]      # OVRs as shown: fan picks can move them by up to 3
     reg = {**{k: v.get("region") for k, v in L["teams26"].items()}, **{x["tag"]: x.get("region") for x in L["teams"]}}; [by[c["id"]].update(region=reg.get(c["team"])) for c in L["coaches"]]      # the page gives a coach his team's region
     pl = [by[i] for i in ids if by[i].get("attrs")]; co = [by[i] for i in ids if by[i].get("kind") == "coach"]
     F = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "flags.json"))); flags = set(F["codes"]) | set(F["single"])
     def link(a, c): return min(3, (3 if a["team"] == c["team"] != "FA" else 0) + (2 if a.get("nat") == c.get("nat") and str(a.get("nat")).lower() in flags else 0) + (1 if a.get("region") == c.get("region") else 0))
     def rate(five, k): ch = sum(link(x, y) for x, y in itertools.combinations(five, 2)) + (sum(link(k, x) for x in five) if k else 0); return min(99, sum(x["ovr"] for x in five) / 5 + ch / 5 + (1 if any(x.get("igl") for x in five) else 0))
-    dm = [by[i] for i in demo_ids]; dr = rate([c for c in dm if c.get("attrs")], next((c for c in dm if c.get("kind") == "coach"), None)); ok("example squad's rating is computed right", abs(dr - demo_shown) < .051, f"page {demo_shown}, own sum {dr:.2f}")
-    best = max(rate(f, k) for f in itertools.combinations(pl, 5) if len({x["pid"] for x in f}) == 5 for k in (co or [None])); ok("best squad is the true optimum (all combinations tried)", abs(best - got) < .051, f"page {got}, brute force {best:.2f} over {len(pl)} cards")
+    dm = [by[i] for i in demo_ids]; dr = rate([c for c in dm if c.get("attrs")], next((c for c in dm if c.get("kind") == "coach"), None)); ok("example team's rating is computed right", abs(dr - demo_shown) < .051, f"page {demo_shown}, own sum {dr:.2f}")
+    best = max(rate(f, k) for f in itertools.combinations(pl, 5) if len({x["pid"] for x in f}) == 5 for k in (co or [None])); ok("best team is the true optimum (all combinations tried)", abs(best - got) < .051, f"page {got}, brute force {best:.2f} over {len(pl)} cards")
+    # ------------------------------------------------ My Team: the shape, the cards under it, and every way to change it
+    C = {c["id"]: c for c in L["cards"] + L["coaches"]}
+    ids = lambda q=s: q.evaluate("Object.fromEntries([...document.querySelectorAll('.form .slot')].map(e => [e.dataset.slot, (e.querySelector('.card') || {dataset: {}}).dataset.id || '']))")
+    SHAPE = "(() => { const c = {}; document.querySelectorAll('.form .slot').forEach(e => { const r = (e.querySelector('.card, .s-empty')).getBoundingClientRect(); c[e.dataset.slot] = [r.left + r.width / 2, r.top + r.height / 2]; }); const f = document.querySelector('.form').getBoundingClientRect(); return [c, Math.round(f.bottom), innerHeight, Math.round(document.querySelector('#mycards').getBoundingClientRect().top - f.bottom)]; })()"
+    def shape(q, name, side):
+        c, bottom, h, gap = q.evaluate(SHAPE); near = lambda a, b: abs(c[a][1] - c[b][1]) < 3
+        ok(f"{name}: INIT DUEL FLEX on top, SENTI CTRL below, coach on the side", near("INIT", "DUEL") and near("DUEL", "FLEX") and c["INIT"][0] < c["DUEL"][0] < c["FLEX"][0] and near("SENTI", "CTRL") and c["SENTI"][0] < c["CTRL"][0] and c["SENTI"][1] > c["INIT"][1] + 80 and c["COACH"][0] > max(c["CTRL"][0], c["FLEX"][0] if side else 0), c)
+        ok(f"{name}: the line-up fits on the screen, my cards follow", bottom < h and gap >= 0, (bottom, h, gap))
+    s.evaluate("window.scrollTo({top:0,behavior:'instant'})"); shape(s, "desktop", True); a = ids()
+    ok("spots are named by the shape, whoever stands there", s.locator(".form .s-lab b").all_inner_texts() == ["INIT", "DUEL", "FLEX", "SENTI", "CTRL", "COACH"])
+    ok("under every card: in your team or add", s.locator("#mclist .cl-add").count() == 10 and s.locator("#mclist .cl-add[aria-pressed=true]").count() == 6)
+    s.click(".s-DUEL .s-hit"); s.wait_for_timeout(500); s.locator("#picklist .p-row:has-text('now at SENTI')").click(); s.wait_for_timeout(500); z = ids(); ok("picking a team-mate swaps the two", z["DUEL"] == a["SENTI"] and z["SENTI"] == a["DUEL"] and s.evaluate("document.activeElement.className") == "s-hit")
+    mine = s.evaluate("[...document.querySelectorAll('#mclist [data-addteam]')].map(b => b.dataset.addteam)"); six = next(i for i in mine if C[i].get("attrs") and C[i]["pid"] not in {C[x]["pid"] for x in z.values()})
+    s.click(f"[data-addteam='{six}']"); s.wait_for_timeout(500); ok("a sixth player: asks who makes way", s.locator(".tb-place").count() == 1 and C[six]["ign"].lower() in s.inner_text(".tb-place").lower()); s.click(".s-FLEX .s-hit"); s.wait_for_timeout(500); y = ids(); ok("and takes the pressed spot, nobody else moves", y["FLEX"] == six and all(y[k] == z[k] for k in y if k != "FLEX") and s.locator(".tb-place").count() == 0)
+    six2 = next(i for i in mine if C[i].get("attrs") and C[i]["pid"] not in {C[x]["pid"] for x in y.values()}); s.locator(f"[data-addteam='{six2}']").focus(); s.keyboard.press("Enter"); s.wait_for_timeout(500); ok("with the keyboard: the first spot gets the focus", s.evaluate("document.activeElement.closest('.slot') ? document.activeElement.closest('.slot').dataset.slot : ''") == "INIT")
+    s.click("[data-tb=noplace]"); s.wait_for_timeout(700); ok("cancel goes back to the card it came from", s.evaluate("document.activeElement.dataset.addteam") == six2 and ids() == y)
+    s.click(f"[data-addteam='{six2}']"); s.wait_for_timeout(300); tab(s, "cards", 500); tab(s, "team", 500); ok("leaving the page forgets the waiting card", s.locator(".tb-place").count() == 0 and ids() == y)
+    ts = s.evaluate("[...document.querySelectorAll('#tstrip [data-tspot]')].map(i => [i.dataset.tspot, i.querySelector('b').textContent, i.classList.contains('on')])"); ok("the strip over my cards shows the same six", all(on and (k == "COACH" or t == str(C[y[k]]["ovr"])) for k, t, on in ts) and [k for k, *_ in ts] == ["INIT", "DUEL", "FLEX", "SENTI", "CTRL", "COACH"], ts)
+    s.set_viewport_size(dict(width=1366, height=520)); s.evaluate("window.scrollTo({top: document.querySelector('#mclist').getBoundingClientRect().top + scrollY + 200, behavior: 'instant'})"); s.wait_for_timeout(300); st = s.evaluate("(() => { const t = document.querySelector('#tstrip').getBoundingClientRect(), b = document.querySelector('#bar').getBoundingClientRect(); return [Math.round(t.top), Math.round(b.bottom)]; })()"); ok("it stays under the top bar while my cards scroll", abs(st[0] - st[1]) <= 1, st); s.set_viewport_size(dict(width=1366, height=860)); s.wait_for_timeout(200)
+    s.set_viewport_size(dict(width=1366, height=560)); s.evaluate("window.scrollTo({top: 99999, behavior: 'instant'})"); s.wait_for_timeout(200); y0 = s.evaluate("scrollY"); s.click("#tstrip [data-tspot=DUEL]"); s.wait_for_timeout(400); t = s.inner_text("#picktitle"); s.locator("#picklist .p-row:has-text('now at CTRL')").click(); s.wait_for_timeout(500); d = ids(); ok("a box in the strip changes that spot, and the page stays where it is", t.lower() == "duelist spot" and d["DUEL"] == y["CTRL"] and d["CTRL"] == y["DUEL"] and s.evaluate("document.activeElement.dataset.tspot") == "DUEL" and abs(s.evaluate("scrollY") - y0) < 3, (t, d))
+    s.click("#tstrip [data-tspot=DUEL]"); s.wait_for_timeout(300); s.click("#picknow [data-pn=view]"); s.wait_for_timeout(900); seen = s.locator("#dlg[open]").count(); s.click("#dclose"); s.wait_for_timeout(700); ok("see card from the strip, close it, and the box has the focus again", seen == 1 and s.evaluate("document.activeElement.dataset.tspot") == "DUEL")
+    s.click("#tstrip [data-tspot=DUEL]"); s.wait_for_timeout(300); s.locator("#picklist .p-row:has-text('now at CTRL')").click(); s.wait_for_timeout(400); s.set_viewport_size(dict(width=1366, height=860)); s.wait_for_timeout(200)
+    s.click("#tstrip [data-tsup]"); s.wait_for_timeout(400); ok("pressing the rating goes up to the line-up", s.evaluate("(() => { const r = document.querySelector('#form').getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight + 1; })()"))
+    s.click(".s-FLEX .s-hit"); s.wait_for_timeout(300); s.click("#picknow [data-pn=rm]"); s.wait_for_timeout(400); ok("remove empties the spot and stays there", ids()["FLEX"] == "" and s.evaluate("document.activeElement.className") == "s-empty")
+    s.fill("#mcq", "zzzz"); s.wait_for_timeout(300); ok("search in my cards: only the list changes", s.locator("#mclist .none").count() == 1 and s.evaluate("document.activeElement.id") == "mcq" and s.locator(".form .card.mini").count() == 5); s.fill("#mcq", ""); s.wait_for_timeout(300)
+    code = s.evaluate("(() => { const o = ['DUEL','INIT','CTRL','SENTI','FLEX','COACH']; return o.map(k => (document.querySelector('.s-' + k + ' .card') || {dataset: {}}).dataset.id || '').join(','); })()"); s.wait_for_timeout(1200); s.click("[data-sq='1']"); s.wait_for_timeout(400); s.fill("#sqcode", code); s.click("[data-tb=load]"); s.wait_for_timeout(500); ok("a team code in the old order still loads", ids() == {**y, "FLEX": ""}, code); s.click("[data-sq='0']"); s.wait_for_timeout(1300)
+    me = next(i for i in mine if C[i].get("attrs")); other = next((c["id"] for c in L["cards"] if c["pid"] == C[me]["pid"] and c["id"] not in mine and c.get("attrs")), None)
+    if other:
+        s.click("[data-sq='2']"); s.wait_for_timeout(300); s.fill("#sqcode", other + ",,,,,"); s.click("[data-tb=load]"); s.wait_for_timeout(400); lock = s.locator(".s-DUEL .card.unowned").count() + s.locator("#tstrip [data-tspot=DUEL].off").count() - 1; s.click(".s-INIT .s-empty"); s.wait_for_timeout(400); s.click(f"#picklist .p-row[data-id='{me}']"); s.wait_for_timeout(400); d = ids()
+        ok("a player can't stand in two spots: the card that isn't yours makes way", lock == 1 and d["INIT"] == me and d["DUEL"] == "", d); s.click("[data-tb=clear]"); s.wait_for_timeout(300); s.click("[data-sq='0']"); s.wait_for_timeout(1300)
+    for w, h in ((1100, 1100), (1181, 768), (1200, 1000), (1280, 720), (1920, 1080), (1024, 768), (820, 1180), (320, 640)):
+        s.set_viewport_size(dict(width=w, height=h)); s.wait_for_timeout(300); r = s.evaluate("(() => { const R = e => e.getBoundingClientRect(), f = R(document.querySelector('#form')), t = R(document.querySelector('.tb-sum')), c = [...document.querySelectorAll('.form .slot')].map(R); let n = 0; c.forEach((a, i) => c.forEach((b, j) => { if (j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) n++; })); return [n, c.filter(r => r.right > f.right + 1 || r.left < f.left - 1).length, t.top < f.bottom - 5 && t.left < f.right - 1 && t.left > f.left + 50, document.documentElement.scrollWidth - innerWidth]; })()"); ok(f"{w}x{h}: nothing in the line-up overlaps or sticks out", r[0] == 0 and r[1] == 0 and not r[2] and r[3] <= 0, r)
+    s.set_viewport_size(dict(width=1366, height=860)); s.wait_for_timeout(300)
+    s.goto(U + "#club"); s.reload(); s.wait_for_selector("#mycards"); s.wait_for_timeout(1500); top = s.evaluate("Math.round(document.querySelector('#mycards').getBoundingClientRect().top)"); ok("an old #club link lands on my cards", s.evaluate("document.body.dataset.tab") == "team" and -5 < top < 200 and ids()["DUEL"] == z["DUEL"], top)
+    # ------------------------------------------------ one event, one set of numbers; one look for every PRIME
+    ev = {}; [ev.setdefault((e["slug"], C[i]["pid"]), []).append(C[i]) for e in L["events"] for i in e["cards"]]; two = [v for v in ev.values() if len(v) > 1]
+    ok("two cards from one event show the same numbers", len(two) >= 17 and all(v[0]["ovr"] == v[1]["ovr"] and v[0]["attrs"] == v[1]["attrs"] and v[0]["pos"] == v[1]["pos"] and v[0]["vlr"] == v[1]["vlr"] for v in two), f"{len(two)} pairs")
+    go(pg, "#cards"); pg.click("#filters [data-tier=prime]"); pg.wait_for_timeout(700); ok("PRIME cards share one look, whatever their number", pg.locator("#main .card .face").count() > 10 and pg.locator("#main .card .face:not(.t-prime)").count() == 0)
     # ------------------------------------------------ phones
     for w in (320, 360, 393, 430, 768):
         m = mk(b, w, 780, login="ph" + secrets.token_hex(2) if w == 393 else None, **({"is_mobile": True} if ENG != "firefox" else {}), has_touch=True); go(m, "", 1700); bad = []
-        for t in ("cards", "events", "packs", "club", "trade", "team"):
+        for t in ("cards", "events", "packs", "team", "trade"):
             tab(m, t, 700); sw = m.evaluate("document.documentElement.scrollWidth")
             if sw > w: bad.append((t, sw))
         r = m.evaluate("(() => { const r = document.querySelector('#tabs').getBoundingClientRect(); return [Math.round(r.left), Math.round(innerHeight - r.bottom), Math.round(r.width), Math.round(r.height)] })()")

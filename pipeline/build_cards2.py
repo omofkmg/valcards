@@ -46,6 +46,8 @@ def _asoft(x):
     return x
 def face(role, raw, ovr, boost=0):
     return {k: max(40, min(99, round(_asoft(71 + 13 * (v - FACE.amu[k]) / FACE.asd[k] + boost)))) for k, v in raw.items()}
+EVENT_BOOST = 6          # on every card of an event. ICON, MVP, CHAMP and WINNER of one event are the same matches, so they show the same six numbers
+def event_raw(event, season): return {k: 0.75 * event[k] + 0.25 * season[k] for k in event}      # three quarters the event, one quarter the season, like the OVR
 
 def r2(x, n=2): return None if x is None else round(x, n)
 
@@ -65,6 +67,10 @@ RUN_PERF = _run_perf(); _PMU = {ev: _st.mean(v for (t, e), v in RUN_PERF.items()
 _PSD = math.sqrt(_st.mean((v - _PMU[ev]) ** 2 for (t, ev), v in RUN_PERF.items()))       # how far apart the teams at one event are
 WIN_ROUNDS = _st.mean(sum(r["rounds"] for r in LAYER.by[p["pid"]] if r["ev"] == ev)
                       for ev, tag in WINNERS for p in players.values() if any(e["code"] == ev and e["team"] == tag for e in p["events"]))
+def event_face(pid, ev):
+    """The six numbers of a player's event in 2026, for every card he has from it."""
+    p = players[pid]; won = any(e["code"] == ev and (ev, e["team"]) in WINNERS for e in p["events"])
+    return face(p["natural_role"], event_raw(FACE.event(pid, ev, WIN_ROUNDS if won else None)[1], p["raw_attrs"]), None, EVENT_BOOST)
 def dominance_z(tag, ev): return (RUN_PERF[(tag, ev)] - _PMU[ev]) / _PSD      # next to the other teams at that event
 DOM_OVR, LIFT_W = 1.2, 0.75      # winner cards: points per SD of run dominance; how much of the gap between event and season form counts
 
@@ -83,13 +89,8 @@ def card(p, kind="base", ev=None, ovr=None, label=None, trophy=None):
     role = p["role"]
     b = base_ovr(p)
     if ovr is None: ovr = b
-    raw = p["raw_attrs"]; vlr = round(p["s"]["R"], 2); scope = "season"
-    if ev:
-        e = [x for x in p["events"] if x["code"] == ev][0]
-        _, ea, _, _ = FACE.event(p["pid"], ev, WIN_ROUNDS)
-        raw = {k: 0.75 * ea[k] + 0.25 * raw[k] for k in ea}   # same 75/25 event/season split as the OVR
-        vlr = e["R"]; scope = "event"
-    f = face(p["natural_role"], raw, ovr, boost=({"mvp": 6, "champions": 4, "masters": 3, "prime": 2}.get(kind, 0)))
+    if ev: vlr, scope, f = next(x["R"] for x in p["events"] if x["code"] == ev), "event", event_face(p["pid"], ev)
+    else: vlr, scope, f = round(p["s"]["R"], 2), "season", face(p["natural_role"], p["raw_attrs"], ovr)
     s = p["s"]
     return dict(
         id=f"{p['ign'].lower()}-{kind}", pid=p["pid"], ign=p["ign"], team=p["team"], team_full=p["team_full"], region=p["region"],

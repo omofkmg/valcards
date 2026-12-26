@@ -212,7 +212,7 @@ function openSignIn(){
     <ul class="ac-points"><li><b>10</b>cards in your free starter pack</li><li><b>3</b>more packs: daily, weekly and monthly</li><li><b>1:1</b>card swaps with other collectors</li></ul>
     <div class="ac-g" id="gbtn"></div>
     <p class="ac-state" id="gstate" role="status"></p>
-    <p class="ac-fine">We keep your Google account ID and the username you choose. No email, no password. Your club is saved to your account, so it's the same on every device. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></p>`);
+    <p class="ac-fine">We keep your Google account ID and the username you choose. No email, no password. Your cards are saved to your account, so they're the same on every device. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></p>`);
   if (!d.open) d.showModal();
   drawGoogle();
   d.focus({preventScroll: true});
@@ -259,9 +259,9 @@ function renderAcct(){
   box.innerHTML = `<button type="button" class="acct-btn" id="acctbtn" aria-haspopup="true" aria-expanded="${wasOpen}" aria-controls="acctmenu">
       ${avatar(me.user.handle)}<span class="sr">Account: </span><span class="acct-name">${esc(me.user.handle)}</span>${n ? `<span class="sr">, ${plural(n, "trade offer")} waiting</span>` : ""}${n ? `<b class="acct-n" aria-hidden="true">${n > 9 ? "9+" : n}</b>` : ""}<svg class="acct-car" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     <div class="acct-menu" id="acctmenu" role="menu" aria-label="Account"${wasOpen ? "" : " hidden"}>
-      <p class="am-who"><b>${esc(me.user.handle)}</b><span>${plural(club_count(), "card")} in your club</span></p>
+      <p class="am-who"><b>${esc(me.user.handle)}</b><span>${plural(club_count(), "card")} collected</span></p>
       <button type="button" role="menuitem" data-am="offers">Trade offers${n ? `<i>${n}</i>` : ""}</button>
-      <button type="button" role="menuitem" data-am="club">Your club</button>
+      <button type="button" role="menuitem" data-am="club">My cards</button>
       <button type="button" role="menuitem" data-am="name">Change username</button>
       <button type="button" role="menuitem" data-am="out">Sign out</button>
     </div>`;
@@ -306,7 +306,7 @@ const PACK_ART = kind => {
     `<div class="pfx-pk-crimp pfx-t"></div><div class="pfx-pk-crimp pfx-b"></div><div class="pfx-pk-sheen"></div></div></div></div>`;
 };
 function offsiteHTML(){
-  return `<div class="gate is-off"><div class="gate-art">${PACK_ART("starter")}</div><div class="gate-t"><b>Packs, your club and trading are on valcards.app</b>
+  return `<div class="gate is-off"><div class="gate-art">${PACK_ART("starter")}</div><div class="gate-t"><b>Packs, your team and trading are on valcards.app</b>
     <span>They need an account, and this copy can't sign you in. Every card and rating is here to browse.</span>
     <a class="tbtn hot lg" href="${SITE_URL}" target="_blank" rel="noopener">Open valcards.app</a></div></div>`;
 }

@@ -204,15 +204,15 @@ function oddsHTML(){
       <p><b>Daily</b> (3 cards, after ${PICKS_NEEDED} picks; resets at your midnight): each card is a season card 85%, a PRIME 8%, a head coach 5%, an MVP, CHAMP or WINNER 2%. Season cards: 60–69 36%, 70–79 39%, 80–89 19%, 90+ 6%. It opens by itself after your fifth pick.</p>
       <p><b>Weekly special</b> (every 7 days after you open one): 2 PRIME cards and 1 MVP, CHAMP or WINNER (WINNER 55%, CHAMP 30%, MVP 15%).</p>
       <p><b>Monthly ICON</b> (every 30 days after you open one): 2 ICON cards and 1 MVP.</p>
-      <p>A PRIME only drops for a player whose season card is already in your club; if you have none to upgrade, you get a season card instead. Cards you don't own come first; you only get a duplicate once a pool is used up. Free agents turn up less often. Duplicates are yours to trade.</p>
-      <p>You need to sign in to open packs. Packs are rolled on the server, and your club is saved to your Google account, so it's the same on every device.</p>
+      <p>A PRIME only drops for a player whose season card you already own; if you have none to upgrade, you get a season card instead. Cards you don't own come first; you only get a duplicate once a pool is used up. Free agents turn up less often. Duplicates are yours to trade.</p>
+      <p>You need to sign in to open packs. Packs are rolled on the server, and your cards are saved to your Google account, so they're the same on every device.</p>
       <p><b>Picks</b> show two players of the same role with ratings hidden. Every pick feeds a fan rating that can move a player's OVR by up to 3. Picks work without an account; only signed-in picks count toward the daily pack.</p>
     </div></details>`;
 }
 function packGateHTML(){
   if (acct.booting) return `<div class="pk-gate"><p class="tr-wait" role="status">Loading your account…</p></div>`;
   return `<div class="pk-gate"><span class="pk-kick">Free starter pack</span><b>Sign in to open packs</b>
-    <span class="pk-gate-t">Your first sign-in comes with a starter pack of 10 cards. Your club is saved to your Google account, so it is the same on every device.</span>
+    <span class="pk-gate-t">Your first sign-in comes with a starter pack of 10 cards. Your cards are saved to your Google account, so they are the same on every device.</span>
     <button type="button" class="tbtn hot lg" data-signin>Sign in with Google</button></div>`;
 }
 function packShelfHTML(){
@@ -227,7 +227,7 @@ function packsHTML(){
     const d = new Date(x.t), cs = (x.ids || []).map(byId).filter(Boolean).sort((a, b) => rrank(b) - rrank(a));
     return `<li><b>${esc(KIND_NAME[x.k] || x.k)}</b><span>${shortDate(d)}</span><span class="pl-cards">${cs.map(c => `<i class="r-${esc(rarityOf(c))}">${esc(c.ign)}${c.coach ? "" : " " + esc(c.ovr)}</i>`).join("")}</span></li>`;
   }).join("");
-  return `<section class="sec packs"><h2>Packs<small>${!p ? "Sign in to open them" : starterDone() ? "Every card you pull joins your club" : "Start with your free starter pack"}</small></h2>
+  return `<section class="sec packs"><h2>Packs<small>${!p ? "Sign in to open them" : starterDone() ? "Every card you pull lands in My Team" : "Start with your free starter pack"}</small></h2>
     ${packShelfHTML()}
     <div id="picks-slot">${picksHTML()}</div>
     ${oddsHTML()}
@@ -235,26 +235,6 @@ function packsHTML(){
   </section>`;
 }
 function afterPacks(){ syncPackDot(); }
-function clubHTML(){
-  if (!signedIn()) return `<section class="sec club"><h2>Your club<small>${ON_SITE ? "The cards you own" : "On valcards.app"}</small></h2>${gateHTML("Sign in to start your club", "Your club is every card you own. It's saved to your Google account, so it's the same on your phone and your computer.")}${setsHTML()}</section>`;
-  const all = COLLECT, own = all.filter(c => owns(c.id));
-  const SETS = [["all", "All"], ["season", "Season"], ["prime", "PRIME"], ["event", "Event"], ["icon", "ICON"], ["coach", "Coaches"], ["dupes", "Duplicates"]];
-  const of = (list, k) => list.filter(c => k === "all" || (k === "dupes" ? ownedN(c.id) > 1 : setOf(c) === k));
-  let cs = of(own, state.club);
-  if (state.q) cs = cs.filter(c => c._q.indexOf(state.q) >= 0);
-  cs.sort(raritySort);
-  const pages = Math.max(1, Math.ceil(cs.length / PER_CARDS)); state.page = Math.min(Math.max(1, state.page), pages);
-  const pg = pagerHTML(pages), page = cs.slice((state.page - 1) * PER_CARDS, state.page * PER_CARDS);
-  const pctOwn = all.length ? Math.round(own.length / all.length * 1000) / 10 : 0;
-  return `<section class="sec club"><h2>Your club<small>${own.length} of ${all.length} cards (${pctOwn}%)</small></h2>
-    <div class="cl-meter" aria-hidden="true"><i style="width:${Math.min(100, pctOwn)}%"></i></div>
-    <div class="cl-bar"><div class="seg" role="group" aria-label="Card set">${SETS.map(([k, lab]) => `<button type="button" data-club="${k}" aria-pressed="${state.club === k}">${esc(lab)}<i>${k === "dupes" ? of(own, k).length : of(own, k).length + "/" + of(all, k).length}</i></button>`).join("")}</div></div>
-    ${cs.length ? pg + `<div class="grid">${page.map(c => `<div class="cl-c"${ownedN(c.id) > 1 ? ` data-n="×${ownedN(c.id)}"` : ""}>${cardHTML(c)}</div>`).join("")}</div>` + pagerEnd(pg)
-      : !own.length ? `<div class="none"><b>Your club is empty</b><span>${starterDone() ? "Open a pack and its cards land here." : "Your free starter pack has 10 cards in it."}</span><button type="button" class="tbtn hot lg" data-gopacks>${starterDone() ? "Go to packs" : "Open your starter pack"}</button></div>${setsHTML()}`
-      : `<div class="none"><b>${state.q ? "No cards match" : state.club === "dupes" ? "No duplicates yet" : "None of these yet"}</b><span>${state.q ? "Nothing in your club by that name." : state.club === "dupes" ? "Spare copies show up here, ready to trade." : "Open packs or trade for them."}</span>${state.q ? `<button type="button" class="tbtn" data-clearq>Clear search</button>` : ""}</div>`}
-  </section>`;
-}
-
 /* ---------- My Team: saved to the account ---------- */
 let teamTimer = 0, teamLast = "";
 function teamSync(){ if (!acct.token || !signedIn()) return; clearTimeout(teamTimer); teamTimer = setTimeout(() => { teamTimer = 0; pushTeam(false); }, 900); }
@@ -271,11 +251,5 @@ function adoptTeam(m){
     loadSquads(m.team); teamLast = JSON.stringify(sq); lsSet(SQ_KEY, teamLast);
     if (state.tab === "team" && !acct.booting) render();
   } else if (sq.list.some(s => Object.keys(s.slots).length)) teamSync();   /* squads built before signing in move into the account */
-}
-function teamGate(){
-  if (signedIn()) return false;
-  main.innerHTML = `<section class="sec tb"><h2>My Team<small>${ON_SITE ? "Built from the cards you own" : "On valcards.app"}</small></h2>${gateHTML("Sign in to build your team", "Pick five players and a head coach from the cards in your club. Your squads are saved to your account.")}${demoTeamHTML()}</section>`;
-  drawLinks();
-  return true;
 }
 

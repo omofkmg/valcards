@@ -142,7 +142,7 @@ function offersHTML(){
 function mineHTML(){
   const d = tr.data;
   if (!d) return tr.dataErr ? failHTML(tr.dataErr) : `<p class="tr-wait" role="status">Loading your listings…</p>`;
-  return `<div class="tr-bar"><p class="tr-lead">Your open listings on the public board. You can have 10 at a time. Cards stay in your club until someone takes the swap.</p><button type="button" class="tbtn hot tr-new" data-tr-new>New listing</button></div>` +
+  return `<div class="tr-bar"><p class="tr-lead">Your open listings on the public board. You can have 10 at a time. Cards stay yours until someone takes the swap.</p><button type="button" class="tbtn hot tr-new" data-tr-new>New listing</button></div>` +
     (d.listings.length ? `<div class="deals">${d.listings.map(t => dealHTML(t, "board")).join("")}</div>` : `<div class="none"><b>No open listings</b><span>Post a card you can spare and name what you want for it. Anyone who owns it can take the swap.</span></div>`);
 }
 /* ----- card pickers (used by offers and listings) ----- */
@@ -231,12 +231,12 @@ function offerHTML(){
     const pre = Object.keys(o.give).length;
     return `<div class="tr-find"><label for="trwho">Find a collector</label>
         <input class="search" id="trwho" type="search" value="${esc(o.q)}" placeholder="Type a username" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="trwho-h" aria-controls="trusers">
-        <p class="tr-lead" id="trwho-h">${pre ? `You're offering ${chipsHTML(o.give)}. Pick who gets the offer.` : "Pick who to trade with. You'll see their club, then choose cards from both sides."}</p>
+        <p class="tr-lead" id="trwho-h">${pre ? `You're offering ${chipsHTML(o.give)}. Pick who gets the offer.` : "Pick who to trade with. You'll see their cards, then choose from both sides."}</p>
         <div class="u-list" id="trusers" role="group" aria-label="Collectors" aria-live="polite"></div></div>`;
   }
   return `<div class="tr-to">${avatar(o.user.handle)}<div><span>Offer to</span><b>${esc(o.user.handle)}</b></div>
       <span class="tr-to-n">${o.theirs ? plural(sumN(o.theirs), "card") : ""}</span><button type="button" class="tbtn" data-tr-change>Change collector</button></div>
-    ${o.err ? failHTML(o.err) : !o.theirs ? `<p class="tr-wait" role="status">Loading ${esc(o.user.handle)}'s club…</p>` : `
+    ${o.err ? failHTML(o.err) : !o.theirs ? `<p class="tr-wait" role="status">Loading ${esc(o.user.handle)}'s cards…</p>` : `
     ${twoHTML(["theirs", o.user.handle + "'s cards", "Tap the cards you want."], ["mine", "Your cards", "Tap the cards you'll give."])}
     ${summaryHTML(true)}`}`;
 }
@@ -274,7 +274,7 @@ async function startOffer(user, keepGive){
   if (state.tab !== "trade") goTab("trade"); else renderTrade();
   const seq = ++o.seq;
   try {
-    const [d] = await Promise.all([api("/users/" + encodeURIComponent(user.id), {auth: false}), refreshMe()]);   /* both clubs as they are right now */
+    const [d] = await Promise.all([api("/users/" + encodeURIComponent(user.id), {auth: false}), refreshMe()]);   /* both collections as they are right now */
     if (seq !== o.seq) return;
     o.user = {id: d.user.id, handle: d.user.handle}; o.theirs = d.owned || {};
   } catch(e){ if (seq !== o.seq) return; o.err = errText(e); }
@@ -307,7 +307,7 @@ function newListing(preset){
 }
 function listingHTML(){
   return `<div class="tr-to"><div><span>Public board</span><b>New listing</b></div><span class="tr-to-n">Anyone who owns what you want can take it</span></div>
-    ${twoHTML(["lgive", "You give", "Cards from your club. They stay yours until someone takes the swap."], ["lwant", "You want", "Any card on the site. Search for it."])}
+    ${twoHTML(["lgive", "You give", "Cards you own. They stay yours until someone takes the swap."], ["lwant", "You want", "Any card on the site. Search for it."])}
     ${summaryHTML(false)}`;
 }
 async function postListing(){
@@ -335,7 +335,7 @@ async function tradeAct(id, act, kind){
   const t = findTrade(id);
   if ((act === "accept" || act === "take") && t){
     const ok = await confirmBox(act === "take" ? "Take this swap?" : "Accept this offer?",
-      `<p class="ac-lead">Swaps are final. Once you confirm, the cards change clubs right away.</p>
+      `<p class="ac-lead">Swaps are final. Once you confirm, the cards change hands right away.</p>
        <div class="cf-deal"><div><h3>You give</h3><div class="tr-chips">${chipsHTML(t.get)}</div></div><div><h3>You get</h3><div class="tr-chips">${chipsHTML(t.give)}</div></div></div>`, "Confirm swap");
     if (!ok) return;
   }
@@ -345,7 +345,7 @@ async function tradeAct(id, act, kind){
     const d = await api(`/${act === "take" || kind === "board" ? "board" : "trades"}/${id}/${act}`, {method: "POST"});
     if (act === "accept" || act === "take") await swapFx(id);
     if (d.me) setMe(d.me);
-    toast(act === "accept" || act === "take" ? `Swap done. ${gotText(d.trade.give)} joined your club.` : act === "decline" ? "Offer declined." : d.trade.kind === "listing" ? "Listing cancelled." : "Offer cancelled.");
+    toast(act === "accept" || act === "take" ? `Swap done. You got ${gotText(d.trade.give)}.` : act === "decline" ? "Offer declined." : d.trade.kind === "listing" ? "Listing cancelled." : "Offer cancelled.");
   } catch(e){
     toast(errText(e));
     if (e.status !== 0) await refreshMe();
@@ -381,14 +381,14 @@ function renderTrade(){
     if (o.user && o.theirs){
       pruneSel(o.give, acct.me.owned); pruneSel(o.get, o.theirs);
       setPicker("theirs", () => Object.keys(o.theirs).map(id => ({c: byId(id), max: Math.min(10, o.theirs[id])})).filter(x => x.c && x.max > 0), o.get, Object.assign({empty: o.user.handle + " has no cards yet."}, tr.pk.theirs && tr.pk.theirs.u === o.user.id ? {q: tr.pk.theirs.q, shown: tr.pk.theirs.shown} : {}, {u: o.user.id}));
-      setPicker("mine", myPool, o.give, {dupes: tr.pk.mine ? !!tr.pk.mine.dupes : false, q: tr.pk.mine ? tr.pk.mine.q : "", empty: "Your club is empty. Open a pack first."});
+      setPicker("mine", myPool, o.give, {dupes: tr.pk.mine ? !!tr.pk.mine.dupes : false, q: tr.pk.mine ? tr.pk.mine.q : "", empty: "You have no cards yet. Open a pack first."});
     }
     box.innerHTML = offerHTML();
     if (o.user && o.theirs){ $$("[data-pkr]", box).forEach(el => { const p = tr.pk[el.dataset.pkr]; $("[data-pkr-q]", el).value = p.q; drawPicker(el.dataset.pkr); }); drawSummary(); watchSummary(); }
     else if (!o.user) drawUsers();
   } else if (tr.view === "new"){
     const l = tr.listing; pruneSel(l.give, acct.me.owned);
-    setPicker("lgive", myPool, l.give, {dupes: false, empty: "Your club is empty. Open a pack first."});
+    setPicker("lgive", myPool, l.give, {dupes: false, empty: "You have no cards yet. Open a pack first."});
     setPicker("lwant", () => COLLECT.map(c => ({c, max: 1})), l.want, {empty: "No cards."});
     box.innerHTML = listingHTML();
     ["lgive", "lwant"].forEach(drawPicker); drawSummary(); watchSummary();
@@ -427,7 +427,7 @@ function cardTradeSync(c){
   tradeCard = c; tradeMenuClose(false);
   tradeBtnSync($("#dtrade"), c);
   const lock = $("#dlock"), add = $("#dadd");
-  if (lock && !lock.hidden) lock.textContent = !ON_SITE ? "Collect this card on valcards.app" : signedIn() ? "Not in your club" : "Sign in to collect this card";
+  if (lock && !lock.hidden) lock.textContent = !ON_SITE ? "Collect this card on valcards.app" : signedIn() ? "Not yours yet" : "Sign in to collect this card";
   if (add && !owns(c.id)) add.hidden = true;
 }
 function cardTradeClick(btn){
@@ -456,7 +456,7 @@ main.addEventListener("click", e => {
   if (ch){ e.preventDefault(); choose(+ch.dataset.pick); return; }
   if (sk){ pair = null; const slot = $("#picks-slot"); if (slot) slot.innerHTML = picksHTML(); const nb = $("#picks .open"); if (nb) nb.focus({preventScroll: true}); return; }
   if (gp){ const p = $("#picks"); if (p){ p.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block: "center"}); const nb = $(".open", p); if (nb) nb.focus({preventScroll: true}); } return; }
-  if (cl){ state.club = cl.dataset.club; state.page = 1; render(); return; }
+  if (cl){ state.club = cl.dataset.club; state.page = 1; drawMyCards(); const nb = $(`[data-club="${state.club}"]`); if (nb) nb.focus({preventScroll: true}); return; }
   if (state.tab !== "trade") return;
   /* trade */
   const t = e.target, q = s => t.closest(s);
@@ -514,7 +514,7 @@ document.addEventListener("click", e => {
     const what = am.dataset.am;
     if (what === "out") signOut();
     else if (what === "name") openHandle();
-    else if (what === "club") goTab("club");
+    else if (what === "club") goMyCards();
     else if (what === "offers"){ tr.view = "offers"; tr.data = null; if (state.tab === "trade"){ renderTrade(); loadTrades(); } else goTab("trade"); }
     return;
   }

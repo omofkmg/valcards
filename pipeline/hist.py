@@ -202,7 +202,7 @@ def rate(rs, league=None):
     """(z, role, face stats, face attrs, reliability) for a set of rows. league: where he plays now, for rows below VCT."""
     w = lambda r: (stats3.INTL if not r.get("tier") and not r["_reg"] else 1.0) * rel_of(r) * r["rounds"]
     if not sum(w(r) for r in rs):                                    # his rows say nothing about VCT (a tier with too few movers): the average first-year player
-        role = role_of(rs, lambda r: r["rounds"]); S = FACE.target(role); return PRIOR, role, S, FACE.attrs(S, role), 0.0
+        role = role_of(rs, lambda r: r["rounds"]); S = FACE.shrink({}, {}, FACE.target(role)); return PRIOR, role, S, FACE.attrs(S, role), 0.0
     role = role_of(rs, w)
     z_all, S, a = z_of(rs, role, rel_of)
     # reliability of the pooled line: the average over what went into it (same weights). A 100-round cameo in VCT does not

@@ -21,7 +21,7 @@ if(d.getAttribute("data-motion")==="full"){d.className+=" fx-hold";setTimeout(fu
 <meta property="og:title" content="VCT 2027 Player Cards">
 <meta property="og:description" content="FIFA-style cards for every VCT pro, rated from vlr.gg match stats and who they played against. Open packs, build a team, trade cards.">
 <meta property="og:url" content="https://valcards.app/">
-<meta property="og:image" content="https://valcards.app/og.jpg">
+<meta property="og:image" content="https://valcards.app/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="VALCARDS: VCT player cards with ratings">
@@ -44,7 +44,7 @@ setTimeout(go,700)})();</script>
 <style>/*__FLAGS_CSS__*/</style>
 </head>
 <body data-tab="cards" data-list="region" data-land>
-<script>(function(){var b=document.body,h=location.hash.slice(1).toLowerCase(),t={myteam:"team",packs:"packs",picks:"packs",club:"club",trade:"trade",trades:"trade",legacy:"events",icons:"events"}[h]||(/^events/.test(h)?"events":"");if(t)b.setAttribute("data-tab",t);if(h&&h!=="cards"&&!/^card-/.test(h))b.removeAttribute("data-land")})()</script>
+<script>(function(){var b=document.body,h=location.hash.slice(1).toLowerCase(),t={myteam:"team",packs:"packs",picks:"packs",club:"team",mycards:"team",trade:"trade",trades:"trade",legacy:"events",icons:"events"}[h]||(/^events/.test(h)?"events":"");if(t)b.setAttribute("data-tab",t);if(h&&h!=="cards"&&!/^card-/.test(h))b.removeAttribute("data-land")})()</script>
 <div class="bg" aria-hidden="true"><i class="bg-a"></i><i class="bg-b"></i><i class="bg-c"></i></div>
 <header class="bar at-top" id="bar"><div class="bar-in">
   <a class="brand-home" id="brandhome" href="#cards" aria-label="Valcards, all cards"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name" aria-hidden="true">Val<b>cards</b></span></a>
@@ -52,9 +52,8 @@ setTimeout(go,700)})();</script>
     <button type="button" data-tab="cards" aria-pressed="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3H19v14l-6.3 4L6 17V5.5z"/></svg><span>Cards</span></button>
     <button type="button" data-tab="events" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.5c0 3.2 1.4 5 4 5.3M17 6h3.5c0 3.2-1.4 5-4 5.3M12 15v4M8 20h8"/></svg><span>Events</span></button>
     <button type="button" data-tab="packs" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6zM6 8l2 1.6L10 8l2 1.6L14 8l2 1.6L18 8"/></svg><span>Packs</span><i id="packdot" hidden></i></button>
-    <button type="button" data-tab="club" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg><span>Club</span></button>
+    <button type="button" data-tab="team" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.8-3.3 7.6-8 9-4.7-1.4-8-4.2-8-9V6z"/></svg><span>My Team</span></button>
     <button type="button" data-tab="trade" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg><span>Trade</span><i id="tradedot" hidden></i></button>
-    <button type="button" data-tab="team" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.8-3.3 7.6-8 9-4.7-1.4-8-4.2-8-9V6z"/></svg><span><span class="w">My </span>Team</span></button>
   </nav>
   <span class="next" id="nextev"><i aria-hidden="true"></i><span id="nexttxt">Data from vlr.gg</span></span>
   <div class="acct" id="acct"></div>
@@ -113,7 +112,7 @@ setTimeout(go,700)})();</script>
           <li><i class="k-champ">CHAMP</i>Won Champions. 90 to 99.</li>
           <li><i class="k-winner">WINNER</i>Won a Masters or LOCK//IN. 90 to 99.</li>
           <li><i class="k-icon">ICON</i>One of an event's five best VLR ratings. 95 to 99.</li>
-          <li><i class="k-coach">Coach</i>No rating. Adds chemistry to a squad.</li>
+          <li><i class="k-coach">Coach</i>No rating. Adds chemistry to a team.</li>
         </ul>
       </section>
       <section class="hw">
@@ -169,7 +168,7 @@ OVR   = 77 + 8·Score   (+1 for in-game leaders)</pre>
         <pre class="f">ADRa = ADR − 162·KPR + 21·OP share
 MK   = 2K + 2·3K + 3·4K + 4·5K
 Face = 71 + 13·z + boost</pre>
-        <p>Opposition taken out, agents left in. Above 93: 93 + 7·tanh((x − 93) ÷ 7), max <b>99</b>. Below 50 bends to min <b>40</b>. Winner raw = 0.75·event + 0.25·season. Boost: Masters +3, Champions +4, MVP +6. China-hosted maps lack multi-kill/clutch data → role average. Left out, because one half of a player's maps says next to nothing about the other half: how much his rating swings (correlation 0.18) and the share of his clutches he wins (0.14). Seasons without map data (PRIME before 2026, newcomers) get their bad maps from KAST.</p>
+        <p>Opposition taken out, agents left in. Above 93: 93 + 7·tanh((x − 93) ÷ 7), max <b>99</b>. Below 50 bends to min <b>40</b>. Event cards from 2026 on: raw = 0.75·event + 0.25·season. Boost: +6 on every event card, whatever its type, and +2 on a PRIME. China-hosted maps lack multi-kill/clutch data → role average. Left out, because one half of a player's maps says next to nothing about the other half: how much his rating swings (correlation 0.18) and the share of his clutches he wins (0.14). Seasons without map data (PRIME before 2026, newcomers) get their bad maps from KAST.</p>
       </div></section>
       <section><h3>Special cards</h3><div>
 <pre class="f">Special = Season OVR + title + form + run + (MVP 6)
@@ -188,13 +187,13 @@ Normal = 60–97</pre>
         <p>The event score is his line at the event, pulled toward his own season. Every winning run counts as 355 rounds, so a sweep isn't marked down. Runs are measured against the other teams at the event (NS 1586 in Santiago, average 1465; LEV 1520 in London, 1454; LOUD 1574 in Shanghai, 1507). A 2027 event's cards stay as they are on its last day.</p>
       </div></section>
       <section><h3>Events since 2021</h3><div>
-<p>Every Masters (LOCK//IN counts as one) and Champions has an MVP card (99) and CHAMP or WINNER cards for the whole winning roster (50+ rounds). 2021–2025 winners: 85 + 5·event score + boost (Champions 5, Masters 3), eased into 99, min 90. 2026 on: the special-card formula above. A 2027 MVP is a formula pick until the official MVP is entered.</p>
+<p>Every Masters (LOCK//IN counts as one) and Champions has an MVP card (99) and CHAMP or WINNER cards for the whole winning roster (50+ rounds). 2021–2025 winners: 85 + 5·event score + boost (Champions 5, Masters 3), eased into 99, min 90. 2026 on: the special-card formula above. One event, one set of numbers: a winner who is also one of the event's five ICONs has the same six attributes and the ICON's OVR on both cards. A 2027 MVP is a formula pick until the official MVP is entered.</p>
       </div></section>
       <section><h3>ICON</h3><div>
 <pre class="f">Rating* = (rounds·R + 300·event avg) ÷ (rounds + 300)
 Score   = 85 + 5·z(Rating*) + 5 (Champions) or 3 (Masters)
 OVR     = 97 + 1.5·(Score − ICON avg) ÷ SD, kept to 95–99
-Attr    = 71 + 13·event z + 6</pre>
+Attr    = 71 + 13·event z + 6 (2026 on: as above)</pre>
         <p>Strictly the event's five best, any team, among players with the median number of rounds (100 at most). When the MVP is one of the five he has the MVP card, so that event shows four. A player who did it at three events has three. MVP cards: Riot's official MVP (Champions 2024 on), else the VLR.gg MVP Award (2023), else the media/community pick.</p>
       </div></section>
       <section><h3>2027 season</h3><div>
@@ -213,7 +212,7 @@ d ~ Normal(0, 2), fitted on every pick</pre>
         <p>Daily picks show two players of the same role with ratings hidden. Each device counts once per pair. A player's d reaches his card once he has 10+ picks, rounded, within ±3 OVR.</p>
       </div></section>
       <section><h3>Tags · Tiers · Coaches</h3><div>
-<p>Rookie: no VCT maps 2024–25. PROV: under 300 rounds. Dropped: replaced mid-season (hidden by default). Tiers: 90–99 radiant · 80–89 diamond · 70–79 gold · 60–69 silver. Coaches: record only, unrated.</p>
+<p>Rookie: no VCT maps 2024–25. PROV: under 300 rounds. Dropped: replaced mid-season (hidden by default). Tiers: 90–99 radiant · 80–89 diamond · 70–79 gold · 60–69 silver · 50–59 bronze (nobody right now: a normal card starts at 60). Coaches: record only, unrated.</p>
         <p>Data: vlr.gg match pages (overview + performance).</p>
       </div></section>
     </div>
@@ -221,7 +220,7 @@ d ~ Normal(0, 2), fitted on every pick</pre>
     </div>
   </div></dialog>
 
-  <div class="asof"><p class="banner" id="banner">Rosters as of today. Ratings update nightly from vlr.gg. Rumored moves are marked.</p><p class="graykey">Gray cards aren't in your club yet.</p><button type="button" class="lnk" data-how>How ratings work</button></div>
+  <div class="asof"><p class="banner" id="banner">Rosters as of today. Ratings update nightly from vlr.gg. Rumored moves are marked.</p><p class="graykey">Gray cards aren't yours yet.</p><button type="button" class="lnk" data-how>How ratings work</button></div>
   <nav class="jump" id="jump" aria-label="Sections and teams"><div class="j-sec utabs" id="jsec"></div><div class="j-teams" id="jteams"></div></nav>
   <div id="main"><noscript><div class="none"><b>JavaScript is off</b><span>The cards are drawn in your browser. Turn JavaScript on for this site to see them.</span></div></noscript></div>
   </main>
@@ -230,7 +229,7 @@ d ~ Normal(0, 2), fitted on every pick</pre>
 </div>
 
 <dialog class="dlg" id="dlg" tabindex="-1" aria-label="Player stats">
-  <div class="d-bar"><span class="d-pos" id="dpos"></span><span class="dlock" id="dlock" hidden>Not in your club yet: pull it from a pack</span><button type="button" id="dadd">Add to team</button><button type="button" id="dtrade" hidden>Trade</button><button type="button" id="dshare" class="d-ico" aria-label="Share this card"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.8M4.8 4.6 8 1.6l3.2 3M3 7.5v6.7h10V7.5"/></svg><span>Share</span></button><button type="button" id="dflip">Show front</button><button type="button" id="dclose">Close</button></div>
+  <div class="d-bar"><span class="d-pos" id="dpos"></span><span class="dlock" id="dlock" hidden>Not yours yet: pull it from a pack</span><button type="button" id="dadd">Add to team</button><button type="button" id="dtrade" hidden>Trade</button><button type="button" id="dshare" class="d-ico" aria-label="Share this card"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.8M4.8 4.6 8 1.6l3.2 3M3 7.5v6.7h10V7.5"/></svg><span>Share</span></button><button type="button" id="dflip">Show front</button><button type="button" id="dclose">Close</button></div>
   <button type="button" class="d-nav d-prev" id="dprev" aria-label="Previous card" hidden><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M14 4 5 15l9 11"/></svg></button>
   <button type="button" class="d-nav d-next" id="dnext" aria-label="Next card" hidden><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M6 4l9 11-9 11"/></svg></button>
   <div class="stage"><div class="flipper" id="flipper"><div class="mf" id="mf"></div><div class="mb" id="mb"></div></div></div>
@@ -238,6 +237,7 @@ d ~ Normal(0, 2), fitted on every pick</pre>
 <dialog class="dlg pick" id="pick" tabindex="-1" aria-labelledby="picktitle">
   <div class="p-box">
     <div class="p-head"><h2 id="picktitle">Pick a player</h2><button type="button" id="pickclose">Close</button></div>
+    <div id="picknow"></div>
     <input class="search" id="pickq" type="search" placeholder="Search player or team" aria-label="Search player or team" autocomplete="off" spellcheck="false">
     <div class="p-sets" id="picksets" role="group" aria-label="Card set"></div>
     <div class="p-list" id="picklist"></div>

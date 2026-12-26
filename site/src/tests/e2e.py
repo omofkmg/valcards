@@ -74,7 +74,6 @@ with sync_playwright() as p:
       tab(o,"packs"); shot(o,"03_signed_out_packs",True)
       o.click("#picks [data-pick='0']"); o.wait_for_timeout(900)
       ok("signed out: anonymous pick sent, no error", toast(o)=="" , toast(o))
-      tab(o,"club"); ok("signed out: club gate", o.locator(".club .gate [data-signin]").count()==1)
       tab(o,"team"); ok("signed out: team gate", o.locator(".tb .gate [data-signin]").count()==1); shot(o,"04_signed_out_team")
       tab(o,"trade"); o.wait_for_timeout(600); shot(o,"05_signed_out_trade")
       o.click("#acct [data-signin]"); o.wait_for_timeout(400); ok("sign-in dialog with Google area", o.locator("#signin[open] #gbtn").count()==1); shot(o,"06_sign_in_dialog")
@@ -116,7 +115,7 @@ with sync_playwright() as p:
       A.click("details.odds summary"); shot(A,"16_whats_in_each_pack",True)
       r=A.evaluate("""async()=>{const t=localStorage.getItem('vctcards.session1');const r=await fetch('http://127.0.0.1:8787/packs/open',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({kind:'weekly'})});return [r.status,(await r.json()).error]}""")
       ok("server refuses a second weekly", r==[409,"not ready"], r)
-      tab(A,"club"); shot(A,"17_club")
+      tab(A,"team"); ok("my cards: all of them, under the line-up", A.locator("#mycards .cl-c").count()==min(24,len(owned(hA)))); shot(A,"17_my_cards")
       # ---------- B and C ----------
       B=mk(b,"B"); load(B); hB=handle(B); B.click("[data-open-pack=starter]"); finish_pack(B)
       C=mk(b,"C"); load(C); hC=handle(C); C.click("[data-open-pack=starter]"); finish_pack(C)
@@ -157,7 +156,7 @@ with sync_playwright() as p:
       # ---------- board: listing by A wanting a card B owns ----------
       ob=owned(hB); oa=owned(hA); want=[k for k in ob if k not in oa][0]
       ign=B.evaluate("id=>{const a=document.createElement('div');return null}",want)
-      tab(A,"trade"); trv(A,"mine"); A.click("[data-tr-new]"); A.wait_for_selector("[data-pkr=lgive] [data-pk-add]"); A.wait_for_timeout(1200)      # the club is read again here: a card swapped away in another window leaves the list
+      tab(A,"trade"); trv(A,"mine"); A.click("[data-tr-new]"); A.wait_for_selector("[data-pkr=lgive] [data-pk-add]"); A.wait_for_timeout(1200)      # the cards are read again here: a card swapped away in another window leaves the list
       lg=A.get_attribute("[data-pkr=lgive] [data-pk-add]","data-pk-add"); A.click(f"[data-pkr=lgive] [data-pk-add='{lg}']")
       pid=want.split("-")[1]
       name=json.load(open("pipeline/live.json")); nm=[c for c in name["cards"]+name["coaches"] if c["id"]==want][0]["ign"]
@@ -183,10 +182,10 @@ with sync_playwright() as p:
       trv(A,"mine"); A.wait_for_selector("[data-tr-act=cancel]"); A.click("[data-tr-act=cancel]"); A.wait_for_timeout(800); ok("listing cancelled toast", "Listing cancelled" in toast(A), toast(A))
       ok("board empty after cancel", get("/board")["listings"]==[] or all(l["from"]["handle"]!=hA for l in get("/board")["listings"]))
       # ---------- card dialog hooks ----------
-      tab(A,"club"); A.click("#main .card:not(.unowned) > .face"); A.wait_for_selector("#dlg[open] #dtrade:not([hidden])"); A.click("#dtrade"); A.wait_for_selector("#cardmenu"); shot(A,"40_card_trade_menu")
+      tab(A,"team"); A.click("#mycards .card:not(.unowned) > .face"); A.wait_for_selector("#dlg[open] #dtrade:not([hidden])"); A.click("#dtrade"); A.wait_for_selector("#cardmenu"); shot(A,"40_card_trade_menu")
       A.keyboard.press("ArrowDown"); A.keyboard.press("Escape"); ok("card menu: Esc closes menu, keeps dialog", A.locator("#cardmenu").count()==0 and A.locator("#dlg[open]").count()==1)
       A.click("#dtrade"); A.click("#cardmenu [data-cm=list]"); A.wait_for_selector("#trsum"); ok("List on board from card prefilled", A.locator("#trsum-give .tr-chip").count()==1 and A.evaluate("location.hash")=="#trade")
-      tab(A,"club"); A.click("#main .card:not(.unowned) > .face"); A.click("#dtrade"); A.click("#cardmenu [data-cm=offer]"); A.wait_for_selector("#trwho"); ok("Offer from card: asks for player, keeps card", "offering" in A.inner_text("#trwho-h"))
+      tab(A,"team"); A.click("#mycards .card:not(.unowned) > .face"); A.click("#dtrade"); A.click("#cardmenu [data-cm=offer]"); A.wait_for_selector("#trwho"); ok("Offer from card: asks for player, keeps card", "offering" in A.inner_text("#trwho-h"))
       A.fill("#trwho",hC[:4]); A.click(f"#trusers [data-handle='{hC}']"); A.wait_for_selector("#trsum-give .tr-chip"); ok("card carried into offer", A.locator("#trsum-give .tr-chip").count()==1)
       tab(A,"cards"); A.click("#main .card.unowned > .face"); A.wait_for_selector("#dlg[open]"); ok("unowned card: Find on board, no add button", A.inner_text("#dtrade")=="FIND ON BOARD" or A.inner_text("#dtrade").lower()=="find on board"); shot(A,"41_card_unowned")
       A.click("#dtrade"); A.wait_for_selector("#bdchip .tr-chip"); ok("jump to board listings that give the card", "you get" in A.inner_text("#bdchip").lower() and A.get_attribute("[data-bd-side=give]","aria-pressed")=="true"); shot(A,"42_board_card_filter")
@@ -194,9 +193,9 @@ with sync_playwright() as p:
       A.click("#acctbtn"); A.click("[data-am=name]"); A.fill("#handlein","x"); A.click("#handleform [type=submit]"); ok("bad name refused inline", "3 to 16" in A.inner_text("#handleerr"))
       A.fill("#handlein",hB); A.click("#handleform [type=submit]"); A.wait_for_timeout(600); ok("taken name: 409 shown", "taken" in A.inner_text("#handleerr"), A.inner_text("#handleerr")); shot(A,"43_change_name")
       new="Ace_"+sfx; A.fill("#handlein",new); A.click("#handleform [type=submit]"); A.wait_for_timeout(700); ok("name changed", handle(A)==new, handle(A)); hA=new
-      tab(A,"club"); A.click("#main .card:not(.unowned):not(.is-coach) > .face"); A.click("#dadd"); A.wait_for_timeout(300); A.click("#dclose"); tab(A,"team"); shot(A,"44_my_team",True)
+      tab(A,"team"); A.click("#mycards .card:not(.unowned):not(.is-coach) > .face"); A.click("#dadd"); A.wait_for_timeout(300); A.click("#dclose"); A.wait_for_timeout(300); ok("add to team from the card viewer", A.locator(".form .card.mini").count()==1 and A.locator("#mclist .cl-add[aria-pressed=true]").count()==1); shot(A,"44_my_team",True)
       A.wait_for_timeout(1500); A.evaluate("localStorage.removeItem('vctcards.squads27')"); A.reload(); A.wait_for_selector("#acctbtn"); A.wait_for_timeout(900); tab(A,"team")
-      ok("My Team restored from the account", A.locator(".tb .slot .card").count()==1)
+      ok("My Team restored from the account", A.locator(".form .card.mini").count()==1)
       # leave open state for the phone screenshots: an offer A->B and a listing by A
       compose_offer(A,hB,"For the phone shots"); send(A)
       trv(A,"mine"); A.click("[data-tr-new]"); A.wait_for_selector("[data-pkr=lgive] [data-pk-add]"); A.click("[data-pkr=lgive] [data-pk-add]"); A.fill("[data-pkr=lwant] [data-pkr-q]",nm2); A.click(f"[data-pkr=lwant] [data-pk-add='{w2}']"); A.fill("#trnote","Open to other offers too"); A.click("#trsend"); A.wait_for_timeout(800)
@@ -207,7 +206,7 @@ with sync_playwright() as p:
       tab(C,"cards"); ok("after sign out cards gray again", C.locator("#main .card:not(.unowned) .attrs").count()==0)
       # ---------- phone screenshots with the same accounts ----------
       mA=mk(b,"A",390,844); load(mA); shot(mA,"15_packs_countdowns",True)
-      tab(mA,"club"); shot(mA,"17_club"); mA.click("#main .card:not(.unowned) > .face"); mA.wait_for_selector("#dtrade:not([hidden])"); mA.click("#dtrade"); shot(mA,"40_card_trade_menu"); mA.keyboard.press("Escape"); mA.click("#dclose")
+      tab(mA,"team"); mA.locator("#mycards").scroll_into_view_if_needed(); shot(mA,"17_my_cards"); mA.click("#mycards .card:not(.unowned) > .face"); mA.wait_for_selector("#dtrade:not([hidden])"); mA.click("#dtrade"); shot(mA,"40_card_trade_menu"); mA.keyboard.press("Escape"); mA.click("#dclose")
       tab(mA,"cards"); mA.click("#main .card.unowned > .face"); shot(mA,"41_card_unowned"); mA.click("#dclose")
       tab(mA,"trade"); mA.wait_for_selector(".deal"); shot(mA,"35_board",True); trv(mA,"offers"); mA.wait_for_selector(".deal"); shot(mA,"22_offers_outgoing",True)
       trv(mA,"mine"); mA.wait_for_selector(".deal"); shot(mA,"31_my_listings"); 
@@ -220,7 +219,7 @@ with sync_playwright() as p:
       ok("phone trade line: hidden, then the next step, then the offer", not m0 and m1[0]=="You give 0 and get 1" and m1[1].lower()=="pick yours" and m2=="1" and h2 and m3[0]=="You give 1 and get 1" and m3[1].lower()=="review offer" and vis and mA.locator("#trsend").is_enabled(), (m0,m1,m2,h2,m3,vis))
       mA.click("[data-tr-back]"); mA.fill("#trwho",hB[:4]); mA.wait_for_selector("#trusers .u-row"); shot(mA,"20_offer_find_player")
       trv(mA,"mine"); mA.click("[data-tr-new]"); mA.wait_for_selector("[data-pkr=lgive] [data-pk-add]"); mA.click("[data-pkr=lgive] [data-pk-add]"); shot(mA,"30_new_listing",True)
-      tab(mA,"team"); mA.click("[data-tb=best]"); mA.wait_for_timeout(500); ok("best squad: told to screen readers, nothing over the cards", "Best squad from your club" in mA.inner_text("#toast") and "sr" in mA.get_attribute("#toast","class").split(), mA.inner_text("#toast")); shot(mA,"44_my_team",True); mA.click("#acctbtn"); shot(mA,"23_account_menu_badge"); mA.click("[data-am=name]"); shot(mA,"43_change_name"); mA.keyboard.press("Escape")
+      tab(mA,"team"); mA.click("[data-tb=best]"); mA.wait_for_timeout(500); ok("best team: told to screen readers, nothing over the cards", "Best team from your cards" in mA.inner_text("#toast") and "sr" in mA.get_attribute("#toast","class").split(), mA.inner_text("#toast")); shot(mA,"44_my_team",True); mA.click("#acctbtn"); shot(mA,"23_account_menu_badge"); mA.click("[data-am=name]"); shot(mA,"43_change_name"); mA.keyboard.press("Escape")
       mB=mk(b,"B",390,844); load(mB,"#trade"); trv(mB,"offers"); mB.wait_for_selector("[data-tr-act=accept]"); shot(mB,"24_offers_incoming",True); mB.click("[data-tr-act=accept]"); mB.wait_for_selector("#confirmdlg[open]"); shot(mB,"25_confirm_swap"); mB.click("#confirmdlg [data-close]")
       trv(mB,"board"); mB.wait_for_selector(".deal"); shot(mB,"33_board_cant_take",True)
       mo=mk(b,"out",390,844,login=False); load(mo,"#cards",False); shot(mo,"01_signed_out_cards"); tab(mo,"packs"); shot(mo,"03_signed_out_packs",True); tab(mo,"team"); shot(mo,"04_signed_out_team"); tab(mo,"trade"); mo.wait_for_timeout(600); shot(mo,"05_signed_out_trade",True); mo.click("#acct [data-signin]"); shot(mo,"06_sign_in_dialog")
@@ -244,7 +243,7 @@ with sync_playwright() as p:
               ok("off-site: message with link to valcards.app", pg.locator(".packs .gate.is-off a[href='https://valcards.app/']").count()==1 and "are on valcards.app" in pg.inner_text(".gate.is-off").lower())
               ok("off-site: no sign-in, chip links to site", pg.locator("[data-signin]").count()==0 and pg.locator("#acct a[href='https://valcards.app/']").count()==1)
           shot(pg,"50_not_on_site_packs",True)
-          for t in ("club","trade","team"):
+          for t in ("trade","team"):
               pg.click(f"#tabs [data-tab={t}]"); pg.wait_for_timeout(300)
               if w>1000: ok(f"off-site: {t} shows the message", pg.locator("#main .gate.is-off").count()==1)
           shot(pg,"51_not_on_site_team")

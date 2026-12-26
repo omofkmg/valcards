@@ -1,15 +1,17 @@
 """MVP and ICON cards of every international since 2021, and the CHAMP / WINNER cards of 2021-2025 (2026's come from
 build_cards2.py). MVP: official award where there is one, else what outlets credited. ICON: every event's five best VLR
-ratings weighted by rounds played (evtop.py); a five that includes the MVP shows four ICONs, because he has the MVP card."""
+ratings weighted by rounds played (evtop.py); a five that includes the MVP shows four ICONs, because he has the MVP card.
+A player's event has one set of six numbers and one rank, whatever the card: ICON and WINNER of the same event agree."""
 import unicodedata, json, math, statistics as st, collections, re
 import stats3, vlr, past, evtop
-from model2 import ROLE, PAST, TEAMS
+import build_cards2 as b26
+from model2 import ROLE, PAST, TEAMS, players as P26
 RW = stats3.ROLES
 D = json.load(open("icons/icon_rows.json")); vlr.check_fk(D["rows"], vlr.FK_UNIT["icons/icon_rows.json"], "icons/icon_rows.json")
 EV26 = [("M1", "Masters Santiago 2026", "masters", "NS"), ("M2", "Masters London 2026", "masters", "LEV"), ("CH", "Champions 2026", "champions", "LOUD")]
 _r26 = json.load(open("rows.json"))
 for code, name, kind, win in EV26:       # the same columns, both files store FK and FD as a share of rounds
-    R_ = [r for r in _r26 if r["ev"] == code]; eid = R_[0]["eid"]; D["events"].append(dict(name=name, kind=kind, year=2026, eid=eid, winner=win)); D["rows"] += [dict(r, event=name, kind=kind, year=2026) for r in R_]
+    R_ = [r for r in _r26 if r["ev"] == code]; eid = R_[0]["eid"]; D["events"].append(dict(name=name, kind=kind, year=2026, eid=eid, winner=win, code=code)); D["rows"] += [dict(r, event=name, kind=kind, year=2026) for r in R_]
 AM = json.load(open("icons/agent_apr.json"))       # agent assist means from the 2026 map data
 MIN_R = 50
 def role_of(agents):
@@ -95,32 +97,33 @@ TEAM_NAME = {"SEN":"Sentinels","GMB":"Gambit Esports","ACE":"Acend","OPTC":"OpTi
  "GEN":"Gen.G","EDG":"EDward Gaming","T1":"T1","PRX":"Paper Rex","NRG":"NRG",
  "100T":"100 Thieves","C9":"Cloud9","G2":"G2 Esports","KRX":"DRX","LEV":"Leviatán","MIBR":"MIBR","NAVI":"Natus Vincere","TH":"Team Heretics","TL":"Team Liquid","VIT":"Team Vitality","WOL":"Wolves Esports",
  "FUT":"FUT Esports","KC":"Karmine Corp","KRÜ":"KRÜ Esports","TGRD":"The Guard","VKS":"Team Vikings","NU":"NUTURN Gaming","VS":"Vision Strikers","X10":"X10 Esports","XIA":"XERXIA","XSET":"XSET","BLG":"Bilibili Gaming","ZETA":"ZETA DIVISION","GIA":"GIANTX","GLD":"Guild Esports"}
-TEAM_NAME.update({k: v[0] for k, v in TEAMS.items() if k not in TEAM_NAME and k != "ENVY"}); TEAM_NAME["ENVY"] = "Team Envy"
+TEAM_NAME.update({k: v[0] for k, v in TEAMS.items() if (k not in TEAM_NAME or k == "LEV") and k != "ENVY"}); TEAM_NAME["ENVY"] = "Team Envy"
 cards = []
 def short(name): return re.sub(r"^(Masters |LOCK//IN )", lambda m: "LOCK//IN " if "LOCK" in m.group(1) else "", re.sub(r" São Paulo", "", name)).replace(" 20", " '")
 def make(ev, r, kind, note, rank):
     raw = evtop.raw(r, ev["kind"]) if kind == "top" else 85 + 5 * r["z"] + BOOST[ev["kind"]]
-    attrs = {a: max(40, min(99, round(asoft(71 + 13 * r["az"][a] + 6)))) for a in stats3.ATTRS}
+    p = P26.get(str(r["pid"])) if ev["year"] == 2026 else None      # 2026 has map data: his numbers, role and team name are those of his other 2026 cards
+    role = p["role"] if p else r["role"]
+    attrs = b26.event_face(str(r["pid"]), ev["code"]) if p else {a: max(40, min(99, round(asoft(71 + 13 * r["az"][a] + b26.EVENT_BOOST)))) for a in stats3.ATTRS}
     slug = re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", ev["name"]).encode("ascii", "ignore").decode().lower())
     won = r["team"] == ev["winner"]
     season = dict(R=r["R"], ACS=r["ACS"], KD=r["KD"], KAST=r["KAST"], ADR=r["ADR"], KPR=r["KPR"], APR=r["APR"], FK=r["FK"], FD=r["FD"], CL=r["CL"], maps=r["maps"], rounds=r["rounds"])
     evrow = dict(code=slug, event=ev["name"], team=r["team"], placement="1st" if won else "–", maps=r["maps"], rounds=r["rounds"], R=r["R"], ACS=r["ACS"], KD=r["KD"],
                  KAST=r["KAST"], ADR=r["ADR"], KPR=r["KPR"], APR=r["APR"], FK=r["FK"], FD=r["FD"], HS=r["HS"], CL=r["CL"], clw=r["clw"], cla=r["cla"], agents=r["agents"])
-    return dict(id=f"icon-{slug}-{r['pid']}", pid=r["pid"], ign=r["ign"], team=r["team"], team_full=TEAM_NAME.get(r["team"], r["team"]), region="",
-                nat={"Shao": "ru"}.get(r["ign"], r["nat"]), role=r["role"], pos=POS[r["role"]], igl=False, rookie=False, provisional=False, titles=[], dropped=False, sub=False,
+    return dict(id=f"icon-{slug}-{r['pid']}", pid=r["pid"], ign=r["ign"], team=r["team"], team_full=TEAMS[r["team"]][0] if p and r["team"] in TEAMS else TEAM_NAME.get(r["team"], r["team"]), region="",
+                nat={"Shao": "ru"}.get(r["ign"], r["nat"]), role=role, pos=POS[role], igl=False, rookie=bool(p and p["rookie"]), provisional=False, titles=[], dropped=False, sub=False,
                 ovr=None, tier="icon", icon=True, icon_kind=kind, year=ev["year"], kind=ev["kind"], won=won, ev_rank=rank,
                 label=("MVP · " if kind == "mvp" else "TOP 5 · ") + short(ev["name"]), trophy="champions" if ev["kind"] == "champions" else "masters", featured_event=ev["name"],
                 vlr=r["R"], vlr_scope="event", attrs=attrs, season=season, events=[evrow],
                 model=dict(role_z=round(r["z"], 2), team_score=None, base_ovr=None, raw=round(raw, 2), mvp_basis=kind if kind != "mvp" else MVP[ev["eid"]][1], mvp_note=note, r_estimated="R" in r.get("est", ())))
 # An MVP who won it twice, and a player who made the top five of several events, has a card for each.
 for eid, (ev, P) in out.items():
-    names, basis, src = MVP.get(eid, ([], None, "")); by_z = {id(r): i + 1 for i, r in enumerate(sorted(P, key=lambda r: -r["z"]))}
+    names, basis, src = MVP.get(eid, ([], None, "")); elig, med = evtop.ranked(P); place = {id(r): i for i, r in enumerate(elig, 1)}
     mv = [next(x for x in P if x["ign"].lower() == n.lower()) for n in names]
     for r in mv:
         others = [n for n in names if n != r["ign"]]
-        cards.append(make(ev, r, "mvp", f"MVP: {src}" + (f"; also credited: {', '.join(others)}" if others else "") + f". #{by_z[id(r)]} event score", by_z[id(r)]))
+        cards.append(make(ev, r, "mvp", f"MVP: {src}" + (f"; also credited: {', '.join(others)}" if others else "") + (". " + evtop.note(place[id(r)], r, len(elig), med) if id(r) in place else ""), place.get(id(r))))
     skip = {r["pid"] for r in mv} | {r["pid"] for r in P if r["ign"] == MVP26.get(ev["name"])}
-    elig, med = evtop.ranked(P)
     for i, r in enumerate(elig[:evtop.TOP_N], 1):
         if r["pid"] not in skip: cards.append(make(ev, r, "top", evtop.note(i, r, len(elig), med), i))
 _tops = [c for c in cards if c["icon_kind"] == "top"]
@@ -131,9 +134,8 @@ for c in cards:
 print(f"ICON raw scores: mean {_m:.2f}, sd {_sd:.2f} (evtop.py has {evtop.MEAN}, {evtop.SD})")
 # ---------------- WINNER / CHAMP cards, 2021-2025 (LOCK//IN counts as a Masters) ----------------
 # Every player on the winning roster with 50+ rounds at the event, except the event's MVP (he has the MVP card).
-# OVR = 85 + 5 x event role score + boost (Champions 5, Masters/LOCK//IN 3), eased into 99 from 92, never below 90.
-# Face attributes: 71 + 13 x event z + boost (Champions 4, Masters/LOCK//IN 3), same S-curve as every card.
-FACE_BOOST = {"champions": 4, "masters": 3, "lockin": 3}
+# OVR = 85 + 5 x event role score + boost (Champions 5, Masters/LOCK//IN 3), eased into 99 from 92, never below 90. A winner who
+# is also one of the event's five ICONs gets the ICON's OVR on both cards (build_live.py).
 def short_ev(name):
     yy = "'" + name[-2:]
     if name.startswith("Champions"): return "Champions " + yy
@@ -143,15 +145,14 @@ winners = []
 for eid, (ev, P) in out.items():
     if ev["year"] >= 2026: continue
     mvps = {n.lower() for n in MVP.get(eid, ([], None, ""))[0]}
-    ranked = sorted(P, key=lambda r: -r["z"]); rank = {id(r): i + 1 for i, r in enumerate(ranked)}
+    place = {id(r): i for i, r in enumerate(evtop.ranked(P)[0], 1)}
     for r in sorted([r for r in P if r["team"] == ev["winner"]], key=lambda r: -r["z"]):
         if r["ign"].lower() in mvps: continue
         raw = 85 + 5 * r["z"] + BOOST[ev["kind"]]
-        c = make(ev, r, "winner", f"#{rank[id(r)]} event score among {len(P)} players with {MIN_R}+ rounds", rank[id(r)])
+        c = make(ev, r, "winner", None, place.get(id(r)))
         champ = ev["kind"] == "champions"
         c.update(id=c["id"].replace("icon-", "ev-", 1), tier="champions" if champ else "masters", icon=False, icon_kind=None,
-                 ovr=max(90, round(ease(raw))), label=short_ev(ev["name"]) + " Winner",
-                 attrs={a: max(40, min(99, round(asoft(71 + 13 * r["az"][a] + FACE_BOOST[ev["kind"]])))) for a in stats3.ATTRS})
+                 ovr=max(90, round(ease(raw))), label=short_ev(ev["name"]) + " Winner")
         c["model"].update(raw=round(raw, 2), mvp_basis=None, mvp_note=None)
         winners.append(c)
 _eo = [e["name"] for e in D["events"]]

@@ -36,7 +36,7 @@ function heroCTA(){
   const box = $("#herocta"); if (!box) return;
   let h = "";
   const btn = (attr, label) => `<button type="button" class="tbtn hot lg" ${attr}>${label}</button>`;
-  if (!ON_SITE) h = `<a class="tbtn hot lg" href="${SITE_URL}" target="_blank" rel="noopener">Play on valcards.app</a><span>Packs, your club and trading are there. Every card is here to browse.</span>`;
+  if (!ON_SITE) h = `<a class="tbtn hot lg" href="${SITE_URL}" target="_blank" rel="noopener">Play on valcards.app</a><span>Packs, your team and trading are there. Every card is here to browse.</span>`;
   else if (acct.booting) h = "";
   else if (!signedIn()) h = btn("data-signin", "Get your free starter pack") + `<span>Sign in with Google for <b>10 cards</b>, with a PRIME and an event card in them.</span>`;
   else if (!starterDone()) h = btn("data-gopacks", "Open your starter pack") + `<span><b>10 cards</b>, with a PRIME and an event card in them.</span>`;
@@ -47,7 +47,7 @@ function heroCTA(){
     else if (p.daily.ready) h = btn("data-gopacks", "Open today's pack") + `<span><b>3 cards</b>, unlocked by your picks.</span>`;
     else if (n) h = btn('data-am="offers"', n === 1 ? "See your trade offer" : `See ${n} trade offers`) + `<span>Waiting for your answer.</span>`;
     else if (!p.daily.opened){ const left = Math.max(1, p.daily.need - p.daily.picks); h = btn("data-gopicks", left === 1 ? "One more pick" : `Make ${left} picks`) + `<span>Then <b>today's pack</b> opens by itself.</span>`; }
-    else h = btn('data-am="club"', "See your club") + `<span><b>${club_count()}</b> of ${COLLECT.length} cards so far.</span>`;
+    else h = btn('data-am="club"', "See your cards") + `<span><b>${club_count()}</b> of ${COLLECT.length} cards so far.</span>`;
   }
   if (box.dataset.h !== h){ box.dataset.h = h; box.innerHTML = h; }
 }
@@ -61,15 +61,15 @@ uiSafe("hero cta", () => {
   });
 });
 
-/* ---------- before signing in: a finished squad on the My Team board, and the five sets on the Club page ---------- */
+/* ---------- before signing in: a finished team on the board, and the five sets ---------- */
 let demoSq = null;
 /* the latest event winners that fill all five roles, with that org's head coach */
 function demoSquad(){
   if (demoSq !== null) return demoSq;
   for (const e of EVS){
-    const s = {name: e.name, slots: {}, igl: null, ev: e};
+    const s = {name: e.name, slots: {}, ev: e};
     e.cards.map(id => cardById.get(id)).filter(c => rated(c) && c.kind !== "icon" && c.team === e.winner).sort((a, b) => b.ovr - a.ovr)
-      .forEach(c => { if (SLOTS.includes(c.pos) && !s.slots[c.pos]){ s.slots[c.pos] = c.id; s.full = c.team_full || c.team; if (c.igl) s.igl = c.pos; } });
+      .forEach(c => { if (SLOTS.includes(c.pos) && !s.slots[c.pos]){ s.slots[c.pos] = c.id; s.full = c.team_full || c.team; } });
     if (!SLOTS.every(k => s.slots[k])) continue;
     const co = COACHES.find(c => c.team === e.winner); if (co) s.slots.COACH = co.id;
     return demoSq = s;
@@ -78,19 +78,10 @@ function demoSquad(){
 }
 function demoTeamHTML(){
   const s = demoSquad(); if (!s) return "";
-  const st = squadStats(s, true);
-  return `<div class="ex-h"><h3>Example squad</h3><span>${esc(s.full)}'s ${esc(s.ev.name)} roster. Five teammates and their coach: the most chemistry a squad can have.</span></div>
-    <div class="tb-body is-demo">
-      <div class="form" id="form"><svg class="links" id="links" aria-hidden="true"></svg>${VIEWSLOTS.filter(k => s.slots[k]).map(k => `<div class="slot s-${k}" data-slot="${k}"><div class="s-lab"><b>${k}</b><span>Chem ${st.per[k] || 0}</span></div>${cardHTML(cardById.get(s.slots[k]))}</div>`).join("")}</div>
-      <aside class="tb-sum">
-        <div class="tb-rate"><b>${st.rating.toFixed(1)}</b><span>Team rating</span></div>
-        <dl><dt>Average OVR</dt><dd>${st.avg.toFixed(1)}</dd><dt>Chemistry</dt><dd>${st.chem} of 45 <i>+${(st.chem / 5).toFixed(1)}</i></dd>${st.cap ? `<dt>Shotcaller</dt><dd>${esc(st.cap.ign)} <i>+1.0</i></dd>` : ""}${st.coach ? `<dt>Head coach</dt><dd>${esc(st.coach.ign)}</dd>` : ""}</dl>
-        <p class="tb-how">Every pair links up: same team +3, same country +2, same region +1, at most 3 per pair. The coach links with each player the same way. Team rating = average OVR + chemistry ÷ 5, + 1 with an IGL on the squad. It tops out at 99.</p>
-        <ul class="tb-key"><li class="l-team">Team</li><li class="l-nat">Country</li><li class="l-region">Region</li></ul>
-      </aside>
-    </div>`;
+  return `<div class="ex-h"><h3>Example team</h3><span>${esc(s.full)}'s ${esc(s.ev.name)} roster. Five teammates and their coach: the most chemistry a team can have.</span></div>
+    <div class="tb-body is-demo">${sumHTML(squadStats(s, true), true)}${formHTML(s, squadStats(s, true), true)}</div>`;
 }
-/* ---------- My Team: fill the board with the best squad the club can field ---------- */
+/* ---------- My Team: fill the board with the best team your cards can field ---------- */
 /* Rating = average OVR + chemistry / 5 + 1 for a real IGL, so this weighs links as well as numbers. Starts from the highest OVRs and
    from every team, country and region core, then swaps single players in and out while the rating still goes up. */
 function bestSquad(){
@@ -119,28 +110,27 @@ function bestSquad(){
     if (v > bv){ bv = v; best = cur; }
   });
   /* own role first, then whatever is left */
-  const out = {slots: {}, igl: null}, left = best.map(i => pool[i]).sort((x, y) => y.ovr - x.ovr);
+  const out = {slots: {}}, left = best.map(i => pool[i]).sort((x, y) => y.ovr - x.ovr);
   SLOTS.forEach(k => { const i = left.findIndex(c => c.pos === k); if (i >= 0) out.slots[k] = left.splice(i, 1)[0].id; });
-  SLOTS.forEach(k => { if (!out.slots[k] && left.length) out.slots[k] = left.shift().id; });
+  ["FLEX"].concat(SLOTS).forEach(k => { if (!out.slots[k] && left.length) out.slots[k] = left.shift().id; });      /* FLEX is the natural spot for a second duelist */
   const co = coaches[coachOf(best).k]; if (co) out.slots.COACH = co.id;
-  out.igl = SLOTS.find(k => (cardById.get(out.slots[k]) || {}).igl) || null;
   return out;
 }
 uiSafe("best squad", () => main.addEventListener("click", e => {
   const b = e.target.closest('[data-tb="best"],[data-tb="codes"]'); if (!b) return;
   if (b.dataset.tb === "codes"){ const bar = b.closest(".tb-bar"), on = bar.classList.toggle("show-codes"); b.setAttribute("aria-expanded", on ? "true" : "false"); return; }
-  const r = bestSquad(); if (!r){ toast("Your club has no rated players yet. Open a pack first."); return; }
-  const s = squad(), same = JSON.stringify([s.slots, s.igl]) === JSON.stringify([r.slots, r.igl]);
-  if (same){ toast("This is already the best squad in your club."); return; }
-  s.slots = r.slots; s.igl = r.igl; teamChanged(`Best squad from your club: ${squadStats(s).rating.toFixed(1)}.`, true);
+  const r = bestSquad(); if (!r){ toast("You have no rated players yet. Open a pack first."); return; }
+  const s = squad(), same = ALLSLOTS.every(k => s.slots[k] === r.slots[k]);
+  if (same){ toast("This is already the best team in your cards."); return; }
+  s.slots = r.slots; teamChanged(`Best team from your cards: ${squadStats(s).rating.toFixed(1)}.`, true);
 }));
 
 const SETS_OUT = [
-  ["season", "Season", "var(--b-diamond,#5fd0e8)", "Every pro's current card. It moves as matches are played.", "In starter and daily packs"],
-  ["prime", "PRIME", "#3fd99a", "The same player in his best VCT year.", "Two in every weekly special"],
+  ["season", "Season", "#4aa0f7", "Every pro's current card. It moves as matches are played.", "In starter and daily packs"],
+  ["prime", "PRIME", "#36dba0", "The same player in his best VCT year.", "Two in every weekly special"],
   ["event", "Event", "#ff4655", "MVP, CHAMP and WINNER cards: the rosters that won an international, 2021 to now.", "One in every starter and weekly pack"],
   ["icon", "ICON", "#e2bd5c", "The five best-rated players of every international.", "Two in every monthly pack"],
-  ["coach", "Coaches", "#9aa4b0", "One head coach goes on your squad, for chemistry.", "One in every starter pack"]];
+  ["coach", "Coaches", "#9aa4b0", "One head coach goes on your team, for chemistry.", "One in every starter pack"]];
 function setsHTML(){
   const all = COLLECT;
   return `<div class="ex-h"><h3>${all.length} cards to collect</h3><span>${signedIn() ? "Five sets. Your packs draw from all of them." : ON_SITE ? "Five sets. Browse them all now, own them once you sign in." : "Five sets. Browse them all here, own them on valcards.app."}</span></div><div class="sets">` + SETS_OUT.map(([k, name, col, text, where]) => {
@@ -179,7 +169,7 @@ const viewer = {list: [], i: -1};
 const viewerCard = x => x && cardById.get(typeof x === "string" ? x : x.dataset.id) || null;
 function viewerList(from){
   const box = from && from.closest ? from.closest("#main, #herocards") : null; if (!box) return [];
-  return $$(box.id === "herocards" ? ".hcard[data-id]" : ".card[data-id]", box).filter(el => !el.closest(".picks, .pk-tile, .mc") && cardById.has(el.dataset.id));
+  return $$(box.id === "herocards" ? ".hcard[data-id]" : ".card[data-id]", box).filter(el => !el.closest(".picks, .pk-tile, .mc, .form") && cardById.has(el.dataset.id));
 }
 function viewerSync(){
   const p = $("#dprev"), n = $("#dnext"), many = viewer.list.length > 1 && viewer.i >= 0;

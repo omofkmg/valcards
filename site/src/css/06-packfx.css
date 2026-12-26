@@ -33,12 +33,12 @@ dialog.pfx-dlg::backdrop{background:#05080b}
 /* rarity palettes: tint of the card on stage (the class sits on the dialog, and on each summary cell) */
 .pfx-dlg{--pfx-c1:#8d97a3;--pfx-c2:#5b6672;--pfx-c3:#d7dce2}
 .pfx-r-coach{--pfx-c1:#8d97a3;--pfx-c2:#5b6672;--pfx-c3:#d7dce2}
-.pfx-r-bronze{--pfx-c1:#c98f63;--pfx-c2:#8b5d3d;--pfx-c3:#f0c8a4}
-.pfx-r-silver{--pfx-c1:#cfd6de;--pfx-c2:#8a929d;--pfx-c3:#ffffff}
-.pfx-r-gold{--pfx-c1:#f0cf6a;--pfx-c2:#c3952c;--pfx-c3:#fff7d2}
-.pfx-r-diamond{--pfx-c1:#35e0ff;--pfx-c2:#ff7fd0;--pfx-c3:#eafcff}
-.pfx-r-emerald{--pfx-c1:#fff27a;--pfx-c2:#e0b92e;--pfx-c3:#ffffe6}
-.pfx-r-prime{--pfx-c1:#3fd99a;--pfx-c2:#bff5dc;--pfx-c3:#ffffff}
+.pfx-r-bronze{--pfx-c1:#d59a70;--pfx-c2:#8f5231;--pfx-c3:#f0c4a0}
+.pfx-r-silver{--pfx-c1:#c9d4e0;--pfx-c2:#7d8a9b;--pfx-c3:#ffffff}
+.pfx-r-gold{--pfx-c1:#edb846;--pfx-c2:#bf871b;--pfx-c3:#fff6cf}
+.pfx-r-diamond{--pfx-c1:#4aa0f7;--pfx-c2:#9adcff;--pfx-c3:#f2fbff}
+.pfx-r-emerald{--pfx-c1:#ffee7a;--pfx-c2:#ffb52e;--pfx-c3:#ffffe6}
+.pfx-r-prime{--pfx-c1:#36dba0;--pfx-c2:#c6ffe6;--pfx-c3:#ffffff}
 .pfx-r-masters{--pfx-c1:#a48cff;--pfx-c2:#5b3fd6;--pfx-c3:#e6deff}
 .pfx-r-champions{--pfx-c1:#e2bd5c;--pfx-c2:#a87a22;--pfx-c3:#fff1b8}
 .pfx-r-mvp{--pfx-c1:#ff4655;--pfx-c2:#ffb38a;--pfx-c3:#ffe1d6}
@@ -203,7 +203,7 @@ dialog.pfx-dlg::backdrop{background:#05080b}
   animation:pfxSpin 40s linear infinite}
 .pfx-ring{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;border-radius:50%;opacity:0;
   background:radial-gradient(closest-side,transparent 78%,var(--pfx-c1) 86%,var(--pfx-c3) 91%,transparent 97%)}
-.pfx-ring.pfx-prism{background:conic-gradient(from 20deg,#35e0ff,#3d7bff,#ff7fd0,#ffd27a,#5ff5c4,#35e0ff);
+.pfx-ring.pfx-prism{background:conic-gradient(from 20deg,#9adcff,#1f6fe0,#ffffff,#4aa0f7,#c9edff,#1f6fe0,#9adcff);
   -webkit-mask-image:radial-gradient(closest-side,transparent 70%,#000 82%,#000 90%,transparent 98%);mask-image:radial-gradient(closest-side,transparent 70%,#000 82%,#000 90%,transparent 98%)}
 .pfx-shards{position:absolute;left:50%;top:50%;width:0;height:0}
 .pfx-shards i{position:absolute;left:0;top:0;width:var(--s,14px);height:calc(var(--s,14px) * 1.7);margin:calc(var(--s,14px) * -.85) 0 0 calc(var(--s,14px) * -.5);
@@ -228,7 +228,6 @@ dialog.pfx-dlg::backdrop{background:#05080b}
 .pfx-sweep{position:absolute;inset:0;clip-path:var(--pfx-shape);overflow:hidden;pointer-events:none}
 .pfx-sweep i{position:absolute;top:-30%;bottom:-30%;left:0;width:62%;opacity:0;
   background:linear-gradient(90deg,transparent,var(--pfx-c3) 42%,#fff 50%,var(--pfx-c3) 58%,transparent)}
-.pfx-r-diamond .pfx-sweep i{background:linear-gradient(90deg,transparent,rgba(53,224,255,.9) 28%,rgba(255,127,208,.85) 42%,#fff 50%,rgba(255,210,122,.85) 58%,rgba(95,245,196,.9) 72%,transparent)}
 .pfx-dupe{position:absolute;left:0;right:0;bottom:-1.5%;margin:0 auto;width:max-content;z-index:2;font-family:var(--pfx-cond);font-weight:800;font-size:clamp(9px,calc(var(--pfx-cw) * .046),14px);letter-spacing:.16em;line-height:1;text-transform:uppercase;
   padding:.5em 1em .42em;background:var(--pfx-bone);color:var(--pfx-ink);clip-path:polygon(.5em 0,100% 0,calc(100% - .5em) 100%,0 100%);opacity:0}
 .pfx-cap{position:absolute;left:-40%;right:-40%;top:calc(100% + 10px);text-align:center;font-family:var(--pfx-cond);font-weight:800;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--pfx-c1);opacity:0;white-space:nowrap}
@@ -251,7 +250,7 @@ dialog.pfx-dlg::backdrop{background:#05080b}
 .pfx-slot.pfx-ls{--pfx-glow-o:.5}
 /* gold and up: sweep */
 .pfx-run.pfx-l1 .pfx-sweep i,.pfx-run.pfx-l2 .pfx-sweep i,.pfx-run.pfx-l3 .pfx-sweep i,.pfx-run.pfx-lp .pfx-sweep i{animation:pfxSweep .5s ease-out calc(var(--pfx-t) * .78) both}
-/* diamond: prismatic flare */
+/* diamond: a ring */
 .pfx-run.pfx-l2 .pfx-ring{animation:pfxRing .62s cubic-bezier(.2,.7,.3,1) calc(var(--pfx-t) * .55) both}
 /* 90+ (radiant): burst, rays, shards */
 .pfx-run.pfx-l3 .pfx-ring{animation:pfxRing .6s cubic-bezier(.2,.7,.3,1) calc(var(--pfx-t) * .55) both}
