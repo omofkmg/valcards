@@ -112,10 +112,11 @@
 .chips .igl{background:var(--c-accent);color:var(--chip-ink,#fff)}
 .t-mvp :is(.chips .igl,.ribbon:not(.quiet)){background:#de2f40}          /* white letters this small need the deeper red */
 .chips .rk{background:var(--c-ink);color:var(--vlr-bg,#111)}
-.chips .sb{box-shadow:inset 0 0 0 1px var(--c-ink);color:var(--c-ink);background:var(--c-chip)}
+.chips .sb{box-shadow:inset 0 0 0 1px var(--c-ink);color:var(--c-ink)}
 .chips .dp{background:#2a2f36;color:#d5d9de}
 .chips .rm{background:#f2b33d;color:#16120a}
-.chips .mv{background:var(--c-chip);color:var(--c-ink);letter-spacing:.02em;font-weight:700}
+.chips .mv{color:var(--c-ink);letter-spacing:.02em;font-weight:700}
+.chips :is(.mv,.sb){background:linear-gradient(var(--c-chip),var(--c-chip)),var(--c-halo,transparent)}      /* a backing of its own: a photo from play can be any colour */
 .t-unrated{--frame:repeating-linear-gradient(45deg,#8b95a1 0 7px,#141a22 7px 13px);
   --plate:radial-gradient(90% 50% at 80% 0%,rgba(120,140,165,.22),transparent 70%),repeating-linear-gradient(0deg,transparent 0 13px,rgba(215,220,226,.035) 13px 14px),linear-gradient(165deg,#1b222c,#10151c 60%,#171d26);
   --c-ink:#d7dce2;--c-sub:rgba(215,220,226,.66);--c-accent:#8b95a1;--c-chip:rgba(215,220,226,.1);--c-rule:rgba(215,220,226,.22);--b-accent:#aab3bd;--c-halo:rgba(0,0,0,.9);--chip-ink:#10151c;--vlr-bg:#10151c}
@@ -438,6 +439,7 @@
   --plate:radial-gradient(90% 55% at 80% 0%,rgba(185,194,204,.18),transparent 70%),linear-gradient(165deg,#1c232c,#0f141a 60%,#171d25);
   --c-ink:#ece8e1;--c-sub:rgba(236,232,225,.66);--c-accent:#ece8e1;--c-chip:rgba(236,232,225,.1);--c-rule:rgba(236,232,225,.2);--b-accent:#b9c2cc;--tro-cut:#10151c;--c-halo:rgba(0,0,0,.9);--chip-ink:#10151c;--vlr-bg:#10151c}
 #main .ph-empty b{display:none}
-.chips i{max-width:42cqw;overflow:hidden;text-overflow:ellipsis}
-.chips .mv.to{max-width:62cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips i{width:auto;max-width:42cqw;overflow:hidden;text-overflow:ellipsis}
+.chips:has(.to){align-self:flex-start;align-items:flex-start;margin-left:-2.2cqw}
+.chips .mv.to{width:max-content;max-width:34cqw;white-space:normal;line-height:1.08;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}      /* a club that isn't on the site: up to two lines, from the card's edge */
 :where(:root[data-motion="reduced"]) .t-mvp .sheen{animation:none}
