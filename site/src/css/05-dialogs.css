@@ -196,7 +196,7 @@ table.ev-c{height:auto}
   .season div{padding:9px 0 8px}
   .b-cap{margin:18px 0 8px}
 }
-@container sheet (max-height:756px){
+@container sheet (max-height:782px){
   .mb-in{padding:14px 20px 10px}
   .b-head .o{font-size:54px}.b-head .n b{font-size:30px}.b-head .n span{font-size:15px}
   .b-titles{margin-top:6px;font-size:15px}

@@ -37,7 +37,7 @@ for c in c27["cards"]:
     if u: c.update(u)            # 2027 stats folded in (season27.py)
     k = comm.get(pid)
     if k and k["wins"] + k["losses"] >= 10 and not c.get("unrated") and c.get("ovr") is not None:   # fan picks: capped correction (community.py), 10+ picks first
-        o = max(c["ovr"] - 3, min(c["ovr"] + 3, min(97, round(c["ovr"] + k["d"]))))
+        o = max(60, c["ovr"] - 3, min(c["ovr"] + 3, 97, round(c["ovr"] + k["d"])))
         c["model"] = dict(c.get("model") or {}, comm=dict(wins=k["wins"], losses=k["losses"], ovr=k["d"]))
         if o != c["ovr"]:
             c["ovr"] = o; c["tier"] = "emerald" if o >= 90 else "diamond" if o >= 80 else "gold" if o >= 70 else "silver" if o >= 60 else "bronze"

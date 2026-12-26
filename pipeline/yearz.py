@@ -46,6 +46,8 @@ def year_scores(rs):
         for r in yrs: tm[r["team"]] += r["rounds"]
         rounds = sum(r["rounds"] for r in yrs); maps = sum(r["maps"] or 0 for r in yrs)
         stats = {k: wavg(yrs, k) for k in ("R", "ACS", "KD", "KAST", "ADR", "KPR", "APR")}
+        kd = [(r["KPR"] * r["rounds"], r["KD"]) for r in yrs if r["KPR"] and r["KD"]]                    # the year's kills over its deaths, not an average of event ratios
+        if kd: stats["KD"] = sum(k for k, _ in kd) / sum(k / d for k, d in kd)
         fk, fd = wavg(yrs, "_fkpr"), wavg(yrs, "_fdpr")                  # first kills / deaths per round
         rd = lambda v, d=None: None if v is None else round(v) if d is None else round(v, d); pc = lambda v, d=None: rd(None if v is None else 100 * v, d)
         out[yr] = dict(z=z, AF=AF, role=role, rounds=rounds, maps=maps, team=tm.most_common(1)[0][0], R=stats["R"],

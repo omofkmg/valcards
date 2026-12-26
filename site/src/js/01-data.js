@@ -46,8 +46,8 @@ const ATTRS = [
   ["ENTRY","Entry: net opening duels per round vs the agent average, Operator effect removed"],
   ["IMPACT","Impact: damage beyond what kills explain, plus multi-kill rounds"],
   ["CLUTCH","Clutch: clutches won per round, weighted by difficulty"],
-  ["UTILITY","Utility: assists, plants/defuses and non-kill KAST, each against the agent average"],
-  ["CONSIST","Consistency: KAST"]
+  ["UTILITY","Utility: assists, and rounds he helped in without a kill"],
+  ["CONSIST","Consistency: KAST, and how rarely he has a bad map"]
 ];
 const EV_W = {"Kickoff":1,"Stage 1":1.5,"Stage 2":2,"Santiago":3,"London":3.5,"Shanghai":4};
 const EV_SUB = {"Shanghai":"Champions","London":"Masters","Santiago":"Masters","Stage 2":"Regional leagues","Stage 1":"Regional leagues","Kickoff":"Regional leagues"};

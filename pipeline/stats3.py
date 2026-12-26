@@ -7,6 +7,10 @@ One model per stat, fitted on every map of the season at once (a ridge regressio
 Every effect starts at zero and is believed in proportion to its evidence, counted in rounds. That gives each player's
 line against average opposition, with the agent he played taken out, and pulls short records toward his league's average.
 
+Are the league and agent corrections too strong? bench.py --check fits the model without an event and looks at what really
+happened there: all of the expected gap between the leagues showed up (100%, range 62 to 138%), and so did the change when a
+player picks another agent than usual (105%, 87 to 123%). Weaker corrections (half, three quarters, none) did worse or the same.
+
 Why this and not a correction by team Elo (the model until December 2026): bench.py rates players from the maps before an
 event and checks the ratings on the event. Of two opponents on a later map the higher-rated one did better in 56.6% of
 cases (Elo version 55.2%, plain VLR rating 54.6%), of two teammates in 54.8% (53.8%, 54.2%), and the stronger line-up won
@@ -24,9 +28,10 @@ ELO_K = 24
 HALF_LIFE = 240          # days after which a map counts half (from the season's last map)
 INTL = 1.5               # Masters and Champions maps count one and a half times
 EVID = dict(league=1500, team=800, agent=1500)      # rounds before a league, team or agent effect is half believed
-EVIDENCE = dict(R=219, kpr=170, dpr=175, apr=112, fkpr=114, fdpr=225, adr=176, kast=338, mk=171, clp=1626, plde=45, kastnk=219)     # the same for a player's own line, per stat (measured on 2026: _evidence)
+EVIDENCE = dict(R=219, kpr=170, dpr=175, apr=112, fkpr=114, fdpr=225, adr=176, kast=338, mk=171, clp=1626, kastnk=219, bad=640)     # the same for a player's own line, per stat (measured on 2026: _evidence)
 CLUTCH_W = {"c1": 1, "c2": 2, "c3": 3.5, "c4": 5, "c5": 7}
-STATS = ["R", "kpr", "dpr", "apr", "fkpr", "fdpr", "adr", "kast", "mk", "clp", "plde", "kastnk"]
+BAD = 0.75               # a map with a rating under this is a bad map: one in five
+STATS = ["R", "kpr", "dpr", "apr", "fkpr", "fdpr", "adr", "kast", "mk", "clp", "kastnk", "bad"]
 ROLES = ["Duelist", "Initiator", "Controller", "Sentinel", "Flex"]
 ATTRS = ["FIREPOWER", "ENTRY", "IMPACT", "CLUTCH", "UTILITY", "CONSIST"]
 SCORE = {"R": .70, "dpr": -.10, "adr": .10, "kast": .10}     # the rating score, per standard deviation of each stat
@@ -40,24 +45,26 @@ def _lin(target, feats, data):
     return np.linalg.lstsq(X * w[:, None], y * w, rcond=None)[0]
 _kda = lambda r: [1.0, r["K"] / r["rounds"], r["D"] / r["rounds"], (r["A"] or 0) / r["rounds"], (r["ACS"] or 0) / 100]
 _full = lambda r: _kda(r) + [r["ADR"] / 100, r["KAST"] / 100]
-_ok = [r for r in rows if r["R"] is not None and r["ADR"] and r["KAST"] and r["ACS"]]
-# vlr.gg lacks the rating (and for some maps damage and KAST) of 73 maps played in China: estimated from the rest of the line
-FILL = dict(R=_lin(lambda r: r["R"], _full, _ok), R0=_lin(lambda r: r["R"], _kda, _ok), ADR=_lin(lambda r: r["ADR"], _kda, _ok), KAST=_lin(lambda r: r["KAST"], _kda, _ok))
+# vlr.gg lacks the rating (and for some maps damage and KAST) of 73 maps played in China: estimated from the rest of the line.
+# Checked by hiding known ratings: off by 0.08 a map, next to 0.32 between one player's own maps, so they count in full.
+def fill_from(data):
+    ok = [r for r in data if r["R"] is not None and r["ADR"] and r["KAST"] and r["ACS"]]
+    return dict(R=_lin(lambda r: r["R"], _full, ok), R0=_lin(lambda r: r["R"], _kda, ok), ADR=_lin(lambda r: r["ADR"], _kda, ok), KAST=_lin(lambda r: r["KAST"], _kda, ok))
+FILL = fill_from(rows)
 
-def per_map(r):
+def per_map(r, FILL=FILL):
     """Every stat of one player on one map, per round. None where vlr.gg has nothing."""
     rd = r["rounds"]; a = r["adv"]; kda = _kda(r) if r["ACS"] else None
     adr = r["ADR"] or (float(np.dot(FILL["ADR"], kda)) if kda else None); kast = r["KAST"] or (float(np.dot(FILL["KAST"], kda)) if kda else None)
     R = r["R"]
     if R is None and kda: R = float(np.dot(FILL["R"], _full(r))) if r["ADR"] and r["KAST"] else float(np.dot(FILL["R0"], kda))
     d = dict(R=R, kpr=r["K"] / rd, dpr=r["D"] / rd, apr=None if r["A"] is None else r["A"] / rd,
-             fkpr=None if r["FK"] is None or not r["KAST"] else r["FK"] / rd, fdpr=None if r["FD"] is None or not r["KAST"] else r["FD"] / rd, adr=adr, kast=kast)
+             fkpr=None if r["FK"] is None or not r["KAST"] else r["FK"] / rd, fdpr=None if r["FD"] is None or not r["KAST"] else r["FD"] / rd, adr=adr, kast=kast, bad=None if R is None else float(R < BAD))
     if a:
         d["mk"] = (a["k2"] + 2 * a["k3"] + 3 * a["k4"] + 4 * a["k5"]) / rd
         d["clp"] = sum(CLUTCH_W[c] * a[c] for c in CLUTCH_W) / rd
-        d["plde"] = (a["pl"] + a["de"]) / rd
         d["kastnk"] = kast / 100 - (r["K"] - a["k2"] - 2 * a["k3"] - 3 * a["k4"] - 4 * a["k5"]) / rd if kast else None     # KAST rounds without a kill
-    else: d.update(mk=None, clp=None, plde=None, kastnk=None)
+    else: d.update(mk=None, clp=None, kastnk=None)
     return d
 
 def day(r): return datetime.date.fromisoformat(r["date"][:10]).toordinal()
@@ -102,10 +109,11 @@ class Fit:
 
 class Layer:
     def __init__(self, TEAMS, data=None):
+        fill = FILL if data is None else fill_from(data)          # a part of the season (bench.py) fills its own gaps
         self.rows = data = rows if data is None else data; self.TEAMS = TEAMS
         self.elo = build(TEAMS, data); last = max(day(r) for r in data)
         for r in data:
-            r["_m"] = per_map(r); r["_lg"] = region_of(r["team"], r["region"], TEAMS); r["_olg"] = region_of(r["opp"], r["region"], TEAMS)
+            r["_m"] = per_map(r, fill); r["_lg"] = region_of(r["team"], r["region"], TEAMS); r["_olg"] = region_of(r["opp"], r["region"], TEAMS)
             r["_w"] = r["rounds"] * 0.5 ** ((last - day(r)) / HALF_LIFE) * (INTL if r["region"] == "Intl" else 1.0); r["_oppelo"] = self.elo.get(r["opp"], LEAGUE_ELO.get(r["region"], 1450))
         self.by = collections.defaultdict(list)
         for r in data: self.by[r["pid"]].append(r)
@@ -165,7 +173,7 @@ class Model:
         self.past = past; self.L = L = layer; self.field = field; self.players = players; self.k = dict({s: L.k[s]["k"] for s in STATS}, op=150.0)
         self.raw = {pid: L.agg(L.by[pid], field) for pid in players if pid in L.by}
         self.pool = pool = [p for p in self.raw if players[p]["rounds"] >= POOL_MIN]
-        keys = STATS + ["op"]
+        keys = STATS + ["op"]; self.bad_fit = None
         def wm(ids, s, empty=None):
             v = [(self.raw[i][0][s], self.raw[i][1][s]) for i in ids if self.raw[i][0][s] is not None]; t = sum(n for _, n in v)
             return sum(x * n for x, n in v) / t if t else empty
@@ -173,6 +181,9 @@ class Model:
         self.all_mean = {s: wm(pool, s) for s in keys}
         self.league_mean = {l: {s: wm([p for p in pool if players[p]["region"] == l], s, self.all_mean[s]) for s in keys} for l in LEAGUES}
         self.role_shift = {ro: {s: (wm([p for p in pool if players[p]["natural_role"] == ro], s, self.all_mean[s]) - self.all_mean[s]) if field == "_a" or s == "op" else 0.0 for s in keys} for ro in ROLES}
+        # the share of bad maps to expect from a KAST: what a player's own share is pulled toward, and all there is for event totals
+        q = [self.raw[p] for p in pool if self.raw[p][0]["bad"] is not None and self.raw[p][0]["kast"] is not None]; w = np.sqrt([n["bad"] for _, n in q])
+        b = np.linalg.lstsq(np.array([[1, a["kast"]] for a, _ in q]) * w[:, None], np.array([a["bad"] for a, _ in q]) * w, rcond=None)[0]; self.bad_fit = (float(b[0]), float(b[1]))
         self.begin = {p: self._begin(p) for p in self.raw}
         self.S = {p: self.shrink(self.raw[p][0], self.raw[p][1], *self.begin[p]) for p in self.raw}
         # the score's scale
@@ -185,7 +196,7 @@ class Model:
         self.op_fk, self.op_fd = (float(np.linalg.lstsq(X, np.array([self.S[i][s] for i in pool]), rcond=None)[0][1]) for s in ("fkpr", "fdpr"))
         self.fk_role = {ro: st.mean(self.fk(self.S[i]) for i in pool if players[i]["natural_role"] == ro) for ro in ROLES}
         self.cmu, self.csd = {}, {}
-        for s in ("apr", "kastnk", "plde", "mk"): c = [self.S[i][s] for i in pool]; self.cmu[s], self.csd[s] = st.mean(c), st.pstdev(c)
+        for s in ("apr", "kastnk", "mk", "kast", "bad"): c = [self.S[i][s] for i in pool]; self.cmu[s], self.csd[s] = st.mean(c), st.pstdev(c)
         c = [self.adra(self.S[i]) for i in pool]; self.cmu["adra"], self.csd["adra"] = st.mean(c), st.pstdev(c)
         self.A = {p: self.attrs(self.S[p], players[p]["natural_role"]) for p in self.S}
         self.amu = {a: st.mean(self.A[i][a] for i in pool) for a in ATTRS}; self.asd = {a: st.pstdev(self.A[i][a] for i in pool) for a in ATTRS}
@@ -202,7 +213,9 @@ class Model:
         return t, k
     def shrink(self, stats, n, target, k=None):
         k = k or self.k
-        return {s: t if stats.get(s) is None else (n.get(s, 0) * stats[s] + k[s] * t) / (n.get(s, 0) + k[s]) for s, t in target.items()}
+        S = {s: t if stats.get(s) is None else (n.get(s, 0) * stats[s] + k[s] * t) / (n.get(s, 0) + k[s]) for s, t in target.items()}
+        if self.bad_fit: t = self.bad_fit[0] + self.bad_fit[1] * S["kast"]; S["bad"] = t if stats.get("bad") is None else (n["bad"] * stats["bad"] + k["bad"] * t) / (n["bad"] + k["bad"])
+        return S
 
     # ---- the rating score
     def perf(self, S): return sum(c * (S[s] - self.smu[s]) / self.ssd[s] for s, c in SCORE.items())
@@ -214,13 +227,12 @@ class Model:
     def fd(self, S): return S["fdpr"] - self.op_fd * (S["op"] - self.op_mu)
     def zc(self, s, v): return (v - self.cmu[s]) / self.csd[s]
     def attrs(self, S, role):
-        help_ = 0.5 * self.zc("apr", S["apr"]) + 0.25 * self.zc("kastnk", S["kastnk"])
         return dict(FIREPOWER=50 * (S["kpr"] / S["dpr"] - 0.7) + 60 * (S["kpr"] - 0.5),
                     ENTRY=250 * (self.fk(S) - self.fd(S)) + 100 * (self.fk(S) - self.fk_role[role]),
                     IMPACT=0.5 * self.zc("adra", self.adra(S)) + 0.5 * self.zc("mk", S["mk"]),
                     CLUTCH=100 * S["clp"],
-                    UTILITY=help_ + 0.25 * self.zc("plde", S["plde"]) if role in ("Sentinel", "Controller") else help_ / 0.75,     # plants and defuses mostly show who is handed the spike
-                    CONSIST=S["kast"])
+                    UTILITY=(2 * self.zc("apr", S["apr"]) + self.zc("kastnk", S["kastnk"])) / 3,
+                    CONSIST=0.5 * self.zc("kast", S["kast"]) - 0.5 * self.zc("bad", S["bad"]))     # half KAST, half how rarely he has a bad map. How much a rating swings from map to map is no trait (odd against even maps: 0.18)
 
     def event(self, pid, ev, nref=None):
         """One event's line pulled toward the player's own season line. nref: treat the run as this many rounds

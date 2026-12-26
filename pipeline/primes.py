@@ -6,7 +6,8 @@ only, an international title or MVP adds 0.25, long international runs up to 0.1
 more rounds.
 PRIME OVR = the OVR formula on that year's score (plus a leader's point), floored at
 season + 2, eased hard into the cap (94; 97 for a 90+ season card; 98 for a 97), and at least +1 over the season card.
-Face attributes: that year's, +2, never below the season card's. First-year players have no year yet: no PRIME."""
+Face attributes: that year's, +2, never below the season card's. 2026 counts as a year, so a 2026 rookie has one; a newcomer
+without a VCT year has no PRIME yet."""
 import json
 import build_cards2 as b
 from model2 import players as P26

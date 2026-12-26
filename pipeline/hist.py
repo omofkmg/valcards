@@ -94,7 +94,7 @@ def value(r, s, agents=True):
     below VCT: the fitted translation to VCT level, agents taken out."""
     if not r.get("tier"): return PAST.value(r, s, agents)
     v = r["_v"][s]
-    return None if v is None else v * TF.get(r["tier"], {}).get(s, 1.0) - (PAST._agents(r, s) if agents else 0.0)
+    return None if v is None else (v - (PAST._agents(r, s) if agents else 0.0)) * TF.get(r["tier"], {}).get(s, 1.0)
 def line(rs, agents=True, relf=None):
     S, n = {}, {}
     for s in past.BASE:
@@ -201,6 +201,8 @@ def rows_for(pid):
 def rate(rs, league=None):
     """(z, role, face stats, face attrs, reliability) for a set of rows. league: where he plays now, for rows below VCT."""
     w = lambda r: (stats3.INTL if not r.get("tier") and not r["_reg"] else 1.0) * rel_of(r) * r["rounds"]
+    if not sum(w(r) for r in rs):                                    # his rows say nothing about VCT (a tier with too few movers): the average first-year player
+        role = role_of(rs, lambda r: r["rounds"]); S = FACE.target(role); return PRIOR, role, S, FACE.attrs(S, role), 0.0
     role = role_of(rs, w)
     z_all, S, a = z_of(rs, role, rel_of)
     # reliability of the pooled line: the average over what went into it (same weights). A 100-round cameo in VCT does not
@@ -210,13 +212,13 @@ def rate(rs, league=None):
     return PRIOR + k * (z_all - PRIOR) + low * SHIFT.get(league, 0.0), role, S, a, k      # carry the score, not the raw stats, toward a first-year prior
 
 if __name__ == "__main__":
-    c27 = json.load(open("cards2027.json"))
+    c27 = json.load(open("cards2027.json")); start27 = {}
     for c in c27["cards"]:
         if not c["unrated"]: continue
         rs = sorted(rows_for(str(c["pid"])), key=lambda r: (yr_of(r), int(r["eid"])))
         if not rs: continue
         z, role, S, a, k = rate(rs, c.get("region"))
-        ovr = round(b.soft(b.ovr_from(z)))
+        ovr = b.regular(z); start27[str(c["pid"])] = dict(z=round(float(z), 4), rel=round(float(k), 4), role=role, face={s: round(float(v), 6) for s, v in S.items()})
         rounds = rounds_of(rs)
         shown = lambda r, key: None if key in r.get("est", ()) and key != "R" else r.get(key)       # estimated ADR / KAST feed the rating but are not printed as if recorded
         def wavg(key, f=shown):
@@ -249,3 +251,4 @@ if __name__ == "__main__":
     left = [(c["ign"], c["team"]) for c in c27["cards"] if c["unrated"]]
     print(len(left), "still without a rating:", left)
     json.dump(c27, open("cards2027.json", "w"), ensure_ascii=False)
+    json.dump(start27, open("start27.json", "w"))               # where these players' 2027 lines start (season27.py): the score, how much it says, the card's face

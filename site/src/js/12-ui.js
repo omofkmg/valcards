@@ -165,7 +165,7 @@ uiSafe("how", () => {
   function facts(){            /* counted from the cards on the site */
     const o = RATED.map(c => c.ovr), avg = o.reduce((a, b) => a + b, 0) / o.length, share = o.filter(x => Math.abs(x - avg) <= 8).length / o.length;
     $("#howavg").innerHTML = `The average pro is a <b>${Math.round(avg)}</b>. About ${Math.round(share * 20) * 5}% of them are within 8 points of that.`;
-    $("#howtiers").innerHTML = Object.keys(TIER_WORD).map(t => { const n = tierCards(t).length; return `<li class="t-${t}"><b>${TIER_NAME[t]}</b><span>${TIER_WORD[t]}</span><i>${n || "none yet"}</i></li>`; }).join("");
+    $("#howtiers").innerHTML = Object.keys(TIER_WORD).filter(t => t !== "bronze" || tierCards(t).length).map(t => { const n = tierCards(t).length; return `<li class="t-${t}"><b>${TIER_NAME[t]}</b><span>${TIER_WORD[t]}</span><i>${n || "none yet"}</i></li>`; }).join("");
   }
   document.addEventListener("click", e => { const b = e.target.closest("[data-how]"); if (b){ facts(); d.showModal(); d.focus({preventScroll: true}); $(".p-scroll", d).scrollTop = 0; } });
   $("#howclose").addEventListener("click", () => d.close());

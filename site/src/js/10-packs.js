@@ -201,7 +201,7 @@ const KIND_NAME = {starter: "Starter pack", daily: "Daily pack", weekly: "Weekly
 function oddsHTML(){
   return `<details class="odds"><summary>What's in each pack</summary><div class="odds-b">
       <p><b>Starter</b> (once, when you first sign in): one event card (WINNER 60%, CHAMP 30%, MVP 10%); one player's season card together with his PRIME (70–79 45%, 80–89 40%, 90+ 15%); six season cards; a head coach.</p>
-      <p><b>Daily</b> (3 cards, after ${PICKS_NEEDED} picks; resets at your midnight): each card is a season card 85%, a PRIME 8%, a head coach 5%, an MVP, CHAMP or WINNER 2%. Season cards: 50–59 16%, 60–69 30%, 70–79 33%, 80–89 16%, 90+ 5%. It opens by itself after your fifth pick.</p>
+      <p><b>Daily</b> (3 cards, after ${PICKS_NEEDED} picks; resets at your midnight): each card is a season card 85%, a PRIME 8%, a head coach 5%, an MVP, CHAMP or WINNER 2%. Season cards: 60–69 36%, 70–79 39%, 80–89 19%, 90+ 6%. It opens by itself after your fifth pick.</p>
       <p><b>Weekly special</b> (every 7 days after you open one): 2 PRIME cards and 1 MVP, CHAMP or WINNER (WINNER 55%, CHAMP 30%, MVP 15%).</p>
       <p><b>Monthly ICON</b> (every 30 days after you open one): 2 ICON cards and 1 MVP.</p>
       <p>A PRIME only drops for a player whose season card is already in your club; if you have none to upgrade, you get a season card instead. Cards you don't own come first; you only get a duplicate once a pool is used up. Free agents turn up less often. Duplicates are yours to trade.</p>

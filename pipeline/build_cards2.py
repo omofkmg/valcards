@@ -16,26 +16,26 @@ IGL_OVR = 1              # calling a game costs a leader some of his own numbers
 def igl_bonus(p): return IGL_OVR if p and is_igl(p) else 0
 def ovr_from(z, leader=0): return 77 + 8 * z + leader
 
-# Soft ceiling (and floor) for regular cards: unchanged from 60 to 94, then each extra point counts for less,
-# heading toward 98.45. Nobody can round past 98, and the gaps between top players shrink
-# but don't disappear. Special cards (MVP, winners) still go to 99.
-_KNEE, _ROOM = 92.0, 5.45   # regular cards top out at 97 (asymptote 97.45)
-_FLOOR_KNEE = 50.0   # bend at the bottom: straight from 50 to 92
-def soft(x):
-    if x > _KNEE: return _KNEE + _ROOM * math.tanh((x - _KNEE) / _ROOM)
-    if x < _FLOOR_KNEE: return _FLOOR_KNEE + 4.45 * math.tanh((x - _FLOOR_KNEE) / 4.45)
-    return x
+# Regular cards run from 60 to 97. Straight up to 92; above it each extra point counts for less, heading toward 97.45, so
+# the gaps between top players shrink but don't disappear. Special cards (MVP, winners) go to 99.
+FLOOR, _KNEE, _ROOM = 60, 92.0, 5.45
+def soft(x): return _KNEE + _ROOM * math.tanh((x - _KNEE) / _ROOM) if x > _KNEE else x
+def regular(z, leader=0):
+    """The OVR printed on a season card."""
+    return max(FLOOR, round(soft(ovr_from(z, leader))))
 
-def base_ovr(p): return round(soft(ovr_from(p["zs"], igl_bonus(p))))
+def base_ovr(p): return regular(p["zs"], igl_bonus(p))
 _LINES = {f: {p: LAYER.agg(LAYER.by[p], f)[0] for p in MODEL.S} for f in ("_m", "_a", "_n")}
 _AVG = {f: {k: _st.mean(_LINES[f][p][k] for p in MODEL.pool if _LINES[f][p][k] is not None) for k in _s3.SCORE} for f in _LINES}
 def why(pid, leader=0):
     """How a season number comes about, in OVR points around the average pro's 77: what the season's stats alone would give,
-    then what the opposition, the agents and his earlier seasons change (each step measured against the average pro's), then
-    the leader's point; last, whether he had earlier seasons. The curve near the top and the rounding are left out; the page settles them."""
+    then what the opposition and the agents change (each step measured against the average pro's), how far a season of that
+    length is pulled toward his league's average, what his own earlier seasons change (nothing when he has none), and the
+    leader's point. The curve near the top and the rounding are left out; the page settles them."""
     if any(_LINES[f][pid][k] is None for f in _LINES for k in _s3.SCORE): return None
-    at = [ovr_from(MODEL.zscore({k: _LINES[f][pid][k] - _AVG[f][k] + MODEL.smu[k] for k in _s3.SCORE})) for f in ("_m", "_a", "_n")] + [ovr_from(MODEL.z[pid])]
-    return [round(x, 1) for x in (at[0] - 77, at[1] - at[0], at[2] - at[1], at[3] - at[2], leader)] + [1 if PAST.start(pid) else 0]
+    p = players[pid]; alone = MODEL.shrink(*MODEL.raw[pid], MODEL.target(p["natural_role"], p["region"]))       # the same season without his past
+    at = [ovr_from(MODEL.zscore({k: _LINES[f][pid][k] - _AVG[f][k] + MODEL.smu[k] for k in _s3.SCORE})) for f in ("_m", "_a", "_n")] + [ovr_from(MODEL.zscore(alone)), ovr_from(MODEL.z[pid])]
+    return [round(float(x), 1) for x in (at[0] - 77, at[1] - at[0], at[2] - at[1], at[3] - at[2], at[4] - at[3], leader)]
 def tier_for(o): return "emerald" if o >= 90 else "diamond" if o >= 80 else "gold" if o >= 70 else "silver" if o >= 60 else "bronze"
 
 # Face attributes: 71 = pool average, 13 points per standard deviation, then an S-curve
@@ -61,10 +61,11 @@ def _run_perf():
             seen.add((r["gid"], r["team"])); a = agg[r["team"]]; a[0] += r["won"]; a[1] += r["lost"]; a[2].append(r["_oppelo"])
         for t, (w, l, o) in agg.items(): out[(t, ev)] = _st.mean(o) + 400 * math.log10(w / l)
     return out
-RUN_PERF = _run_perf(); _PMU = _st.mean(RUN_PERF.values()); _PSD = _st.pstdev(RUN_PERF.values())
+RUN_PERF = _run_perf(); _PMU = {ev: _st.mean(v for (t, e), v in RUN_PERF.items() if e == ev) for ev in ("M1", "M2", "CH")}
+_PSD = math.sqrt(_st.mean((v - _PMU[ev]) ** 2 for (t, ev), v in RUN_PERF.items()))       # how far apart the teams at one event are
 WIN_ROUNDS = _st.mean(sum(r["rounds"] for r in LAYER.by[p["pid"]] if r["ev"] == ev)
                       for ev, tag in WINNERS for p in players.values() if any(e["code"] == ev and e["team"] == tag for e in p["events"]))
-def dominance_z(tag, ev): return (RUN_PERF[(tag, ev)] - _PMU) / _PSD
+def dominance_z(tag, ev): return (RUN_PERF[(tag, ev)] - _PMU[ev]) / _PSD      # next to the other teams at that event
 DOM_OVR, LIFT_W = 1.2, 0.75      # winner cards: points per SD of run dominance; how much of the gap between event and season form counts
 
 KIND = {"KO": "kickoff", "S1": "stage", "S2": "stage", "M1": "masters", "M2": "masters", "CH": "champions"}
@@ -117,13 +118,12 @@ for ev, tag, mvp, city, troph in SPECIAL:
         R_ = top + 0.45 - 92
         ease = lambda x: 92 + R_ * math.tanh((x - 92) / R_) if x > 92 else x   # eases into the cap from 92 instead of cutting
         if p["ign"].lower() == mvp:
-            c = card(p, "mvp", ev, 99, f"MVP · {'Champions' if ev == 'CH' else 'Masters'} {city}", troph)
-            if mvp == "erde": c["attrs"]["CLUTCH"] = 99
+            c = card(p, "mvp", ev, 99, f"MVP · {'Champions' if ev == 'CH' else city} '26", troph)
         else:
             wov = max(90, round(ease(wov)))
             c = card(p, "champions" if ev == "CH" else "masters", ev, wov,
-                     "Champions 2026 Winner" if ev == "CH" else f"Masters {city} Winner", troph)
-        c["model"]["why"] = [base_ovr(p), boost, round(lift, 1), round(dom, 1), max(MVP_BONUS, round(99 - wov)) if p["ign"].lower() == mvp else 0]      # his season card, the title, his form at the event, the team's run, the MVP
+                     "Champions '26 Winner" if ev == "CH" else f"Masters {city} '26 Winner", troph)
+        c["model"]["why"] = [base_ovr(p), boost, round(float(lift), 1), round(float(dom), 1), max(MVP_BONUS, round(99 - wov)) if p["ign"].lower() == mvp else 0]      # his season card, the title, his form at the event, the team's run, the MVP
         cards.append(c)
 # PRIME (made in primes.py): the player's best VCT year, shown as his card with upgraded numbers. The year score is
 # eased hard into a cap of 94 (97 if the season card is 90+, 98 for a 97), floored at season + 2 before easing and

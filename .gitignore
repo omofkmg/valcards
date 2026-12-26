@@ -9,6 +9,7 @@ pipeline/icons/icon_model.json
 pipeline/primes.json
 pipeline/live.json
 pipeline/season_update.json
+pipeline/start27.json
 worker/node_modules/
 *.part
 worker/.wrangler/

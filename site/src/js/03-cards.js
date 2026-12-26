@@ -128,9 +128,9 @@ function coachBackHTML(c){
 }
 /* how a number comes about, in whole points that add up to it */
 function whyHTML(c, m){
-  let p; const w = m.why, fixed = new Set(["Average pro", "Season card", "Leader", "MVP"]);
-  if (c.kind === "season" && w) p = [["Average pro", 77], ["His stats", w[0]], ["Opposition", w[1]], ["Agents", w[2]], [w[5] ? "Past years" : "First year", w[3]], ["Leader", w[4]]];
-  else if (c.kind === "season" && m.was != null) p = [["2026 card", m.was], ["2027 so far", m.base_ovr - m.was]];
+  let p; const w = m.why, fixed = new Set(["Average pro", "Season card", "Before 2027", "Leader", "MVP"]);
+  if (c.kind === "season" && w) p = [["Average pro", 77], ["His stats", w[0]], ["Opposition", w[1]], ["Agents", w[2]], ["Sample size", w[3]], ["Past years", w[4]], ["Leader", w[5]]];
+  else if (c.kind === "season" && m.was != null) p = [["Before 2027", m.was], ["2027 so far", m.base_ovr - m.was]];
   else if (c.kind === "prime" && m.base_ovr != null) p = [["Season card", m.base_ovr], ["His " + esc(c.prime_year) + " season", c.ovr - m.base_ovr]];
   else if (c._sp && w) p = [["Season card", w[0]], ["Title", w[1]], ["Event form", w[2]], ["Team's run", w[3]], ["MVP", w[4]]];
   else return "";
@@ -162,13 +162,13 @@ function backHTML(c, failed){
     ${(c.titles || []).length ? `<p class="b-titles"><b>2026 titles</b>${titlesOf(c).map(t => `<span class="tro k-${esc(t.kind)}" aria-hidden="true">${TROPHY[t.kind] || ""}</span>${esc(t.name)}`).join("")}</p>` : ""}
     ${c.kind === "mvp" && c.year ? `<p class="b-titles"><b>MVP</b><span class="tro k-${esc(c.trophy || "masters")}" aria-hidden="true">${TROPHY[c.trophy || "masters"] || ""}</span>${esc(c.featured_event)}</p>` : ""}
     ${c.icon ? `<p class="b-titles"><b>ICON</b><span class="tro k-${esc(c.trophy)}" aria-hidden="true">${TROPHY[c.trophy] || ""}</span>${esc(c.featured_event)} ${c.icon_kind === "mvp" ? "MVP" : "top 5"}</p>` : ""}
-    <div class="b-cap"><span>${c._sp && c.year && c.year < 2026 ? esc(c.featured_event) : c.historical ? esc(c.label || "2024–25 stats") : c.kind === "prime" ? "Best year: " + esc(c.featured_event) : esc(c.scope_label || "2026 season")}</span><i>${esc(s.maps)} maps, ${esc(s.rounds)} rounds</i></div>
+    <div class="b-cap"><span>${c._sp && c.year && (c.icon || c.year !== 2026) ? esc(c.featured_event) : c.historical ? esc(c.label || "2024–25 stats") : c.kind === "prime" ? "Best year: " + esc(c.featured_event) : esc(c.scope_label || "2026 season")}</span><i>${esc(s.maps)} maps, ${esc(s.rounds)} rounds</i></div>
     <div class="season">
       <div><b>${c.vlr_est ? "~" : ""}${f2(s.R)}</b><span>Rating</span></div><div><b>${f0(s.ACS)}</b><span>ACS</span></div><div><b>${f2(s.KD)}</b><span>K:D</span></div><div><b>${pct(s.KAST)}</b><span>KAST</span></div><div><b>${f1(s.ADR)}</b><span>ADR</span></div>
       <div><b>${f2(s.KPR)}</b><span>KPR</span></div><div><b>${f2(s.APR)}</b><span>APR</span></div><div><b>${s.FK == null ? "–" : f1(s.FK) + "%"}</b><span>FK%</span></div><div><b>${s.FD == null ? "–" : f1(s.FD) + "%"}</b><span>FD%</span></div><div><b>${s.CL == null ? "–" : f1(s.CL) + "%"}</b><span>CL%</span></div>
     </div>
     ${whyHTML(c, m)}
-    <div class="b-cap"><span>By event</span><i>${c._sp ? "Card is from " + esc(c.featured_event) : c.kind === "prime" ? "Card uses the whole year" : c.historical ? "Card uses all of these" : "Card uses the whole season"}</i></div>
+    <div class="b-cap"><span>By event</span><i>${c._sp ? "Card is from " + esc(c.featured_event) : c.kind === "prime" ? "Card uses the whole year" : c.historical ? "Card uses all of these" : c.kind === "season" && m.was != null ? "2027 moves the card he had" : "Card uses the whole season"}</i></div>
     <div class="b-scroll" tabindex="0" role="group" aria-label="Stats by event">
       <table class="ev${ev.length > 3 ? " many" : ""}">
         <colgroup><col>${ev.map(() => '<col class="e">').join("")}</colgroup>
