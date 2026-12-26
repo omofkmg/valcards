@@ -52,7 +52,7 @@ dialog.how-dlg{width:min(1180px,calc(100vw - 20px))}
 .hw-k{display:grid;gap:7px}
 .hw-k li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;align-items:start}
 .hw-k i{padding:5px 0 3px;clip-path:var(--cut);text-align:center;font:800 14px/1.1 var(--cond);letter-spacing:.05em}
-.k-season{background:#dcb558;color:#231603}.k-prime{box-shadow:inset 0 0 0 1.5px var(--bone);color:var(--bone)}.k-mvp{background:var(--red);color:#fff}.k-champ{background:#f6e3a1;color:#060606}.k-winner{background:#5b3fd6;color:#fff}.k-icon{background:#fffdf3;color:#2a1d08}.k-coach{background:#3d444e;color:#fff}
+.k-season{background:#dcb558;color:#231603}.k-prime{box-shadow:inset 0 0 0 1.5px var(--bone);color:var(--bone)}.k-mvp{background:var(--red);color:#fff}.k-champ{background:#f6e3a1;color:#060606}.k-winner{background:#3f55dc;color:#fff}.k-icon{background:#fffdf3;color:#2a1d08}.k-coach{background:#3d444e;color:#fff}
 .hw-d{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:0}
 .hw-d dt{color:var(--bone);font:800 15px/1.45 var(--cond);letter-spacing:.03em}
 .hw-d dd{margin:0}

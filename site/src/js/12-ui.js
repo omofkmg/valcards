@@ -126,7 +126,7 @@ uiSafe("best squad", () => main.addEventListener("click", e => {
 }));
 
 const SETS_OUT = [
-  ["season", "Season", "#d3ec52", "Every pro's current card. It moves as matches are played.", "In starter and daily packs"],
+  ["season", "Season", "#3fd68a", "Every pro's current card. It moves as matches are played.", "In starter and daily packs"],
   ["prime", "PRIME", "#ece8e1", "The same player in his best VCT year.", "Two in every weekly special"],
   ["event", "Event", "#ff4655", "MVP, CHAMP and WINNER cards: the rosters that won an international, 2021 to now.", "One in every starter and weekly pack"],
   ["icon", "ICON", "#e2bd5c", "The five best-rated players of every international.", "Two in every monthly pack"],
