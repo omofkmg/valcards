@@ -77,16 +77,18 @@ const bigPhoto = html => html.replace('sizes="' + GRID_SIZES + '"', 'sizes="' + 
 /* A hide flag is {hidden:true, path}. Legacy flags (no path) keep hiding the static photo they were set on,
    but not a newly approved refresh (photos/refresh-...). A flag with a path only hides that exact file,
    so a later replacement shows until the owner removes it too. */
+const NEWER = /^photos\/(refresh|action|event|icon)-/;       /* photos found after the owner's own uploads */
 const manHidden = pid => {
   const h = shared.hide[pid], m = shared.man[pid];
   if (!h || !m) return false;
-  if (h === true) return !m.startsWith("photos/refresh-");
+  if (h === true) return !NEWER.test(m);
   return h === m;
 };
 /* Owner-approved refreshes that replace a specific earlier upload. The refresh wins only while that exact
    upload is still the one in the database; any new owner upload (a different id) wins again. */
 const REFRESH_OVER = {"ivy-masters": "c21a545eec7aca263d905f8f11722815", "lukxo-champions": "cb7f463a891e435d87563766f6bdde53", "kingg-masters": "c75c889b1a52539f172dac0d45dc1836", "blowz-masters": "deacd58b72f3ed1d36a190e314b32a9a", "sato-masters": "1e2eef6dffbedb034a3ed039448b0643", "neon-mvp": "b295a1eba7378a89249d6511b16fa87c", "spike-masters": "25a1a2aef6e6994892ee7cf329d7ff2a", "50025": "84469e02b9d92c53f738299231f8c538", "54487": "96b360cec354da032e12936a7a8d5d06", "c1030": "e1656c7a20ac040f205423d342cfc507"};
-const dbWins = pid => !!shared.db[pid] && !(REFRESH_OVER[pid] && REFRESH_OVER[pid] === cloudIds[pid] && (shared.man[pid] || "").startsWith("photos/refresh-"));
+Object.assign(REFRESH_OVER, LIVE.over || {});          /* the claude.ai copy: build.py lists the uploads that a newer event photo replaces */
+const dbWins = pid => !!shared.db[pid] && !(REFRESH_OVER[pid] && REFRESH_OVER[pid] === cloudIds[pid] && NEWER.test(shared.man[pid] || ""));
 const sharedOf = pid => (dbWins(pid) ? shared.db[pid] : null) || (manHidden(pid) ? null : shared.man[pid]) || null;
 const photoOf = pid => store.get(pid) || sharedOf(pid);
 const REPO_ISSUES = "https://github.com/omofkmg/valcards/issues/new";

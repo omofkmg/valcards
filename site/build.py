@@ -89,6 +89,7 @@ if os.environ.get("VALCARDS_PACKS"):                    # the claude.ai copy: VA
         group.append((v, b))
     if group: close(group)
     page["packs"] = packs
+    if os.environ.get("VALCARDS_OVER"): page["over"] = load(os.environ["VALCARDS_OVER"])        # photo key -> id of the owner's older upload that this photo replaces there
 coaches = [{k: v for k, v in c.items() if k != "note" and v not in (None, False, "", [])} for c in data.get("coaches", [])]      # note: where the signing was read, for the pipeline only
 page.update(cards=cards, coaches=coaches, photos={k: short(v) for k, v in man.items()}, logos={k: v for k, v in load(ROOT, "logos", "manifest.json").items() if isinstance(v, str) and v})
 
