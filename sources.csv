@@ -11,7 +11,7 @@ key,file,asset,source_url,photographer_or_credit,sha256
 5476,photos/5476.webp,photos/5476.webp,https://owcdn.net/img/682d95a293246.png,VLR.gg player profile; original photographer not identified,7d96aa842d27a236697b0e4df6335eeed21e1a838f6ed18386d70a29d8444530
 55081,photos/55081.webp,photos/55081.webp,https://owcdn.net/img/6b05ffac92bc2.png,VLR.gg player profile; original photographer not identified,e719204580843d15fa29d3b208d219cae491add2da23ac06908e03700b626312
 58780,photos/58780.webp,photos/58780.webp,https://owcdn.net/img/6b075b5471f35.png,VLR.gg player profile; original photographer not identified,363f596133cf1960696f751b5da04d3d3ad0bb399f88b933f986689da60e6005
-60576,photos/60576.webp,photos/60576.webp,https://pbs.twimg.com/media/HNSGPo-boAAxcBZ.jpg,ONSIDE GAMING,4f201ef4ad9542bbed13c881a5e4ca9bb0bc913276373f7e7d05fea72a8ce631
+60576,photos/action-60576.webp,photos/action-60576.webp,https://www.flickr.com/photos/vctpacific/55505287089/,Riot Games,87bc7485c0eee3b2d6a394b9ccb0fb26bb61562d5c5f4609bf6ba9779d42bf51
 63154,photos/63154.webp,photos/63154.webp,https://valo2asia.com/news/kiwoom-drx-finalize-2027-roster-with-academy-players-led-by-coaches-glow-and-xeta,KIWOOM DRX / VALO2ASIA,7a2bbfce3a39d5c54c9579305202561ac78580c166be168952d9a164db41f096
 66086,photos/66086.webp,photos/66086.webp,https://pbs.twimg.com/media/HMyFOSKaIAAEsMQ.jpg,VCT Pacific / Nongshim RedForce,15aa6702a0d19628daea31718ea04370e59db7105fd015682fbffe7648ff6cf4
 AUR,logos/AUR.webp,logos/AUR.webp,https://static.lolesports.com/teams/1795001696851_aur_c.png,Riot Games official VCT team logo,33e49463e0653bd9383f758bb64f9406c3c80585c294aeb97f336404d9a288e0
@@ -81,7 +81,7 @@ icon-masterstoronto2025-9801,photos/event-mvp-masterstoronto2025-9801.webp,photo
 29547,photos/29547.webp,photos/29547.webp,https://www.youtube.com/watch?v=5CIRdDRufMY,VLR.gg interview thumbnail,87bd0c02ddadb2de32f410a64a2f1d5097d8269859f5618faae66a1f10b05b28
 52965,photos/52965.webp,photos/52965.webp,https://x.com/BBL_esports/status/2125990495545688299,BBL Esports official 2027 roster photo,4806316a0f21f55fe6d4f5b731ba0473def5ff177e0f1bad77bfb353c69f151a
 55082,photos/55082.webp,photos/55082.webp,https://x.com/eternalfiregg/status/2119006865187352874,Eternal Fire official signing portrait,fbc3af70c456583dcb143420872ddf992b298ac4de25ef16348622bb77c3c456
-62291,photos/62291.webp,photos/62291.webp,https://x.com/WDG_VALORANT_CK/status/2072651337733656907,WDG VALORANT Challengers Korea Split 2 MVP portrait; ONSIDE Gaming jersey,67877604d2f48bc6303cea3c4432b55d51c6df4db0d67fa5fc5e0b45bff1853d
+62291,photos/action-62291.webp,photos/action-62291.webp,https://www.flickr.com/photos/vctpacific/55490932788/,Riot Games,2ce3e72910a03ffa98cb819274ff22d27be0a6fdd122062fdae99a46cac22e32
 63004,photos/63004.webp,photos/63004.webp,https://www.sina.cn/news/detail/5353659409631473.html,World Sports Invictus Gaming official Weibo via Sina; photographer uncredited,28a83190cdf4e7b3940e06ae1f06ad334e5bc76e66667de1316cd8f11f65cc07
 MIBR-Turkish,photos/MIBR-Turkish.webp,photos/MIBR-Turkish.webp,https://x.com/MIBR/status/2125642997182382307,MIBR,01224f3b1ce2166e1edd164b0f20c67ed6e7b462e14c1888d8f2e06c62d5bdde
 icon-champions2021-659,photos/icon-champions2021-659.webp,photos/icon-champions2021-659.webp,https://ge.globo.com/esports/valorant/noticia/valorant-contrato-de-sacy-com-a-vikings-chega-ao-fim.ghtml,Michal Konkol/Riot Games,602cc62f6b56ed41a66dc8ee622f9593ade030f36c7b91476e743984990093d8
@@ -94,11 +94,11 @@ MIBR-Kring,photos/MIBR-Kring.webp,photos/MIBR-Kring.webp,https://x.com/kringvlr/
 49342,photos/49342.webp,photos/49342.webp,https://x.com/bushidowildcats/status/2009641386241396765,Bushido Wildcats official roster photo; individually labeled and cropped above the overlap,0b9d7fafc51ac57430bd2d933c5243ae5fa5d58a36ec0ac7464d256695189fe1
 c76289,photos/c76289.webp,photos/c76289.webp,https://eek.works/blog/detail.html%26id%3D34,"eek esports interview and portrait of ENZA, Toshikazu Senzaki",cdf355b83e6fb1457167b7973082f66ab4a157bbdb19af1c2291c5604e918214
 1144,photos/action-1144.webp,photos/action-1144.webp,https://www.flickr.com/photos/vctemea/55463973550/,Michał Konkol/Riot Games,ce1fc12c46122faa4642f8edbb9c879bb07bb80a021a8147fac252c028736373
-11704,photos/full-head-11704.webp,photos/full-head-11704.webp,https://www.sheepesports.com/kr/articles/sources-team-secret-set-to-sign-styron-natz-and-spin-ahead-of-vct-pacific-stage-2/en,Motiv portrait via Sheep Esports,4537f742682c12be8c4f4bfc7b3a4ec413fb6b25496b0fb370762fd55e6ce86c
+11704,photos/action-11704.webp,photos/action-11704.webp,https://www.flickr.com/photos/vctpacific/55474874230/,Riot Games,c8563eb52e75eb9681c6bbeae2eb9c69cd018a1377d9338e59a40909cbae6c76
 48025,photos/action-48025.webp,photos/action-48025.webp,https://www.flickr.com/photos/vctamericas/55245278541/,Christian Betancourt/Riot Games,22bfd0109f524970306801295d949b3880317c311737c94e93dff6ac7eb01a28
 7105,photos/action-7105.webp,photos/action-7105.webp,https://www.flickr.com/photos/vctemea/55438467015/,Alexandre Weber/Riot Games,1eba67061eb1d91c81086df0133e01b061e3f2183de808f19da05b8c0f50a72f
 8376,photos/action-8376.webp,photos/action-8376.webp,https://www.flickr.com/photos/vctemea/55437718446/,Alexandre Weber/Riot Games,7bd10cef745cc93aa20b2687f1b165a99dbcd508cc28552d2e8661e86307ab33
-9196,photos/full-head-9196.webp,photos/full-head-9196.webp,https://valorantesports.com/en-US/teams/geng-esports,Riot Games official Gen.G roster portrait,6530a6c689d87c07f7b571e36dfa2192342d502e2842a4f7bab54773a507988b
+9196,photos/action-9196.webp,photos/action-9196.webp,https://www.flickr.com/photos/vctpacific/55186437989/,Riot Games,b2d9915fde57e7b7740c0cb02e11afa0623cb4a7a3fac6a4f0a6e9cfc73a509f
 c19725,photos/full-head-c19725.webp,photos/full-head-c19725.webp,https://zetadivision.com/news/2021/12/27/7318,ZETA DIVISION official coaching announcement portrait,70c67e7d2ad8e6ba9f4dfd093ce81664694d586a872b9c4f6f4f1988e77f04c5
 c22782,photos/full-head-c22782.webp,photos/full-head-c22782.webp,https://liquipedia.net/commons/File:BLEED_LEGIJA_at_VCL_2023_Ascension_Pacific.jpg,"VCT Ascension Pacific event photo, via Liquipedia",cd1cc16853402a3da76bfeaaf013c7a2742a127d5890ca3fb17de047e44ab633
 c8810,photos/full-head-c8810.webp,photos/full-head-c8810.webp,https://www.ucamdeportes.com/esports/noticias/thinkii-se-une-ucam-como-nuevo-entrenador-de-valorant,UCAM official coaching announcement portrait,1291aab3b248be98cfcda44bdba462554aa9faebde61ff5576d7ee1d7d323113
@@ -543,3 +543,67 @@ pr-7849,photos/event-pr-7849.webp,photos/event-pr-7849.webp,https://www.flickr.c
 438,photos/action-438.webp,photos/action-438.webp,https://www.flickr.com/photos/valorantesports/55568484964/,Colin Young-Wolff/Riot Games,5ab6b9fd0c7b11396016436ee3bb22cca2fcf30591e92d9eebeeb059de70a2bd
 3519,photos/action-3519.webp,photos/action-3519.webp,https://www.flickr.com/photos/valorantesports/55553903358/,Colin Young-Wolff/Riot Games,63b8ab50919e0fa257cf1e9b1a517970e838c4157ffb79fcd8d639d61604568c
 3028,photos/action-3028.webp,photos/action-3028.webp,https://www.flickr.com/photos/valorantesports/55316971952/,Jianhua Chen/Riot Games,f66efdfb912cb614da5c15269ba35bd5b3ce4506b80bdb36c3114ec1609ba054
+pr-11600,photos/event-pr-11600.webp,photos/event-pr-11600.webp,https://www.flickr.com/photos/vctpacific/55507370345/,Riot Games,85da8da514b2dfa93848e32350596a0cb527a2ceadb9eca2ef0f2a08b6cf08a2
+pr-11704,photos/event-pr-11704.webp,photos/event-pr-11704.webp,https://www.flickr.com/photos/vctpacific/55474881070/,Riot Games,79caeec967d6992a6ce24401478889f12b05c18d24ac1b7a06da3e992442bddc
+pr-11737,photos/event-pr-11737.webp,photos/event-pr-11737.webp,https://www.flickr.com/photos/vctpacific/55474642669/,Riot Games,0c208ceef9cbd56e185688a4d0f5ae5c19bfa620b2e853fd1347dcfca7bb3dd2
+pr-12990,photos/event-pr-12990.webp,photos/event-pr-12990.webp,https://www.flickr.com/photos/vctpacific/55089001849/,Riot Games,89474c8d8fc363708d634f3e202159c7ba8eac8321e14c30bb9e7b7ca5234651
+pr-13002,photos/event-pr-13002.webp,photos/event-pr-13002.webp,https://www.flickr.com/photos/vctpacific/55491072608/,Riot Games,d21509e72d58dee846eb06f35e64ce5b78ccd17a5e3870e23ffce0bc68cf8ec0
+pr-1960,photos/event-pr-1960.webp,photos/event-pr-1960.webp,https://www.flickr.com/photos/vctpacific/55089001484/,Riot Games,96e5c0994422de3d2722123c27dd9860251fd36d787088fb989ab245a75f179a
+pr-21438,photos/event-pr-21438.webp,photos/event-pr-21438.webp,https://www.flickr.com/photos/vctpacific/55491108085/,Riot Games,6fe224f2be72279fe83cca1fdb63132640d109ff731228f99e50edf064e6f939
+pr-27244,photos/event-pr-27244.webp,photos/event-pr-27244.webp,https://www.flickr.com/photos/vctpacific/55474444651/,Riot Games,e1e11d747267e3eafe0b1cfece7546ea9935afbc87b3c63e92bdcdbcb489fd0d
+pr-29843,photos/event-pr-29843.webp,photos/event-pr-29843.webp,https://www.flickr.com/photos/vctpacific/55079385895/,Riot Games,c8b4186d668dd5d5eb454a2acd18c8f88916272437f2cd8569fbb59bfe5ed399
+pr-34926,photos/event-pr-34926.webp,photos/event-pr-34926.webp,https://www.flickr.com/photos/vctpacific/55505989912/,Riot Games,60ffd8a21880d36bbc3d975f6f73f982c706735f9dd0852ffdfbd53e2af28c89
+pr-37532,photos/event-pr-37532.webp,photos/event-pr-37532.webp,https://www.flickr.com/photos/vctpacific/55509153389/,Riot Games,f03058e60563cfa84212e73a65a38d636222c384221f3c8bc741a9331c373a00
+pr-42733,photos/event-pr-42733.webp,photos/event-pr-42733.webp,https://www.flickr.com/photos/vctpacific/55507370185/,Riot Games,03786de7d2176b73e1e2319cdbc5c9ac57e3a5b65af2d2c33588b75342b2292f
+pr-4426,photos/event-pr-4426.webp,photos/event-pr-4426.webp,https://www.flickr.com/photos/vctpacific/55186188266/,Riot Games,532dd9142c06fa35c06df7554ff1b732b571e2de858f0343e8d5647705369552
+pr-46135,photos/event-pr-46135.webp,photos/event-pr-46135.webp,https://www.flickr.com/photos/vctpacific/55474489106/,Riot Games,92bcad9bf24b1fdb3aa2287ed1b296bbb27473bf0e9048255f53e6ab8caa6b4d
+pr-4871,photos/event-pr-4871.webp,photos/event-pr-4871.webp,https://www.flickr.com/photos/vctpacific/55194886145/,Riot Games,21ae59e75b73e785c796634aabeefa72d55622b21efa95060ec6b231a7bf2554
+pr-48925,photos/event-pr-48925.webp,photos/event-pr-48925.webp,https://www.flickr.com/photos/vctpacific/55507354265/,Riot Games,df446888cca13dcdc746ac1763a4d90048013f229e58e21e1d87b29d7f6e3f05
+pr-51099,photos/event-pr-51099.webp,photos/event-pr-51099.webp,https://www.flickr.com/photos/vctpacific/55068970407/,Riot Games,5b852efe5213ffcb0624ee17fba0e86aa45b548a1732cc3b787d78fadf290777
+pr-51100,photos/event-pr-51100.webp,photos/event-pr-51100.webp,https://www.flickr.com/photos/vctpacific/55493406185/,Riot Games,b2568bdb2c28ce048f0d5454046fc62d1c12533e00610fb438eb7914184caeca
+pr-51238,photos/event-pr-51238.webp,photos/event-pr-51238.webp,https://www.flickr.com/photos/vctpacific/55493187274/,Riot Games,3b1f82f433f7113ca26f7166d42ad4e9d6c24bcc457333007e16252f01f202ba
+pr-6672,photos/event-pr-6672.webp,photos/event-pr-6672.webp,https://www.flickr.com/photos/vctpacific/55491114794/,Riot Games,1d0145a64be429923e78626a8e56cce624cb946985aed9dcbcc478a62f76bbaa
+pr-7049,photos/event-pr-7049.webp,photos/event-pr-7049.webp,https://www.flickr.com/photos/vctpacific/55474874240/,Riot Games,7fac450433f5e130190d22f7bfde0b51c7978c736eaf76e3fc7bfefd9049a897
+pr-7437,photos/event-pr-7437.webp,photos/event-pr-7437.webp,https://www.flickr.com/photos/vctpacific/55473492557/,Riot Games,8ee040a1e2aaa32da434a493068fef842118fcb74661af5baa52ac2b1dde4e06
+pr-985,photos/event-pr-985.webp,photos/event-pr-985.webp,https://www.flickr.com/photos/vctpacific/55505972962/,Riot Games,275501343d0eb0c479c092b26a3d66febb6c62080e2c7767530edf0479321528
+11600,photos/action-11600.webp,photos/action-11600.webp,https://www.flickr.com/photos/vctpacific/55504698740/,Riot Games,72c41fc0b4e3d65d0f2e6ac4bb51fb05d38dd8d62e1db008e0f2ee7b6c2f95e2
+11737,photos/action-11737.webp,photos/action-11737.webp,https://www.flickr.com/photos/vctpacific/55474642859/,Riot Games,13cb7b4a0128d7a3d5bd382ac889e8b70a13a35970639a4dd5c25760a072189a
+12990,photos/action-12990.webp,photos/action-12990.webp,https://www.flickr.com/photos/vctpacific/55194734739/,Riot Games,f9376b2d8de392e3121e232b1b4c9795456bdc65c078f66fd37eec22f26a985c
+13002,photos/action-13002.webp,photos/action-13002.webp,https://www.flickr.com/photos/vctpacific/55491167719/,Riot Games,8e17f86fee68eb6f418800fde117a3508e7abdffdf59938b5f718195f2c12c8b
+1430,photos/action-1430.webp,photos/action-1430.webp,https://www.flickr.com/photos/vctpacific/55474642859/,Riot Games,241182aaeedab0e6dbefbf6c555843407a0cea7edfe49c93f7027e358f2b2105
+1916,photos/action-1916.webp,photos/action-1916.webp,https://www.flickr.com/photos/vctpacific/55505499535/,Riot Games,e4880ab08a31b8ea3828e7757df6b7094b0f24bcaa755eb6a0a5cce72319911d
+1960,photos/action-1960.webp,photos/action-1960.webp,https://www.flickr.com/photos/vctpacific/55491056003/,Riot Games,ba3b120b89a40be8d7c51dd932439b255c964ada35203443fb286e7baccaadab
+21438,photos/action-21438.webp,photos/action-21438.webp,https://www.flickr.com/photos/vctpacific/55489735447/,Riot Games,36b8da2ae043360be1fe798ef4b4913406f31fc822c13164c9bcd927ddc5a85a
+2334,photos/action-2334.webp,photos/action-2334.webp,https://www.flickr.com/photos/vctpacific/55194731964/,Riot Games,5b999ed303c61eaa10f9487f282888e6cebbf10b98ea942ac3ac4bbd33ff1f53
+24895,photos/action-24895.webp,photos/action-24895.webp,https://www.flickr.com/photos/vctpacific/55474625204/,Riot Games,35f764b23952d78075dd9fe778fa4492956ad8ade2c995fd10d925a32a29f63e
+25017,photos/action-25017.webp,photos/action-25017.webp,https://www.flickr.com/photos/vctpacific/55506973186/,Riot Games,00236ad794d9cfb6263c79b2598b9382a041ec81c47534c12220d9074bb72507
+25221,photos/action-25221.webp,photos/action-25221.webp,https://www.flickr.com/photos/vctpacific/55489962747/,Riot Games,3844298171477e296d494055a11bac4a8e2e9dae6075ecff77f12d5e1a71b897
+27244,photos/action-27244.webp,photos/action-27244.webp,https://www.flickr.com/photos/vctpacific/55490990694/,Riot Games,e478a4a0fdb8e441d0397e1e61d9bfc50a2939b23eac7d12d8ac30fea7cf7a44
+28400,photos/action-28400.webp,photos/action-28400.webp,https://www.flickr.com/photos/vctpacific/55194883290/,Riot Games,fe01d959754161ef3422af736baaeabfc86c05003195931a5d543cd9135e8bf6
+29843,photos/action-29843.webp,photos/action-29843.webp,https://www.flickr.com/photos/vctpacific/55490827333/,Riot Games,d015395fd7191be193ec54943e31a807c88b271c6e7ea5f4f4711c97cca64808
+34926,photos/action-34926.webp,photos/action-34926.webp,https://www.flickr.com/photos/vctpacific/55504477354/,Riot Games,615f4dabe577c24d7874810d438cdf2d619a198fdafc25d24165167b6abe00b0
+34974,photos/action-34974.webp,photos/action-34974.webp,https://www.flickr.com/photos/vctpacific/55082582399/,Riot Games,a4256041b9cfa1076fdbb52e82dcd641c63915f6ddc1a40e275cccf0bcb377af
+37532,photos/action-37532.webp,photos/action-37532.webp,https://www.flickr.com/photos/vctpacific/55510834574/,Riot Games,d5006e28c52f0dd26699ffad800ac4455c62262cfeaf39179646ecde1801ce89
+4056,photos/action-4056.webp,photos/action-4056.webp,https://www.flickr.com/photos/vctpacific/55194883190/,Riot Games,aa74bb8738a05ae7ea02ab4b9ed69ed9e4548c685efe0c4a8d06c3b93a05cf93
+42733,photos/action-42733.webp,photos/action-42733.webp,https://www.flickr.com/photos/vctpacific/55504419328/,Riot Games,2056a539e28758bdd79726590cad6663f0978c415f47f45fc6f8f73da1bd614a
+42901,photos/action-42901.webp,photos/action-42901.webp,https://www.flickr.com/photos/vctpacific/55070424711/,Riot Games,e1531b862230e2a427f0b2419a100e28e766b7c6d0a28389e090d9b94f53b540
+4426,photos/action-4426.webp,photos/action-4426.webp,https://www.flickr.com/photos/vctpacific/55504421383/,Riot Games,ac36b8de91fc23cb90c88a5d3ea5d00cfabed015984e60255e75e84edbe46572
+4462,photos/action-4462.webp,photos/action-4462.webp,https://www.flickr.com/photos/vctpacific/55193591167/,Riot Games,f0c28d725ef5ab834fa18d7088d45c84bdd1f9e9c6bf33a55c9aebeeb6a8fabc
+46135,photos/action-46135.webp,photos/action-46135.webp,https://www.flickr.com/photos/vctpacific/55474482371/,Riot Games,9fa5eb64b0c00fd5015c9805c34d7d68324f42c24a771e79975ba9103b7f7b91
+4678,photos/action-4678.webp,photos/action-4678.webp,https://www.flickr.com/photos/vctpacific/55080705321/,Riot Games,de83d002ccc8acfcb0d1df67af01be9a663a2a9bf5abcab4ad6c0136a6f83343
+4866,photos/action-4866.webp,photos/action-4866.webp,https://www.flickr.com/photos/vctpacific/55186564690/,Riot Games,ec3ab4e5ff024238e06b0209afe2658ad11d6e14cc57cac21c17120c88b508a0
+4871,photos/action-4871.webp,photos/action-4871.webp,https://www.flickr.com/photos/vctpacific/55193594077/,Riot Games,d90d68159daaf7d9a0a7c6708ccc6ec599142d8f8688f32fe8964ffd236baee9
+4874,photos/action-4874.webp,photos/action-4874.webp,https://www.flickr.com/photos/vctpacific/55194731279/,Riot Games,fa09188d2c7d9d67fcc9ce88cb65b02235aa548907f6389e96a565ef967acb4b
+48925,photos/action-48925.webp,photos/action-48925.webp,https://www.flickr.com/photos/vctpacific/55507081443/,Riot Games,e2df6e31af8daae97c52b3420b692f55db6874922e2904e9a2d724c92cbbac10
+51099,photos/action-51099.webp,photos/action-51099.webp,https://www.flickr.com/photos/vctpacific/55082582374/,Riot Games,4d9c9f2aa1d0d3859c62647ed71153d5be2ce5a3b5a574ad9dcc0fb459309c75
+51100,photos/action-51100.webp,photos/action-51100.webp,https://www.flickr.com/photos/vctpacific/55490722631/,Riot Games,b262943a63f4d3bf12865ab766d5d445a1e42120603a9caeb5668a2c49e2c640
+51238,photos/action-51238.webp,photos/action-51238.webp,https://www.flickr.com/photos/vctpacific/55493138213/,Riot Games,2e7515b7bbfe1aabf4256c744c47e7c74032477370c98d97b5bfc2000618dfb4
+6668,photos/action-6668.webp,photos/action-6668.webp,https://www.flickr.com/photos/vctpacific/55489962697/,Riot Games,4431581aefdb50ffb56bdb67fe17341bf395af8e2d1509243feeb7ff98e44dff
+6672,photos/action-6672.webp,photos/action-6672.webp,https://www.flickr.com/photos/vctpacific/55490711931/,Riot Games,362c2e125bdb0a7d15fb91af0e01c1f5843fc0488b66caf8b42baf192032d3dd
+7049,photos/action-7049.webp,photos/action-7049.webp,https://www.flickr.com/photos/vctpacific/55474661299/,Riot Games,7075810cef033299466c5e67052c0a02c59358a6f85092653d7248c1da43729f
+7437,photos/action-7437.webp,photos/action-7437.webp,https://www.flickr.com/photos/vctpacific/55474874440/,Riot Games,b345a5dd2552e59181164ed7278381621b80b8faa6dc89a590a9cffdb5e66116
+773,photos/action-773.webp,photos/action-773.webp,https://www.flickr.com/photos/vctpacific/55082324031/,Riot Games,0bc022f311425ab67f43983f93363d0369c115274502c930906f9d12e1ddad3e
+8497,photos/action-8497.webp,photos/action-8497.webp,https://www.flickr.com/photos/vctpacific/55194477541/,Riot Games,502beaaf21c74989660e67333cdda8e21ca1b8e2525687facb96c0b5f8f5731c
+985,photos/action-985.webp,photos/action-985.webp,https://www.flickr.com/photos/vctpacific/55507128024/,Riot Games,05b3639dc25e6ca39f0a89a25f0b5573cba9badae02fd95bd3be9f350fd7b0d6
+pr-62291,photos/event-pr-62291.webp,photos/event-pr-62291.webp,https://www.flickr.com/photos/vctpacific/55505130836/,Riot Games,a44d019c6e05bfb843e7a62829000b3885853113dbb89e5746050411e4637622
+pr-60576,photos/event-pr-60576.webp,photos/event-pr-60576.webp,https://www.flickr.com/photos/vctpacific/55490991329/,Riot Games,8d8a8ef0427724dd75a41906a9c57e6fcbb9fc25a4b8656eb8a2a8140e3bb4e1
