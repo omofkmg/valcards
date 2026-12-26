@@ -71,8 +71,9 @@
 .photo.is-shot img,.front:is(.t-mvp,.t-masters,.t-champions,.t-icon) .photo img{padding-top:0;object-fit:cover;object-position:50% var(--fy,18%)}
 /* NS solo trophy shots: trophy sits low, so start the fade later on these two assets only */
 .photo img:is([src="photos/refresh-ns-solo-francis-masters.webp"],[src="photos/refresh-ns-solo-rb-masters.webp"]){-webkit-mask-image:linear-gradient(#000 0 82%,transparent 100%);mask-image:linear-gradient(#000 0 82%,transparent 100%)}
-/* dark figures on light plates: the plate's own colour comes back under the rating, so it reads over any event shot */
-:is(.t-diamond,.t-gold,.t-silver,.t-bronze) .photo.is-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 0% 0%,var(--under) 0 36%,color-mix(in srgb,var(--under) 60%,transparent) 62%,transparent 100%)}
+/* dark figures on light plates: the plate's own colour comes back under the rating and the role, so both read over any event shot.
+   Tall and narrow: it has to reach the role and stay off the face */
+:is(.t-diamond,.t-gold,.t-silver,.t-bronze) .photo.is-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 50% 66% at 0% 0%,var(--under) 0 50%,color-mix(in srgb,var(--under) 78%,transparent) 70%,transparent 100%)}
 .t-diamond{--under:#93e6e0}.t-gold{--under:#f0cb74}.t-silver{--under:#dbe2ea}.t-bronze{--under:#d6a07a}
 /* the same, much lighter, for cut-out players: only where dark hair or a dark sleeve would run into the number */
 :is(.t-diamond,.t-gold,.t-silver,.t-bronze) .photo.is-action::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 36% 40% at 9% 22%,color-mix(in srgb,var(--under) 86%,transparent) 0 34%,color-mix(in srgb,var(--under) 50%,transparent) 66%,transparent 100%)}
