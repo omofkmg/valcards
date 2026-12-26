@@ -4,7 +4,7 @@
   pool.json      the card list the accounts Worker draws packs from
 Reads pipeline/live.json, photos/manifest.json, logos/manifest.json and site/flags.json. Run it again after any of those change.
 Needs nothing but Python, so the nightly job can run it."""
-import hashlib, json, os, re
+import glob, hashlib, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
 DATA = os.environ.get("VALCARDS_DATA") or os.path.join(ROOT, "pipeline") + os.sep
@@ -70,6 +70,25 @@ if most and len(set(man.values())) > most:
         if len(set(man.values())) <= most: break
         man.pop(c["id"])
 page = {k: v for k, v in data.items() if k not in ("cards", "icon_rule")}
+if os.environ.get("VALCARDS_PACKS"):                    # the claude.ai copy: VALCARDS_PACKS is a JSON list of the photos it needs. They are joined into packs in the order the page shows them (02-photos.js opens them)
+    need = set(load(os.environ["VALCARDS_PACKS"])); order = []
+    teams = {t["tag"]: i for i, t in enumerate(data["teams"])}      # season cards team by team, PRIME by rating, event cards event by event
+    rank = lambda c: ({"season": 0, "prime": 1}.get(c.get("kind"), 2), teams.get(c.get("team"), 99) if c.get("kind") == "season" else 0 if c.get("kind") == "prime" else -(c.get("year") or 0), c.get("featured_code") or "", -(c.get("ovr") or 0))
+    for c in sorted(data["cards"], key=rank) + data.get("coaches", []):
+        for k in (asks(c) if "ovr" in c or c.get("kind") else [str(k) for k in (c.get("pk") or [c.get("pid"), c.get("id")]) if k]):
+            if man.get(k) in need and man[k] not in order: order.append(man[k])
+    order += sorted(need - set(order)); packs = []; os.makedirs(os.path.join(SITE, "photos"), exist_ok=True)
+    for f in glob.glob(os.path.join(SITE, "photos", "pack-*")): os.remove(f)
+    def close(group):
+        blob = b"".join(b for _, b in group); name = "photos/pack-%03d-%s.webp" % (len(packs) + 1, hashlib.md5(blob).hexdigest()[:6])
+        open(os.path.join(SITE, name), "wb").write(blob); packs.append([name, [x for v, b in group for x in (v[7:-5], len(b))]])
+    group = []
+    for v in order:
+        b = open(os.path.join(ROOT, v), "rb").read()
+        if group and (len(group) == 10 or sum(len(x) for _, x in group) + len(b) > 600000): close(group); group = []
+        group.append((v, b))
+    if group: close(group)
+    page["packs"] = packs
 coaches = [{k: v for k, v in c.items() if k != "note" and v not in (None, False, "", [])} for c in data.get("coaches", [])]      # note: where the signing was read, for the pipeline only
 page.update(cards=cards, coaches=coaches, photos={k: short(v) for k, v in man.items()}, logos={k: v for k, v in load(ROOT, "logos", "manifest.json").items() if isinstance(v, str) and v})
 

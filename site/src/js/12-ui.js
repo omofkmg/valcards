@@ -187,7 +187,7 @@ function viewerSync(){
   p.disabled = viewer.i <= 0; n.disabled = viewer.i >= viewer.list.length - 1;
   $("#dpos").textContent = many ? `${viewer.i + 1} of ${viewer.list.length}` : "";
   /* the neighbours' photos, so the next card is not empty for a moment */
-  [viewer.i - 1, viewer.i + 1].forEach(k => { const c = viewerCard(viewer.list[k]), u = c && sharedOf(pkey(c)); if (u) (new Image()).src = u; });
+  [viewer.i - 1, viewer.i + 1].forEach(k => { const c = viewerCard(viewer.list[k]), u = c && sharedOf(pkey(c)); if (u) preload(u); });
 }
 /* move to a neighbour. dir: -1 / 1. Returns false at either end */
 function viewerStep(dir){

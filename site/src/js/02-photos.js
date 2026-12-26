@@ -53,6 +53,24 @@ Object.entries(LIVE.photos || {}).forEach(([k, v]) => {
   const two = v.endsWith("+"), n = two ? v.slice(0, -1) : v, u = n.includes("/") ? n : "photos/" + n + ".webp";
   shared.man[k] = u; if (two) SMALL.add(u);
 });
+/* The claude.ai copy may hold 512 files at most, so build.py joins its photos into packs there: LIVE.packs = [[file, [name, bytes, name, bytes, ...]], ...].
+   A pack is fetched when one of its photos comes near the screen, and every photo in it gets a blob address. */
+const packed = {}, blobs = {}, packJobs = {};          /* photo -> {file, from, to}, photo -> blob address, file -> promise */
+(LIVE.packs || []).forEach(([file, list]) => { for (let i = 0, at = 0; i < list.length; i += 2) packed["photos/" + list[i] + ".webp"] = {file, from: at, to: at += list[i + 1]}; });
+const loadPack = file => packJobs[file] = packJobs[file] || fetch(file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => {
+  Object.keys(packed).forEach(u => { const p = packed[u]; if (p.file === file) blobs[u] = URL.createObjectURL(new Blob([b.slice(p.from, p.to)], {type: "image/webp"})); });
+}).catch(() => { delete packJobs[file]; });
+const srcAttr = u => packed[u] && !blobs[u] ? `data-want="${esc(u)}"` : `src="${esc(blobs[u] || u)}"`;
+const preload = u => { if (packed[u]) loadPack(packed[u].file); else (new Image()).src = u; };
+const packEye = LIVE.packs && new IntersectionObserver(es => es.forEach(e => {
+  const i = e.target, u = i.dataset.want; if (!e.isIntersecting) return;
+  packEye.unobserve(i); if (u && packed[u]) loadPack(packed[u].file).then(() => { if (i.dataset.want === u && blobs[u]){ delete i.dataset.want; i.src = blobs[u]; } });
+}), {rootMargin: "1500px 0px"});
+if (packEye) new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) (n.matches("img[data-want]") ? [n] : $$("img[data-want]", n)).forEach(i => packEye.observe(i)); }))).observe(document.documentElement, {childList: true, subtree: true});
+function setSrc(img, u){
+  if (packed[u] && !blobs[u]){ img.removeAttribute("src"); img.dataset.want = u; packEye.unobserve(img); packEye.observe(img); }
+  else { delete img.dataset.want; img.src = blobs[u] || u; }
+}
 const GRID_SIZES = "(max-width:700px) 46vw, 250px", BIG_SIZES = "(max-width:700px) 94vw, 520px";
 const photoSet = u => u.replace("photos/", "photos/s/") + " 400w, " + u + " 600w";
 const bigPhoto = html => html.replace('sizes="' + GRID_SIZES + '"', 'sizes="' + BIG_SIZES + '"');
@@ -123,12 +141,13 @@ const SHOT = /\/(icon-|event-|[\w-]+-(mvp|champions|masters)\.)/;
 const SHOT_Y = {"icon-lockinsaopaulo2023-1380": 6, "icon-masterscopenhagen2022-4147": 4, "refresh-ns-santiago-dambi-mvp": 0, "icon-mastersshanghai2024-9196": 48, "icon-mastersreykjavik2022-4545": 36, "icon-masterstokyo2023-4164": 48,
   "icon-masterscopenhagen2022-312": 30, "icon-masterscopenhagen2022-98": 32, "icon-mastersmadrid2024-2408": 30, "icon-champions2024-15559": 60, "refresh-darker-champions": 100};
 const frameOf = url => { if (!SHOT.test(url || "")) return ""; const y = SHOT_Y[url.split("/").pop().replace(".webp", "")]; return (y == null ? 18 : y) + "%"; };
+const isAction = url => /\/action-/.test(url || "");          /* cut out of an event photo and framed for the card's window */
 function photoHTML(c, lazy){
   const k = pkey(c), local = store.get(k), url = local || sharedOf(k);   /* ICON cards only show their own event photo */
   const fy = frameOf(url);
-  return `<div class="photo${url ? " has-img" : ""}${fy ? " is-shot" : ""}${local ? " is-local" : ""}${local || (isOwner && sharedOf(k)) ? " can-rm" : ""}" data-pid="${esc(k)}"${pkeys(c).length > 1 ? ` data-pk="${esc(pkeys(c).join("|"))}"` : ""}${fy ? ` style="--fy:${fy}"` : ""}>
+  return `<div class="photo${url ? " has-img" : ""}${fy ? " is-shot" : ""}${isAction(url) ? " is-action" : ""}${local ? " is-local" : ""}${local || (isOwner && sharedOf(k)) ? " can-rm" : ""}" data-pid="${esc(k)}"${pkeys(c).length > 1 ? ` data-pk="${esc(pkeys(c).join("|"))}"` : ""}${fy ? ` style="--fy:${fy}"` : ""}>
       <div class="ph-empty">${SILHOUETTE}<b>No photo</b></div>
-      ${url ? `<img alt="" draggable="false" decoding="async"${lazy ? ' loading="lazy"' : ""}${SMALL.has(url) ? ` sizes="${GRID_SIZES}" srcset="${esc(photoSet(url))}"` : ""} src="${esc(url)}">` : ""}
+      ${url ? `<img alt="" draggable="false" decoding="async"${lazy ? ' loading="lazy"' : ""}${SMALL.has(url) ? ` sizes="${GRID_SIZES}" srcset="${esc(photoSet(url))}"` : ""} ${srcAttr(url)}>` : ""}
       <button type="button" class="ph-remove">Remove</button>
       <div class="ph-mine"><span>Only you see this photo</span><a href="${esc(suggestURL(c))}" target="_blank" rel="noopener" title="Opens a GitHub issue. Drag your photo into the issue, then submit.">Suggest it</a></div>
     </div>`;
@@ -152,12 +171,13 @@ function showPhoto(pid){
     let img = $("img", slot);
     if (url){
       if (!img){ img = document.createElement("img"); img.alt = ""; img.draggable = false; img.decoding = "async"; $(".ph-empty", slot).after(img); }
-      if (img.getAttribute("src") !== url){
+      const now = img.dataset.want || img.getAttribute("src");
+      if (now !== url && now !== blobs[url]){
         if (SMALL.has(url)){ img.sizes = slot.closest("#mf") ? BIG_SIZES : GRID_SIZES; img.srcset = photoSet(url); } else img.removeAttribute("srcset");
-        img.src = url;
+        setSrc(img, url);
       }
     } else if (img) img.remove();
-    const fy = frameOf(url); slot.classList.toggle("is-shot", !!fy); slot.style.setProperty("--fy", fy || "18%");
+    const fy = frameOf(url); slot.classList.toggle("is-shot", !!fy); slot.classList.toggle("is-action", isAction(url)); slot.style.setProperty("--fy", fy || "18%");
     slot.classList.toggle("has-img", !!url); slot.classList.toggle("is-local", !!local);
     slot.classList.toggle("can-rm", !!(local || (isOwner && sharedOf(pid))));
   });

@@ -63,6 +63,7 @@
 .photo.has-img img{display:block}
 /* regular cards show the whole cutout, standing on the bottom edge with a little headroom. Event shots and the special cards fill the frame */
 .photo img{box-sizing:border-box;padding-top:3.5%;object-fit:contain;object-position:50% 100%}
+.photo.is-action img{padding-top:0;object-fit:cover}          /* season cards: cut out of an event photo, already framed for this window (pipeline/cutout.py) */
 .photo.is-shot img,.front:is(.t-mvp,.t-masters,.t-champions,.t-icon) .photo img{padding-top:0;object-fit:cover;object-position:50% var(--fy,18%)}
 /* NS solo trophy shots: trophy sits low, so start the fade later on these two assets only */
 .photo img:is([src="photos/refresh-ns-solo-francis-masters.webp"],[src="photos/refresh-ns-solo-rb-masters.webp"]){-webkit-mask-image:linear-gradient(#000 0 82%,transparent 100%);mask-image:linear-gradient(#000 0 82%,transparent 100%)}

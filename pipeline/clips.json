@@ -1207,7 +1207,659 @@
    "end": 41,
    "url": "https://www.youtube.com/shorts/ko8OaGXOx5Q",
    "what": "2 quick kills during an ace against NAVI."
+  },
+  "icon-champions2021-458": {
+   "yt": "wd7mBUTaoOY",
+   "start": 3,
+   "end": 9,
+   "url": "https://www.youtube.com/shorts/wd7mBUTaoOY",
+   "what": "4 kills in four seconds to finish an ace against KRU."
+  },
+  "icon-mastersreykjavik2022-881": {
+   "yt": "dd8t1YnIX2U",
+   "start": 10,
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/dd8t1YnIX2U",
+   "what": "2 quick kills to finish a four-kill round against The Guard.",
+   "agent": "Chamber"
+  },
+  "icon-champions2022-881": {
+   "yt": "0A40vRlkVw0",
+   "start": 0,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/0A40vRlkVw0",
+   "what": "2 kills on the way to an ace against LOUD.",
+   "agent": "Chamber"
+  },
+  "icon-champions2022-5022": {
+   "yt": "jMMRCDE3uJw",
+   "start": 10,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/jMMRCDE3uJw",
+   "what": "2 kills to finish a five-kill round against XSET."
+  },
+  "icon-champions2022-384": {
+   "yt": "c1N9AKSv4a4",
+   "start": 6,
+   "end": 11,
+   "url": "https://www.youtube.com/shorts/c1N9AKSv4a4",
+   "what": "2 kills two seconds apart to win a Champions clutch round."
+  },
+  "icon-lockinsaopaulo2023-384": {
+   "yt": "9SviRkYones",
+   "start": 8,
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/9SviRkYones",
+   "what": "2 kills to finish an ace against Leviatan."
+  },
+  "icon-masterstokyo2023-3520": {
+   "yt": "N8-iX31Tj2Q",
+   "start": 0,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/N8-iX31Tj2Q",
+   "what": "2 scoped kills during a four-kill round against NAVI.",
+   "agent": "Chamber"
+  },
+  "icon-mastersshanghai2024-9196": {
+   "yt": "LU2i9FWRSUE",
+   "start": 5,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/LU2i9FWRSUE",
+   "what": "3 kills in four seconds during a four-kill round."
+  },
+  "icon-champions2023-9810": {
+   "yt": "6C3v5yhWhsk",
+   "start": 8,
+   "end": 11,
+   "url": "https://www.youtube.com/shorts/6C3v5yhWhsk",
+   "what": "2 quick kills to win a 1v3 clutch."
+  },
+  "icon-mastersbangkok2025-15559": {
+   "yt": "1FRG8wDAa7Y",
+   "start": 20,
+   "end": 23,
+   "url": "https://www.youtube.com/shorts/1FRG8wDAa7Y",
+   "what": "1 final kill to win a famous 1v4 clutch against G2."
+  },
+  "icon-masterstoronto2025-9810": {
+   "yt": "IO7H4mcudVs",
+   "start": 7,
+   "end": 11,
+   "url": "https://www.youtube.com/shorts/IO7H4mcudVs",
+   "what": "2 Marshal kills on the way to an ace on Lotus.",
+   "agent": "Chamber"
+  },
+  "icon-masterstoronto2025-4004": {
+   "yt": "Z5mXB9o1bW4",
+   "start": 5,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/Z5mXB9o1bW4",
+   "what": "3 Sheriff kills in five seconds during a four-kill round."
+  },
+  "icon-champions2025-8480": {
+   "yt": "AENNbgYrSvk",
+   "start": 16,
+   "end": 20,
+   "url": "https://www.youtube.com/shorts/AENNbgYrSvk",
+   "what": "2 kills during an ace against NRG."
+  },
+  "icon-champions2025-10971": {
+   "yt": "WhbZDtO_6oY",
+   "start": 14,
+   "end": 19,
+   "url": "https://www.youtube.com/shorts/WhbZDtO_6oY",
+   "what": "2 kills to finish a 1v2 clutch against GIANTX."
+  },
+  "icon-masterslondon2026-5022": {
+   "yt": "DMIUGsys3VE",
+   "start": 0,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/DMIUGsys3VE",
+   "what": "3 kills in under five seconds during an ace at Masters London.",
+   "agent": "Chamber"
+  },
+  "icon-champions2026-15500": {
+   "yt": "SAt_7B4YDHE",
+   "start": 3,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/SAt_7B4YDHE",
+   "what": "2 kills in three seconds to close the map against Liquid."
+  },
+  "icon-champions2026-33902": {
+   "yt": "oa1rE1aojrE",
+   "start": 12,
+   "end": 18,
+   "url": "https://www.youtube.com/shorts/oa1rE1aojrE",
+   "what": "2 kills in a round that sends Vitality into the playoffs."
+  },
+  "icon-champions2026-4147": {
+   "yt": "DSFYNfgpmdM",
+   "start": 4,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/DSFYNfgpmdM",
+   "what": "2 kills two seconds apart during a four-kill effort against G2."
+  },
+  "icon-masterssantiago2026-11494": {
+   "yt": "N-RTG1FL6fs",
+   "start": 0,
+   "end": 4,
+   "url": "https://www.youtube.com/shorts/N-RTG1FL6fs",
+   "what": "2 quick kills during a map-closing four-kill round against Liquid."
+  },
+  "icon-mastersmadrid2024-8447": {
+   "yt": "iv_CdZKsf_M",
+   "start": 21,
+   "end": 27,
+   "url": "https://www.youtube.com/shorts/iv_CdZKsf_M",
+   "what": "3 kills in five seconds during a four-kill round against Gen.G."
+  },
+  "icon-champions2023-1380": {
+   "yt": "y4W9cOGYMnk",
+   "start": 9,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/y4W9cOGYMnk",
+   "what": "2 kills to win a clutch against NAVI."
+  },
+  "pr-1265": {
+   "yt": "sgqFjAHU1lA",
+   "start": 12,
+   "end": 17,
+   "url": "https://www.youtube.com/shorts/sgqFjAHU1lA",
+   "what": "3 kills in four seconds on the way to an ace on Corrode."
+  },
+  "pr-8504": {
+   "yt": "47-urEZz3ws",
+   "start": 2,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/47-urEZz3ws",
+   "what": "3 kills in under four seconds during a 1v5 ace."
+  },
+  "pr-39357": {
+   "yt": "z2s7qhEn_OQ",
+   "start": 0,
+   "end": 3,
+   "url": "https://www.youtube.com/shorts/z2s7qhEn_OQ",
+   "what": "3 Blade Storm kills in under two seconds at Masters London.",
+   "agent": "Jett"
+  },
+  "pr-40935": {
+   "yt": "W2iOmxooRwY",
+   "start": 13,
+   "end": 17,
+   "url": "https://www.youtube.com/shorts/W2iOmxooRwY",
+   "what": "2 rapid pistol kills and a third to chase the ace."
+  },
+  "pr-5132": {
+   "yt": "pPLLI_QgDyE",
+   "start": 8,
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/pPLLI_QgDyE",
+   "what": "3 kills in under three seconds on the way to an ace."
+  },
+  "pr-5395": {
+   "yt": "aZECgZ6vVEo",
+   "start": 1,
+   "end": 4,
+   "url": "https://www.youtube.com/shorts/aZECgZ6vVEo",
+   "what": "2 quick kills to start a thrifty 4K.",
+   "agent": "Viper"
+  },
+  "pr-939": {
+   "yt": "XacdmLSjp24",
+   "start": 12,
+   "end": 16,
+   "url": "https://www.youtube.com/shorts/XacdmLSjp24",
+   "what": "2 kills to finish off a 1v5 ace clutch."
+  },
+  "pr-8369": {
+   "yt": "-0x8UvyHMEs",
+   "start": 0,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/-0x8UvyHMEs",
+   "what": "3 quick kills to clutch the round."
+  },
+  "pr-44842": {
+   "yt": "RzaipHeUPhQ",
+   "start": 17,
+   "end": 20,
+   "url": "https://www.youtube.com/shorts/RzaipHeUPhQ",
+   "what": "2 quick kills on the way to a 4K against 100T."
+  },
+  "pr-28400": {
+   "yt": "9agM1TK9xnU",
+   "start": 0,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/9agM1TK9xnU",
+   "what": "4 kills in under five seconds on the way to an ace."
+  },
+  "pr-4181": {
+   "yt": "Msy8nuXpWnM",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/Msy8nuXpWnM",
+   "what": "3 kills in just over three seconds toward a 4K."
+  },
+  "pr-18350": {
+   "yt": "pG_Grl5gHMs",
+   "start": 11,
+   "end": 16,
+   "url": "https://www.youtube.com/shorts/pG_Grl5gHMs",
+   "what": "2 quick Bucky kills on the way to an ace."
+  },
+  "pr-16215": {
+   "yt": "-OKbcgRG2uM",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/-OKbcgRG2uM",
+   "what": "2 kills in three seconds during a 1v3 clutch."
+  },
+  "pr-5654": {
+   "yt": "tqNUMZF9_5s",
+   "start": 5,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/tqNUMZF9_5s",
+   "what": "2 kills during a 1v3 clutch."
+  },
+  "pr-8419": {
+   "yt": "lI_ucPOkI5c",
+   "start": 5,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/lI_ucPOkI5c",
+   "what": "2 kills on the way to a first VCT ace."
+  },
+  "pr-12928": {
+   "yt": "GG-Qp6j_LD0",
+   "start": 2,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/GG-Qp6j_LD0",
+   "what": "3 kills in under four seconds on an ace against M8."
+  },
+  "pr-24344": {
+   "yt": "NgW7I5_620E",
+   "start": 2,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/NgW7I5_620E",
+   "what": "4 pistol kills to win the round against FUR."
+  },
+  "pr-31305": {
+   "yt": "lna3adXHjyU",
+   "start": 11,
+   "end": 16,
+   "url": "https://www.youtube.com/shorts/lna3adXHjyU",
+   "what": "2 kills to finish a 1v5 ace clutch."
+  },
+  "pr-4": {
+   "yt": "stiD9pqSxJg",
+   "start": 12,
+   "end": 17,
+   "url": "https://www.youtube.com/shorts/stiD9pqSxJg",
+   "what": "2 kills to finish a 1v3 clutch at Masters."
+  },
+  "pr-46135": {
+   "yt": "XGfcCG7DUQE",
+   "start": 8,
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/XGfcCG7DUQE",
+   "what": "3 kills in under four seconds during a 4K."
+  },
+  "pr-50813": {
+   "yt": "9G_JcP7Uh9M",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/9G_JcP7Uh9M",
+   "what": "2 kills on an ace clutch attempt against PRX."
+  },
+  "pr-10053": {
+   "yt": "Z87o8ePCgV8",
+   "start": 1,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/Z87o8ePCgV8",
+   "what": "3 kills in under five seconds during a 4K."
+  },
+  "pr-13002": {
+   "yt": "1Mi5t0dhWpk",
+   "start": 3,
+   "end": 9,
+   "url": "https://www.youtube.com/shorts/1Mi5t0dhWpk",
+   "what": "3 kills in four seconds on the way to a 4K."
+  },
+  "pr-4428": {
+   "yt": "jk0y19Bshxk",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/jk0y19Bshxk",
+   "what": "4 kills in under four seconds against EDG at Champions."
+  },
+  "pr-41720": {
+   "yt": "rrVs0lHLaps",
+   "start": 2,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/rrVs0lHLaps",
+   "what": "4 kills in under three seconds to win the round."
+  },
+  "pr-7716": {
+   "yt": "rGb9MMHr9cs",
+   "start": 0,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/rGb9MMHr9cs",
+   "what": "3 kills in under five seconds during a 4K clutch."
+  },
+  "pr-7871": {
+   "yt": "2V3FNsPwjEo",
+   "start": 13,
+   "end": 18,
+   "url": "https://www.youtube.com/shorts/2V3FNsPwjEo",
+   "what": "2 kills to win a clutch round."
+  },
+  "pr-10160": {
+   "yt": "N7o-U-g2ZqA",
+   "start": 16,
+   "end": 20,
+   "url": "https://www.youtube.com/shorts/N7o-U-g2ZqA",
+   "what": "2 quick kills to win a 1v2 clutch."
+  },
+  "pr-11332": {
+   "yt": "60T0WJoy5x0",
+   "start": 9,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/60T0WJoy5x0",
+   "what": "1 final kill to win a 1v3 clutch."
+  },
+  "pr-13784": {
+   "yt": "X5OXnI7kyBQ",
+   "start": 1,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/X5OXnI7kyBQ",
+   "what": "5 kills in about four seconds for an ace."
+  },
+  "pr-29873": {
+   "yt": "h2LlEr4LsGY",
+   "start": 1,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/h2LlEr4LsGY",
+   "what": "3 Guardian kills in three seconds to finish an ace.",
+   "agent": "Chamber"
+  },
+  "pr-3993": {
+   "yt": "_wkK93BUK8I",
+   "start": 0,
+   "end": 3,
+   "url": "https://www.youtube.com/shorts/_wkK93BUK8I",
+   "what": "2 quick kills to start a 1v4 ace at Bangkok."
+  },
+  "pr-6193": {
+   "yt": "GwRFmdy9J-8",
+   "start": 5,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/GwRFmdy9J-8",
+   "what": "3 kills in under four seconds against DRX."
+  },
+  "pr-7754": {
+   "yt": "X1vpiVF3UCc",
+   "start": 0,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/X1vpiVF3UCc",
+   "what": "4 kills in five seconds against VIT at Champions."
+  },
+  "pr-5796": {
+   "yt": "Q3_ihy8J5IA",
+   "start": 7,
+   "end": 12,
+   "url": "https://www.youtube.com/shorts/Q3_ihy8J5IA",
+   "what": "1 final kill to win a 1v3 clutch against DFM."
+  },
+  "pr-11134": {
+   "yt": "wjS6YsgkroY",
+   "start": 2,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/wjS6YsgkroY",
+   "what": "3 kills in just over four seconds during an ace."
+  },
+  "pr-1144": {
+   "yt": "Qy5yieJUsK4",
+   "start": 9,
+   "end": 12,
+   "url": "https://www.youtube.com/shorts/Qy5yieJUsK4",
+   "what": "1 final kill to win a 1v3 clutch."
+  },
+  "pr-13039": {
+   "yt": "D88geqbZs1Y",
+   "start": 5,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/D88geqbZs1Y",
+   "what": "2 kills during a 4K clutch."
+  },
+  "pr-14048": {
+   "yt": "OpDAyL9xSrw",
+   "start": 9,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/OpDAyL9xSrw",
+   "what": "3 kills in just over three seconds during an ace."
+  },
+  "pr-23169": {
+   "yt": "PUnhMQjDu0E",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/PUnhMQjDu0E",
+   "what": "2 kills in under three seconds during a 4K."
+  },
+  "pr-48025": {
+   "yt": "d-jBUV_EghM",
+   "start": 0,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/d-jBUV_EghM",
+   "what": "2 kills to open a first VCT ace."
+  },
+  "pr-7603": {
+   "yt": "6bytTzNQH9I",
+   "start": 13,
+   "end": 18,
+   "url": "https://www.youtube.com/shorts/6bytTzNQH9I",
+   "what": "2 kills on the way to a 4K against G2."
+  },
+  "pr-9780": {
+   "yt": "kxX3jCvSUtM",
+   "start": 8,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/kxX3jCvSUtM",
+   "what": "Finishes his first ace of Champions 2023 with three quick kills."
+  },
+  "pr-15735": {
+   "yt": "P03cPHO0b1o",
+   "start": 0,
+   "end": 4,
+   "url": "https://www.youtube.com/shorts/P03cPHO0b1o",
+   "what": "3 Sheriff kills in two seconds against JDG at Champions."
+  },
+  "pr-18615": {
+   "yt": "tI0UTnJIP3k",
+   "start": 9,
+   "end": 15,
+   "url": "https://www.youtube.com/shorts/tI0UTnJIP3k",
+   "what": "3 kills in four seconds during a 1v4 ace."
+  },
+  "pr-24628": {
+   "yt": "uC8DPMbIQ1A",
+   "start": 13,
+   "end": 17,
+   "url": "https://www.youtube.com/shorts/uC8DPMbIQ1A",
+   "what": "1 final kill to win a 1v2 clutch."
+  },
+  "pr-25017": {
+   "yt": "h5fZkLBaqJE",
+   "start": 35,
+   "end": 39,
+   "url": "https://www.youtube.com/shorts/h5fZkLBaqJE",
+   "what": "Takes three quick kills to close out a four-kill round."
+  },
+  "pr-31829": {
+   "yt": "0-hbn90212U",
+   "start": 15,
+   "end": 20,
+   "url": "https://www.youtube.com/shorts/0-hbn90212U",
+   "what": "Gets two kills to finish off a 1v3 clutch."
+  },
+  "pr-34926": {
+   "yt": "77yxW75EzWs",
+   "start": 1,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/77yxW75EzWs",
+   "what": "Takes two kills in a 1v3 to secure the ace."
+  },
+  "pr-40591": {
+   "yt": "T8mOcY-x328",
+   "start": 28,
+   "end": 34,
+   "url": "https://www.youtube.com/shorts/T8mOcY-x328",
+   "what": "Picks up two more kills late in a multi-kill round."
+  },
+  "pr-5568": {
+   "yt": "FSOi1KizDQw",
+   "start": 1,
+   "end": 7,
+   "url": "https://www.youtube.com/shorts/FSOi1KizDQw",
+   "what": "Takes three kills on the way to a 1v5 ace."
+  },
+  "pr-57336": {
+   "yt": "i6MQR6od4ds",
+   "start": 2,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/i6MQR6od4ds",
+   "what": "Picks up three quick kills early in the round."
+  },
+  "pr-5957": {
+   "yt": "Qp6sChhpn_w",
+   "start": 7,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/Qp6sChhpn_w",
+   "what": "Gets two quick kills to finish a pistol round 4K."
+  },
+  "pr-6582": {
+   "yt": "qxmZPEtIm1k",
+   "start": 10,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/qxmZPEtIm1k",
+   "what": "Takes two quick kills from the same angle."
+  },
+  "pr-13788": {
+   "yt": "lu3QaWYerUk",
+   "start": 21,
+   "end": 27,
+   "url": "https://www.youtube.com/shorts/lu3QaWYerUk",
+   "what": "Takes the last two kills of an ace against TS."
+  },
+  "pr-34400": {
+   "yt": "PtYA6I_70hA",
+   "start": 5,
+   "end": 9,
+   "url": "https://www.youtube.com/shorts/PtYA6I_70hA",
+   "what": "Takes two quick, calm kills in one round."
+  },
+  "pr-34776": {
+   "yt": "Zv_VUX4D2Lk",
+   "start": 4,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/Zv_VUX4D2Lk",
+   "what": "Gets two quick kills against LOUD on Haven."
+  },
+  "pr-4678": {
+   "yt": "mJ8radEdVqA",
+   "start": 4,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/mJ8radEdVqA",
+   "what": "Picks up three kills with the Classic on low health."
+  },
+  "pr-51238": {
+   "yt": "vCSpPxgbYjQ",
+   "start": 10,
+   "end": 14,
+   "url": "https://www.youtube.com/shorts/vCSpPxgbYjQ",
+   "what": "Takes three quick kills to win a 1v3 clutch."
+  },
+  "pr-619": {
+   "yt": "WkG-EIUXjO4",
+   "start": 1,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/WkG-EIUXjO4",
+   "what": "Gets two quick kills late in a 4K round."
+  },
+  "pr-754": {
+   "yt": "fwzSj1YXVK0",
+   "start": 1,
+   "end": 6,
+   "url": "https://www.youtube.com/shorts/fwzSj1YXVK0",
+   "what": "Takes two kills to win a clutch against PRX."
+  },
+  "pr-826": {
+   "yt": "2_ARY2FuASM",
+   "start": 6,
+   "end": 11,
+   "url": "https://www.youtube.com/shorts/2_ARY2FuASM",
+   "what": "Picks up two kills during a 4K round."
+  },
+  "pr-1960": {
+   "yt": "Q_YZhHOKIXs",
+   "start": 0,
+   "end": 5,
+   "url": "https://www.youtube.com/shorts/Q_YZhHOKIXs",
+   "what": "Takes two quick kills during a 4K round."
+  },
+  "pr-34057": {
+   "yt": "hR_YZptjf6w",
+   "start": 3,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/hR_YZptjf6w",
+   "what": "Takes three quick kills in the middle of an ace."
+  },
+  "pr-49346": {
+   "yt": "SE6jUWFrQyg",
+   "start": 6,
+   "end": 10,
+   "url": "https://www.youtube.com/shorts/SE6jUWFrQyg",
+   "what": "Gets two quick kills in a 1v2 against BBL."
+  },
+  "pr-4874": {
+   "yt": "0PSR0dEDzsY",
+   "start": 13,
+   "end": 18,
+   "url": "https://www.youtube.com/shorts/0PSR0dEDzsY",
+   "what": "Gets two kills late in a 4K against Global Esports."
+  },
+  "pr-488": {
+   "yt": "u5iiebtzfTk",
+   "start": 51,
+   "end": 56,
+   "url": "https://www.youtube.com/shorts/u5iiebtzfTk",
+   "what": "Gets two late kills of a 4K against XLG."
+  },
+  "pr-6668": {
+   "yt": "JHrimPMD0QU",
+   "start": 4,
+   "end": 8,
+   "url": "https://www.youtube.com/shorts/JHrimPMD0QU",
+   "what": "Gets two quick kills against Talon."
+  },
+  "pr-729": {
+   "yt": "AuWNUyV2-2g",
+   "start": 8,
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/AuWNUyV2-2g",
+   "what": "Takes the last three kills of an ace against NRG."
+  },
+  "pr-4056": {
+   "yt": "-qLnqzgkoNw",
+   "start": 24,
+   "end": 29,
+   "url": "https://www.youtube.com/shorts/-qLnqzgkoNw",
+   "what": "Gets two late kills of a 1v5 ace."
+  },
+  "pr-485": {
+   "yt": "qGVSn2Vor64",
+   "start": 8,
+   "end": 13,
+   "url": "https://www.youtube.com/shorts/qGVSn2Vor64",
+   "what": "Picks up two kills during an ace against Team Liquid."
   }
  },
- "notes": "Every window was looked at frame by frame (Dec 25, 2026): two or more quick kills, or the kill that wins a clutch, 3 to 6 seconds, from the event on the card or the PRIME card's year. No good Short, no clip."
+ "notes": "Every window was looked at frame by frame (Dec 25, 2026): two or more quick kills, or the kill that wins a clutch, 2 to 6 seconds, from the event on the card or the PRIME card's year. No letterboxed video, no streamer camera, no good Short, no clip."
 }
