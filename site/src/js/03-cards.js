@@ -62,9 +62,9 @@ function newFaceHTML(c, interactive){
     </div>
   </div></div>`;
 }
-/* the look of a card: PRIME and the event cards have one each, everything else goes by its number */
-const skinOf = c => c.prime ? "prime" : c.tier || "unrated";
-const banHTML = c => (skinOf(c) === "emerald" ? '<i class="halo" aria-hidden="true"></i>' : "") + ( SPECIAL[c.kind] != null && c.tier !== "pick" ? `<div class="cban cban-${esc(c.kind)}" aria-hidden="true"><b>${esc(TIER_NAME[c.kind])}</b></div>` : "");
+/* the look of a card: the event cards have one each, everything else goes by its number, PRIME cards too */
+const skinOf = c => c.tier || "unrated";
+const banHTML = c => (skinOf(c) === "emerald" ? '<i class="halo" aria-hidden="true"></i>' : "") + ( SPECIAL[c.kind] != null && c.tier !== "pick" ? `<div class="cban cban-${esc(c.kind)}${c.prime ? " cb-" + esc(skinOf(c)) : ""}" aria-hidden="true"><b>${esc(TIER_NAME[c.kind])}</b></div>` : "");
 function faceHTML(c, interactive){
   if (c.coach) return coachFaceHTML(c, interactive);
   if (c.unrated || !c.attrs) return newFaceHTML(c, interactive);

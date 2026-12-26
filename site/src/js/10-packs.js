@@ -1,6 +1,7 @@
 /* ---------- rarity ---------- */
 const RARITY = ["coach", "bronze", "silver", "gold", "diamond", "emerald", "prime", "masters", "champions", "icon", "mvp"];
 const rarityOf = c => c.coach ? "coach" : c.kind === "prime" ? "prime" : c._sp ? c.kind : c.tier;
+const hueOf = c => rarityOf(c) + (c.kind === "prime" ? " r-" + c.tier : "");      /* for r- classes: a PRIME card has the colour of its rating */
 const rrank = c => RARITY.indexOf(rarityOf(c));
 const rnd = n => Math.floor(Math.random() * n);
 const raritySort = (a, b) => rrank(b) - rrank(a) || (b.ovr || 0) - (a.ovr || 0) || a.ign.localeCompare(b.ign);
@@ -61,7 +62,7 @@ async function openPack(kind, auto){
 function showPack(kind, res, auto){
   const meta = PACK_META[kind];
   const cards = res.map(({c, dupe}) => ({
-    html: staticCard(c), rarity: rarityOf(c), special: !!(c._sp || c.kind === "prime"), ign: c.ign, team: c.team, teamFull: c.team_full || "",
+    html: staticCard(c), rarity: rarityOf(c), tone: c.kind === "prime" ? c.tier : "", special: !!(c._sp || c.kind === "prime"), ign: c.ign, team: c.team, teamFull: c.team_full || "",
     pos: c.coach ? "COACH" : c.pos, ovr: c.coach ? "" : c.ovr, label: c.coach ? "Head coach" : kindOf(c),
     flagHTML: c.nat ? flag(c.nat) : "", logoHTML: logoImg(c.team, "lg"), dupe, clip: clipOf(c)
   }));
@@ -225,7 +226,7 @@ function packsHTML(){
   const p = packsOf();
   const log = packLog().slice(0, 8).map(x => {
     const d = new Date(x.t), cs = (x.ids || []).map(byId).filter(Boolean).sort((a, b) => rrank(b) - rrank(a));
-    return `<li><b>${esc(KIND_NAME[x.k] || x.k)}</b><span>${shortDate(d)}</span><span class="pl-cards">${cs.map(c => `<i class="r-${esc(rarityOf(c))}">${esc(c.ign)}${c.coach ? "" : " " + esc(c.ovr)}</i>`).join("")}</span></li>`;
+    return `<li><b>${esc(KIND_NAME[x.k] || x.k)}</b><span>${shortDate(d)}</span><span class="pl-cards">${cs.map(c => `<i class="r-${esc(hueOf(c))}">${esc(c.ign)}${c.coach ? "" : " " + esc(c.ovr)}</i>`).join("")}</span></li>`;
   }).join("");
   return `<section class="sec packs"><h2>Packs<small>${!p ? "Sign in to open them" : starterDone() ? "Every card you pull lands in My Team" : "Start with your free starter pack"}</small></h2>
     ${packShelfHTML()}

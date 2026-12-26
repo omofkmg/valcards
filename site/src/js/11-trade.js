@@ -30,7 +30,7 @@ function miniHTML(x, o){
   const c = x.c, lab = nameOf(c) + (x.n > 1 ? ", " + x.n + " copies" : "") + (o.lack ? ". You don't have this" : "");
   const cap = `<span class="mc-cap"><b>${esc(c.ign)}</b><i>${esc(capOf(c))}</i></span>`;
   /* the face can hold buttons of its own (photo tools), so the tile's button lies over it instead of around it */
-  return `<div class="mc r-${esc(rarityOf(c))}${o.lack ? " lack" : ""}">${o.flat ? `<div class="mc-in" role="img" aria-label="${esc(lab)}">${staticCard(c)}${cap}</div>` : `<button type="button" class="mc-b" data-view-card="${esc(c.id)}" aria-label="${esc(lab)}. Open card."></button><div class="mc-in" aria-hidden="true">${staticCard(c)}${cap}</div>`}${x.n > 1 ? `<span class="mc-n" aria-hidden="true">×${x.n}</span>` : ""}</div>`;
+  return `<div class="mc r-${esc(hueOf(c))}${o.lack ? " lack" : ""}">${o.flat ? `<div class="mc-in" role="img" aria-label="${esc(lab)}">${staticCard(c)}${cap}</div>` : `<button type="button" class="mc-b" data-view-card="${esc(c.id)}" aria-label="${esc(lab)}. Open card."></button><div class="mc-in" aria-hidden="true">${staticCard(c)}${cap}</div>`}${x.n > 1 ? `<span class="mc-n" aria-hidden="true">×${x.n}</span>` : ""}</div>`;
 }
 const minisHTML = (o, opt) => `<div class="deal-cards">${tradeCards(o).map(x => miniHTML(x, Object.assign({}, opt, {lack: !!(opt && opt.lackOf) && (opt.lackOf[x.id] || 0) < x.n}))).join("")}</div>`;
 const SWAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>';
@@ -165,7 +165,7 @@ function drawPicker(key){
   const tab = $(`[data-tr-side][data-for="${key}"] i`); if (tab){ tab.textContent = sumN(p.sel) || ""; tab.hidden = !kinds; }
   $("[data-pkr-grid]", box).innerHTML = (total ? list.slice(0, p.shown).map(x => {
     const c = x.c, n = p.sel[c.id] || 0;
-    return `<div class="mc r-${esc(rarityOf(c))}${n ? " sel" : ""}"><button type="button" class="mc-b" data-pk-add="${esc(c.id)}" aria-pressed="${n ? "true" : "false"}" aria-label="${esc(nameOf(c))}${x.max > 1 ? `, ${n} of ${x.max} picked` : n ? ", picked" : ""}"></button><div class="mc-in" aria-hidden="true">${staticCard(c)}<span class="mc-cap"><b>${esc(c.ign)}</b><i>${esc(capOf(c))}</i></span></div>${x.max > 1 || n > 1 ? `<span class="mc-n" aria-hidden="true">${n ? n + "/" + x.max : "×" + x.max}</span>` : n ? `<span class="mc-n mc-ok" aria-hidden="true">✓</span>` : ""}${n && x.max > 1 ? `<button type="button" class="mc-minus" data-pk-sub="${esc(c.id)}" aria-label="Take one ${esc(c.ign)} back out">−</button>` : ""}</div>`;
+    return `<div class="mc r-${esc(hueOf(c))}${n ? " sel" : ""}"><button type="button" class="mc-b" data-pk-add="${esc(c.id)}" aria-pressed="${n ? "true" : "false"}" aria-label="${esc(nameOf(c))}${x.max > 1 ? `, ${n} of ${x.max} picked` : n ? ", picked" : ""}"></button><div class="mc-in" aria-hidden="true">${staticCard(c)}<span class="mc-cap"><b>${esc(c.ign)}</b><i>${esc(capOf(c))}</i></span></div>${x.max > 1 || n > 1 ? `<span class="mc-n" aria-hidden="true">${n ? n + "/" + x.max : "×" + x.max}</span>` : n ? `<span class="mc-n mc-ok" aria-hidden="true">✓</span>` : ""}${n && x.max > 1 ? `<button type="button" class="mc-minus" data-pk-sub="${esc(c.id)}" aria-label="Take one ${esc(c.ign)} back out">−</button>` : ""}</div>`;
   }).join("") : `<p class="tr-none">${q ? "No cards match." : esc(p.empty || "No cards here.")}</p>`) +
     (total > p.shown ? `<button type="button" class="tbtn pkr-more" data-pkr-more>Show more (${total - p.shown})</button>` : "");
 }
@@ -183,7 +183,7 @@ function pickerClick(key, id, delta){
   drawPicker(key); drawSummary();
   const again = $(`[data-pkr="${key}"] [data-pk-add="${CSS.escape(id)}"]`); if (again) again.focus({preventScroll: true});
 }
-const chipsHTML = (o, key) => tradeCards(o).map(x => x.c ? `<span class="tr-chip r-${esc(rarityOf(x.c))}">${esc(nameOf(x.c))}${x.n > 1 ? ` ×${x.n}` : ""}${key ? `<button type="button" data-chip-rm="${esc(x.id)}" data-chip-key="${key}" aria-label="Remove ${esc(x.c.ign)}">×</button>` : ""}</span>` : "").join("") || `<span class="tr-nochip">Nothing yet</span>`;
+const chipsHTML = (o, key) => tradeCards(o).map(x => x.c ? `<span class="tr-chip r-${esc(hueOf(x.c))}">${esc(nameOf(x.c))}${x.n > 1 ? ` ×${x.n}` : ""}${key ? `<button type="button" data-chip-rm="${esc(x.id)}" data-chip-key="${key}" aria-label="Remove ${esc(x.c.ign)}">×</button>` : ""}</span>` : "").join("") || `<span class="tr-nochip">Nothing yet</span>`;
 function drawSummary(){
   const box = $("#trsum"); if (!box) return;
   const isOffer = tr.view === "offer", give = isOffer ? tr.offer.give : tr.listing.give, get = isOffer ? tr.offer.get : tr.listing.want;

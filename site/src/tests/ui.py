@@ -152,7 +152,7 @@ with sync_playwright() as p:
     # ------------------------------------------------ one event, one set of numbers; one look for every PRIME
     ev = {}; [ev.setdefault((e["slug"], C[i]["pid"]), []).append(C[i]) for e in L["events"] for i in e["cards"]]; two = [v for v in ev.values() if len(v) > 1]
     ok("two cards from one event show the same numbers", len(two) >= 17 and all(v[0]["ovr"] == v[1]["ovr"] and v[0]["attrs"] == v[1]["attrs"] and v[0]["pos"] == v[1]["pos"] and v[0]["vlr"] == v[1]["vlr"] for v in two), f"{len(two)} pairs")
-    go(pg, "#cards"); pg.click("#filters [data-tier=prime]"); pg.wait_for_timeout(700); ok("PRIME cards share one look, whatever their number", pg.locator("#main .card .face").count() > 10 and pg.locator("#main .card .face:not(.t-prime)").count() == 0)
+    go(pg, "#cards"); pg.click("#filters [data-tier=prime]"); pg.wait_for_timeout(700); ok("PRIME cards have the color of their rating, tab and all", *pg.evaluate("(() => { const t = o => o >= 90 ? 'emerald' : o >= 80 ? 'diamond' : o >= 70 ? 'gold' : o >= 60 ? 'silver' : 'bronze', c = [...document.querySelectorAll('#main .card')].map(e => [t(+e.querySelector('.ovr').textContent), e.querySelector('.face').className, e.querySelector('.cban').className]); return [c.length > 10 && c.every(([k, f, b]) => f.includes('t-' + k) && b.includes('cb-' + k)), [c.length, [...new Set(c.map(x => x[0]))]]]; })()"))
     # ------------------------------------------------ phones
     for w in (320, 360, 393, 430, 768):
         m = mk(b, w, 780, login="ph" + secrets.token_hex(2) if w == 393 else None, **({"is_mobile": True} if ENG != "firefox" else {}), has_touch=True); go(m, "", 1700); bad = []

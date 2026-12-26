@@ -13,7 +13,7 @@
   "use strict";
 
   var ORDER = ["coach", "bronze", "silver", "gold", "diamond", "emerald", "prime", "masters", "champions", "mvp", "icon"];
-  var NAME = {coach: "Coach", bronze: "Bronze", silver: "Silver", gold: "Gold", diamond: "Diamond", emerald: "Radiant", prime: "Prime",
+  var NAME = {coach: "Coach", bronze: "Bronze", silver: "Silver", gold: "Gold", diamond: "Diamond", emerald: "Emerald", prime: "Prime",
               masters: "Masters", champions: "Champions", mvp: "MVP", icon: "Icon"};
   var SPECIAL = {masters: 1, champions: 1, mvp: 1, icon: 1};
   var LEVEL = {coach: "l0", bronze: "l0", silver: "l0", gold: "l1", diamond: "l2", emerald: "l3", prime: "lp"};
@@ -57,7 +57,7 @@
       clip = {yt: c.clip.yt, start: s, end: s + len, len: len};
     }
     return {
-      html: String(c.html || ""), rarity: rarity, special: c.special == null ? !!SPECIAL[rarity] : !!c.special,
+      html: String(c.html || ""), rarity: rarity, tone: ORDER.indexOf(c.tone) < 0 ? rarity : c.tone, special: c.special == null ? !!SPECIAL[rarity] : !!c.special,
       ign: String(c.ign == null ? "" : c.ign), team: String(c.team == null ? "" : c.team), teamFull: String(c.teamFull == null ? "" : c.teamFull),
       pos: String(c.pos == null ? "" : c.pos), ovr: c.ovr == null ? "" : String(c.ovr), label: String(c.label == null ? "" : c.label),
       flagHTML: String(c.flagHTML || ""), logoHTML: String(c.logoHTML || ""), dupe: !!c.dupe, clip: clip
@@ -105,8 +105,8 @@
     var rm = opts.reducedMotion == null ? !!(mq && mq.matches) : !!opts.reducedMotion;
     var beatMs = rm ? 800 : 850;
 
-    var best = "coach";
-    cards.forEach(function (c) { if (ORDER.indexOf(c.rarity) > ORDER.indexOf(best)) best = c.rarity; });
+    var best = "coach", bestTone = "coach";      /* tone: the colour. A PRIME card's is that of its rating */
+    cards.forEach(function (c) { if (ORDER.indexOf(c.rarity) > ORDER.indexOf(best)) { best = c.rarity; bestTone = c.tone; } });
 
     var state = "pack";   /* pack | opening | card | summary | closed */
     var phase = "";       /* card: wait | beats | anim | idle */
@@ -115,7 +115,7 @@
     var prevFocus = document.activeElement;
 
     /* ---------- shell ---------- */
-    var dlg = el("dialog", "pfx-dlg pfx-k-" + kind + " pfx-r-" + best + (rm ? " pfx-rm" : ""));
+    var dlg = el("dialog", "pfx-dlg pfx-k-" + kind + " pfx-r-" + bestTone + (rm ? " pfx-rm" : ""));
     dlg.setAttribute("aria-label", (pack.title || "Pack") + ": pack opening");
     dlg.innerHTML =
       '<div class="pfx-bg" aria-hidden="true"></div><div class="pfx-tint" aria-hidden="true"></div>' +
@@ -135,9 +135,9 @@
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
     function setAdv(text, go) { adv.textContent = text; adv.classList.toggle("pfx-go", !!go); }
     function say(text) { live.textContent = ""; live.textContent = text; }
-    function setTint(rarity, on, o) {
+    function setTint(tone, on, o) {
       ORDER.forEach(function (r) { dlg.classList.remove("pfx-r-" + r); });
-      dlg.classList.add("pfx-r-" + rarity);
+      dlg.classList.add("pfx-r-" + tone);
       tint.style.setProperty("--pfx-tint-o", o == null ? ".16" : String(o));
       tint.classList.toggle("pfx-on", !!on);
     }
@@ -209,7 +209,7 @@
       phase = "anim";
       void slot.offsetWidth;
       slot.classList.add("pfx-run");
-      setTint(c.rarity, true, level === "l0" ? .08 : level === "l1" ? .14 : level === "ls" ? .24 : .2);
+      setTint(c.tone, true, level === "l0" ? .08 : level === "l1" ? .14 : level === "ls" ? .24 : .2);
       var faceAt = rm ? 60 : level === "ls" ? 120 : Math.round(parseFloat(getComputedStyle(slot).getPropertyValue("--pfx-t")) * 620) || 380;
       later(function () { announce(c); }, faceAt);
       later(settle, rm ? 260 : REVEAL_MS[level]);
@@ -281,7 +281,7 @@
       /* beams and confetti cross the whole stage, so with a snippet they wait until the player is gone */
       if (!rm && !fit) ambient(v, wo);
       setView(v);
-      setTint(c.rarity, true, .2);
+      setTint(c.tone, true, .2);
       setAdv("Skip walkout", false);
       say("Walkout");
       slot = null;
@@ -609,7 +609,7 @@
       dropClip();
       if (seen < cards.length) skipped = true;
       state = "summary"; phase = ""; slot = null;
-      setTint(best, true, .1);
+      setTint(bestTone, true, .1);
       count.innerHTML = "";
       skipAll.hidden = true;
       bar.hidden = true;
@@ -618,7 +618,7 @@
       /* cards come out of the pack worst first; the summary turns that round */
       var top = cards.slice().reverse();
       var cells = top.map(function (c, i) {
-        return '<li class="pfx-sum-cell pfx-r-' + c.rarity + (i ? "" : " pfx-top1") + '" style="--i:' + i + '" aria-label="' + esc(describe(c)) + '">' +
+        return '<li class="pfx-sum-cell pfx-r-' + c.tone + (i ? "" : " pfx-top1") + '" style="--i:' + i + '" aria-label="' + esc(describe(c)) + '">' +
           '<div class="pfx-front" aria-hidden="true" inert>' + c.html + '</div>' + (c.dupe ? '<div class="pfx-dupe" aria-hidden="true">Duplicate</div>' : "") + '</li>';
       }).join("");
       v.innerHTML = '<div class="pfx-sum-scroll" tabindex="0" role="group" aria-label="Pack summary">' +
