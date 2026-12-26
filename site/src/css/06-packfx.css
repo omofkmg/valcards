@@ -36,8 +36,8 @@ dialog.pfx-dlg::backdrop{background:#05080b}
 .pfx-r-bronze{--pfx-c1:#d59a70;--pfx-c2:#8f5231;--pfx-c3:#f0c4a0}
 .pfx-r-silver{--pfx-c1:#c9d4e0;--pfx-c2:#7d8a9b;--pfx-c3:#ffffff}
 .pfx-r-gold{--pfx-c1:#edb846;--pfx-c2:#bf871b;--pfx-c3:#fff6cf}
-.pfx-r-diamond{--pfx-c1:#4aa0f7;--pfx-c2:#9adcff;--pfx-c3:#f2fbff}
-.pfx-r-emerald{--pfx-c1:#36dba0;--pfx-c2:#c6ffe6;--pfx-c3:#ffffff}      /* a PRIME card brings the class of its own tier */
+.pfx-r-diamond{--pfx-c1:#c08fdb;--pfx-c2:#e6c8f7;--pfx-c3:#fdf5ff}
+.pfx-r-emerald{--pfx-c1:#ffe34d;--pfx-c2:#27c878;--pfx-c3:#fffee6}      /* a PRIME card brings the class of its own tier */
 .pfx-r-masters{--pfx-c1:#a48cff;--pfx-c2:#5b3fd6;--pfx-c3:#e6deff}
 .pfx-r-champions{--pfx-c1:#e2bd5c;--pfx-c2:#a87a22;--pfx-c3:#fff1b8}
 .pfx-r-mvp{--pfx-c1:#ff4655;--pfx-c2:#ffb38a;--pfx-c3:#ffe1d6}
@@ -202,7 +202,7 @@ dialog.pfx-dlg::backdrop{background:#05080b}
   animation:pfxSpin 40s linear infinite}
 .pfx-ring{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;border-radius:50%;opacity:0;
   background:radial-gradient(closest-side,transparent 78%,var(--pfx-c1) 86%,var(--pfx-c3) 91%,transparent 97%)}
-.pfx-ring.pfx-prism{background:conic-gradient(from 20deg,#9adcff,#1f6fe0,#ffffff,#4aa0f7,#c9edff,#1f6fe0,#9adcff);
+.pfx-ring.pfx-prism{background:conic-gradient(from 20deg,#e6c8f7,#8b59ab,#ffffff,#c08fdb,#f3e0ff,#8b59ab,#e6c8f7);
   -webkit-mask-image:radial-gradient(closest-side,transparent 70%,#000 82%,#000 90%,transparent 98%);mask-image:radial-gradient(closest-side,transparent 70%,#000 82%,#000 90%,transparent 98%)}
 .pfx-shards{position:absolute;left:50%;top:50%;width:0;height:0}
 .pfx-shards i{position:absolute;left:0;top:0;width:var(--s,14px);height:calc(var(--s,14px) * 1.7);margin:calc(var(--s,14px) * -.85) 0 0 calc(var(--s,14px) * -.5);
