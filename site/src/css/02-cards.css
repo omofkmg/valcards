@@ -70,6 +70,8 @@
 /* dark figures on light plates: the plate's own colour comes back under the rating, so it reads over any event shot */
 :is(.t-gold,.t-silver,.t-bronze) .photo.is-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 0% 0%,var(--under) 0 36%,color-mix(in srgb,var(--under) 60%,transparent) 62%,transparent 100%)}
 .t-gold{--under:#ecd189}.t-silver{--under:#dde0e4}.t-bronze{--under:#cfa27a}
+/* light figures on dark plates: a dark corner behind the rating, for photos with a bright sky or white jerseys there */
+:is(.t-emerald,.t-diamond,.t-mvp,.t-champions,.t-masters) .photo.is-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 56% 54% at 0% 4%,rgba(9,9,8,.74) 0 26%,rgba(9,9,8,.46) 56%,transparent 100%)}
 .photo.has-img .ph-empty{display:none}
 .ph-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:17cqw;color:var(--c-ink);text-align:center}
 .ph-empty svg{position:absolute;left:21%;width:70%;bottom:11%;height:auto;opacity:.17}

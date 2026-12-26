@@ -11,7 +11,7 @@ for f in sorted(os.listdir(P)):
     with Image.open(src) as im:
         if im.width < 480: continue
         if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src): want.add(f); kept += 1; continue
-        t = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB").resize((W, round(im.height * W / im.width)), Image.LANCZOS); t.save(dst, quality=80, method=6)
+        t = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB").resize((W, round(im.height * W / im.width)), Image.LANCZOS); t.save(dst, quality=80, method=6 if t.mode == "RGB" else 4)          # effort 6 is 70 times slower on transparent photos
     if os.path.getsize(dst) > os.path.getsize(src) * .8: os.remove(dst); continue          # no real saving: do not bother
     want.add(f); made += 1
 gone = [f for f in os.listdir(S) if f not in want]
