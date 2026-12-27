@@ -78,9 +78,10 @@ if os.environ.get("VALCARDS_PACKS"):                    # the claude.ai copy: VA
         for k in (asks(c) if "ovr" in c or c.get("kind") else [str(k) for k in (c.get("pk") or [c.get("pid"), c.get("id")]) if k]):
             if man.get(k) in need and man[k] not in order: order.append(man[k])
     order += sorted(need - set(order)); packs = []; os.makedirs(os.path.join(SITE, "photos"), exist_ok=True)
+    kept = {re.split(r"[-.]", n)[-2][:6]: n for n in json.loads(os.environ.get("VALCARDS_PACKNAMES") or "[]")}          # a pack that is already up there with the same photos keeps its name, so only changed packs are sent again
     for f in glob.glob(os.path.join(SITE, "photos", "pack-*")): os.remove(f)
     def close(group):
-        blob = b"".join(b for _, b in group); name = "photos/pack-%03d-%s.webp" % (len(packs) + 1, hashlib.md5(blob).hexdigest()[:6])
+        blob = b"".join(b for _, b in group); h = hashlib.md5(blob).hexdigest(); name = "photos/" + kept.get(h[:6], "pack-" + h[:10] + ".webp")
         open(os.path.join(SITE, name), "wb").write(blob); packs.append([name, [x for v, b in group for x in (v[7:-5], len(b))]])
     group = []
     for v in order:
