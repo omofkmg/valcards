@@ -210,15 +210,15 @@ with sync_playwright() as p:
       ok("slider on: a switch that says so, and the hero steps aside", sw.get_attribute("aria-checked")=="true" and not A.locator(".hero").is_visible())
       got={}; chip={}
       for t in ("all","prime","emerald","diamond","gold","silver","coach"):
-          b=A.locator(f"#filters [data-tier={t}]"); 
-          if not b.count(): continue
-          b.click(); A.wait_for_timeout(200); got[t]=every(A); right=right and A.locator("#main .team").count()==0; chip[t]=int(A.inner_text(f"#filters [data-tier={t}] i"))
+          chipb=A.locator(f"#filters [data-tier={t}]")
+          if not chipb.count(): continue
+          chipb.click(); A.wait_for_timeout(200); got[t]=every(A); right=right and A.locator("#main .team").count()==0; chip[t]=int(A.inner_text(f"#filters [data-tier={t}] i"))
       season=[i for i in mine if i.startswith("s-")]; ok("owned only: every tier, PRIME and coach list shows your cards and nothing else", right and all(set(v)<=mine for v in got.values()) and set(season)<=set(got["all"]) and set(got["prime"])=={i for i in mine if i.startswith("pr-")} and set(sum((got.get(t,[]) for t in ("emerald","diamond","gold","silver")),[]))==set(season), {k:len(v) for k,v in got.items()})
       ok("owned only: the counts on the chips are yours", all(chip[t]==len(got[t]) for t in got if t!="all") and chip["all"]==len(season), chip)
       A.click("#views [data-view=rank]"); A.wait_for_timeout(300); r=every(A); n0=[int(x[1:]) for x in A.eval_on_selector_all("#main .rk-n b","l => l.map(e => e.textContent)")]; ok("owned only: rankings keep the real places", set(r)<=mine and set(r)<=set(season) and n0==sorted(n0) and (not n0 or n0[-1]>len(n0)), n0[:6])
       A.click("#views [data-view=top]"); A.wait_for_timeout(300); ok("owned only: top 30", set(ids(A))<=set(season))
       A.click("#views [data-view=region]"); A.wait_for_timeout(200)
-      A.fill("#q","a"); A.wait_for_timeout(400); ok("owned only: search", set(every(A))<=mine); A.fill("#q","zzzz"); A.wait_for_timeout(400); ok("owned only: nothing found says so and offers every card", "None of your cards match" in A.inner_text("#main") and A.locator("#main [data-ownoff]").count()==1); A.fill("#q",""); A.wait_for_timeout(400)
+      A.fill("#q","a"); A.wait_for_timeout(400); ok("owned only: search", set(every(A))<=mine); A.fill("#q","zzzz"); A.wait_for_timeout(400); ok("owned only: nothing found says so and offers every card", "none of your cards match" in A.inner_text("#main").lower() and A.locator("#main [data-ownoff]").count()==1); A.fill("#q",""); A.wait_for_timeout(400)
       tab(A,"events"); evs=ids(A); ok("owned only: Events shows your event cards of every year at once", set(evs)=={i for i in mine if i.startswith(("ev-","icon-"))} and A.locator("#jump").is_hidden(), len(evs)); shot(A,"46_owned_events")
       if A.locator("#main [data-ownoff]").count(): A.click("#main [data-ownoff]")
       else: sw.click()
