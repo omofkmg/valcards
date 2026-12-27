@@ -276,7 +276,6 @@ try {
     if (h) { const t = h.textContent; if (lastTitle !== null && t !== lastTitle && full() && h.animate) h.animate([{clipPath: "inset(0 0 100% 0)", transform: "translateY(34%)"}, {clipPath: "inset(-14% -8% -14% -8%)", transform: "none"}], {duration: 500, easing: ease}); lastTitle = t; }
     if (s) { const t = s.textContent; if (lastSub !== null && t !== lastSub && s.animate) s.animate([{opacity: 0}, {opacity: 1}], {duration: full() ? 400 : 200, easing: "ease-out"}); lastSub = t; }
   }
-  function syncClub() { safe("club class", () => document.body.classList.toggle("fx-club", !!(acct.me || (acct.token && acct.booting)))); }
   /* My Team: the card that just went into a slot drops in */
   function teamDrop() {
     const main = $q("#main"); if (!main) return;
@@ -288,7 +287,7 @@ try {
   }
   let plateDue = false;
   function afterRender() {
-    safe("club", syncClub); safe("slots", teamDrop);
+    safe("slots", teamDrop);
     safe("cards", () => enterCards(false)); safe("photos", sweepImages); safe("title", titleSwap);
     if (!plateDue) { plateDue = true; raf(() => { plateDue = false; safe("plate", () => placePlate(true)); }); }   /* reads layout: next frame, when the page is laid out anyway */
   }
@@ -299,8 +298,6 @@ try {
     if (typeof renderTeam === "function") { const bt = renderTeam; renderTeam = function () { const r = bt.apply(this, arguments); afterRender(); return r; }; }
     if (typeof drawTeam === "function") { const bt = drawTeam; drawTeam = function () { const r = bt.apply(this, arguments); afterRender(); return r; }; }
     if (typeof drawMyCards === "function") { const bm = drawMyCards; drawMyCards = function () { const r = bm.apply(this, arguments); afterRender(); return r; }; }
-    if (typeof renderAcct === "function") { const ba = renderAcct; renderAcct = function () { const r = ba.apply(this, arguments); syncClub(); return r; }; }
-    syncClub();   /* the page's first render() comes right after this script and goes through the wrapper */
   });
 
   /* ------------------------------------------------------------------ Toasts */

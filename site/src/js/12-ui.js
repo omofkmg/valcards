@@ -9,7 +9,7 @@ uiSafe("bar", () => {
   $("#brandhome").addEventListener("click", e => {
     e.preventDefault();
     const q = $("#q"); if (q) q.value = ""; hideToast();
-    Object.assign(state, {tab: "cards", view: "region", region: "All", tier: "all", q: "", page: 1});
+    Object.assign(state, {tab: "cards", view: "region", region: "All", tier: "all", q: "", page: 1, owned: false});
     renderFilters(); render(); window.scrollTo({top: 0, behavior: reduce.matches ? "auto" : "smooth"});
   });
 });
@@ -143,7 +143,7 @@ function setsHTML(){
 uiSafe("set links", () => main.addEventListener("click", e => {
   const b = e.target.closest("[data-setgo]"); if (!b) return;
   const k = b.dataset.setgo;
-  state.q = ""; const q = $("#q"); if (q) q.value = "";
+  state.q = ""; state.owned = false; const q = $("#q"); if (q) q.value = "";
   if (k === "event" || k === "icon"){ if (k === "icon"){ const y = EVS.find(x => x.cards.some(id => (cardById.get(id) || {}).kind === "icon")); if (y) state.year = String(y.year); } goTab("events"); }
   else { state.view = "region"; state.region = "All"; state.tier = k === "season" ? "all" : k; goTab("cards"); const s = $("#main .sec"); if (s) toTop(s); }
 }));

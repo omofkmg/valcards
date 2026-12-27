@@ -11,7 +11,7 @@
 html:where([data-motion="reduced"]){scroll-behavior:auto}
 :where(:root[data-motion="reduced"]) .card > .face{transform:none!important;transition:none}
 :where(:root[data-motion="reduced"]) .flipper{transition:none}
-:where(:root[data-motion="reduced"]) :is(.hcard,.seg button,.utabs button::after,.search,.pk-cdm i,details summary::after){transition:none}
+:where(:root[data-motion="reduced"]) :is(.hcard,.seg button,.utabs button::after,.search,.own-sw i,.own-sw i::before,.pk-cdm i,details summary::after){transition:none}
 
 /* ---------- always on: slow lights, a blinking marker ---------- */
 :where(:root[data-motion="full"]) .bg-a{animation:drift-a 24s ease-in-out infinite alternate}

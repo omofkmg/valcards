@@ -107,6 +107,7 @@ function startSession(token, m){
 }
 function clearSession(){
   acct.token = null; acct.me = null; acct.adopted = false;
+  if (state.owned){ state.owned = false; renderFilters(); }
   lsSet(TOKEN_KEY, null); lsSet(ME_KEY, null);
   clearTimeout(teamTimer); teamTimer = 0; teamLast = "";
   sq = {active: 0, list: [0, 1, 2].map(blankSquad)}; lsSet(SQ_KEY, null);   /* squads live in the account */
@@ -148,7 +149,7 @@ async function softRefresh(){
   if (t && /^[a-f0-9]{64}$/.test(t)){
     acct.token = t; acct.booting = true;
     const c = lsJSON(ME_KEY);
-    if (c && c.k === t.slice(-12) && c.me && c.me.user && c.me.packs && c.me.owned){ acct.me = c.me; acct.skew = 0; acct.adopted = true; }   /* last known state, so the page doesn't flash gray */
+    if (c && c.k === t.slice(-12) && c.me && c.me.user && c.me.packs && c.me.owned){ acct.me = c.me; acct.skew = 0; acct.adopted = true; }   /* last known state, so the check marks are there at once */
     api("/me").then(d => { acct.adopted = false; setMe(d.me); }).catch(() => {}).then(() => { acct.booting = false; render(); });
   } else if (dev){
     acct.booting = true;

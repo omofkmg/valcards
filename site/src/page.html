@@ -78,6 +78,7 @@ setTimeout(go,700)})();</script>
         <button type="button" data-view="top" aria-pressed="false">Top 30</button>
         <button type="button" data-view="rank" aria-pressed="false">Rankings</button>
       </div>
+      <button type="button" class="own-sw" id="ownsw" role="switch" aria-checked="false" hidden><i aria-hidden="true"></i><span>Owned only</span></button>
       <input class="search" id="q" type="search" placeholder="Search player or team" aria-label="Search player or team" autocomplete="off" spellcheck="false">
     </div>
     <div class="controls" id="frow">
@@ -220,7 +221,7 @@ d ~ Normal(0, 2), fitted on every pick</pre>
     </div>
   </div></dialog>
 
-  <div class="asof"><p class="banner" id="banner">Rosters as of today. Ratings update nightly from vlr.gg. Rumored moves are marked.</p><p class="graykey">Gray cards aren't yours yet.</p><button type="button" class="lnk" data-how>How ratings work</button></div>
+  <div class="asof"><p class="banner" id="banner">Rosters as of today. Ratings update nightly from vlr.gg. Rumored moves are marked.</p><p class="ownkey">A check marks the cards you own.</p><button type="button" class="lnk" data-how>How ratings work</button></div>
   <nav class="jump" id="jump" aria-label="Sections and teams"><div class="j-sec utabs" id="jsec"></div><div class="j-teams" id="jteams"></div></nav>
   <div id="main"><noscript><div class="none"><b>JavaScript is off</b><span>The cards are drawn in your browser. Turn JavaScript on for this site to see them.</span></div></noscript></div>
   </main>

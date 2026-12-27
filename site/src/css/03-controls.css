@@ -50,6 +50,14 @@
 .tog{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font:500 15px/1.2 var(--cond);cursor:pointer}
 .tog input{width:16px;height:16px;margin:0;accent-color:var(--red)}
 .tog:hover{color:var(--bone)}
+/* a slider: Owned only. Its knob carries the check that marks the cards you own */
+.own-sw{appearance:none;display:inline-flex;align-items:center;gap:9px;flex:none;min-height:var(--ctl);margin:0;padding:0;border:0;background:none;color:var(--soft);font:700 15px/1.1 var(--cond);letter-spacing:.02em;white-space:nowrap;cursor:pointer;transition:color .18s}
+.own-sw i{position:relative;flex:none;width:44px;height:26px;background:var(--panel-2);clip-path:var(--cut);transition:background-color .18s}
+.own-sw i::before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0f14' stroke-width='3.6' stroke-linecap='square'%3E%3Cpath d='M5 12.5l4.8 4.8L19 7.6'/%3E%3C/svg%3E"),var(--mid);clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);transition:transform .25s var(--ease),background-color .18s}
+.own-sw:hover,.own-sw[aria-checked="true"]{color:#fff}
+.own-sw:hover i{background:var(--panel-3)}
+.own-sw[aria-checked="true"] i{background:var(--red)}
+.own-sw[aria-checked="true"] i::before{background-color:var(--bone);transform:translateX(18px)}
 /* small caps above a field, a side of a trade, a pack */
 .cap,.ac-form label,.tr-find label,.tr-sum-n label,.tr-to div span,.deal-side h3,.cf-deal h3,.tr-sum-s h3,.pk-tag,.pk-kick,.clipv-eye{font:800 13px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
 /* a count on a button */

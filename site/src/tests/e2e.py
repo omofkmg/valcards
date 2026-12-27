@@ -42,6 +42,7 @@ def swapped(pg):          # an accepted swap plays its animation first; the toas
 def handle(pg): return pg.inner_text("#acctbtn .acct-name")
 def uid(h): return [u for u in get("/users?q="+h)["users"] if u["handle"]==h][0]["id"]
 def owned(h): return get("/users/"+uid(h))["owned"]
+def grays(pg): return pg.evaluate("[...document.querySelectorAll('#main .card > .face, #main .card > .cban')].filter(e => getComputedStyle(e).filter !== 'none').length")
 def tab(pg,t): pg.click(f"#tabs [data-tab={t}]"); pg.wait_for_timeout(500)
 def trv(pg,v): pg.click(f"#trseg [data-trv={v}]"); pg.wait_for_timeout(700)
 def side(pg,i):          # on phones the two lists are tabs
@@ -66,7 +67,7 @@ with sync_playwright() as p:
       # ---------- signed out ----------
       o=mk(b,"out",login=False); load(o,"#cards",False)
       ok("signed out: sign-in chip", o.locator("#acct [data-signin]").count()==1)
-      ok("signed out: cards gray", o.locator("#main .card.unowned").count()>10 and o.locator("#main .card:not(.unowned) .attrs").count()==0)
+      ok("signed out: every card in color, no marks, no slider", grays(o)==0 and o.locator("#main .card").count()>10 and o.locator("#main .card.owned").count()==0 and o.locator("#ownsw").is_hidden())
       shot(o,"01_signed_out_cards")
       o.click("#main .card > .face"); o.wait_for_timeout(500)
       ok("signed out: card opens, lock text", o.locator("#dlg[open]").count()==1 and "Sign in" in o.inner_text("#dlock"))
@@ -182,18 +183,53 @@ with sync_playwright() as p:
       trv(A,"mine"); A.wait_for_selector("[data-tr-act=cancel]"); A.click("[data-tr-act=cancel]"); A.wait_for_timeout(800); ok("listing cancelled toast", "Listing cancelled" in toast(A), toast(A))
       ok("board empty after cancel", get("/board")["listings"]==[] or all(l["from"]["handle"]!=hA for l in get("/board")["listings"]))
       # ---------- card dialog hooks ----------
-      tab(A,"team"); A.click("#mycards .card:not(.unowned) > .face"); A.wait_for_selector("#dlg[open] #dtrade:not([hidden])"); A.click("#dtrade"); A.wait_for_selector("#cardmenu"); shot(A,"40_card_trade_menu")
+      tab(A,"team"); A.click("#mycards .card > .face"); A.wait_for_selector("#dlg[open] #dtrade:not([hidden])"); A.click("#dtrade"); A.wait_for_selector("#cardmenu"); shot(A,"40_card_trade_menu")
       A.keyboard.press("ArrowDown"); A.keyboard.press("Escape"); ok("card menu: Esc closes menu, keeps dialog", A.locator("#cardmenu").count()==0 and A.locator("#dlg[open]").count()==1)
       A.click("#dtrade"); A.click("#cardmenu [data-cm=list]"); A.wait_for_selector("#trsum"); ok("List on board from card prefilled", A.locator("#trsum-give .tr-chip").count()==1 and A.evaluate("location.hash")=="#trade")
-      tab(A,"team"); A.click("#mycards .card:not(.unowned) > .face"); A.click("#dtrade"); A.click("#cardmenu [data-cm=offer]"); A.wait_for_selector("#trwho"); ok("Offer from card: asks for player, keeps card", "offering" in A.inner_text("#trwho-h"))
+      tab(A,"team"); A.click("#mycards .card > .face"); A.click("#dtrade"); A.click("#cardmenu [data-cm=offer]"); A.wait_for_selector("#trwho"); ok("Offer from card: asks for player, keeps card", "offering" in A.inner_text("#trwho-h"))
       A.fill("#trwho",hC[:4]); A.click(f"#trusers [data-handle='{hC}']"); A.wait_for_selector("#trsum-give .tr-chip"); ok("card carried into offer", A.locator("#trsum-give .tr-chip").count()==1)
-      tab(A,"cards"); A.click("#main .card.unowned > .face"); A.wait_for_selector("#dlg[open]"); ok("unowned card: Find on board, no add button", A.inner_text("#dtrade")=="FIND ON BOARD" or A.inner_text("#dtrade").lower()=="find on board"); shot(A,"41_card_unowned")
+      tab(A,"cards"); A.click("#main .card:not(.owned) > .face"); A.wait_for_selector("#dlg[open]"); ok("unowned card: Find on board, no add button", A.inner_text("#dtrade")=="FIND ON BOARD" or A.inner_text("#dtrade").lower()=="find on board"); shot(A,"41_card_unowned")
       A.click("#dtrade"); A.wait_for_selector("#bdchip .tr-chip"); ok("jump to board listings that give the card", "you get" in A.inner_text("#bdchip").lower() and A.get_attribute("[data-bd-side=give]","aria-pressed")=="true"); shot(A,"42_board_card_filter")
+      # ---------- full color, a check on what is yours, and the Owned only slider ----------
+      tab(A,"cards"); A.click("#brandhome"); A.wait_for_timeout(500); mine={k for k,n in owned(hA).items() if n>0}
+      ids=lambda pg: pg.evaluate("[...document.querySelectorAll('#main .card[data-id]')].map(e => e.dataset.id)"); marks=lambda pg: set(pg.evaluate("[...document.querySelectorAll('#main .card.owned')].filter(e => getComputedStyle(e, '::before').content !== 'none').map(e => e.dataset.id)"))
+      ok("signed in: cards that aren't yours are in color too", grays(A)==0 and len(ids(A))>10)
+      def every(pg):            # all pages of the list that is open
+          out=[]; n=pg.locator("#main .pager").first.locator("button[data-page]").count()-2 if pg.locator("#main .pager").count() else 1
+          for i in range(1,max(1,n)+1):
+              if i>1: pg.locator(f"#main .pager >> nth=0").locator(f"button[data-page='{i}']").nth(0).evaluate("e => e.click()"); pg.wait_for_timeout(120)
+              out+=ids(pg)
+          return out
+      seen=set(); right=True
+      for t in ("all","prime","emerald","diamond","gold","silver","coach"):
+          if not A.locator(f"#filters [data-tier={t}]").count(): continue
+          A.click(f"#filters [data-tier={t}]"); A.wait_for_timeout(250)
+          m=marks(A); right=right and m=={i for i in ids(A) if i in mine}; seen|=m
+      ok("the check is on your cards and on no others", right, len(seen))
+      sw=A.locator("#ownsw"); A.click("#filters [data-tier=all]"); A.wait_for_timeout(200); sw.click(); A.wait_for_timeout(350); shot(A,"45_owned_only")
+      ok("slider on: a switch that says so, and the hero steps aside", sw.get_attribute("aria-checked")=="true" and not A.locator(".hero").is_visible())
+      got={}; chip={}
+      for t in ("all","prime","emerald","diamond","gold","silver","coach"):
+          b=A.locator(f"#filters [data-tier={t}]"); 
+          if not b.count(): continue
+          b.click(); A.wait_for_timeout(200); got[t]=every(A); right=right and A.locator("#main .team").count()==0; chip[t]=int(A.inner_text(f"#filters [data-tier={t}] i"))
+      season=[i for i in mine if i.startswith("s-")]; ok("owned only: every tier, PRIME and coach list shows your cards and nothing else", right and all(set(v)<=mine for v in got.values()) and set(season)<=set(got["all"]) and set(got["prime"])=={i for i in mine if i.startswith("pr-")} and set(sum((got.get(t,[]) for t in ("emerald","diamond","gold","silver")),[]))==set(season), {k:len(v) for k,v in got.items()})
+      ok("owned only: the counts on the chips are yours", all(chip[t]==len(got[t]) for t in got if t!="all") and chip["all"]==len(season), chip)
+      A.click("#views [data-view=rank]"); A.wait_for_timeout(300); r=every(A); n0=[int(x[1:]) for x in A.eval_on_selector_all("#main .rk-n b","l => l.map(e => e.textContent)")]; ok("owned only: rankings keep the real places", set(r)<=mine and set(r)<=set(season) and n0==sorted(n0) and (not n0 or n0[-1]>len(n0)), n0[:6])
+      A.click("#views [data-view=top]"); A.wait_for_timeout(300); ok("owned only: top 30", set(ids(A))<=set(season))
+      A.click("#views [data-view=region]"); A.wait_for_timeout(200)
+      A.fill("#q","a"); A.wait_for_timeout(400); ok("owned only: search", set(every(A))<=mine); A.fill("#q","zzzz"); A.wait_for_timeout(400); ok("owned only: nothing found says so and offers every card", "None of your cards match" in A.inner_text("#main") and A.locator("#main [data-ownoff]").count()==1); A.fill("#q",""); A.wait_for_timeout(400)
+      tab(A,"events"); evs=ids(A); ok("owned only: Events shows your event cards of every year at once", set(evs)=={i for i in mine if i.startswith(("ev-","icon-"))} and A.locator("#jump").is_hidden(), len(evs)); shot(A,"46_owned_events")
+      if A.locator("#main [data-ownoff]").count(): A.click("#main [data-ownoff]")
+      else: sw.click()
+      A.wait_for_timeout(300); ok("slider off: everything is back", sw.get_attribute("aria-checked")=="false" and len(ids(A))>10)
+      # turning a season card into its PRIME card moves the check with it
+      tab(A,"cards"); A.click("#filters [data-tier=gold]"); A.wait_for_timeout(300); flip=A.evaluate("(() => { const out = []; document.querySelectorAll('#main .card .prime-sw').forEach(b => { const a = b.closest('.card'); b.click(); out.push([a.dataset.id, a.classList.contains('owned')]); }); return out; })()"); ok("PRIME button: the check follows the card that is showing", len(flip)>3 and all(o==(i in mine) for i,o in flip), len(flip)); A.click("#filters [data-tier=all]"); A.wait_for_timeout(200)
       # ---------- handle + team in account ----------
       A.click("#acctbtn"); A.click("[data-am=name]"); A.fill("#handlein","x"); A.click("#handleform [type=submit]"); ok("bad name refused inline", "3 to 16" in A.inner_text("#handleerr"))
       A.fill("#handlein",hB); A.click("#handleform [type=submit]"); A.wait_for_timeout(600); ok("taken name: 409 shown", "taken" in A.inner_text("#handleerr"), A.inner_text("#handleerr")); shot(A,"43_change_name")
       new="Ace_"+sfx; A.fill("#handlein",new); A.click("#handleform [type=submit]"); A.wait_for_timeout(700); ok("name changed", handle(A)==new, handle(A)); hA=new
-      tab(A,"team"); A.click("#mycards .card:not(.unowned):not(.is-coach) > .face"); A.click("#dadd"); A.wait_for_timeout(300); A.click("#dclose"); A.wait_for_timeout(300); ok("add to team from the card viewer", A.locator(".form .card.mini").count()==1 and A.locator("#mclist .cl-add[aria-pressed=true]").count()==1); shot(A,"44_my_team",True)
+      tab(A,"team"); A.click("#mycards .card:not(.is-coach) > .face"); A.click("#dadd"); A.wait_for_timeout(300); A.click("#dclose"); A.wait_for_timeout(300); ok("add to team from the card viewer", A.locator(".form .card.mini").count()==1 and A.locator("#mclist .cl-add[aria-pressed=true]").count()==1); shot(A,"44_my_team",True)
       A.wait_for_timeout(1500); A.evaluate("localStorage.removeItem('vctcards.squads27')"); A.reload(); A.wait_for_selector("#acctbtn"); A.wait_for_timeout(900); tab(A,"team")
       ok("My Team restored from the account", A.locator(".form .card.mini").count()==1)
       # leave open state for the phone screenshots: an offer A->B and a listing by A
@@ -203,11 +239,11 @@ with sync_playwright() as p:
       # ---------- sign out ----------
       C.click("#acctbtn"); C.click("[data-am=out]"); C.wait_for_timeout(800)
       ok("sign out: chip back to Sign in, token gone", C.locator("#acct [data-signin]").count()==1 and C.evaluate("localStorage.getItem('vctcards.session1')") is None, toast(C))
-      tab(C,"cards"); ok("after sign out cards gray again", C.locator("#main .card:not(.unowned) .attrs").count()==0)
+      tab(C,"cards"); ok("after sign out: every card again, in color, no slider", C.locator("#ownsw").is_hidden() and C.locator("#main .card.owned").count()==0 and C.locator("#main .card").count()>10 and grays(C)==0)
       # ---------- phone screenshots with the same accounts ----------
       mA=mk(b,"A",390,844); load(mA); shot(mA,"15_packs_countdowns",True)
-      tab(mA,"team"); mA.locator("#mycards").scroll_into_view_if_needed(); shot(mA,"17_my_cards"); mA.click("#mycards .card:not(.unowned) > .face"); mA.wait_for_selector("#dtrade:not([hidden])"); mA.click("#dtrade"); shot(mA,"40_card_trade_menu"); mA.keyboard.press("Escape"); mA.click("#dclose")
-      tab(mA,"cards"); mA.click("#main .card.unowned > .face"); shot(mA,"41_card_unowned"); mA.click("#dclose")
+      tab(mA,"team"); mA.locator("#mycards").scroll_into_view_if_needed(); shot(mA,"17_my_cards"); mA.click("#mycards .card > .face"); mA.wait_for_selector("#dtrade:not([hidden])"); mA.click("#dtrade"); shot(mA,"40_card_trade_menu"); mA.keyboard.press("Escape"); mA.click("#dclose")
+      tab(mA,"cards"); mA.click("#main .card:not(.owned) > .face"); shot(mA,"41_card_unowned"); mA.click("#dclose")
       tab(mA,"trade"); mA.wait_for_selector(".deal"); shot(mA,"35_board",True); trv(mA,"offers"); mA.wait_for_selector(".deal"); shot(mA,"22_offers_outgoing",True)
       trv(mA,"mine"); mA.wait_for_selector(".deal"); shot(mA,"31_my_listings"); 
       compose_offer(mA,hB,"Phone offer"); shot(mA,"21_offer_builder",True); mA.locator("#trsum").scroll_into_view_if_needed(); shot(mA,"21b_offer_builder_view")

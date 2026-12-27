@@ -24,7 +24,7 @@ function coachFaceHTML(c, interactive){
     : c.season27 ? `<div class="crec"><span>Coached <b>${esc(of)}</b> in 2026</span><span>Best finish <b>${esc(rec.best.place)}</b>, ${esc(rec.best.event)}</span></div>`
     : `<div class="cres">${rec.top.map(([k, name]) => `<div><span>${name}</span><b${placeRank(res[k]) === 1 ? ' class="first"' : ""}>${esc(placeTxt(res[k]))}</b></div>`).join("")}</div>`;
   return `
-  <div class="face front t-staff"><div class="plate">${interactive ? openBtn(`${c.ign}, head coach of ${c.team_full}. Open his record.`) : ""}
+  <div class="face front t-staff"><div class="plate">${interactive ? openBtn(`${c.ign}, head coach of ${c.team_full}${owns(c.id) ? ", yours" : ""}. Open his record.`) : ""}
     ${photoHTML(c, interactive)}
     <div class="rate"${quiet(interactive)}>
       <div class="cglyph">${HEADSET}</div>
@@ -70,7 +70,7 @@ function faceHTML(c, interactive){
   if (c.unrated || !c.attrs) return newFaceHTML(c, interactive);
   const a = c.attrs, emb = emblemFor(c);
   return `
-  <div class="face front t-${esc(skinOf(c))}"><div class="plate">${interactive ? openBtn(`${c.ign}, ${c.ovr} overall, ${c.role}, ${c.team_full || c.team}, ${kindOf(c)}. Open stats.`) : ""}
+  <div class="face front t-${esc(skinOf(c))}"><div class="plate">${interactive ? openBtn(`${c.ign}, ${c.ovr} overall, ${c.role}, ${c.team_full || c.team}, ${kindOf(c)}${owns(c.id) ? ", yours" : ""}. Open stats.`) : ""}
     ${emb ? `<div class="emblem-bg">${emb}</div>` : ""}
     ${photoHTML(c, interactive)}
     <div class="sheen"></div>
@@ -93,7 +93,7 @@ function faceHTML(c, interactive){
     </div>
   </div></div>${banHTML(c)}`;
 }
-const cardHTML = c => `<article class="card${c.dropped ? " is-dropped" : ""}${c.coach ? " is-coach" : ""}${(c.attrs || c.coach) && !owns(c.id) ? " unowned" : ""}" data-id="${esc(c.id)}">${faceHTML(c, true)}</article>`;
+const cardHTML = c => `<article class="card${c.dropped ? " is-dropped" : ""}${c.coach ? " is-coach" : ""}${owns(c.id) ? " owned" : ""}" data-id="${esc(c.id)}">${faceHTML(c, true)}</article>`;
 
 /* The numbers behind a card (season line, event table, model lines, clip notes) sit in details.json. It is fetched once the page is
    up, or at once when a card is opened before that; each card's part is unpacked when it is needed. */

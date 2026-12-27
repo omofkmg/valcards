@@ -346,7 +346,7 @@
 /* the light around a 90+ card. An element of its own under the card, because a clipped card cannot have a shadow */
 .card:has(> .halo){isolation:isolate}
 .halo{position:absolute;inset:5% 5% 9%;z-index:-2;pointer-events:none;box-shadow:0 0 8cqw 2.8cqw rgba(46,240,134,.46)}
-body.fx-club:not(.offsite) .card.unowned > .halo,.card.is-dropped > .halo{display:none}
+.card:is(.unowned,.is-dropped) > .halo{display:none}
 
 .vlr.hc{align-items:center;background:rgba(8,10,14,.82);color:#ece8e1;padding:1.3cqw 2.2cqw 1.2cqw 1.8cqw;gap:1.4cqw}
 .vlr.hc svg{width:4.6cqw;height:4.6cqw;flex:none}

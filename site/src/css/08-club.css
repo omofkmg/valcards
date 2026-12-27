@@ -1,12 +1,13 @@
 /* ==== My Team: the line-up on top, every card you own under it ==== */
-/* a card you don't own is gray with a small lock */
+/* Every card is in full colour. The ones you own carry a small check, the same one as on the Owned only slider. My Cards needs none: they're all yours */
+.card.owned::before{content:"";position:absolute;z-index:3;right:6%;bottom:6.5%;width:9.5cqw;height:9.5cqw;min-width:17px;min-height:17px;pointer-events:none;border:1.5px solid rgba(10,15,20,.9);
+  background:no-repeat center/78% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0f14' stroke-width='3.6' stroke-linecap='square'%3E%3Cpath d='M5 12.5l4.8 4.8L19 7.6'/%3E%3C/svg%3E"),var(--bone);clip-path:polygon(22% 0,100% 0,100% 78%,78% 100%,0 100%,0 22%)}
+:is(#mycards,.set-fan) .card.owned::before{display:none}
+/* one gray card is left: a spot on your team whose card isn't yours any more. It keeps the spot, locked, and doesn't count */
 .card.unowned > .face{filter:grayscale(1) brightness(.6) contrast(.92)}
 .card.unowned:hover > .face{filter:grayscale(.55) brightness(.8)}
 .card.unowned::before{content:"";position:absolute;z-index:3;right:6%;bottom:6.5%;width:9.5cqw;height:9.5cqw;min-width:16px;min-height:16px;pointer-events:none;
   background:no-repeat center/62% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece8e1' stroke-width='2.4' stroke-linecap='square'%3E%3Cpath d='M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"),rgba(10,15,20,.82);clip-path:polygon(22% 0,100% 0,100% 78%,78% 100%,0 100%,0 22%)}
-/* visitors who haven't signed in, and the claude.ai copy (no accounts there), browse in full colour */
-body:not(.fx-club) .card.unowned > :is(.face,.cban),body:not(.fx-club) .card.unowned:hover > :is(.face,.cban),body.offsite .card.unowned > :is(.face,.cban){filter:none}
-body:not(.fx-club) .card.unowned::before,body.offsite .card.unowned::before{display:none}
 
 .cl-meter{max-width:520px;height:6px;margin-top:16px;background:var(--panel-2)}
 .cl-meter i{display:block;height:100%;background:var(--crimson)}

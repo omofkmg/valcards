@@ -66,7 +66,8 @@ h1 .l2::after{content:"";position:absolute;left:-.36em;top:50%;width:.22em;heigh
 /* ---------- views, search, tier filter ---------- */
 .dock{display:grid;gap:12px;padding:11px 16px 13px}
 .controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
-#vrow .search{margin-left:auto}
+#vrow :is(.own-sw,.search){margin-left:auto}
+#vrow .own-sw:not([hidden]) + .search{margin-left:0}
 #filters button::before{content:"";flex:none;width:7px;height:7px;margin:-1px 8px 0 0;transform:rotate(45deg);background:var(--dot)}
 #filters [aria-pressed="true"]::before{filter:brightness(.6) saturate(1.4)}      /* light dots stay visible on the light chip */
 #filters [data-tier="all"]::before,#filters [data-tier="coach"]::before{display:none}
@@ -75,8 +76,8 @@ body[data-list="top"] #frow,body[data-list="rank"] #frow,body[data-list="search"
 .asof{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:11px 2px 0;color:var(--mid);font:500 15px/1.4 var(--cond)}
 .asof p{margin:0}
 .asof .lnk{font-weight:700;letter-spacing:.02em;padding:4px 0}
-.graykey::before{content:"";display:inline-block;width:9px;height:13px;margin:0 7px 0 0;vertical-align:-2px;background:linear-gradient(#6b7480,#3a424c);clip-path:var(--shape)}
-body:not(.signed-in) .graykey{display:none}
+.ownkey::before{content:"";display:inline-block;width:15px;height:15px;margin:0 7px 0 0;vertical-align:-3px;background:no-repeat center/11px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0f14' stroke-width='3.6' stroke-linecap='square'%3E%3Cpath d='M5 12.5l4.8 4.8L19 7.6'/%3E%3C/svg%3E"),var(--bone);clip-path:polygon(22% 0,100% 0,100% 78%,78% 100%,0 100%,0 22%)}
+body:not(.signed-in) .ownkey{display:none}
 body:not([data-tab="cards"]) .asof{display:none}
 /* which tab has which controls */
 body:not([data-tab="cards"]) #views,body:not([data-tab="cards"]) #frow{display:none}
@@ -84,9 +85,11 @@ body:is([data-tab="packs"],[data-tab="trade"],[data-tab="team"]) :is(.dock,#jump
 body[data-tab="events"] .dock{padding:0;border:0;background:none}
 body[data-tab="events"] .dock::before{display:none}
 @media (min-width:861px){      /* Events: search sits on the title row */
-  body[data-tab="events"] .dock{position:absolute;right:var(--pad);top:7px;z-index:11;width:min(340px,30vw)}
+  body[data-tab="events"]{--dockw:min(340px,30vw)}body[data-tab="events"].signed-in{--dockw:min(480px,44vw)}
+  body[data-tab="events"] .dock{position:absolute;right:var(--pad);top:7px;z-index:11;width:var(--dockw)}
+  body[data-tab="events"] #vrow{flex-wrap:nowrap}
   body[data-tab="events"] .jump{margin-top:0}
-  body[data-tab="events"] .j-teams{margin-right:calc(min(340px,30vw) + 16px)}      /* room for the search beside it */
+  body[data-tab="events"] .j-teams{margin-right:calc(var(--dockw) + 16px)}      /* room for the search beside it */
 }
 
 /* ---------- the strip: regions and teams, or years and events. Edge to edge, stays under the bar ---------- */
@@ -140,7 +143,7 @@ body.is-owner .lg-ctl{display:inline-flex}
 .tgrp{margin-top:30px}
 .tgrp-h{padding:9px 14px 7px 16px;margin-bottom:14px}
 .tgrp-h b{font:900 26px/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
-.tgrp-h .own-n{margin-left:auto;background:none;color:var(--dim)}
+:is(.tgrp-h,.t-head) .own-n{margin-left:auto;background:none;color:var(--dim)}
 body:not(.signed-in) .own-n{display:none}
 .ev-go{display:none}
 .ev-k{display:inline-flex;width:20px;height:28px;color:#e2bd5c}
@@ -203,7 +206,8 @@ footer.note::before{content:"";position:absolute;left:0;top:-1px;width:96px;heig
   body[data-tab="cards"] #vrow,body[data-tab="cards"]:is([data-list="region"],[data-list="tier"]) #frow{display:contents}
   body[data-tab="cards"] #views{order:1}
   body[data-tab="cards"] #filters{order:2}
-  body[data-tab="cards"] #vrow .search{order:3;margin-left:auto;flex:0 1 330px}
+  body[data-tab="cards"] #vrow :is(.own-sw,.search){order:3}
+  body[data-tab="cards"] #vrow .search{flex:0 1 330px}
 }
 
 /* ==== Phones and small tablets: the tabs move to the bottom of the screen ==== */
@@ -237,7 +241,8 @@ footer.note::before{content:"";position:absolute;left:0;top:-1px;width:96px;heig
   .dock{gap:10px;padding:6px 12px 12px}
   #views{flex:1 1 100%}
   #views button{flex:1 1 auto;padding:1px 6px 0}
-  #vrow .search{flex:1 1 100%;max-width:none;margin:0}
+  #vrow .search{flex:1 1 0;max-width:none;margin:0}
+  #vrow .own-sw{order:1;margin:0 0 0 -4px}      /* the slider sits after the search */
   /* rows of chips run sideways instead of wrapping; the faded edge says there is more */
   #frow,.cl-bar,.jump{overflow-x:auto;scrollbar-width:none}
   #frow::-webkit-scrollbar,.cl-bar::-webkit-scrollbar,.jump::-webkit-scrollbar{display:none}
@@ -263,7 +268,7 @@ footer.note::before{content:"";position:absolute;left:0;top:-1px;width:96px;heig
   .team{margin-top:26px}
   .t-head{padding:11px 12px 9px 15px;margin-bottom:16px}
   .t-head h3{font-size:26px}
-  .t-head .rg:not(.known){display:none}
+  .t-head :is(.rg:not(.known),.own-n){display:none}
   footer.note{margin-top:52px}
   .toast{bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom))}
   dialog .toast{bottom:22px}
