@@ -78,14 +78,19 @@ if os.environ.get("VALCARDS_PACKS"):                    # the claude.ai copy: VA
         for k in (asks(c) if "ovr" in c or c.get("kind") else [str(k) for k in (c.get("pk") or [c.get("pid"), c.get("id")]) if k]):
             if man.get(k) in need and man[k] not in order: order.append(man[k])
     order += sorted(need - set(order)); packs = []; os.makedirs(os.path.join(SITE, "photos"), exist_ok=True)
-    kept = {re.split(r"[-.]", n)[-2][:6]: n for n in json.loads(os.environ.get("VALCARDS_PACKNAMES") or "[]")}          # a pack that is already up there with the same photos keeps its name, so only changed packs are sent again
     for f in glob.glob(os.path.join(SITE, "photos", "pack-*")): os.remove(f)
-    def close(group):
-        blob = b"".join(b for _, b in group); h = hashlib.md5(blob).hexdigest(); name = "photos/" + kept.get(h[:6], "pack-" + h[:10] + ".webp")
+    read = lambda v: open(os.path.join(ROOT, v), "rb").read(); old = os.environ.get("VALCARDS_PACKOLD")
+    def close(group, name=None):
+        blob = b"".join(b for _, b in group); name = name or "photos/pack-" + hashlib.md5(blob).hexdigest()[:10] + ".webp"
         open(os.path.join(SITE, name), "wb").write(blob); packs.append([name, [x for v, b in group for x in (v[7:-5], len(b))]])
+    for name, l in (load(old) if old and os.path.exists(old) else []):      # a pack that is up there already stays as it is while all its photos are still needed and unchanged, so a few new photos mean a few new packs
+        g = [("photos/" + x + ".webp") for x in l[::2]]
+        if all(v in need and v in order for v in g):
+            g = [(v, read(v)) for v in g]
+            if hashlib.md5(b"".join(b for _, b in g)).hexdigest()[:6] == re.split(r"[-.]", name)[-2][:6]: close(g, name); order = [v for v in order if v not in {q for q, _ in g}]
     group = []
     for v in order:
-        b = open(os.path.join(ROOT, v), "rb").read()
+        b = read(v)
         if group and (len(group) == 10 or sum(len(x) for _, x in group) + len(b) > 600000): close(group); group = []
         group.append((v, b))
     if group: close(group)
